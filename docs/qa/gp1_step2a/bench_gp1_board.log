@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.341 - Forward Mobile - Using Device #0: NVIDIA - NVIDIA GeForce RTX 2060
+== bench_gp1_board (Intel(R) Core(TM) i9-10920X CPU @ 3.50GHz, NVIDIA GeForce RTX 2060) ==
+plain: _draw us/redraw median 1731.7 (min 1304.9, max 2102.9); draw calls/frame median 50; primitives/frame median 3410; skin layer redraws while timed: 0
+  plain proto_a: _draw median 1452.8 us, draw calls 36, primitives 3122
+  plain proto_b: _draw median 1731.7 us, draw calls 50, primitives 3410
+  plain proto_c: _draw median 2069.3 us, draw calls 71, primitives 5132
+pearl: _draw us/redraw median 655.2 (min 324.5, max 877.8); draw calls/frame median 211; primitives/frame median 9566; skin layer redraws while timed: 0
+  pearl proto_a: _draw median 335.2 us, draw calls 181, primitives 9347
+  pearl proto_b: _draw median 655.2 us, draw calls 211, primitives 9566
+  pearl proto_c: _draw median 778.0 us, draw calls 313, primitives 13282
+pearl skin build us/level: median 2750, max 6196 (n=15)

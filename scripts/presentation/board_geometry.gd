@@ -13,10 +13,19 @@ const FRAME_GAP_Y := 12.0
 ## A gate slot reaches this fraction of the frame band outwards from the board edge.
 const GATE_DEPTH := 0.8
 
+## An opening starts and ends this many cells inside its first and last gate cell, so its
+## posts sit on the cell lines (art_selection tokens).
+const OPENING_INSET := 0.045
+## An opening overlaps the board edge inwards by this many cells, so no seam shows.
+const OPENING_OVERLAP := 0.02
+
 var cols := 1
 var rows := 1
 var cell := 48.0
 var origin := Vector2.ZERO
+## Frame band in cells. Classic keeps FRAME_RATIO; a skin may set its own (Carved Pearl uses
+## a wider band). Input and drawing read the same value, so touch mapping always matches.
+var frame_ratio := FRAME_RATIO
 
 ## Fits the board and its frame into `view_size`: the frame's outer edge spans the view's
 ## width unless the height is the limit, and it never leaves the view. `board` is the level's
@@ -30,10 +39,10 @@ static func fit(board: Dictionary, view_size: Vector2, center_vertically: bool) 
 func refit(board: Dictionary, view_size: Vector2, center_vertically: bool) -> void:
 	cols = int(board.get("cols", 1))
 	rows = int(board.get("rows", 1))
-	var span := Vector2(cols, rows) + Vector2.ONE * FRAME_RATIO * 2.0
+	var span := Vector2(cols, rows) + Vector2.ONE * frame_ratio * 2.0
 	var avail := Vector2(maxf(1.0, view_size.x), maxf(1.0, view_size.y - FRAME_GAP_Y * 2.0))
 	cell = minf(avail.x / span.x, avail.y / span.y)
-	var frame := cell * FRAME_RATIO
+	var frame := cell * frame_ratio
 	var board_size := Vector2(cell * cols, cell * rows)
 	var outer_h := board_size.y + frame * 2.0
 	var spare_y := maxf(0.0, view_size.y - outer_h)
@@ -41,7 +50,7 @@ func refit(board: Dictionary, view_size: Vector2, center_vertically: bool) -> vo
 	origin = Vector2((view_size.x - board_size.x) * 0.5, top + frame)
 
 func frame_band() -> float:
-	return cell * FRAME_RATIO
+	return cell * frame_ratio
 
 func board_rect() -> Rect2:
 	return Rect2(origin, Vector2(cols, rows) * cell)
@@ -82,4 +91,25 @@ func gate_slot(gate: Dictionary, board_cols := -1, board_rows := -1) -> Rect2:
 			return Rect2(origin.x + lo * cell + pad, origin.y - depth, along - pad * 2.0, depth + 1.0)
 		"bottom":
 			return Rect2(origin.x + lo * cell + pad, origin.y + r * cell - 1.0, along - pad * 2.0, depth + 1.0)
+	return Rect2()
+
+## A gate's cut-through opening (skins): exactly over cells lo..hi, inset OPENING_INSET at each
+## end so the posts sit on the cell lines, from just inside the board edge through the whole
+## frame band and `beyond` cells past its outer edge. Empty for an unknown side.
+func opening_rect(gate: Dictionary, beyond := 0.2) -> Rect2:
+	var lo := int(gate.get("lo", 0))
+	var hi := int(gate.get("hi", lo))
+	var inset := cell * OPENING_INSET
+	var along := float(hi - lo + 1) * cell - inset * 2.0
+	var overlap := cell * OPENING_OVERLAP
+	var depth := frame_band() * (1.0 + beyond) + overlap
+	match str(gate.get("side", "")):
+		"left":
+			return Rect2(origin.x + overlap - depth, origin.y + lo * cell + inset, depth, along)
+		"right":
+			return Rect2(origin.x + cols * cell - overlap, origin.y + lo * cell + inset, depth, along)
+		"top":
+			return Rect2(origin.x + lo * cell + inset, origin.y + overlap - depth, along, depth)
+		"bottom":
+			return Rect2(origin.x + lo * cell + inset, origin.y + rows * cell - overlap, along, depth)
 	return Rect2()

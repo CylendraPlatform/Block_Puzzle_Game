@@ -33,6 +33,16 @@ var input_locked := false
 ## pilot / QA screens use. Presentation only: touch mapping follows the same _origin.
 var center_vertically := false
 
+## Optional theme skin (GP-1). Null keeps the original drawing code unchanged (Classic, Pilot,
+## QA routes). With a skin, the static board (frame, well, cells, openings) comes from it: a
+## base layer behind the pieces and a lip layer over them. Input and animation are the same.
+var skin: BoardSkin = null
+var _skin_base: BoardSkin.Layer = null
+var _skin_lip: BoardSkin.Layer = null
+var _skin_def: Dictionary = {}
+var _skin_cell := -1.0
+var _skin_origin := Vector2.INF
+
 ## Current layout (BoardGeometry.fit); _cell and _origin mirror it for the drawing code.
 var geometry := BoardGeometry.new()
 var _cell := 48.0
@@ -309,6 +319,41 @@ func _layout() -> void:
 	geometry.refit(definition.get("board", {}), size, center_vertically)
 	_cell = geometry.cell
 	_origin = geometry.origin
+	if skin != null and not definition.is_empty() and _cell >= 4.0:
+		if not is_same(_skin_def, definition) or _skin_cell != _cell or _skin_origin != _origin:
+			skin.rebuild(definition, geometry)
+			_skin_def = definition
+			_skin_cell = _cell
+			_skin_origin = _origin
+			_skin_base.queue_redraw()
+			_skin_lip.queue_redraw()
+
+## Installs a theme skin, or removes it with null (the original drawing returns). The frame
+## band follows the skin's tokens; cell_at and every drawing call read the same geometry.
+func set_skin(next: BoardSkin) -> void:
+	skin = next
+	geometry.frame_ratio = next.tokens.frame_ratio if next != null else BoardGeometry.FRAME_RATIO
+	if next != null and _skin_base == null:
+		_skin_base = BoardSkin.Layer.new()
+		_skin_base.show_behind_parent = true
+		_skin_lip = BoardSkin.Layer.new()
+		_skin_lip.is_lip = true
+		add_child(_skin_base)
+		add_child(_skin_lip)
+	if _skin_base != null:
+		_skin_base.skin = next
+		_skin_lip.skin = next
+		_skin_base.visible = next != null
+		_skin_lip.visible = next != null
+	_skin_def = {}
+	_skin_cell = -1.0
+	queue_redraw()
+
+func skin_layers() -> Array:
+	return [_skin_base, _skin_lip]
+
+func _piece_color(color_name: String) -> Color:
+	return skin.tokens.piece_color(color_name) if skin != null else TD35Theme.piece_color(color_name)
 
 ## Board and frame geometry in this view's local coordinates (tests and diagnostics).
 func board_rect() -> Rect2:
@@ -341,6 +386,16 @@ func _draw() -> void:
 	var board: Dictionary = definition.get("board", {})
 	var cols := int(board.get("cols", 1))
 	var rows := int(board.get("rows", 1))
+	if skin != null:
+		for gate in definition.get("gates", []):
+			if typeof(gate) == TYPE_DICTIONARY:
+				_draw_gate_marks(gate)
+	else:
+		_draw_board(board, cols, rows)
+	_draw_dynamic()
+
+## The original (unskinned) static board: frame, bed, cells, walls and gate slots.
+func _draw_board(board: Dictionary, cols: int, rows: int) -> void:
 	_round(frame_rect(), TD35Theme.FRAME, int(clampf(_cell * 0.22, 12.0, 28.0)))
 	var inner := Rect2(_origin, Vector2(cols, rows) * _cell)
 	_round(inner, TD35Theme.BASE, int(clampf(_cell * 0.12, 8.0, 18.0)))
@@ -357,6 +412,9 @@ func _draw() -> void:
 	for gate in definition.get("gates", []):
 		if typeof(gate) == TYPE_DICTIONARY:
 			_draw_gate(gate, cols, rows)
+
+## Blockers, hidden pieces, the drag preview, pieces, exits and event flashes.
+func _draw_dynamic() -> void:
 	# Mechanic flags come from what the player has seen so far; geometry stays authoritative.
 	var flags := shown_state()
 	for blocker in definition.get("blockers", []):
@@ -443,6 +501,20 @@ func _draw_gate(gate: Dictionary, cols: int, rows: int) -> void:
 	if remaining > 0:
 		_badge(lip.get_center(), str(remaining))
 
+## Skinned path: the skin draws the opening itself; the view adds only the dynamic gate marks
+## (lock glyph, counter badge) from the shown state, centred in the opening's frame part.
+func _draw_gate_marks(gate: Dictionary) -> void:
+	var gstate: Dictionary = shown_state().gates.get(str(gate.get("id", "")), {})
+	var remaining := int(gstate.get("counter_remaining", -1))
+	var locked := str(gstate.get("mode", "OPEN")) == "LOCKED"
+	if not locked and remaining <= 0:
+		return
+	var centre := geometry.opening_rect(gate, 0.0).get_center()
+	if locked:
+		_glyph_lock(centre)
+	if remaining > 0:
+		_badge(centre, str(remaining))
+
 ## A gate's slot in local coordinates (BoardGeometry.gate_slot).
 func gate_slot(gate: Dictionary, cols: int, rows: int) -> Rect2:
 	return geometry.gate_slot(gate, cols, rows)
@@ -499,7 +571,7 @@ func _draw_piece(id: String, geometry: Dictionary, base: Vector2, alpha: float) 
 	for corner in corners:
 		center += corner
 	center /= float(corners.size())
-	var color := TD35Theme.piece_color(str(geometry["color"]))
+	var color := _piece_color(str(geometry["color"]))
 	if id == _drag_id and alpha > 0.99:
 		color = color.lightened(0.05)
 	color.a = alpha
