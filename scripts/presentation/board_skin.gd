@@ -361,19 +361,62 @@ static func piece_outline(cells: Array[Vector2i], c: float, inset: float, radius
 	var occupied := {}
 	for cell in cells:
 		occupied[cell] = true
-	var shape := PackedVector2Array()
+	# Rectangles that only touch can stay apart after Clipper's float-to-int rounding at some cell
+	# sizes (seen at the 411x891 board area: an L drawn as one cell), so each joined pair is also
+	# bridged by a thin connector straddling the shared side, limited to the span both cells
+	# cover. The connector lies inside the piece, so the outline is unchanged.
+	if cells.is_empty():
+		return PackedVector2Array()
+	var seam := maxf(0.5, c * 0.01)
+	var boxes := {}
 	for cell in cells:
 		var x0 := float(cell.x) * c + (0.0 if occupied.has(cell + Vector2i.LEFT) else inset)
 		var y0 := float(cell.y) * c + (0.0 if occupied.has(cell + Vector2i.UP) else inset)
 		var x1 := float(cell.x + 1) * c - (0.0 if occupied.has(cell + Vector2i.RIGHT) else inset)
 		var y1 := float(cell.y + 1) * c - (0.0 if occupied.has(cell + Vector2i.DOWN) else inset)
-		var rect := rect_poly(Rect2(x0, y0, x1 - x0, y1 - y0))
+		boxes[cell] = Rect2(x0, y0, x1 - x0, y1 - y0)
+	var rects: Array[PackedVector2Array] = []
+	for cell in _connected_order(cells, occupied):
+		var box: Rect2 = boxes[cell]
+		rects.append(rect_poly(box))
+		if occupied.has(cell + Vector2i.RIGHT):
+			var other: Rect2 = boxes[cell + Vector2i.RIGHT]
+			var top := maxf(box.position.y, other.position.y)
+			var bottom := minf(box.end.y, other.end.y)
+			rects.append(rect_poly(Rect2(box.end.x - seam, top, seam * 2.0, bottom - top)))
+		if occupied.has(cell + Vector2i.DOWN):
+			var other: Rect2 = boxes[cell + Vector2i.DOWN]
+			var left := maxf(box.position.x, other.position.x)
+			var right := minf(box.end.x, other.end.x)
+			rects.append(rect_poly(Rect2(left, box.end.y - seam, right - left, seam * 2.0)))
+	var shape := PackedVector2Array()
+	for rect in rects:
 		shape = rect if shape.is_empty() else _largest(Geometry2D.merge_polygons(shape, rect))
 	var soft := radius * 0.35
 	shape = _largest(Geometry2D.offset_polygon(shape, soft, Geometry2D.JOIN_ROUND))
 	shape = _largest(Geometry2D.offset_polygon(shape, -soft - radius, Geometry2D.JOIN_ROUND))
 	shape = _largest(Geometry2D.offset_polygon(shape, radius, Geometry2D.JOIN_ROUND))
 	return shape
+
+## The cells in breadth-first order from the first one, so each cell touches one already
+## merged (the input order of a level file need not). Disconnected cells keep their order last.
+static func _connected_order(cells: Array[Vector2i], occupied: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var seen := {}
+	var queue: Array[Vector2i] = [cells[0]]
+	seen[cells[0]] = true
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		out.append(cell)
+		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var next: Vector2i = cell + d
+			if occupied.has(next) and not seen.has(next):
+				seen[next] = true
+				queue.append(next)
+	for cell in cells:
+		if not seen.has(cell):
+			out.append(cell)
+	return out
 
 ## A blurred copy of `poly` approximated by BLUR_LAYERS stacked translucent offsets.
 func _soft_poly(ops: Array[Dictionary], poly: PackedVector2Array, offset: Vector2, blur: float, color: Color) -> void:

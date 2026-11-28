@@ -67,6 +67,7 @@ func _initialize() -> void:
 		for size in [VIEWS[0], VIEWS[3]]:
 			_pieces(view, levels[name], size, "%s @%s" % [name, size])
 	_piece_motion(view, levels["proto_a"], levels["proto_c"])
+	_outline_sweep(levels)
 	print("  pieces: %d check(s)" % (_checks - before))
 	before = _checks
 	var committed: Array = []
@@ -230,9 +231,11 @@ func _pieces(view: BoardViewV2, defn: Dictionary, size: Vector2, tag: String) ->
 			continue
 		var pos := Vector2i(int(piece["pos"][0]), int(piece["pos"][1]))
 		_ok(sprite.visible and view.sprite_origin(id).is_equal_approx(view.geometry.cell_px(pos)), "%s: %s sprite sits on its cell" % [tag, id])
-		_ok(not sprite.lifted and sprite.z_index == 0, "%s: %s rests unlifted" % [tag, id])
+		_ok(not sprite.lifted, "%s: %s rests unlifted" % [tag, id])
 		var clip := sprite.get_parent() as Control
-		_ok(clip != null and clip.get_index() < view.skin_layers()[1].get_index() and view.skin_layers()[1].z_index > sprite.z_index, "%s: %s is drawn under the frame lip" % [tag, id])
+		_ok(clip != null and clip.get_index() < view.skin_layers()[1].get_index(), "%s: %s is drawn under the frame lip (child order)" % [tag, id])
+		# Layering is child order only: a z_index would rank over GameScreen's modal cards.
+		_ok(sprite.z_index == 0 and clip != null and clip.z_index == 0 and view.skin_layers()[1].z_index == 0 and view._fx.z_index == 0, "%s: %s and the board layers use no z_index" % [tag, id])
 		_ok(clip != null and clip.clip_contents and clip.mouse_filter == Control.MOUSE_FILTER_IGNORE and view.piece_clip_rect().is_equal_approx(view.frame_rect()), "%s: %s is cropped to the frame and takes no input" % [tag, id])
 
 ## Drag, release, exit and rest on proto A: the sprite follows the finger lifted, drops back,
@@ -249,11 +252,11 @@ func _piece_motion(view: BoardViewV2, defn: Dictionary, crowded: Dictionary) -> 
 	view._gui_input(_touch(start, true))
 	view._gui_input(_drag_event(start + Vector2(0, view._cell * 0.6)))
 	view._process(1.0 / 60.0)
-	_ok(sprite.lifted and sprite.z_index == 1, "the dragged piece is lifted above the others")
+	_ok(sprite.lifted and sprite.z_index == 0 and sprite.get_index() == sprite.get_parent().get_child_count() - 1, "the dragged piece is lifted and drawn last among the pieces")
 	_ok(view.sprite_origin("red").y > view.geometry.cell_px(Vector2i(1, 0)).y + 1.0, "the dragged sprite follows the finger")
 	view._gui_input(_touch(start + Vector2(0, view._cell * 0.6), false))
 	view._process(1.0 / 60.0)
-	_ok(not sprite.lifted and sprite.z_index == 0, "releasing drops the piece back")
+	_ok(not sprite.lifted, "releasing drops the piece back")
 	# Exit: as GameScreen does it, note the exit, install the next state, let time run.
 	var state := view.state
 	var aligned := PuzzleState.from_definition(defn)
@@ -376,6 +379,74 @@ func _eased_release(view: BoardViewV2, defn: Dictionary, aligned: PuzzleState) -
 		view._process(1.0 / 60.0)
 	_ok(view.sprite_origin(move.piece_id).distance_to(landing) < 0.5, "the released piece lands on its cell")
 	view.reconcile()
+
+## Every piece of A, B and C at every cell size from 20 to 130 px in 0.1 px steps: the outline
+## covers each cell centre and each join. (The fixed board areas above missed a size where
+## touching cell rectangles did not merge, so proto C's L drew as one cell at 411x891.)
+func _outline_sweep(levels: Dictionary) -> void:
+	var tokens := ThemeTokens.carved_pearl()
+	for name in LEVELS:
+		for piece in levels[name].get("pieces", []):
+			var cells: Array[Vector2i] = []
+			var occupied := {}
+			for cell in piece["cells"]:
+				var v := Vector2i(int(cell[0]), int(cell[1]))
+				cells.append(v)
+				occupied[v] = true
+			var bad: Array = []
+			var drift: Array = []
+			for step in range(200, 1301):
+				var c := float(step) * 0.1
+				var body := BoardSkin.piece_outline(cells, c, c * tokens.piece_inset, c * tokens.piece_radius)
+				# Wherever the old merge gave a whole outline, the seam must not change the shape
+				# (no spur, no moved corner): each lies within 1 px of the other.
+				var legacy := _legacy_outline(cells, c, c * tokens.piece_inset, c * tokens.piece_radius)
+				if legacy.size() >= 3 and _covers_cells(legacy, cells, c) and body.size() >= 3:
+					if not _within(body, legacy, 1.0) or not _within(legacy, body, 1.0):
+						drift.append(c)
+				var ok := body.size() >= 3
+				for cell in cells:
+					var centre := (Vector2(cell) + Vector2(0.5, 0.5)) * c
+					ok = ok and Geometry2D.is_point_in_polygon(centre, body)
+					for d in [Vector2i.RIGHT, Vector2i.DOWN]:
+						if occupied.has(cell + d):
+							ok = ok and Geometry2D.is_point_in_polygon(centre + Vector2(d) * c * 0.5, body)
+				if not ok:
+					bad.append(c)
+			_ok(bad.is_empty(), "%s %s: outline whole at every cell size 20-130 px (%d bad, first %s)" % [name, piece["id"], bad.size(), bad.slice(0, 3)])
+			_ok(drift.is_empty(), "%s %s: outline matches the pre-fix shape within 1 px wherever that was whole (%d off, first %s)" % [name, piece["id"], drift.size(), drift.slice(0, 3)])
+
+## The step 2b outline (before the seam fix), kept as a shape reference.
+func _legacy_outline(cells: Array[Vector2i], c: float, inset: float, radius: float) -> PackedVector2Array:
+	var occupied := {}
+	for cell in cells:
+		occupied[cell] = true
+	var shape := PackedVector2Array()
+	for cell in cells:
+		var x0 := float(cell.x) * c + (0.0 if occupied.has(cell + Vector2i.LEFT) else inset)
+		var y0 := float(cell.y) * c + (0.0 if occupied.has(cell + Vector2i.UP) else inset)
+		var x1 := float(cell.x + 1) * c - (0.0 if occupied.has(cell + Vector2i.RIGHT) else inset)
+		var y1 := float(cell.y + 1) * c - (0.0 if occupied.has(cell + Vector2i.DOWN) else inset)
+		var rect := BoardSkin.rect_poly(Rect2(x0, y0, x1 - x0, y1 - y0))
+		shape = rect if shape.is_empty() else BoardSkin._largest(Geometry2D.merge_polygons(shape, rect))
+	var soft := radius * 0.35
+	shape = BoardSkin._largest(Geometry2D.offset_polygon(shape, soft, Geometry2D.JOIN_ROUND))
+	shape = BoardSkin._largest(Geometry2D.offset_polygon(shape, -soft - radius, Geometry2D.JOIN_ROUND))
+	return BoardSkin._largest(Geometry2D.offset_polygon(shape, radius, Geometry2D.JOIN_ROUND))
+
+func _covers_cells(poly: PackedVector2Array, cells: Array[Vector2i], c: float) -> bool:
+	for cell in cells:
+		if not Geometry2D.is_point_in_polygon((Vector2(cell) + Vector2(0.5, 0.5)) * c, poly):
+			return false
+	return true
+
+## True when `a` lies inside `b` grown by `px`.
+func _within(a: PackedVector2Array, b: PackedVector2Array, px: float) -> bool:
+	var grown := BoardSkin._largest(Geometry2D.offset_polygon(b, px, Geometry2D.JOIN_ROUND))
+	for part in Geometry2D.clip_polygons(a, grown):
+		if absf(BoardSkin.signed_area(part)) > 0.05:
+			return false
+	return true
 
 ## A piece and a direction in which the engine offers it no move and no exit.
 func _blocked(defn: Dictionary, state: PuzzleState) -> Array:

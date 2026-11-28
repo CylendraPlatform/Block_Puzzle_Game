@@ -35,6 +35,11 @@ func _initialize() -> void:
 			count += 1
 			_check(f)
 	_ok(count == 3, "three prototype levels found (%d)" % count)
+	# GP-1 step 2d: the playable copies under levels_v2/gate_proto/ must equal the design files.
+	for f in files:
+		if f.ends_with(".json"):
+			var copy := "res://levels_v2/gate_proto/" + f
+			_ok(FileAccess.file_exists(copy) and FileAccess.get_file_as_bytes(copy) == FileAccess.get_file_as_bytes(DIR + f), "levels_v2/gate_proto/%s equals the design level" % f)
 	_policy_self_test()
 	print("== done: %d failure(s) ==" % _fails)
 	quit(_fails)

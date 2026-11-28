@@ -5,6 +5,10 @@ extends Control
 ## V1Adapter, never recorded). PuzzleSessionV2 owns state; BoardViewV2 only presents it;
 ## ClassicScore counts accepted actions and is never refunded by Undo.
 
+## Launch context (GameLaunch): Classic, or the dev-only GP-1 prototype campaign, which uses
+## its own store under user://gate_proto/, the themed board and no analytics or ads.
+var _campaign := CampaignCatalog.CLASSIC
+var _proto_store: ProgressStore = null
 var _entries: Array = []
 var _index := -1
 var _entry: Dictionary = {}
@@ -39,25 +43,51 @@ const UNSAVED_LEAVE_NOTE := "This win could not be saved. If you leave now it wi
 const UNSAVED_RETRY_FAILED := "Saving failed again. If you leave now this win will be lost when the game closes, unless a later save succeeds."
 
 func _ready() -> void:
+	_campaign = GameLaunch.take()
 	_build()
-	if Settings and Settings.custom_level != null:
+	if _campaign == CampaignCatalog.GATE_PROTO:
+		_open_gate_proto()
+	elif Settings and Settings.custom_level != null:
 		_custom = true
 		_next.text = "Back to Editor"
 		_open_custom()
 		return
-	_entries = CampaignCatalog.levels(CampaignCatalog.CLASSIC)
+	_entries = CampaignCatalog.levels(_campaign)
 	if _entries.is_empty():
 		_title.text = "No levels found"
 		return
-	var unlocked := _store().unlocked(CampaignCatalog.CLASSIC)
+	var unlocked := _store().unlocked(_campaign)
 	var start := unlocked
-	if Settings and Settings.selected_level >= 0:
+	if _campaign == CampaignCatalog.CLASSIC and Settings and Settings.selected_level >= 0:
 		start = Settings.selected_level
 	# Gating: never open a level past the player's progress, whatever the caller asked for.
 	_load_index(clampi(mini(start, unlocked), 0, _entries.size() - 1))
 
 func _store() -> ProgressStore:
-	return Progress.get_store()
+	return _proto_store if _proto_store != null else Progress.get_store()
+
+## GP-1 prototype route: isolated store, Carved Pearl board (the appearance setting), and a
+## light haptic tick on each door pulse.
+func _open_gate_proto() -> void:
+	_proto_store = GameLaunch.open_proto_store()
+	_apply_appearance()
+	if Settings:
+		Settings.changed.connect(_apply_appearance)
+	_board.door_pulsed.connect(func(_gate_id: String) -> void:
+		if Audio:
+			Audio.haptic(6))
+
+## Hands the board the tokens for the current appearance. The session, undo history, move count
+## and level stay as they are; only the board's drawing is rebuilt.
+func _apply_appearance() -> void:
+	var id := ThemeRegistry.resolve_id(Settings.appearance if Settings else ThemeRegistry.DEFAULT)
+	if _board.skin != null and _board.skin.tokens.id == id:
+		return
+	_board.set_skin(BoardSkin.new(ThemeRegistry.resolve(id)))
+
+func _analytics(event: String, params: Dictionary) -> void:
+	if Analytics and _campaign == CampaignCatalog.CLASSIC:
+		Analytics.log_event(event, params)
 
 # --- UI ------------------------------------------------------------------------------------
 
@@ -182,9 +212,11 @@ func _load_index(index: int) -> void:
 		_title.text = "Level could not be loaded"
 		return
 	_start(loaded["definition"])
-	_title.text = "Level %d — %s" % [int(_entry["legacy_id"]), str((raw as Dictionary).get("name", ""))]
-	if Analytics:
-		Analytics.log_event("level_start", {"level": _level_number()})
+	if _entry.has("title"):
+		_title.text = str(_entry["title"])
+	else:
+		_title.text = "Level %d — %s" % [int(_entry["legacy_id"]), str((raw as Dictionary).get("name", ""))]
+	_analytics("level_start", {"level": _level_number()})
 
 func _open_custom() -> void:
 	var raw: Variant = Settings.custom_level
@@ -254,8 +286,7 @@ func _record_win() -> void:
 	_earned = _score.stars(int(_entry.get("par", 0)))
 	if not _custom:
 		_persist_win()
-	if Analytics:
-		Analytics.log_event("level_complete", {"level": _level_number(), "moves": _score.moves, "stars": _earned, "undos": _undos})
+	_analytics("level_complete", {"level": _level_number(), "moves": _score.moves, "stars": _earned, "undos": _undos})
 
 ## Writes this attempt's completion. Idempotent: the store keeps the best stars and the highest
 ## unlock, so retrying the same completion never adds stars. progress_v2.save and the legacy
@@ -263,7 +294,7 @@ func _record_win() -> void:
 ## written copy is durable; neither written is not.
 func _persist_win() -> void:
 	var store := _store()
-	var result := store.record_completion(CampaignCatalog.CLASSIC, str(_entry["id"]), _index, _earned)
+	var result := store.record_completion(_campaign, str(_entry["id"]), _index, _earned)
 	var v2_ok := int(result.get("v2", FAILED)) == OK
 	var v1 := int(result.get("v1", -1))
 	var v1_ok := v1 == OK
@@ -367,8 +398,7 @@ func _on_undo() -> void:
 	_win_layer.visible = false
 	_board.show_state(_definition, _session.state)
 	_refresh()
-	if Analytics:
-		Analytics.log_event("undo_used", {"level": _level_number()})
+	_analytics("undo_used", {"level": _level_number()})
 
 func _on_restart() -> void:
 	if _session == null or _confirm_if_unsaved(_restart_now):
@@ -376,8 +406,7 @@ func _on_restart() -> void:
 	_restart_now()
 
 func _restart_now() -> void:
-	if Analytics:
-		Analytics.log_event("level_restart", {"level": _level_number()})
+	_analytics("level_restart", {"level": _level_number()})
 	if _custom:
 		_start(_definition)
 	else:
@@ -403,7 +432,7 @@ func _on_next() -> void:
 		return
 	if _index + 1 < _entries.size():
 		# Interstitial opportunity between levels (no-op unless a provider is set).
-		if Ads and (_index + 1) % 3 == 0:
+		if Ads and _campaign == CampaignCatalog.CLASSIC and (_index + 1) % 3 == 0:
 			Ads.show_interstitial("level_complete")
 		_load_index(_index + 1)
 	else:
@@ -414,9 +443,12 @@ func _on_menu() -> void:
 	if not _confirm_if_unsaved(_leave.bind(GameRoute.MENU_SCENE)):
 		_leave(GameRoute.MENU_SCENE)
 
+## The prototype campaign has no level select (it is not in the Classic list): Levels goes to
+## the menu.
 func _on_levels() -> void:
-	if not _confirm_if_unsaved(_leave.bind(GameRoute.LEVELS_SCENE)):
-		_leave(GameRoute.LEVELS_SCENE)
+	var target := GameRoute.LEVELS_SCENE if _campaign == CampaignCatalog.CLASSIC else GameRoute.MENU_SCENE
+	if not _confirm_if_unsaved(_leave.bind(target)):
+		_leave(target)
 
 func _leave(path: String) -> void:
 	_board.reconcile()

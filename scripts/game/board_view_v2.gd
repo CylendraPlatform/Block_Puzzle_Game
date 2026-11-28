@@ -554,7 +554,6 @@ func _sync_piece_sprites() -> void:
 			sprite.position = from + Vector2(_dir(str(item["dir"]))) * float(item.get("dist", 0.0)) * travel * travel - clip
 			sprite.modulate.a = 1.0
 			sprite.lifted = false
-			sprite.z_index = 0
 			sprite.visible = true
 			continue
 		if not state.pieces.has(id) or not bool(state.pieces[id]["active"]):
@@ -573,7 +572,10 @@ func _sync_piece_sprites() -> void:
 		sprite.position = base - clip
 		sprite.modulate.a = 1.0
 		sprite.lifted = dragged
-		sprite.z_index = 1 if dragged else 0
+		# The held piece draws over the others by child order (last), not z_index: z_index ranks
+		# across the whole canvas and would put the piece over modal cards too.
+		if dragged and sprite.get_index() != _piece_clip.get_child_count() - 1:
+			_piece_clip.move_child(sprite, -1)
 		sprite.visible = true
 
 func piece_sprites() -> Dictionary:
@@ -616,11 +618,12 @@ func set_skin(next: BoardSkin) -> void:
 		_piece_clip = Control.new()
 		_piece_clip.clip_contents = true
 		_piece_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# Layering is child order only (base behind the view's own drawing, then the piece clip,
+		# the lip, the fx). No z_index: it ranks across the whole canvas, so a lip at z 2 drew
+		# over GameScreen's win and pause cards.
 		_skin_lip = BoardSkin.Layer.new()
 		_skin_lip.is_lip = true
-		_skin_lip.z_index = 2
 		_fx = Node2D.new()
-		_fx.z_index = 3
 		_fx.draw.connect(_draw_fx)
 		add_child(_skin_base)
 		add_child(_piece_clip)
