@@ -1,0 +1,347 @@
+class_name BoardSkin
+extends RefCounted
+## Static board layers for a themed board (GP-1 step 2a: Carved Pearl board and openings).
+##
+## The skin never sees PuzzleState or actions: it gets a level definition and the shared
+## BoardGeometry, and builds two lists of draw operations once per level, view size or theme:
+##   base - page shadows, slab side, recessed well, cell dimples, walls, opening channels with
+##          their threshold strip, chevron and colour glyph (drawn behind the pieces);
+##   lip  - the frame top face with every opening cut out, its bevel, and the shadow it casts
+##          into the recess (drawn over the pieces, so a piece leaving through an opening
+##          passes under the frame lip).
+## Two Layer nodes replay those lists. They only redraw when the board is rebuilt, so the
+## per-frame cost is the engine replaying retained canvas commands; no polygon is built and
+## nothing is allocated per frame. All colours and ratios come from ThemeTokens, so another
+## theme (Midnight Glass) is a new token set, not new board code.
+
+const CORNER_SEGMENTS := 6
+const BLUR_LAYERS := 6
+
+var tokens: ThemeTokens
+## Diagnostics for tests and the benchmark.
+var rebuilds := 0
+var last_build_usec := 0
+## Shapes left out of the last build because they could not be triangulated (must stay 0).
+var bad_polygons := 0
+## Built shapes (local coordinates of the board view).
+var recess: Array[PackedVector2Array] = []
+var lip: Array[PackedVector2Array] = []
+var openings: Array[Rect2] = []
+var _base_ops: Array[Dictionary] = []
+var _lip_ops: Array[Dictionary] = []
+
+func _init(theme_tokens: ThemeTokens = null) -> void:
+	tokens = theme_tokens if theme_tokens != null else ThemeTokens.carved_pearl()
+
+## A node that replays one of the skin's layers.
+class Layer extends Node2D:
+	var skin: BoardSkin
+	var is_lip := false
+	var draws := 0
+	func _draw() -> void:
+		draws += 1
+		if skin != null:
+			skin.draw_layer(self, is_lip)
+
+func draw_layer(item: CanvasItem, is_lip: bool) -> void:
+	for op in (_lip_ops if is_lip else _base_ops):
+		match int(op["t"]):
+			0:
+				item.draw_polygon(op["p"], op["c"])
+			1:
+				item.draw_polyline_colors(op["p"], op["c"], float(op["w"]), true)
+			2:
+				item.draw_line(op["a"], op["b"], op["c"], float(op["w"]), true)
+
+func op_count() -> int:
+	return _base_ops.size() + _lip_ops.size()
+
+## Builds both layers for `definition` laid out by `g`.
+func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
+	var started := Time.get_ticks_usec()
+	_base_ops.clear()
+	_lip_ops.clear()
+	recess.clear()
+	lip.clear()
+	openings.clear()
+	bad_polygons = 0
+	var c := g.cell
+	var f := g.frame_band()
+	var frame := g.frame_rect()
+	var outer := rounded_rect(frame, f * tokens.frame_radius)
+	var well := rounded_rect(g.board_rect().grow(c * 0.04), c * tokens.well_radius)
+	var gates: Array = []
+	for gate in definition.get("gates", []):
+		if typeof(gate) == TYPE_DICTIONARY and g.opening_rect(gate).has_area():
+			gates.append(gate)
+			openings.append(g.opening_rect(gate))
+	# Recess = well plus one channel per opening, inside the frame. Lip = frame minus recess.
+	var cut := well
+	for rect in openings:
+		cut = _largest(Geometry2D.merge_polygons(cut, rect_poly(rect)))
+	if openings.is_empty():
+		# No opening: a hairline slit keeps the lip a simple polygon (draw_polygon has no holes).
+		var mid := frame.position.x + frame.size.x * 0.5
+		cut = _largest(Geometry2D.merge_polygons(cut, rect_poly(Rect2(mid, frame.position.y - 1.0, 0.5, f + c))))
+	for poly in Geometry2D.intersect_polygons(cut, outer):
+		recess.append(poly)
+	for poly in Geometry2D.clip_polygons(outer, cut):
+		lip.append(poly)
+	_build_base(definition, g, outer, well, gates)
+	_build_lip(g)
+	rebuilds += 1
+	last_build_usec = Time.get_ticks_usec() - started
+
+func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2Array, well: PackedVector2Array, gates: Array) -> void:
+	var t := tokens
+	var c := g.cell
+	var frame := g.frame_rect()
+	var d := c * t.tray_thickness
+	# 1. slab shadows on the page: soft ambient, then a tight contact shadow.
+	_soft(_base_ops, frame, g.frame_band() * t.frame_radius, Vector2(c * 0.05, c * 0.26), c * 0.34, Color(t.shadow, 0.30))
+	_soft(_base_ops, frame, g.frame_band() * t.frame_radius, Vector2(0, d + c * 0.03), c * 0.06, Color(t.shadow, 0.35))
+	# 2. slab side (the board's thickness shows below the frame).
+	_poly(_base_ops, shifted(outer, Vector2(0, d)), [t.tray_side])
+	# 3. recessed floor and cell dimples.
+	for poly in recess:
+		_poly(_base_ops, poly, vgrad(poly, frame.position.y, frame.end.y, t.floor_top, t.floor_bot))
+	var inset := c * t.cell_inset
+	var board: Dictionary = definition.get("board", {})
+	var walls := {}
+	for wall in board.get("walls", []):
+		if typeof(wall) == TYPE_ARRAY and wall.size() == 2:
+			walls[Vector2i(int(wall[0]), int(wall[1]))] = true
+	for y in g.rows:
+		for x in g.cols:
+			var rect := Rect2(g.cell_px(Vector2i(x, y)), Vector2(c, c)).grow(-inset)
+			var tile := rounded_rect(rect, c * t.cell_radius)
+			if walls.has(Vector2i(x, y)):
+				_poly(_base_ops, tile, [t.wall])
+				continue
+			_poly(_base_ops, tile, vgrad(tile, rect.position.y, rect.end.y, t.cell_hi, t.cell))
+			var r := c * t.cell_radius
+			var w := c * 0.035
+			_line(_base_ops, rect.position + Vector2(r, w * 0.5), Vector2(rect.end.x - r, rect.position.y + w * 0.5), Color(0, 0, 0, 0.22), w)
+			_line(_base_ops, Vector2(rect.position.x + r, rect.end.y - w * 0.5), rect.end - Vector2(r, w * 0.5), Color(1, 1, 1, 0.10), w)
+	# 4. one channel per opening.
+	for i in gates.size():
+		_build_channel(gates[i], openings[i], g, outer, well)
+
+func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, outer: PackedVector2Array, well: PackedVector2Array) -> void:
+	var t := tokens
+	var c := g.cell
+	var accepts: Array = gate.get("accept", [])
+	var color_name := str(accepts[0]) if not accepts.is_empty() else "red"
+	var door := t.piece_color(color_name)
+	var side := str(gate.get("side", ""))
+	var board := g.board_rect()
+	var frame := g.frame_rect()
+	var outward := Vector2(_side_dir(side))
+	# Distance from the board edge (0) to the frame's outer edge (1) along the exit axis.
+	var inner_edge := _edge(board, side)
+	var outer_edge := _edge(frame, side)
+	var depth := absf(outer_edge - inner_edge)
+	var floor_in := t.floor_bot.lerp(door, 0.30)
+	var floor_out := floor_in.lerp(t.hole, 0.80)
+	for hole_part in Geometry2D.intersect_polygons(rect_poly(rect), outer):
+		for chan in Geometry2D.clip_polygons(hole_part, well):
+			var cols := PackedColorArray()
+			for p in chan:
+				var along := p.x if outward.x != 0.0 else p.y
+				var k := clampf(absf(along - inner_edge) / maxf(depth, 0.001), 0.0, 1.0)
+				cols.append(floor_in.lerp(floor_out, k))
+			_poly(_base_ops, chan, cols)
+	# Threshold strip on the board edge, full door colour.
+	var th := c * t.strip_width
+	var e := c * 0.07
+	var strip: Rect2
+	match side:
+		"left":
+			strip = Rect2(board.position.x - th - c * 0.03, rect.position.y + e, th, rect.size.y - e * 2.0)
+		"right":
+			strip = Rect2(board.end.x + c * 0.03, rect.position.y + e, th, rect.size.y - e * 2.0)
+		"top":
+			strip = Rect2(rect.position.x + e, board.position.y - th - c * 0.03, rect.size.x - e * 2.0, th)
+		_:
+			strip = Rect2(rect.position.x + e, board.end.y + c * 0.03, rect.size.x - e * 2.0, th)
+	_poly(_base_ops, rounded_rect(strip, th * 0.5), [door])
+	# One chevron (pointing out) and the colour glyph on the channel floor.
+	var across := Vector2(absf(outward.y), absf(outward.x))
+	var base_pt := rect.get_center() * across + Vector2(inner_edge, inner_edge) * outward.abs()
+	var k2 := c * 0.10
+	var tip := base_pt + outward * (depth * 0.70 + k2)
+	var back := base_pt + outward * (depth * 0.70 - k2 * 0.6)
+	_poly(_base_ops, PackedVector2Array([tip, back + across * k2, back - across * k2]), [Color(door.lerp(Color.WHITE, 0.65), 0.95)])
+	_poly(_base_ops, glyph(ThemeTokens.glyph_for(color_name), base_pt + outward * depth * 0.30, c * 0.075), [Color(door.lerp(Color.WHITE, 0.75), 0.85)])
+
+func _build_lip(g: BoardGeometry) -> void:
+	var t := tokens
+	var c := g.cell
+	var frame := g.frame_rect()
+	var d := c * t.tray_thickness
+	# Shadow the frame casts into the recess (light from the top-left), over the pieces.
+	for spec in [[Vector2(c * 0.012, c * 0.04), 0.20], [Vector2(c * 0.025, c * 0.08), 0.30], [Vector2(c * 0.04, c * 0.13), 0.14]]:
+		for poly in lip:
+			for r in recess:
+				for part in Geometry2D.intersect_polygons(shifted(poly, spec[0]), r):
+					_poly(_lip_ops, part, [Color(t.shadow, float(spec[1]))])
+	# South-facing jambs inside the recess show the frame's thickness.
+	for poly in lip:
+		for r in recess:
+			for part in Geometry2D.intersect_polygons(shifted(poly, Vector2(0, d)), r):
+				_poly(_lip_ops, part, [t.tray_side])
+	# Frame top face and a double bevel (wide soft, then narrow crisp).
+	for poly in lip:
+		_poly(_lip_ops, poly, vgrad(poly, frame.position.y, frame.end.y, t.tray_top, t.tray_bot))
+	for poly in lip:
+		_bevel(poly, c * 0.12, Color(t.tray_hi, 0.22), Color(t.tray_side, 0.20))
+		_bevel(poly, c * 0.04, Color(t.tray_hi, 0.85), Color(t.tray_side, 0.55))
+
+## Light from the top-left: a highlight along edges facing up or left, a shade along edges
+## facing down or right, each drawn just inside the polygon.
+func _bevel(poly: PackedVector2Array, width: float, hi: Color, lo: Color) -> void:
+	var orient := 1.0 if signed_area(poly) > 0.0 else -1.0
+	var light := Vector2(-1, -1).normalized()
+	for i in poly.size():
+		var a := poly[i]
+		var b := poly[(i + 1) % poly.size()]
+		var dir := b - a
+		if dir.length() < 0.01:
+			continue
+		var n := Vector2(dir.y, -dir.x).normalized() * orient   # outward normal
+		var facing := n.dot(light)
+		if absf(facing) < 0.15:
+			continue
+		var inward := -n * width * 0.5
+		var col := hi if facing > 0.0 else lo
+		col.a *= minf(1.0, absf(facing) * 1.4)
+		_line(_lip_ops, a + inward, b + inward, col, width)
+
+# ---------------------------------------------------------------- shape helpers (static)
+
+## Rounded rectangle, clockwise on screen (positive signed area in y-down coordinates).
+static func rounded_rect(rect: Rect2, radius: float) -> PackedVector2Array:
+	var r := clampf(radius, 0.0, minf(rect.size.x, rect.size.y) * 0.5)
+	var pts := PackedVector2Array()
+	var centres := [rect.position + Vector2(r, r), Vector2(rect.end.x - r, rect.position.y + r),
+		rect.end - Vector2(r, r), Vector2(rect.position.x + r, rect.end.y - r)]
+	var starts := [PI, PI * 1.5, 0.0, PI * 0.5]
+	for k in 4:
+		for s in CORNER_SEGMENTS + 1:
+			var a: float = starts[k] + (PI * 0.5) * float(s) / float(CORNER_SEGMENTS)
+			var p: Vector2 = centres[k] + Vector2(cos(a), sin(a)) * r
+			# A side exactly 2 r long makes two corners meet: skip the repeated point, or the
+			# polygon cannot be triangulated.
+			if pts.is_empty() or pts[pts.size() - 1].distance_to(p) > 0.01:
+				pts.append(p)
+	if pts.size() > 1 and pts[0].distance_to(pts[pts.size() - 1]) <= 0.01:
+		pts.remove_at(pts.size() - 1)
+	return pts
+
+static func rect_poly(rect: Rect2) -> PackedVector2Array:
+	return PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
+
+static func shifted(poly: PackedVector2Array, by: Vector2) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	for p in poly:
+		out.append(p + by)
+	return out
+
+static func signed_area(poly: PackedVector2Array) -> float:
+	var s := 0.0
+	for i in poly.size():
+		var a := poly[i]
+		var b := poly[(i + 1) % poly.size()]
+		s += a.x * b.y - b.x * a.y
+	return s * 0.5
+
+static func vgrad(poly: PackedVector2Array, top: float, bottom: float, c0: Color, c1: Color) -> PackedColorArray:
+	var cols := PackedColorArray()
+	for p in poly:
+		cols.append(c0.lerp(c1, clampf((p.y - top) / maxf(bottom - top, 0.001), 0.0, 1.0)))
+	return cols
+
+static func glyph(kind: String, centre: Vector2, r: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	match kind:
+		"square":
+			return rounded_rect(Rect2(centre - Vector2(r, r) * 0.85, Vector2(r, r) * 1.7), r * 0.2)
+		"triangle":
+			return PackedVector2Array([centre + Vector2(0, -r), centre + Vector2(r * 1.05, r * 0.8), centre + Vector2(-r * 1.05, r * 0.8)])
+		"diamond":
+			return PackedVector2Array([centre + Vector2(0, -r * 1.1), centre + Vector2(r, 0), centre + Vector2(0, r * 1.1), centre + Vector2(-r, 0)])
+		"star":
+			for i in 10:
+				var a := -PI * 0.5 + PI * float(i) / 5.0
+				pts.append(centre + Vector2(cos(a), sin(a)) * (r * 1.1 if i % 2 == 0 else r * 0.48))
+			return pts
+		"hexagon":
+			for i in 6:
+				var a := PI * float(i) / 3.0
+				pts.append(centre + Vector2(cos(a), sin(a)) * r)
+			return pts
+	for i in 16:
+		var a := TAU * float(i) / 16.0
+		pts.append(centre + Vector2(cos(a), sin(a)) * r)
+	return pts
+
+static func _side_dir(side: String) -> Vector2i:
+	match side:
+		"left":
+			return Vector2i(-1, 0)
+		"right":
+			return Vector2i(1, 0)
+		"top":
+			return Vector2i(0, -1)
+	return Vector2i(0, 1)
+
+## The coordinate of a rect's edge on `side` (x for left / right, y for top / bottom).
+static func _edge(rect: Rect2, side: String) -> float:
+	match side:
+		"left":
+			return rect.position.x
+		"right":
+			return rect.end.x
+		"top":
+			return rect.position.y
+	return rect.end.y
+
+static func _largest(polys: Array) -> PackedVector2Array:
+	var best := PackedVector2Array()
+	var best_area := -1.0
+	for poly in polys:
+		var area := absf(signed_area(poly))
+		if area > best_area:
+			best_area = area
+			best = poly
+	return best
+
+# ---------------------------------------------------------------- op recording
+
+func _poly(ops: Array[Dictionary], pts: PackedVector2Array, cols) -> void:
+	if pts.size() < 3:
+		return
+	if Geometry2D.triangulate_polygon(pts).is_empty():
+		bad_polygons += 1   # tests require zero: the renderer would drop this shape
+		return
+	var colors := PackedColorArray(cols)
+	ops.append({"t": 0, "p": pts, "c": colors})
+	if colors[0].a < 0.99:
+		return   # an outline would double the alpha along a translucent edge
+	# draw_polygon is not antialiased: a 1 px antialiased outline in the same colours smooths it.
+	var loop := pts.duplicate()
+	loop.append(pts[0])
+	var loop_cols := PackedColorArray()
+	for i in loop.size():
+		loop_cols.append(colors[i % colors.size()])
+	ops.append({"t": 1, "p": loop, "c": loop_cols, "w": 1.0})
+
+func _line(ops: Array[Dictionary], a: Vector2, b: Vector2, color: Color, width: float) -> void:
+	ops.append({"t": 2, "a": a, "b": b, "c": color, "w": width})
+
+## A blurred rounded-rect shadow approximated by BLUR_LAYERS stacked translucent shapes.
+func _soft(ops: Array[Dictionary], rect: Rect2, radius: float, offset: Vector2, blur: float, color: Color) -> void:
+	for i in BLUR_LAYERS:
+		var grow := blur * (float(i) / float(BLUR_LAYERS - 1) - 0.5)
+		var layer := rounded_rect(rect.grow(grow), radius + grow)
+		ops.append({"t": 0, "p": shifted(layer, offset), "c": PackedColorArray([Color(color, color.a / float(BLUR_LAYERS))])})
