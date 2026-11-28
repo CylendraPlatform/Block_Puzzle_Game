@@ -6,8 +6,21 @@ extends Control
 signal commit_requested(action: PuzzleAction)
 signal grabbed
 signal bumped
+## A door pulse started (skinned path): the controller may add a light haptic tick.
+signal door_pulsed(gate_id: String)
 
 const EASE_SPEED := 16.0
+## GP-1 step 2c feedback, skinned path only (ART_SPEC motion table). The unskinned drawing and
+## the move / exit step times below are unchanged.
+const BUMP_TIME := 0.08
+const ALIGN_FADE := 0.12
+const PULSE_TIME := 0.25
+const WIN_STAGGER := 0.08
+const WIN_GLOW_TIME := 0.45
+## A drag pushed past its last legal position gives at most this many cells (rubber band),
+## and counts as a press into the obstacle once it is this far past.
+const RUBBER := 0.08
+const PRESS_PAST := 0.15
 ## A clear exit commits once the finger travels this far past the last in-board
 ## landing, measured in cells. Releasing on that landing stays a normal move.
 const EXIT_PAST := 0.34
@@ -43,6 +56,19 @@ var _skin_pieces := {}   # piece id -> BoardSkin.PieceSprite
 var _skin_def: Dictionary = {}
 var _skin_cell := -1.0
 var _skin_origin := Vector2.INF
+## Skinned feedback state. Piece sprites live in a clip box the size of the frame, so an exit
+## is cropped at the frame's outer edge; the fx layer (door pulses, win glow) is over the lip.
+var _piece_clip: Control = null
+var _fx: Node2D = null
+var _fx_live := false
+var _drop := {}                    # {id, px}: where the last drag was released
+var _bump := {}                    # {id, dir, t}
+var _align := {}                   # gate id -> 0..1 threshold highlight
+var _drag_doors := {}              # gate id -> direction, legal exits of the dragged piece
+var _limit_cache := {}             # direction -> _limits() result for the current drag
+var _pulses: Array[Dictionary] = []   # {gate, t}; t < 0 waits (win stagger)
+var _win_pending := false
+var _win_t := -1.0
 
 ## Current layout (BoardGeometry.fit); _cell and _origin mirror it for the drawing code.
 var geometry := BoardGeometry.new()
@@ -78,7 +104,61 @@ func note_exit(piece_id: String, direction: String) -> void:
 		return
 	var origin: Vector2i = state.pieces[piece_id]["pos"]
 	var from: Vector2 = _visual.get(piece_id, _px(origin))
-	_exits.append({"id": piece_id, "dir": direction, "from": from, "t": 0.0})
+	var item := {"id": piece_id, "dir": direction, "from": from, "t": 0.0}
+	if skin != null:
+		# Skinned: start where the finger let go, and slide until the sprite has fully left the
+		# frame (it is cropped there), so the piece vanishes under the lip instead of fading.
+		var gate := ""
+		if str(_drop.get("id", "")) == piece_id:
+			from = _drop["px"]
+			item["from"] = from
+			gate = str(_drop.get("gate", ""))
+		_drop = {}
+		item["dist"] = exit_distance(piece_id, from, direction)
+		# The committed action names its gate; the span match is the fallback for callers
+		# that note an exit without a drag.
+		item["gate"] = gate if gate != "" else _exit_gate(piece_id, origin, direction)
+	_exits.append(item)
+
+## Pixels an exiting sprite at `from` travels along `direction` until its body and shadows are
+## all past the frame's outer edge.
+func exit_distance(piece_id: String, from: Vector2, direction: String) -> float:
+	var body := skin.piece_body(piece_id) if skin != null else PackedVector2Array()
+	if body.is_empty():
+		return _cell * 1.55
+	var box := Rect2(body[0], Vector2.ZERO)
+	for p in body:
+		box = box.expand(p)
+	box = Rect2(from + box.position, box.size).grow(_cell * 0.3)
+	var frame := frame_rect()
+	var d := 0.0
+	match direction:
+		"right": d = frame.end.x - box.position.x
+		"left": d = box.end.x - frame.position.x
+		"down": d = frame.end.y - box.position.y
+		"up": d = box.end.y - frame.position.y
+	return maxf(0.0, d)
+
+## The gate a piece at `origin` leaves through along `direction`, or "".
+func _exit_gate(piece_id: String, origin: Vector2i, direction: String) -> String:
+	var side: String = {"left": "left", "right": "right", "up": "top", "down": "bottom"}.get(direction, "")
+	var geo := PuzzleEngine._geometry(definition)
+	if side == "" or not geo.has(piece_id):
+		return ""
+	for gate in definition.get("gates", []):
+		if typeof(gate) != TYPE_DICTIONARY or str(gate.get("side", "")) != side:
+			continue
+		var lo := int(gate.get("lo", 0))
+		var hi := int(gate.get("hi", lo))
+		var inside := true
+		for offset in geo[piece_id]["offsets"]:
+			var cell: Vector2i = origin + offset
+			var along := cell.y if side == "left" or side == "right" else cell.x
+			if along < lo or along > hi:
+				inside = false
+		if inside:
+			return str(gate.get("id", ""))
+	return ""
 
 func show_state(next_definition: Dictionary, next_state: PuzzleState, keep_exits: bool = false) -> void:
 	definition = next_definition
@@ -87,8 +167,16 @@ func show_state(next_definition: Dictionary, next_state: PuzzleState, keep_exits
 	_drag_id = ""
 	_axis = ""
 	_visual.clear()
+	_limit_cache.clear()
+	_drag_doors.clear()
 	if not keep_exits:
+		# A fresh board (load, restart): no feedback carries over from the previous one.
 		_exits.clear()
+		_pulses.clear()
+		_bump = {}
+	# Skinned win presentation: plays once the winning move's steps and exit have finished.
+	_win_pending = skin != null and PuzzleEngine.is_won(next_definition, next_state)
+	_win_t = -1.0
 	queue_redraw()
 
 func set_locked(locked: bool) -> void:
@@ -96,6 +184,8 @@ func set_locked(locked: bool) -> void:
 	if locked:
 		_dragging = false
 		_drag_id = ""
+		_limit_cache.clear()
+		_drag_doors.clear()
 
 ## Present one committed action as an ordered sequence. Call after show_state() has
 ## installed the new authoritative state. `previous` is the state before the commit; it is
@@ -114,8 +204,9 @@ func begin_transition(previous: PuzzleState, events: Array, leaving: bool) -> vo
 	queue_redraw()
 
 ## True while queued steps remain; the controller keeps input locked until this is false.
+## Skinned: also true until the win presentation has played, so a win card waits for it.
 func transition_active() -> bool:
-	return not _steps.is_empty()
+	return not _steps.is_empty() or _win_pending
 
 ## Pending step kinds in play order (tests and diagnostics).
 func pending_steps() -> Array:
@@ -147,6 +238,15 @@ func fast_forward() -> void:
 func reconcile() -> void:
 	fast_forward()
 	_exits.clear()
+	_clear_feedback()
+
+func _clear_feedback() -> void:
+	_pulses.clear()
+	_bump = {}
+	_drop = {}
+	_align.clear()
+	_win_pending = false
+	_win_t = -1.0
 
 ## Advance the queue by `delta` seconds. A move step applies its visual (gate phase) once the
 ## piece has landed; an event step applies its visual, with a ring, as it begins. A long
@@ -283,7 +383,11 @@ func _process(delta: float) -> void:
 		item["t"] = float(item["t"]) + delta
 		if float(item["t"]) < 0.34:
 			still.append(item)
+		elif str(item.get("gate", "")) != "":
+			_start_pulse(str(item["gate"]), 0.0)
 	_exits = still
+	if skin != null:
+		_advance_feedback(delta)
 	if not _flashes.is_empty():
 		var live: Array[Dictionary] = []
 		for flash in _flashes:
@@ -304,15 +408,88 @@ func _process(delta: float) -> void:
 			continue
 		var target := _px(piece["pos"])
 		if not _visual.has(id):
-			_visual[id] = target
+			# Skinned: a released piece eases on from where the finger let go.
+			_visual[id] = _drop["px"] if skin != null and str(_drop.get("id", "")) == str(id) else target
 		else:
 			var current: Vector2 = _visual[id]
 			if current.distance_to(target) > 0.5:
 				_visual[id] = current.lerp(target, minf(1.0, delta * EASE_SPEED))
 			else:
 				_visual[id] = target
+	_drop = {}
 	_sync_piece_sprites()
 	queue_redraw()
+
+## Skinned feedback clocks: bump, threshold highlight, door pulses and the win presentation.
+func _advance_feedback(delta: float) -> void:
+	if not _bump.is_empty():
+		_bump["t"] = float(_bump["t"]) + delta
+		if float(_bump["t"]) >= BUMP_TIME:
+			_bump = {}
+	if not _drag_doors.is_empty() or not _align.is_empty():
+		for gid in skin.gate_ids:
+			var on := _dragging and _drag_doors.has(gid) and (_axis == "" or _axis == str(_drag_doors[gid]))
+			var lit := move_toward(float(_align.get(gid, 0.0)), 1.0 if on else 0.0, delta / ALIGN_FADE)
+			if lit > 0.0:
+				_align[gid] = lit
+			else:
+				_align.erase(gid)
+	for i in range(_pulses.size() - 1, -1, -1):
+		var pulse: Dictionary = _pulses[i]
+		var was := float(pulse["t"])
+		pulse["t"] = was + delta
+		if was < 0.0 and float(pulse["t"]) >= 0.0:
+			door_pulsed.emit(str(pulse["gate"]))
+		if float(pulse["t"]) >= PULSE_TIME:
+			_pulses.remove_at(i)
+	if _win_pending:
+		if _win_t < 0.0 and _steps.is_empty() and _exits.is_empty():
+			_win_t = 0.0
+			for i in skin.gate_ids.size():
+				_start_pulse(skin.gate_ids[i], -WIN_STAGGER * float(i + 1))
+		elif _win_t >= 0.0:
+			_win_t += delta
+			if _win_t >= win_duration():
+				_win_pending = false
+	var live_fx := not _pulses.is_empty() or (_win_t >= 0.0 and _win_t < win_duration())
+	if _fx != null and (live_fx or _fx_live):
+		_fx.queue_redraw()
+	_fx_live = live_fx
+
+## Length of the skinned win presentation: the rim glow and one staggered pulse per door.
+func win_duration() -> float:
+	var doors := skin.gate_ids.size() if skin != null else 0
+	return maxf(WIN_GLOW_TIME, WIN_STAGGER * float(doors) + PULSE_TIME)
+
+func _start_pulse(gate_id: String, t: float) -> void:
+	if skin == null or skin.gate_index(gate_id) < 0:
+		return
+	_pulses.append({"gate": gate_id, "t": t})
+	if t >= 0.0:
+		door_pulsed.emit(gate_id)
+
+## Door pulses (a halo in the door colour) and the win rim glow, drawn over the frame lip.
+func _draw_fx() -> void:
+	if skin == null:
+		return
+	for pulse in _pulses:
+		var t := float(pulse["t"])
+		var i := skin.gate_index(str(pulse["gate"]))
+		if t < 0.0 or i < 0:
+			continue
+		var k := 1.0 - clampf(t / PULSE_TIME, 0.0, 1.0)
+		var colour: Color = skin.door_colors[i]
+		colour.a = skin.tokens.pulse_alpha * k * k
+		for layer in skin.halos[i]:
+			_fx.draw_colored_polygon(layer, colour)
+	if _win_t >= 0.0 and _win_t < WIN_GLOW_TIME and skin.well_rim.size() > 2:
+		var a := sin(PI * _win_t / WIN_GLOW_TIME)
+		var glow := skin.tokens.glow
+		if skin.well_shape.size() > 2:
+			_fx.draw_colored_polygon(skin.well_shape, Color(1, 1, 1, 0.12 * a))
+		for band in [[0.34, 0.22], [0.18, 0.34], [0.07, 0.8]]:
+			glow.a = float(band[1]) * a
+			_fx.draw_polyline(skin.well_rim, glow, _cell * float(band[0]), true)
 
 ## The frame is fitted together with the board: its outer edge spans the view's width (the
 ## same content edges as the HUD buttons) unless the height is the limit, and it never
@@ -327,12 +504,17 @@ func _layout() -> void:
 			_skin_def = definition
 			_skin_cell = _cell
 			_skin_origin = _origin
+			var frame := frame_rect()
+			_piece_clip.position = frame.position
+			_piece_clip.size = frame.size
 			_skin_base.queue_redraw()
 			_skin_lip.queue_redraw()
+			_fx.queue_redraw()
 			_rebuild_piece_sprites()
 
-## One sprite per piece, between the base and the lip layer; the lip stays on top so a piece
-## leaving through an opening passes under the frame.
+## One sprite per piece, inside the frame-sized clip box between the base and the lip layer;
+## the lip stays on top so a piece leaving through an opening passes under the frame, and the
+## clip crops it at the frame's outer edge.
 func _rebuild_piece_sprites() -> void:
 	_clear_piece_sprites()
 	if skin == null:
@@ -342,14 +524,13 @@ func _rebuild_piece_sprites() -> void:
 		sprite.skin = skin
 		sprite.piece_id = str(id)
 		sprite.visible = false
-		add_child(sprite)
+		_piece_clip.add_child(sprite)
 		_skin_pieces[str(id)] = sprite
-	move_child(_skin_lip, get_child_count() - 1)
 	_sync_piece_sprites()
 
 func _clear_piece_sprites() -> void:
 	for sprite in _skin_pieces.values():
-		remove_child(sprite)
+		sprite.get_parent().remove_child(sprite)
 		sprite.queue_free()
 	_skin_pieces.clear()
 
@@ -362,14 +543,16 @@ func _sync_piece_sprites() -> void:
 	var exiting := {}
 	for item in _exits:
 		exiting[str(item["id"])] = item
+	var clip := _piece_clip.position
 	for id in _skin_pieces.keys():
 		var sprite: BoardSkin.PieceSprite = _skin_pieces[id]
 		if exiting.has(id):
+			# Ease-in slide through the opening until cropped at the frame's outer edge; no fade.
 			var item: Dictionary = exiting[id]
 			var travel := clampf(float(item["t"]) / 0.34, 0.0, 1.0)
 			var from: Vector2 = item["from"]
-			sprite.position = from + Vector2(_dir(str(item["dir"]))) * _cell * (0.35 + travel * 1.2)
-			sprite.modulate.a = 1.0 - travel
+			sprite.position = from + Vector2(_dir(str(item["dir"]))) * float(item.get("dist", 0.0)) * travel * travel - clip
+			sprite.modulate.a = 1.0
 			sprite.lifted = false
 			sprite.z_index = 0
 			sprite.visible = true
@@ -383,8 +566,11 @@ func _sync_piece_sprites() -> void:
 		var dragged: bool = _dragging and id == _drag_id
 		var base: Vector2 = _visual.get(id, _px(state.pieces[id]["pos"]))
 		if dragged:
-			base = _px(state.pieces[id]["pos"]) + _drag_offset()
-		sprite.position = base
+			base = _px(state.pieces[id]["pos"]) + _drag_offset() + _rubber_offset()
+		elif str(_bump.get("id", "")) == id:
+			var amp := maxf(3.0, _cell * 0.06)
+			base += Vector2(_dir(str(_bump["dir"]))) * amp * sin(PI * float(_bump["t"]) / BUMP_TIME)
+		sprite.position = base - clip
 		sprite.modulate.a = 1.0
 		sprite.lifted = dragged
 		sprite.z_index = 1 if dragged else 0
@@ -392,6 +578,32 @@ func _sync_piece_sprites() -> void:
 
 func piece_sprites() -> Dictionary:
 	return _skin_pieces
+
+## A piece sprite's origin in this view's local coordinates (tests and diagnostics).
+func sprite_origin(piece_id: String) -> Vector2:
+	var sprite: Node2D = _skin_pieces.get(piece_id, null)
+	return _piece_clip.position + sprite.position if sprite != null else Vector2.INF
+
+## The clip box piece sprites are cropped to (the frame), in local coordinates.
+func piece_clip_rect() -> Rect2:
+	return Rect2(_piece_clip.position, _piece_clip.size) if _piece_clip != null else Rect2()
+
+## Threshold highlight per gate id, 0..1 (tests and diagnostics).
+func alignment() -> Dictionary:
+	return _align
+
+func active_pulses() -> Array[Dictionary]:
+	return _pulses
+
+## A blocked drag gives a little past its last legal position, saturating at RUBBER cells.
+func _rubber_offset() -> Vector2:
+	if not _dragging or _axis == "":
+		return Vector2.ZERO
+	var excess := _drag_px - float(_travel_cells()) * _cell
+	if excess <= 0.0:
+		return Vector2.ZERO
+	var give := RUBBER * _cell
+	return Vector2(_dir(_axis)) * give * (1.0 - exp(-excess / (give * 3.0)))
 
 ## Installs a theme skin, or removes it with null (the original drawing returns). The frame
 ## band follows the skin's tokens; cell_at and every drawing call read the same geometry.
@@ -401,18 +613,27 @@ func set_skin(next: BoardSkin) -> void:
 	if next != null and _skin_base == null:
 		_skin_base = BoardSkin.Layer.new()
 		_skin_base.show_behind_parent = true
+		_piece_clip = Control.new()
+		_piece_clip.clip_contents = true
+		_piece_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_skin_lip = BoardSkin.Layer.new()
 		_skin_lip.is_lip = true
 		_skin_lip.z_index = 2
+		_fx = Node2D.new()
+		_fx.z_index = 3
+		_fx.draw.connect(_draw_fx)
 		add_child(_skin_base)
+		add_child(_piece_clip)
 		add_child(_skin_lip)
+		add_child(_fx)
 	if next == null:
 		_clear_piece_sprites()
+		_clear_feedback()
 	if _skin_base != null:
 		_skin_base.skin = next
 		_skin_lip.skin = next
-		_skin_base.visible = next != null
-		_skin_lip.visible = next != null
+		for node in [_skin_base, _piece_clip, _skin_lip, _fx]:
+			node.visible = next != null
 	_skin_def = {}
 	_skin_cell = -1.0
 	queue_redraw()
@@ -455,6 +676,11 @@ func _draw() -> void:
 	var cols := int(board.get("cols", 1))
 	var rows := int(board.get("rows", 1))
 	if skin != null:
+		# Aligned hint: the threshold strip of each door the dragged piece can leave through now.
+		for i in skin.gate_ids.size():
+			var lit := float(_align.get(skin.gate_ids[i], 0.0))
+			if lit > 0.0:
+				draw_colored_polygon(skin.thresholds[i], Color(1, 1, 1, skin.tokens.align_boost * lit))
 		for gate in definition.get("gates", []):
 			if typeof(gate) == TYPE_DICTIONARY:
 				_draw_gate_marks(gate)
@@ -724,6 +950,8 @@ func _limits(direction: String) -> Dictionary:
 	var has_exit := false
 	if _drag_id == "" or state == null:
 		return {"max": 0, "exit": false}
+	if _limit_cache.has(direction):
+		return _limit_cache[direction]
 	for item in PuzzleEngine.legal_actions(definition, state, _drag_id):
 		var action := item as PuzzleAction
 		if action == null or action.direction != direction:
@@ -733,7 +961,9 @@ func _limits(direction: String) -> Dictionary:
 		else:
 			var dist := absi(action.landing.x - _drag_origin.x) + absi(action.landing.y - _drag_origin.y)
 			max_dist = maxi(max_dist, dist)
-	return {"max": max_dist, "exit": has_exit}
+	var result := {"max": max_dist, "exit": has_exit}
+	_limit_cache[direction] = result
+	return result
 
 func _gui_input(event: InputEvent) -> void:
 	if state == null:
@@ -767,6 +997,13 @@ func _begin(px: Vector2) -> void:
 	_axis = ""
 	_drag_px = 0.0
 	_dragging = true
+	_limit_cache.clear()
+	_drag_doors.clear()
+	if skin != null:
+		for item in PuzzleEngine.legal_actions(definition, state, id):
+			var action := item as PuzzleAction
+			if action != null and action.kind == PuzzleAction.EXIT and action.gate_id != "":
+				_drag_doors[action.gate_id] = action.direction
 	grabbed.emit()
 
 func _move(px: Vector2) -> void:
@@ -800,9 +1037,21 @@ func _end() -> void:
 	var actions := PuzzleEngine.legal_actions(definition, state, _drag_id)
 	var action := choose_action(actions, _drag_origin, _axis, steps)
 	var overshot := travel > float(limits["max"]) + 0.5 and not bool(limits["exit"])
+	var id := _drag_id
+	var axis := _axis
+	var drop := _px(_drag_origin) + (_drag_offset() + _rubber_offset() if axis != "" else Vector2.ZERO)
+	var pressed := axis != "" and travel > float(_travel_cells()) + PRESS_PAST
 	_dragging = false
 	_drag_id = ""
 	_axis = ""
+	_drag_doors.clear()
+	_limit_cache.clear()
+	if skin != null:
+		# Release eases on from the finger's point; a press into a wall or the frame bumps.
+		_visual[id] = drop
+		_drop = {"id": id, "px": drop, "gate": action.gate_id if action != null else ""}
+		if pressed and (action == null or action.kind != PuzzleAction.EXIT):
+			_bump = {"id": id, "dir": axis, "t": 0.0}
 	if action == null:
 		if steps > 0:
 			bumped.emit()

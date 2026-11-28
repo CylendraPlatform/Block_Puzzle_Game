@@ -16,6 +16,7 @@ extends RefCounted
 
 const CORNER_SEGMENTS := 6
 const BLUR_LAYERS := 6
+const HALO_LAYERS := 8
 
 var tokens: ThemeTokens
 ## Diagnostics for tests and the benchmark.
@@ -27,6 +28,15 @@ var bad_polygons := 0
 var recess: Array[PackedVector2Array] = []
 var lip: Array[PackedVector2Array] = []
 var openings: Array[Rect2] = []
+## Per opening, in the same order as `openings` (GP-1 step 2c feedback looks, drawn by the
+## view): the gate id, the door colour, the threshold strip, and the halo layers of the door
+## pulse (innermost first). `well_rim` is the closed well outline for the win glow.
+var gate_ids: Array[String] = []
+var door_colors: Array[Color] = []
+var thresholds: Array[PackedVector2Array] = []
+var halos: Array = []
+var well_rim := PackedVector2Array()
+var well_shape := PackedVector2Array()
 var _base_ops: Array[Dictionary] = []
 var _lip_ops: Array[Dictionary] = []
 var _piece_ops := {}
@@ -88,6 +98,10 @@ func op_count() -> int:
 		n += (_piece_ops[id] as Array).size()
 	return n
 
+## Index of a gate in `openings` and the lists beside it, or -1.
+func gate_index(gate_id: String) -> int:
+	return gate_ids.find(gate_id)
+
 func piece_ids() -> Array:
 	return _piece_ops.keys()
 
@@ -103,6 +117,10 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 	recess.clear()
 	lip.clear()
 	openings.clear()
+	gate_ids.clear()
+	door_colors.clear()
+	thresholds.clear()
+	halos.clear()
 	bad_polygons = 0
 	var c := g.cell
 	var f := g.frame_band()
@@ -114,6 +132,12 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 		if typeof(gate) == TYPE_DICTIONARY and g.opening_rect(gate).has_area():
 			gates.append(gate)
 			openings.append(g.opening_rect(gate))
+			gate_ids.append(str(gate.get("id", "")))
+			var layers: Array[PackedVector2Array] = []
+			for i in HALO_LAYERS:
+				var grow := c * tokens.pulse_blur * float(i) / float(HALO_LAYERS - 1)
+				layers.append(rounded_rect(g.opening_rect(gate, 0.0).grow(grow), c * 0.08 + grow))
+			halos.append(layers)
 	# Recess = well plus one channel per opening, inside the frame. Lip = frame minus recess.
 	var cut := well
 	for rect in openings:
@@ -122,6 +146,10 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 		# No opening: a hairline slit keeps the lip a simple polygon (draw_polygon has no holes).
 		var mid := frame.position.x + frame.size.x * 0.5
 		cut = _largest(Geometry2D.merge_polygons(cut, rect_poly(Rect2(mid, frame.position.y - 1.0, 0.5, f + c))))
+	well_shape = well
+	well_rim = well.duplicate()
+	if well_rim.size() > 0:
+		well_rim.append(well_rim[0])
 	for poly in Geometry2D.intersect_polygons(cut, outer):
 		recess.append(poly)
 	for poly in Geometry2D.clip_polygons(outer, cut):
@@ -205,6 +233,8 @@ func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, outer: Pack
 		_:
 			strip = Rect2(rect.position.x + e, board.end.y + c * 0.03, rect.size.x - e * 2.0, th)
 	_poly(_base_ops, rounded_rect(strip, th * 0.5), [door])
+	thresholds.append(rounded_rect(strip, th * 0.5))
+	door_colors.append(door)
 	# One chevron (pointing out) and the colour glyph on the channel floor.
 	var across := Vector2(absf(outward.y), absf(outward.x))
 	var base_pt := rect.get_center() * across + Vector2(inner_edge, inner_edge) * outward.abs()
