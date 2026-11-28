@@ -53,7 +53,11 @@ New or changed checks:
 
 ## Full regression
 
-`regression.log`: 30 scripts run one at a time. Totals are on the last line.
+`regression.log`: 30 scripts run one at a time on head `6cf37f1` plus the working tree, after
+the review fixes. Every script exited 0 (`TOTAL_FAILED_SCRIPTS=0 of 30`), including:
+- `validate_all`: 100 levels, 0 failures;
+- `test_gp1_geometry`: 1,766 checks, 0 failures;
+- `test_classic_equivalence`: 81,771 compared states, 0 failures.
 
 ## Screenshots
 
