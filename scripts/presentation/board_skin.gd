@@ -29,9 +29,30 @@ var lip: Array[PackedVector2Array] = []
 var openings: Array[Rect2] = []
 var _base_ops: Array[Dictionary] = []
 var _lip_ops: Array[Dictionary] = []
+var _piece_ops := {}
+var _piece_lifted_ops := {}
+var _piece_bodies := {}
 
 func _init(theme_tokens: ThemeTokens = null) -> void:
 	tokens = theme_tokens if theme_tokens != null else ThemeTokens.carved_pearl()
+
+## One retained sprite per piece (GP-1 step 2b). Its drawing is built once per level and
+## layout in the piece's own coordinates (origin = top-left of the piece's `pos` cell); the
+## view only moves it, fades it and toggles the lifted look, so a moving piece costs a
+## transform update, not a redraw.
+class PieceSprite extends Node2D:
+	var skin: BoardSkin
+	var piece_id := ""
+	var lifted := false:
+		set(value):
+			if value != lifted:
+				lifted = value
+				queue_redraw()
+	var draws := 0
+	func _draw() -> void:
+		draws += 1
+		if skin != null:
+			skin.draw_piece(self, piece_id, lifted)
 
 ## A node that replays one of the skin's layers.
 class Layer extends Node2D:
@@ -44,7 +65,15 @@ class Layer extends Node2D:
 			skin.draw_layer(self, is_lip)
 
 func draw_layer(item: CanvasItem, is_lip: bool) -> void:
-	for op in (_lip_ops if is_lip else _base_ops):
+	_replay(item, _lip_ops if is_lip else _base_ops)
+
+func draw_piece(item: CanvasItem, piece_id: String, lifted: bool) -> void:
+	var table := _piece_lifted_ops if lifted else _piece_ops
+	if table.has(piece_id):
+		_replay(item, table[piece_id])
+
+func _replay(item: CanvasItem, ops: Array) -> void:
+	for op in ops:
 		match int(op["t"]):
 			0:
 				item.draw_polygon(op["p"], op["c"])
@@ -54,7 +83,17 @@ func draw_layer(item: CanvasItem, is_lip: bool) -> void:
 				item.draw_line(op["a"], op["b"], op["c"], float(op["w"]), true)
 
 func op_count() -> int:
-	return _base_ops.size() + _lip_ops.size()
+	var n := _base_ops.size() + _lip_ops.size()
+	for id in _piece_ops.keys():
+		n += (_piece_ops[id] as Array).size()
+	return n
+
+func piece_ids() -> Array:
+	return _piece_ops.keys()
+
+## The top-face polygon of a piece, in its own coordinates (tests).
+func piece_body(piece_id: String) -> PackedVector2Array:
+	return _piece_bodies.get(piece_id, PackedVector2Array())
 
 ## Builds both layers for `definition` laid out by `g`.
 func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
@@ -89,6 +128,7 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 		lip.append(poly)
 	_build_base(definition, g, outer, well, gates)
 	_build_lip(g)
+	_build_pieces(definition, c)
 	rebuilds += 1
 	last_build_usec = Time.get_ticks_usec() - started
 
@@ -197,9 +237,144 @@ func _build_lip(g: BoardGeometry) -> void:
 		_bevel(poly, c * 0.12, Color(t.tray_hi, 0.22), Color(t.tray_side, 0.20))
 		_bevel(poly, c * 0.04, Color(t.tray_hi, 0.85), Color(t.tray_side, 0.55))
 
+# ---------------------------------------------------------------- pieces
+
+## Every piece of the definition, at rest and lifted. Built in piece coordinates, so a piece
+## sprite never needs a redraw while it moves.
+func _build_pieces(definition: Dictionary, c: float) -> void:
+	_piece_ops.clear()
+	_piece_lifted_ops.clear()
+	_piece_bodies.clear()
+	for piece in definition.get("pieces", []):
+		if typeof(piece) != TYPE_DICTIONARY:
+			continue
+		var id := str(piece.get("id", ""))
+		var cells: Array[Vector2i] = []
+		for cell in piece.get("cells", []):
+			if typeof(cell) == TYPE_ARRAY and cell.size() == 2:
+				cells.append(Vector2i(int(cell[0]), int(cell[1])))
+		if id == "" or cells.is_empty():
+			continue
+		var body := piece_outline(cells, c, c * tokens.piece_inset, c * tokens.piece_radius)
+		if body.size() < 3:
+			bad_polygons += 1
+			continue
+		_piece_bodies[id] = body
+		var color_name := str(piece.get("color", ""))
+		var rest: Array[Dictionary] = []
+		var lifted: Array[Dictionary] = []
+		_build_piece(rest, body, cells, color_name, c, 1.0)
+		_build_piece(lifted, body, cells, color_name, c, tokens.lift_shadow)
+		_piece_ops[id] = rest
+		_piece_lifted_ops[id] = lifted
+
+## One extruded enamel piece: ambient and contact shadow, side face, top face with a vertical
+## gradient, a soft sheen, a bevel, a specular lip on its upward edges and an embossed glyph.
+## `shadow_scale` grows the shadow offset and blur (1.5 while the piece is dragged).
+func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float) -> void:
+	var t := tokens
+	var col := t.piece_color(color_name)
+	var h := c * t.piece_thickness
+	var top := INF
+	var bottom := -INF
+	for p in body:
+		top = minf(top, p.y)
+		bottom = maxf(bottom, p.y)
+	# Shadows on the cells below.
+	_soft_poly(ops, body, Vector2(c * 0.05, h + c * 0.14) * shadow_scale, c * 0.18 * shadow_scale, Color(t.shadow, 0.28))
+	_soft_poly(ops, body, Vector2(c * 0.02, h + c * 0.03) * shadow_scale, c * 0.05 * shadow_scale, Color(t.shadow, 0.50))
+	# Side face: the body swept down by its thickness, darker.
+	var side := col.lerp(Color.BLACK, 0.36)
+	var swept := body
+	for k in [0.34, 0.67, 1.0]:
+		swept = _largest(Geometry2D.merge_polygons(swept, shifted(body, Vector2(0, h * k))))
+	_poly(ops, swept, [side])
+	var lower := Geometry2D.clip_polygons(shifted(body, Vector2(0, h)), shifted(body, Vector2(0, h * 0.5)))
+	for part in lower:
+		_poly(ops, part, [Color(0, 0, 0, 0.12)])
+	# Top face.
+	_poly(ops, body, vgrad(body, top, bottom, col.lerp(Color.WHITE, 0.20), col.lerp(Color.BLACK, 0.05)))
+	# Soft sheen along the top of every arm (light from above), two nested bands.
+	for inner in Geometry2D.offset_polygon(body, -c * 0.10, Geometry2D.JOIN_ROUND):
+		for depth in [0.34, 0.20]:
+			for band in Geometry2D.clip_polygons(inner, shifted(inner, Vector2(0, c * depth))):
+				if signed_area(band) * signed_area(inner) > 0.0:
+					_poly(ops, band, [Color(1, 1, 1, 0.10)])
+	# Bevel (light from the top-left) and the specular lip along upward edges.
+	_bevel_into(ops, body, c * 0.05, Color(1, 1, 1, 0.60), Color(col.lerp(Color.BLACK, 0.45), 0.45))
+	for inset in Geometry2D.offset_polygon(body, -c * 0.035, Geometry2D.JOIN_ROUND):
+		_edges_facing(ops, inset, Vector2.UP, c * 0.035, Color(1, 1, 1, 0.55))
+	# Embossed glyph on the cell with the most neighbours.
+	var anchor := cells[0]
+	var best := -1
+	var sorted_cells := cells.duplicate()
+	sorted_cells.sort()
+	for cell in sorted_cells:
+		var n := 0
+		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if cells.has(cell + d):
+				n += 1
+		if n > best:
+			best = n
+			anchor = cell
+	var centre := (Vector2(anchor) + Vector2(0.5, 0.5)) * c
+	var r := c * 0.13
+	var e := maxf(1.0, c * 0.012)
+	var kind := ThemeTokens.glyph_for(color_name)
+	_poly(ops, glyph(kind, centre + Vector2(e, e), r), [Color(col.lerp(Color.BLACK, 0.35), 0.45)])
+	_poly(ops, glyph(kind, centre - Vector2(e, e) * 0.5, r), [Color(col.lerp(Color.WHITE, 0.45), 0.55)])
+
+## The outline of a piece's top face in piece coordinates: each cell inset only on sides
+## without a neighbour (so joins are seamless), then convex corners rounded by `radius` and
+## concave corners softened slightly.
+static func piece_outline(cells: Array[Vector2i], c: float, inset: float, radius: float) -> PackedVector2Array:
+	var occupied := {}
+	for cell in cells:
+		occupied[cell] = true
+	var shape := PackedVector2Array()
+	for cell in cells:
+		var x0 := float(cell.x) * c + (0.0 if occupied.has(cell + Vector2i.LEFT) else inset)
+		var y0 := float(cell.y) * c + (0.0 if occupied.has(cell + Vector2i.UP) else inset)
+		var x1 := float(cell.x + 1) * c - (0.0 if occupied.has(cell + Vector2i.RIGHT) else inset)
+		var y1 := float(cell.y + 1) * c - (0.0 if occupied.has(cell + Vector2i.DOWN) else inset)
+		var rect := rect_poly(Rect2(x0, y0, x1 - x0, y1 - y0))
+		shape = rect if shape.is_empty() else _largest(Geometry2D.merge_polygons(shape, rect))
+	var soft := radius * 0.35
+	shape = _largest(Geometry2D.offset_polygon(shape, soft, Geometry2D.JOIN_ROUND))
+	shape = _largest(Geometry2D.offset_polygon(shape, -soft - radius, Geometry2D.JOIN_ROUND))
+	shape = _largest(Geometry2D.offset_polygon(shape, radius, Geometry2D.JOIN_ROUND))
+	return shape
+
+## A blurred copy of `poly` approximated by BLUR_LAYERS stacked translucent offsets.
+func _soft_poly(ops: Array[Dictionary], poly: PackedVector2Array, offset: Vector2, blur: float, color: Color) -> void:
+	for i in BLUR_LAYERS:
+		var grow := blur * (float(i) / float(BLUR_LAYERS - 1) - 0.5)
+		for layer in (Geometry2D.offset_polygon(poly, grow, Geometry2D.JOIN_ROUND) if absf(grow) > 0.01 else [poly]):
+			if Geometry2D.triangulate_polygon(layer).is_empty():
+				continue
+			ops.append({"t": 0, "p": shifted(layer, offset), "c": PackedColorArray([Color(color, color.a / float(BLUR_LAYERS))])})
+
+## Lines just inside `poly` along every edge whose outward normal points within 60 degrees
+## of `toward`.
+func _edges_facing(ops: Array[Dictionary], poly: PackedVector2Array, toward: Vector2, width: float, color: Color) -> void:
+	var orient := 1.0 if signed_area(poly) > 0.0 else -1.0
+	for i in poly.size():
+		var a := poly[i]
+		var b := poly[(i + 1) % poly.size()]
+		var dir := b - a
+		if dir.length() < 0.01:
+			continue
+		var n := Vector2(dir.y, -dir.x).normalized() * orient
+		if n.dot(toward) < 0.5:
+			continue
+		_line(ops, a - n * width * 0.5, b - n * width * 0.5, color, width)
+
 ## Light from the top-left: a highlight along edges facing up or left, a shade along edges
 ## facing down or right, each drawn just inside the polygon.
 func _bevel(poly: PackedVector2Array, width: float, hi: Color, lo: Color) -> void:
+	_bevel_into(_lip_ops, poly, width, hi, lo)
+
+func _bevel_into(ops: Array[Dictionary], poly: PackedVector2Array, width: float, hi: Color, lo: Color) -> void:
 	var orient := 1.0 if signed_area(poly) > 0.0 else -1.0
 	var light := Vector2(-1, -1).normalized()
 	for i in poly.size():
@@ -215,7 +390,7 @@ func _bevel(poly: PackedVector2Array, width: float, hi: Color, lo: Color) -> voi
 		var inward := -n * width * 0.5
 		var col := hi if facing > 0.0 else lo
 		col.a *= minf(1.0, absf(facing) * 1.4)
-		_line(_lip_ops, a + inward, b + inward, col, width)
+		_line(ops, a + inward, b + inward, col, width)
 
 # ---------------------------------------------------------------- shape helpers (static)
 
