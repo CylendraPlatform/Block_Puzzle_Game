@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_v2_pilot ==
+  PASS  the pilot has exactly 15 levels
+  PASS  level id v2-001
+  SOLVED  v2-001  len 1  explored 1
+  PASS  level id v2-002
+  SOLVED  v2-002  len 1  explored 1
+  PASS  level id v2-003
+  SOLVED  v2-003  len 1  explored 1
+  PASS  level id v2-004
+  SOLVED  v2-004  len 2  explored 7
+  PASS  level id v2-005
+  SOLVED  v2-005  len 2  explored 6
+  PASS  level id v2-006
+  SOLVED  v2-006  len 2  explored 5
+  PASS  level id v2-007
+  SOLVED  v2-007  len 2  explored 5
+  PASS  level id v2-008
+  SOLVED  v2-008  len 2  explored 6
+  PASS  level id v2-009
+  SOLVED  v2-009  len 4  explored 13
+  PASS  level id v2-010
+  SOLVED  v2-010  len 2  explored 3
+  PASS  level id v2-011
+  SOLVED  v2-011  len 2  explored 4
+  PASS  level id v2-012
+  SOLVED  v2-012  len 2  explored 4
+  PASS  level id v2-013
+  SOLVED  v2-013  len 4  explored 90
+  PASS  level id v2-014
+  SOLVED  v2-014  len 2  explored 3
+  PASS  level id v2-015
+  SOLVED  v2-015  len 5  explored 56
+  PASS  pilot gates include both one-cell and multi-cell openings
+  PASS  pilot pieces include a bent connected shape
+  PASS  at least one solution stops short of the furthest slide
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

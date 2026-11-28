@@ -1,0 +1,51 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_m1_2_sequencing ==
+  PASS  adv-001 witness has a commit that unlocks the counter gate
+  PASS  steps follow PuzzleEvent.sort_stable: ["move", "GateCounterChanged", "GateUnlocked"]
+  PASS  the counter tick is queued before the unlock it causes
+  PASS  before playback the board still shows the pre-move mechanics
+  PASS  authoritative gate is OPEN while the shown gate stays LOCKED
+  PASS  the queue drains
+  PASS  counter shows its new value before the gate opens (frame 7 < 13)
+  PASS  after draining the board shows the authoritative mechanics
+  PASS  presentation never wrote PuzzleState (undo snapshot and committed state unchanged)
+  PASS  adv-003 has a colour-switching gate
+  PASS  mid-move the gate keeps the colour the piece is heading into
+  PASS  after each committed move the gate shows the next scheduled colour: ["blue", "green", "red"]
+  PASS  the colour changes on every committed move
+  PASS  adv-001: each of 4 committed moves' queue lands exactly on the authoritative mechanics []
+  PASS  adv-001: witness replay through the presentation path wins
+  PASS  adv-002: each of 3 committed moves' queue lands exactly on the authoritative mechanics []
+  PASS  adv-002: witness replay through the presentation path wins
+  PASS  adv-003: each of 3 committed moves' queue lands exactly on the authoritative mechanics []
+  PASS  adv-003: witness replay through the presentation path wins
+  PASS  adv-002 witness has a commit that reveals the hidden piece
+  PASS  mid-transition the hidden piece is still shown hidden
+  PASS  reconcile() settles at once on the authoritative state
+  PASS  after reconcile the piece shows revealed
+  PASS  interrupting never wrote the undo snapshot
+  PASS  Advanced QA opens on adv-001
+  PASS  a commit locks input while its transition plays
+  PASS  a second commit during the transition is ignored (no duplicate action)
+  PASS  a drag cannot begin while locked
+  PASS  input unlocks once the queue drains
+  PASS  third move is animating
+  PASS  Undo mid-transition settles the board and restores the previous move
+  PASS  Restart mid-transition settles the board and rebuilds the start state
+  PASS  the win card waits while the winning move animates
+  PASS  the win card appears once the winning transitions finish
+  PASS  dev selector lists adv-001, adv-002, adv-003
+  PASS  selector opens adv-003 directly, without finishing earlier levels
+  PASS  adv-003's dev solve runs on a worker; loading did not wait for it
+[perf] dev_solve_ms=15.7 level=adv-003 (worker thread, off the interaction path)
+  PASS  dev readout shows the worker's verdict: Moves 0    Dev adv-003 SOLVED (3)
+[perf] commit_ms=0.85 level=adv-003 move=1
+  PASS  commit / undo / restart never start a solve (verdict read from cache)
+[perf] commit_ms=0.99 level=adv-003 move=1
+  PASS  an adv-003 move is animating before the level switch
+  PASS  switching level mid-transition reconciles and starts the new level unlocked
+[perf] dev_solve_ms=177.7 level=adv-002 (worker thread, off the interaction path)
+  PASS  no dev solve left in flight
+  PASS  campaign and pilot saves untouched (not written, not cleared)
+== done: 0 failure(s) ==

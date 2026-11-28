@@ -38,6 +38,11 @@ extends Resource
 @export var piece_radius := 0.22
 @export var piece_thickness := 0.11
 @export var lift_shadow := 1.5         # shadow offset and blur while dragged
+# Feedback looks (ART_SPEC motion table); the timings are shared and live in BoardViewV2.
+@export var align_boost := 0.20        # threshold strip brightens this much while aligned
+@export var pulse_blur := 0.30         # door pulse halo spread, cells
+@export var glow := Color("#FFC95C")   # win rim glow (warm gold, reads on ivory and on the well)
+@export var pulse_alpha := 0.22       # door pulse, per halo layer at its start
 
 ## Glyph per colour (GAME_DESIGN_SPEC section 6), so colour is never the only cue.
 const GLYPHS := {"red": "circle", "blue": "square", "green": "triangle", "yellow": "diamond",

@@ -13,7 +13,11 @@ extends SceneTree
 ##      drag of a piece that is not lined up with a door commits no EXIT;
 ##   4b. pieces (step 2b): one sprite per piece whose top face covers exactly its cells, inset
 ##      only on free sides (seamless joins); it sits on its cell, under the frame lip; a resting
-##      sprite is never redrawn; dragging lifts it, release drops it, an exit fades and hides it;
+##      sprite is never redrawn; dragging lifts it, release drops it, an exit hides it;
+##   4c. feedback (step 2c): sprites are cropped to the frame and every authored exit ends fully
+##      cropped and pulses its own door; the aligned threshold lights only for a door the dragged
+##      piece can use; a press into an obstacle gives a little and bumps; a released move eases
+##      on from the finger; a winning exit pulses every door and holds the transition until done;
 ##   6. no skin = the original layout (frame ratio) and no skin layers or piece sprites;
 ##   7. user:// is unchanged (no progress, save or setting is read or written).
 ## Reads the design levels only (res://design/gate_proto/levels/, a .gdignore folder).
@@ -62,7 +66,7 @@ func _initialize() -> void:
 	for name in LEVELS:
 		for size in [VIEWS[0], VIEWS[3]]:
 			_pieces(view, levels[name], size, "%s @%s" % [name, size])
-	_piece_motion(view, levels["proto_a"])
+	_piece_motion(view, levels["proto_a"], levels["proto_c"])
 	print("  pieces: %d check(s)" % (_checks - before))
 	before = _checks
 	var committed: Array = []
@@ -225,13 +229,15 @@ func _pieces(view: BoardViewV2, defn: Dictionary, size: Vector2, tag: String) ->
 		if sprite == null:
 			continue
 		var pos := Vector2i(int(piece["pos"][0]), int(piece["pos"][1]))
-		_ok(sprite.visible and sprite.position.is_equal_approx(view.geometry.cell_px(pos)), "%s: %s sprite sits on its cell" % [tag, id])
+		_ok(sprite.visible and view.sprite_origin(id).is_equal_approx(view.geometry.cell_px(pos)), "%s: %s sprite sits on its cell" % [tag, id])
 		_ok(not sprite.lifted and sprite.z_index == 0, "%s: %s rests unlifted" % [tag, id])
-		_ok(sprite.get_index() < view.skin_layers()[1].get_index() and view.skin_layers()[1].z_index > sprite.z_index, "%s: %s is drawn under the frame lip" % [tag, id])
+		var clip := sprite.get_parent() as Control
+		_ok(clip != null and clip.get_index() < view.skin_layers()[1].get_index() and view.skin_layers()[1].z_index > sprite.z_index, "%s: %s is drawn under the frame lip" % [tag, id])
+		_ok(clip != null and clip.clip_contents and clip.mouse_filter == Control.MOUSE_FILTER_IGNORE and view.piece_clip_rect().is_equal_approx(view.frame_rect()), "%s: %s is cropped to the frame and takes no input" % [tag, id])
 
 ## Drag, release, exit and rest on proto A: the sprite follows the finger lifted, drops back,
 ## fades out while exiting, then hides; no sprite redraws while nothing changes.
-func _piece_motion(view: BoardViewV2, defn: Dictionary) -> void:
+func _piece_motion(view: BoardViewV2, defn: Dictionary, crowded: Dictionary) -> void:
 	_layout(view, defn, VIEWS[3])
 	view._process(0.0)
 	var sprite: BoardSkin.PieceSprite = view.piece_sprites()["red"]
@@ -244,7 +250,7 @@ func _piece_motion(view: BoardViewV2, defn: Dictionary) -> void:
 	view._gui_input(_drag_event(start + Vector2(0, view._cell * 0.6)))
 	view._process(1.0 / 60.0)
 	_ok(sprite.lifted and sprite.z_index == 1, "the dragged piece is lifted above the others")
-	_ok(sprite.position.y > view.geometry.cell_px(Vector2i(1, 0)).y + 1.0, "the dragged sprite follows the finger")
+	_ok(view.sprite_origin("red").y > view.geometry.cell_px(Vector2i(1, 0)).y + 1.0, "the dragged sprite follows the finger")
 	view._gui_input(_touch(start + Vector2(0, view._cell * 0.6), false))
 	view._process(1.0 / 60.0)
 	_ok(not sprite.lifted and sprite.z_index == 0, "releasing drops the piece back")
@@ -262,15 +268,149 @@ func _piece_motion(view: BoardViewV2, defn: Dictionary) -> void:
 	if exit == null:
 		return
 	var after: PuzzleState = PuzzleEngine.transition(aligned, exit, defn)["next_state"]
+	var pulsed: Array = []
+	var on_pulse := func(gid: String) -> void: pulsed.append(gid)
+	view.door_pulsed.connect(on_pulse)
 	view.note_exit("red", exit.direction)
 	view.show_state(defn, after, true)
 	view._process(0.1)
-	_ok(sprite.visible and sprite.modulate.a < 1.0 and sprite.modulate.a > 0.0, "the exiting piece fades while it slides out")
-	_ok(sprite.position.x > view.geometry.cell_px(Vector2i(1, 2)).x, "the exiting piece slides towards its door")
+	_ok(sprite.visible and sprite.modulate.a == 1.0, "the exiting piece stays opaque (it is cropped, not faded)")
+	_ok(view.sprite_origin("red").x > view.geometry.cell_px(Vector2i(1, 2)).x, "the exiting piece slides towards its door")
+	_ok(view.transition_active(), "a winning exit holds the transition for the win presentation")
 	for _i in 30:
 		view._process(1.0 / 60.0)
 	_ok(not sprite.visible, "the piece is hidden once its exit has played")
+	_ok(pulsed.size() >= 1 and pulsed[0] == exit.gate_id, "the exit pulses its own door first (%s)" % [pulsed])
+	var gates: int = view.skin.gate_ids.size()
+	for _i in 60:
+		view._process(1.0 / 60.0)
+	_ok(pulsed.size() == 1 + gates, "the win pulses every door once after the exit (%d of %d)" % [pulsed.size(), 1 + gates])
+	_ok(not view.transition_active() and view.active_pulses().is_empty(), "the win presentation ends (transition released, no pulse left)")
+	view.door_pulsed.disconnect(on_pulse)
 	view.show_state(defn, state)
+	_feedback(view, defn, aligned)
+	var start_c := PuzzleState.from_definition(crowded)
+	_press(view, crowded, start_c)
+	_eased_release(view, crowded, start_c)
+
+## Step 2c aligned hint on proto A: the aligned door's threshold lights only while the dragged
+## piece can leave through it, and goes off on another axis or on release.
+func _feedback(view: BoardViewV2, defn: Dictionary, aligned: PuzzleState) -> void:
+	view.show_state(defn, aligned)
+	view._process(1.0 / 60.0)
+	var exit := _engine_exit(defn, aligned, "red")
+	var grab := view.cell_center(Vector2i(aligned.pieces["red"]["pos"]))
+	view._gui_input(_touch(grab, true))
+	view._process(BoardViewV2.ALIGN_FADE * 0.5)
+	var half := float(view.alignment().get(exit.gate_id, 0.0))
+	view._process(BoardViewV2.ALIGN_FADE)
+	_ok(half > 0.2 and half < 0.8 and is_equal_approx(float(view.alignment()[exit.gate_id]), 1.0), "the aligned door's threshold fades in over %.0f ms (%.2f, then 1)" % [BoardViewV2.ALIGN_FADE * 1000.0, half])
+	var others := 0
+	for gid in view.skin.gate_ids:
+		if gid != exit.gate_id and float(view.alignment().get(gid, 0.0)) > 0.0:
+			others += 1
+	_ok(others == 0, "no other threshold lights")
+	# Dragging along another axis turns the hint off; so does releasing.
+	var across := "up" if exit.direction == "left" or exit.direction == "right" else "left"
+	view._gui_input(_drag_event(grab + Vector2(view._dir(across)) * view._cell * 0.3))
+	view._process(BoardViewV2.ALIGN_FADE * 1.1)
+	_ok(float(view.alignment().get(exit.gate_id, 0.0)) == 0.0, "dragging along another axis turns the hint off")
+	view._gui_input(_touch(grab, false))
+	view.reconcile()
+
+## A press into an obstacle (a piece and a direction with no legal move or exit) gives a little
+## (rubber), bumps on release for BUMP_TIME, then settles back on its cell.
+func _press(view: BoardViewV2, defn: Dictionary, aligned: PuzzleState) -> void:
+	_layout(view, defn, VIEWS[3], aligned)
+	view._process(1.0 / 60.0)
+	var pick := _blocked(defn, aligned)
+	_ok(pick.size() == 2, "proto C has a piece pressed against a wall or the frame")
+	if pick.size() != 2:
+		return
+	var id: String = pick[0]
+	var dir: String = pick[1]
+	var rest := view.geometry.cell_px(Vector2i(aligned.pieces[id]["pos"]))
+	var offsets: Array = PuzzleEngine._geometry(defn)[id]["offsets"]
+	var start := view.cell_center(Vector2i(aligned.pieces[id]["pos"]) + offsets[0])
+	var bumps := [0]
+	var on_bump := func() -> void: bumps[0] += 1
+	view.bumped.connect(on_bump)
+	view._gui_input(_touch(start, true))
+	view._gui_input(_drag_event(start + Vector2(view._dir(dir)) * view._cell))
+	view._process(1.0 / 60.0)
+	var give := (view.sprite_origin(id) - rest).dot(Vector2(view._dir(dir)))
+	_ok(give > 0.5 and give <= view._cell * BoardViewV2.RUBBER + 0.01, "a press into the obstacle gives %.1f px (rubber, at most %.1f)" % [give, view._cell * BoardViewV2.RUBBER])
+	view._gui_input(_touch(start + Vector2(view._dir(dir)) * view._cell, false))
+	view._process(BoardViewV2.BUMP_TIME * 0.5)
+	_ok(not view._bump.is_empty(), "releasing the press starts a bump")
+	view._process(BoardViewV2.BUMP_TIME)
+	_ok(view._bump.is_empty(), "the bump lasts %.0f ms" % (BoardViewV2.BUMP_TIME * 1000.0))
+	for _i in 60:
+		view._process(1.0 / 60.0)
+	_ok(view.sprite_origin(id).distance_to(rest) < 0.5, "the pressed piece settles back on its cell")
+	view.bumped.disconnect(on_bump)
+
+## A released move eases on from the finger instead of snapping to the landing.
+func _eased_release(view: BoardViewV2, defn: Dictionary, aligned: PuzzleState) -> void:
+	_layout(view, defn, VIEWS[3], aligned)
+	view._process(1.0 / 60.0)
+	var move := _first_move(defn, aligned)
+	_ok(move != null, "proto C has a legal move")
+	if move == null:
+		return
+	var origin: Vector2i = aligned.pieces[move.piece_id]["pos"]
+	var moffs: Array = PuzzleEngine._geometry(defn)[move.piece_id]["offsets"]
+	var mstart := view.cell_center(origin + moffs[0])
+	var cells := float(absi(move.landing.x - origin.x) + absi(move.landing.y - origin.y)) - 0.3
+	var mend := mstart + Vector2(view._dir(move.direction)) * view._cell * cells
+	view._gui_input(_touch(mstart, true))
+	view._gui_input(_drag_event(mend))
+	view._gui_input(_touch(mend, false))
+	var next: PuzzleState = PuzzleEngine.transition(aligned, move, defn)["next_state"]
+	view.show_state(defn, next)
+	view._process(1.0 / 60.0)
+	var landing := view.geometry.cell_px(move.landing)
+	var first := view.sprite_origin(move.piece_id).distance_to(landing)
+	_ok(first > 1.0 and first < view._cell * 0.35, "a released move eases on from the finger (%.1f px to go)" % first)
+	for _i in 60:
+		view._process(1.0 / 60.0)
+	_ok(view.sprite_origin(move.piece_id).distance_to(landing) < 0.5, "the released piece lands on its cell")
+	view.reconcile()
+
+## A piece and a direction in which the engine offers it no move and no exit.
+func _blocked(defn: Dictionary, state: PuzzleState) -> Array:
+	for id in state.pieces.keys():
+		for dir in ["left", "right", "up", "down"]:
+			var free := false
+			for item in PuzzleEngine.legal_actions(defn, state, id):
+				if (item as PuzzleAction).direction == dir:
+					free = true
+			if not free:
+				return [str(id), dir]
+	return []
+
+func _first_move(defn: Dictionary, state: PuzzleState) -> PuzzleAction:
+	for id in state.pieces.keys():
+		for item in PuzzleEngine.legal_actions(defn, state, id):
+			var a := item as PuzzleAction
+			if a != null and a.kind == PuzzleAction.MOVE:
+				return a
+	return null
+
+## An exit started from the drag release slides until the sprite, shadows included, is wholly
+## past the frame's outer edge, where the clip box crops it.
+func _exit_cropped(view: BoardViewV2, id: String, gate_id: String, tag: String) -> void:
+	var item: Dictionary = view._exits.back() if not view._exits.is_empty() else {}
+	_ok(str(item.get("gate", "")) == gate_id, "%s: %s's exit pulses door %s (%s)" % [tag, id, gate_id, item.get("gate", "")])
+	var body := view.skin.piece_body(id)
+	if item.is_empty() or body.is_empty():
+		return
+	var box := Rect2(body[0], Vector2.ZERO)
+	for p in body:
+		box = box.expand(p)
+	var end: Vector2 = item["from"] + Vector2(view._dir(str(item["dir"]))) * float(item["dist"])
+	var shown := Rect2(end + box.position, box.size).grow(view._cell * 0.3 - 0.5)
+	_ok(not view.piece_clip_rect().intersects(shown), "%s: %s's exit ends with the sprite fully cropped" % [tag, id])
 
 # ---------------------------------------------------------------- 5: gate alignment
 
@@ -295,6 +435,9 @@ func _play(view: BoardViewV2, defn: Dictionary, size: Vector2, committed: Array,
 			var got := committed[0] as PuzzleAction
 			_ok(got.kind == PuzzleAction.EXIT and got.piece_id == id and got.direction == exit.direction and got.gate_id == exit.gate_id, "%s: %s exits %s through %s" % [tag, id, exit.direction, exit.gate_id])
 			_ok(EXIT_DIR.get(_gate_side(defn, got.gate_id), "") == got.direction, "%s: %s leaves on its gate's side" % [tag, id])
+			view.note_exit(id, got.direction)
+			_exit_cropped(view, id, got.gate_id, tag)
+			view.reconcile()
 			state = _commit(defn, state, got)
 			exits_done += 1
 		else:

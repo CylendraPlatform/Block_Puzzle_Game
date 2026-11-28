@@ -1,6 +1,6 @@
 extends SceneTree
-## GP-1 step 2a evidence renders: the Carved Pearl static board for prototype levels A, B and C
-## (desktop window, not an Android device capture). Writes build/qa/gp1_step2a/<size>_<level>.png
+## GP-1 step 2a-2c evidence renders: the Carved Pearl board, pieces and feedback for prototype levels A, B and C
+## (desktop window, not an Android device capture). Writes build/qa/gp1_step2c/<size>_<level>.png
 ## for 360x800, 393x852, 411x891 and the Galaxy M31 canvas (720x1560), and logs how long each
 ## board build took. The board sits in the area GameScreen gives it between its top bar and its
 ## bottom actions; the HUD itself is not drawn here (the route comes in a later step). Reads the
@@ -27,7 +27,7 @@ var _fails := 0
 func _initialize() -> void:
 	print("== shot_gp1 ==")
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	var out := ProjectSettings.globalize_path("res://build/qa/gp1_step2a")
+	var out := ProjectSettings.globalize_path("res://build/qa/gp1_step2c")
 	DirAccess.make_dir_recursive_absolute(out)
 	var tokens := ThemeTokens.carved_pearl()
 	var page := ColorRect.new()
@@ -77,8 +77,51 @@ func _initialize() -> void:
 		await _shot(out, "%s_proto_c_dragging.png" % case["name"])
 		view._gui_input(_touch(grab + Vector2(-view._cell * 0.45, 0), false))
 		await process_frame
+		view.reconcile()
+		await _feedback_shots(view, out, case["name"])
 	print("== screenshots: %d  failures: %d ==" % [_shots, _fails])
 	quit(_fails)
+
+## Step 2c feedback on proto A, with the view's clock driven by hand so each shot shows a fixed
+## moment: the aligned threshold while red is held, red mid-exit under the lip, the door pulse,
+## and the win glow.
+func _feedback_shots(view: BoardViewV2, out: String, size_name: String) -> void:
+	var defn := _load("proto_a")
+	var state := PuzzleState.from_definition(defn)
+	for item in PuzzleEngine.legal_actions(defn, state, "red"):
+		var a := item as PuzzleAction
+		if a != null and a.kind == PuzzleAction.MOVE and a.landing == Vector2i(1, 2):
+			state = PuzzleEngine.transition(state, a, defn)["next_state"]
+	var exit: PuzzleAction = null
+	for item in PuzzleEngine.legal_actions(defn, state, "red"):
+		if (item as PuzzleAction).kind == PuzzleAction.EXIT:
+			exit = item
+	if exit == null:
+		print("  FAIL  proto A: red has no exit for the feedback shots")
+		_fails += 1
+		return
+	view.set_process(false)
+	view.show_state(defn, state)
+	view._process(0.0)
+	var grab := view.cell_center(state.pieces["red"]["pos"])
+	var pull := grab + Vector2(view._dir(exit.direction)) * view._cell * 0.25
+	view._gui_input(_touch(grab, true))
+	view._gui_input(_drag(pull))
+	view._process(0.2)
+	await _shot(out, "%s_proto_a_aligned.png" % size_name)
+	view._gui_input(_touch(pull, false))
+	var after: PuzzleState = PuzzleEngine.transition(state, exit, defn)["next_state"]
+	view.note_exit("red", exit.direction)
+	view.show_state(defn, after, true)
+	view._process(0.29)
+	await _shot(out, "%s_proto_a_exit_mid.png" % size_name)
+	view._process(0.07)
+	view._process(0.03)
+	await _shot(out, "%s_proto_a_door_pulse.png" % size_name)
+	view._process(0.17)
+	await _shot(out, "%s_proto_a_win_glow.png" % size_name)
+	view.reconcile()
+	view.set_process(true)
 
 func _load(level: String) -> Dictionary:
 	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(LEVEL_DIR + level + ".json"))

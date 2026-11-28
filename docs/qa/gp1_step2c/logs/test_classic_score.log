@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_classic_score ==
+  PASS  new score is 0
+  PASS  three accepted actions -> 3
+  PASS  Undo never refunds
+  PASS  stars use Catalog.star_rating (3 at par)
+  PASS  stars over par follow the legacy formula
+  PASS  Restart resets to 0
+  PASS  fresh progress resumes at legacy-1
+  PASS  v2 witness for legacy-1 has par length 1
+  PASS  rejected action does not count
+  PASS  Undo keeps score 1, engine move_number back to 0
+  PASS  Restart resets the score
+  PASS  mid-level: one move made, not won
+  PASS  quitting mid-level records nothing
+  PASS  won in par moves
+  PASS  3 stars shown on the win card
+  PASS  stars 3 and unlocked 1 recorded by stable id
+  PASS  progress.save dual-written in the legacy format
+  PASS  score counts the wasted, undone moves (5)
+  PASS  worse replay earns 1 stars
+  PASS  stored stars never decrease
+  PASS  Undo / Restart after a win keep 3 stars
+  PASS  stars and unlock survive an app restart
+  PASS  real user:// progress files untouched
+== done: 0 failure(s) ==

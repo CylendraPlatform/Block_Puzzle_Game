@@ -1,0 +1,335 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_game_screen ==
+  PASS  project.godot ships gameplay/engine = legacy
+  PASS  Progress autoload is first, so the store opens before any route
+  PASS  legacy -> original Game.tscn
+  PASS  unknown value falls back to legacy
+  PASS  v2 -> GameScreen.tscn
+  PASS  legacy route kept: res://scenes/Game.tscn
+  PASS  legacy route kept: res://scripts/game/game.gd
+  PASS  legacy route kept: res://scripts/core/rules.gd
+  PASS  legacy route kept: res://scripts/game/board_view.gd
+  PASS  legacy route kept: res://scripts/core/catalog.gd
+  PASS  progress.save migrated to stable ids
+  PASS  progress.save kept after migration
+  PASS  Play resumes at the unlocked level (legacy-6)
+  PASS  Level Select pick of an unlocked level opens it
+  PASS  a locked level request is gated to the resume point
+  PASS  Level Select lists the 100 Classic levels only (no Chapter 1)
+  PASS  Level Select gating: 1-6 open, 7+ locked
+  PASS  Level Select stars read by stable id (drawn StarRow)
+  PASS  tapping level 4 routes to GameScreen
+  PASS  win on legacy-6 unlocks legacy-7
+  PASS  Next opens legacy-7 with a fresh score
+  PASS  Pause opens the pause card
+  PASS  no moves while paused
+  PASS  Resume closes it
+  PASS  play continues after Resume
+  PASS  Undo restores the board, keeps the score
+  PASS  Restart resets board and score
+  PASS  Pause > Levels routes to Level Select
+  PASS  Pause > Main Menu routes to the menu
+  PASS  input locked while the move animates
+  PASS  repeated input during the animation is ignored
+  PASS  input unlocks when the queue drains
+  PASS  legacy Catalog sees v2 progress (rollback to gameplay/engine = legacy)
+  PASS  legacy-route progress merged back into v2
+WARNING: ProgressStore: progress.save was out of date and has been rewritten from Classic
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] open_store (res://scripts/services/progress_service.gd:18)
+       [1] _rollback_to_legacy (res://test/test_game_screen.gd:283)
+       [2] _initialize (res://test/test_game_screen.gd:41)
+       [3] _migration_resume_and_gating (res://test/test_game_screen.gd:231)
+       [4] _open_screen (res://test/test_game_screen.gd:104)
+       [5] _instance (res://test/test_game_screen.gd:99)
+  PASS  older progress.save never lowers progress
+  PASS  open() resyncs progress.save for the legacy route
+  PASS  project.godot ships gameplay/exit_past 0.34 and exit_past_edge 0.12
+  PASS  BoardViewV2 reads the default thresholds
+  PASS  default: exit after a 0.34-cell push
+  PASS  default edge zone: exit after a 0.12-cell push
+  PASS  override gameplay/exit_past = 0.5 is used
+  PASS  override gameplay/exit_past_edge = 0.25 is used
+  PASS  invalid values fall back to the defaults
+  PASS  desktop / headless DPI keeps the design minimum
+  PASS  48 dp in canvas units on a 411 dp wide screen (150)
+  PASS  UIKit / Pearl / compact buttons reach 48 dp
+  PASS  Moves sits under the title in the HUD
+  PASS  GameScreen centres the board vertically
+  PASS  modal dim covers the whole viewport
+  PASS  modal dim is drawn before (under) the card
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:338)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  both writes failed: the win card still shows the 3 stars earned
+  PASS  both writes failed: shown as not saved, Retry Save offered
+  PASS  both writes failed: a fresh launch has no completion (correctly not durable)
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _on_retry_save (res://scripts/game/game_screen.gd:299)
+       [2] _save_failures (res://test/test_game_screen.gd:343)
+       [3] _initialize (res://test/test_game_screen.gd:49)
+       [4] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  retry while the fault persists stays failed
+  PASS  retry after the fault clears: saved, note and Retry hidden
+  PASS  after retry both copies hold 3 stars and unlocked 1
+  PASS  extra retries add nothing
+  PASS  one level_complete event across failure and retries
+WARNING: progress save partial: { "v2": 0, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:356)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  legacy copy failed: partial, saved note, Retry offered
+  PASS  legacy copy failed: progress.save not yet updated
+  PASS  Menu retries the pending legacy copy, then routes
+  PASS  partial save: one level_complete event
+WARNING: progress save partial: { "v2": 19, "v1": 0 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:366)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  v2 copy failed: partial, progress.save written
+  PASS  Next retries the pending copy and opens legacy-2 clean
+  PASS  fresh launch has the completion
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:376)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  failed save: Next disabled and the note says why
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _on_next (res://scripts/game/game_screen.gd:400)
+       [3] _save_failures (res://test/test_game_screen.gd:378)
+       [4] _initialize (res://test/test_game_screen.gd:49)
+       [5] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  failed save: Next (after its own retry) does not advance
+  PASS  Retry Save recovers: Next enabled again
+  PASS  after recovery Next opens legacy-2, win on disk
+  PASS  blocked Next and recovery: one level_complete event
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:389)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _confirm_if_unsaved (res://scripts/game/game_screen.gd:310)
+       [3] _on_levels (res://scripts/game/game_screen.gd:418)
+       [4] _save_failures (res://test/test_game_screen.gd:391)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  Levels with an unsaved win asks first, no route yet
+  PASS  Stay keeps the player on the win card
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _confirm_if_unsaved (res://scripts/game/game_screen.gd:310)
+       [3] _on_menu (res://scripts/game/game_screen.gd:414)
+       [4] _save_failures (res://test/test_game_screen.gd:395)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _on_confirm_retry (res://scripts/game/game_screen.gd:319)
+       [2] _save_failures (res://test/test_game_screen.gd:396)
+       [3] _initialize (res://test/test_game_screen.gd:49)
+       [4] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  Retry inside the prompt while the fault persists stays failed and says so
+WARNING: leaving with an unsaved win (level 1)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _on_confirm_leave (res://scripts/game/game_screen.gd:326)
+       [1] _save_failures (res://test/test_game_screen.gd:398)
+       [2] _initialize (res://test/test_game_screen.gd:49)
+       [3] _device_ui (res://test/test_game_screen.gd:316)
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _leave (res://scripts/game/game_screen.gd:423)
+       [3] _run_confirmed (res://scripts/game/game_screen.gd:338)
+       [4] _on_confirm_leave (res://scripts/game/game_screen.gd:327)
+       [5] _save_failures (res://test/test_game_screen.gd:398)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  Leave Anyway routes to the menu; status stays failed
+  PASS  completion kept in memory only
+  PASS  the next save writes the kept completion
+  PASS  leave anyway: one level_complete event
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:407)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _confirm_if_unsaved (res://scripts/game/game_screen.gd:310)
+       [3] _on_menu (res://scripts/game/game_screen.gd:414)
+       [4] _save_failures (res://test/test_game_screen.gd:409)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  Retry inside the prompt saves, then goes to the menu
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:417)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+WARNING: progress save failed: { "v2": 19, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _confirm_if_unsaved (res://scripts/game/game_screen.gd:310)
+       [3] _on_restart (res://scripts/game/game_screen.gd:374)
+       [4] _save_failures (res://test/test_game_screen.gd:418)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  Restart with an unsaved win asks first and does not restart yet
+WARNING: leaving with an unsaved win (level 1)
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _on_confirm_leave (res://scripts/game/game_screen.gd:326)
+       [1] _save_failures (res://test/test_game_screen.gd:420)
+       [2] _initialize (res://test/test_game_screen.gd:49)
+       [3] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  Leave Anyway restarts once
+  PASS  restart after unsaved win: one level_complete event
+WARNING: progress save partial: { "v2": 0, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_case (res://test/test_game_screen.gd:170)
+       [5] _save_failures (res://test/test_game_screen.gd:426)
+       [6] _initialize (res://test/test_game_screen.gd:49)
+       [7] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  partial save: Next stays enabled
+WARNING: progress save partial: { "v2": 0, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _confirm_if_unsaved (res://scripts/game/game_screen.gd:310)
+       [3] _on_levels (res://scripts/game/game_screen.gd:418)
+       [4] _save_failures (res://test/test_game_screen.gd:429)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+WARNING: progress save partial: { "v2": 0, "v1": 19 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _retry_pending_save (res://scripts/game/game_screen.gd:305)
+       [2] _leave (res://scripts/game/game_screen.gd:423)
+       [3] _on_levels (res://scripts/game/game_screen.gd:419)
+       [4] _save_failures (res://test/test_game_screen.gd:429)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  partial save: Levels leaves without a prompt
+WARNING: progress save read_only: { "v2": 4, "v1": 4 }
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _persist_win (res://scripts/game/game_screen.gd:279)
+       [1] _record_win (res://scripts/game/game_screen.gd:256)
+       [2] _on_commit (res://scripts/game/game_screen.gd:244)
+       [3] _win (res://test/test_game_screen.gd:121)
+       [4] _save_failures (res://test/test_game_screen.gd:437)
+       [5] _initialize (res://test/test_game_screen.gd:49)
+       [6] _device_ui (res://test/test_game_screen.gd:316)
+  PASS  read-only store: not-saved note, no Retry
+  PASS  read-only store: nothing recorded
+  PASS  read-only store: Next allowed (nothing can be saved on this device)
+  PASS  read-only store: Menu leaves without the unsaved-win prompt
+  PASS  completion recorded at the winning move while it still animates
+  PASS  Undo during the winning animation is ignored
+  PASS  win card shows the recorded 3 stars
+  PASS  Undo on the win card is ignored
+  PASS  one level_complete event for the attempt
+  PASS  Restart starts a new attempt
+  PASS  second win shows its own 2 stars
+  PASS  stored stars stay 3; the second attempt logs exactly one more completion
+  PASS  Pause > Restart during the winning animation keeps one event for that win
+  PASS  Next during the winning animation opens legacy-2, one event
+  PASS  Menu during the winning animation routes, one event
+  PASS  disk agrees: legacy-1 3 stars, unlocked 1, both copies
+  PASS  custom v1 level opens through V1Adapter
+  PASS  custom level can be won
+  PASS  editor test writes no campaign progress
+  PASS  Back to Editor returns to the editor and clears the test level
+  PASS  legacy: Play routes to Game.tscn (resume)
+  PASS  legacy: Levels routes to Level Select
+  PASS  legacy: Editor Test routes to Game.tscn
+  PASS  v2: Play routes to GameScreen.tscn (resume)
+  PASS  v2: Levels routes to Level Select
+  PASS  v2: Editor Test routes to GameScreen.tscn
+  PASS  real user:// progress files untouched
+== done: 0 failure(s) ==
+WARNING: 5 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

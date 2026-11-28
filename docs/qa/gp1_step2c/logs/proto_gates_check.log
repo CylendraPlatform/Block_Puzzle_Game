@@ -1,0 +1,100 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== proto_gates_check ==
+-- proto_a.json
+  PASS  proto_a.json loads as schema v2 ([])
+  PASS  proto_a.json solved (SOLVED, 3 states)
+  PASS  proto_a.json SolverV2 minimum 2 == authored par 2
+     solver witness: red down->(1, 2), red exit red_right
+  PASS  proto_a.json authored solution replays and wins in 2 moves
+     optimal sequences: 1 (complete true), dependency_proven false, genuine_multi_piece false, branching { "min": 7, "max": 8, "mean": 7.5, "bottleneck_step": 0, "counts": [7, 8] }
+  PASS  proto_a.json PuzzleMetrics agrees on the minimum
+  PASS  proto_a.json every gate reachable (unreachable: [])
+  PASS  proto_a.json optimal-sequence count is complete (1)
+  PASS  proto_a.json no block can exit on move 1
+  PASS  proto_a.json gate red_right is 1-3 cells wide (2)
+  PASS  proto_a.json gate red_right accepts exactly one colour
+  PASS  proto_a.json one gate for red (1)
+  PASS  proto_a.json piece red (1x2) fits through a gate of its colour
+  PASS  proto_a.json all gates full-edge: minimum 1 < 2 (positions matter)
+  PASS  proto_a.json gate red_right full-edge alone: minimum 1 < 2 (gate is binding)
+-- proto_b.json
+  PASS  proto_b.json loads as schema v2 ([])
+  PASS  proto_b.json solved (SOLVED, 5841 states)
+  PASS  proto_b.json SolverV2 minimum 6 == authored par 6
+     solver witness: red_dot right->(4, 4), blue_bar down->(3, 3), blue_bar exit blue_left, red_bar right->(3, 2), red_bar exit red_top, red_dot exit red_top
+  PASS  proto_b.json authored solution replays and wins in 6 moves
+     optimal sequences: 11 (complete true), dependency_proven true, genuine_multi_piece true, branching { "min": 9, "max": 23, "mean": 16.1666666666667, "bottleneck_step": 5, "counts": [18, 23, 19, 16, 12, 9] }
+  PASS  proto_b.json PuzzleMetrics agrees on the minimum
+  PASS  proto_b.json every gate reachable (unreachable: [])
+  PASS  proto_b.json optimal-sequence count is complete (11)
+  PASS  proto_b.json pieces proven to depend on each other
+  PASS  proto_b.json genuine multi-piece interaction
+  PASS  proto_b.json no block can exit on move 1
+  PASS  proto_b.json gate red_top is 1-3 cells wide (2)
+  PASS  proto_b.json gate red_top accepts exactly one colour
+  PASS  proto_b.json gate blue_left is 1-3 cells wide (2)
+  PASS  proto_b.json gate blue_left accepts exactly one colour
+  PASS  proto_b.json one gate for red (1)
+  PASS  proto_b.json one gate for blue (1)
+  PASS  proto_b.json gate red_top does not meet  at corner 4,0
+  PASS  proto_b.json gate blue_left does not meet  at corner 0,4
+  PASS  proto_b.json piece red_bar (2x1) fits through a gate of its colour
+  PASS  proto_b.json piece blue_bar (1x2) fits through a gate of its colour
+  PASS  proto_b.json piece red_dot (1x1) fits through a gate of its colour
+  PASS  proto_b.json all gates full-edge: minimum 3 < 6 (positions matter)
+  PASS  proto_b.json gate red_top full-edge alone: minimum 4 < 6 (gate is binding)
+  PASS  proto_b.json gate blue_left full-edge alone: minimum 5 < 6 (gate is binding)
+-- proto_c.json
+  PASS  proto_c.json loads as schema v2 ([])
+  PASS  proto_c.json solved (SOLVED, 50230 states)
+  PASS  proto_c.json SolverV2 minimum 9 == authored par 9
+     solver witness: red_l right->(4, 0), yellow_bar right->(4, 2), blue_t up->(1, 2), blue_t exit blue_left, green_i left->(1, 3), green_i exit green_top, yellow_bar down->(4, 4), yellow_bar exit yellow_right, red_l exit red_bottom
+  PASS  proto_c.json authored solution replays and wins in 9 moves
+     optimal sequences: 65 (complete true), dependency_proven true, genuine_multi_piece true, branching { "min": 9, "max": 20, "mean": 14.2222222222222, "bottleneck_step": 8, "counts": [19, 16, 14, 12, 13, 20, 11, 14, 9] }
+  PASS  proto_c.json PuzzleMetrics agrees on the minimum
+  PASS  proto_c.json every gate reachable (unreachable: [])
+  PASS  proto_c.json optimal-sequence count is complete (65)
+  PASS  proto_c.json pieces proven to depend on each other
+  PASS  proto_c.json genuine multi-piece interaction
+  PASS  proto_c.json no block can exit on move 1
+  PASS  proto_c.json gate red_bottom is 1-3 cells wide (2)
+  PASS  proto_c.json gate red_bottom accepts exactly one colour
+  PASS  proto_c.json gate blue_left is 1-3 cells wide (2)
+  PASS  proto_c.json gate blue_left accepts exactly one colour
+  PASS  proto_c.json gate green_top is 1-3 cells wide (1)
+  PASS  proto_c.json gate green_top accepts exactly one colour
+  PASS  proto_c.json gate yellow_right is 1-3 cells wide (1)
+  PASS  proto_c.json gate yellow_right accepts exactly one colour
+  PASS  proto_c.json one gate for red (1)
+  PASS  proto_c.json one gate for blue (1)
+  PASS  proto_c.json one gate for green (1)
+  PASS  proto_c.json one gate for yellow (1)
+  PASS  proto_c.json gate red_bottom does not meet  at corner 5,5
+  PASS  proto_c.json piece red_l (2x2) fits through a gate of its colour
+  PASS  proto_c.json piece blue_t (3x2) fits through a gate of its colour
+  PASS  proto_c.json piece green_i (1x3) fits through a gate of its colour
+  PASS  proto_c.json piece yellow_bar (2x1) fits through a gate of its colour
+  PASS  proto_c.json all gates full-edge: minimum 4 < 9 (positions matter)
+  PASS  proto_c.json gate red_bottom full-edge alone: minimum 8 < 9 (gate is binding)
+  PASS  proto_c.json gate blue_left full-edge alone: minimum 7 < 9 (gate is binding)
+  PASS  proto_c.json gate green_top full-edge alone: minimum 8 < 9 (gate is binding)
+  PASS  proto_c.json gate yellow_right full-edge alone: minimum 7 < 9 (gate is binding)
+  PASS  three prototype levels found (3)
+-- grammar self-test (FAIL lines below are expected)
+  FAIL  self-test gate wide is 1-3 cells wide (4)
+  PASS  self-test gate wide accepts exactly one colour
+  PASS  self-test gate twin is 1-3 cells wide (2)
+  PASS  self-test gate twin accepts exactly one colour
+  PASS  self-test gate corner is 1-3 cells wide (1)
+  PASS  self-test gate corner accepts exactly one colour
+  FAIL  self-test one gate for red (2)
+  PASS  self-test one gate for blue (1)
+  FAIL  self-test gates wide and twin do not overlap
+  PASS  self-test gate wide does not meet  at corner 4,4
+  PASS  self-test gate twin does not meet  at corner 0,4
+  FAIL  self-test gate corner does not meet wide at corner 4,4
+  PASS  self-test piece tall (1x4) fits through a gate of its colour
+  FAIL  self-test piece square (2x2) fits through a gate of its colour
+  PASS  grammar checks catch the 5 planted violations (5)
+== done: 0 failure(s) ==

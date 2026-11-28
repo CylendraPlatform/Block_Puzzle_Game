@@ -1,0 +1,74 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_v2_foundation ==
+  PASS  minimal schema fixture validates
+  PASS  disconnected piece is rejected
+  PASS  overlapping pieces are rejected
+  PASS  overlapping gates are rejected
+  PASS  unknown color is rejected
+  PASS  trigger without when is rejected
+  PASS  duplicate piece id is rejected
+  PASS  locked and hidden schema parses without executing it
+  PASS  unsupported schema version is rejected
+  PASS  missing schema_version uses the legacy parser
+  PASS  missing piece id is rejected
+  PASS  out-of-bounds occupancy is rejected
+  PASS  unknown mechanic field is rejected
+  PASS  event envelopes sort by priority then subject
+  PASS  omitted optional fields keep documented defaults
+  PASS  fractional coordinates are rejected
+  PASS  fractional coordinates are not truncated into state
+  PASS  negative fractional coordinates are rejected
+  PASS  string coordinates are not coerced
+  PASS  boolean coordinates are not coerced
+  PASS  position arrays must have length 2
+  PASS  cell arrays must have length 2
+  PASS  fractional board size is rejected
+  PASS  string schema_version is not coerced
+  PASS  fractional schema_version is not coerced
+  PASS  visibility is not accepted in place of reveal
+  PASS  unknown gate fields are rejected
+  PASS  numeric piece ids are rejected
+  PASS  string rotation is not coerced to a boolean
+  PASS  string required flag is rejected
+  PASS  condition piece ids must exist
+  PASS  a gate id cannot satisfy a piece reference
+  PASS  effect gate ids must exist
+  PASS  effect blocker ids must exist
+  PASS  trigger_id is not a reference field
+  PASS  a condition cannot be both all and any
+  PASS  compound conditions cannot be empty
+  PASS  compound condition entries must be objects
+  PASS  event and type cannot both name a condition
+  PASS  fractional condition counts are rejected
+  PASS  a zero condition count is rejected
+  PASS  string condition counts are not coerced
+  PASS  negative counters are rejected
+  PASS  fractional counters are rejected
+  PASS  string counters are not coerced
+  PASS  unknown counter fields are rejected
+  PASS  decrement_counter requires a gate counter
+  PASS  wall arrays must have length 2
+  PASS  legacy campaign still has 100 files (got 100)
+  PASS  100 v1 levels adapt without rewriting files or changing occupancy
+  PASS  level 1 piece position is preserved
+  PASS  level 1 gate span stays open
+  PASS  adapter does not change unlocked progress
+  PASS  adapter does not change best stars
+  PASS  state hash ignores dictionary insertion order
+  PASS  deep copy does not share piece state
+  PASS  reveal, move number, and trigger flags change the hash
+  PASS  forged landing is rejected
+  PASS  rejected movement does not mutate state
+  PASS  a hidden piece cannot be exited until revealed
+  PASS  unsupported feature rejection does not mutate state
+  PASS  state hash inputs keep reveal and lock flags
+  PASS  cap hit is UNKNOWN_CAP_REACHED
+  PASS  cap hit is not UNSOLVABLE
+  PASS  complete unsuccessful search is UNSOLVABLE
+  PASS  solved search stays SOLVED
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

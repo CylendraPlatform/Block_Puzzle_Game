@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_editor_input ==
+  PASS  device tap (touch + emulated mouse) reports the cell once (got [(2, 3)])
+  PASS  a real mouse click (desktop) reports the cell once
+  PASS  a touch alone reports the cell once
+  PASS  device tap on the left edge reports the gate slot once (got [["left", 1]])
+  PASS  one device tap with the Block tool places one block
+  PASS  a second tap on it removes it
+  PASS  one device tap with the Gate tool adds one gate
+  PASS  the placed block and gate form a solvable level (SOLVABLE  (min moves: 1))
+== done: 0 failure(s) ==
