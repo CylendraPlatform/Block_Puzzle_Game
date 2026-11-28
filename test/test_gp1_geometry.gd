@@ -11,7 +11,10 @@ extends SceneTree
 ##      played on the skinned view; each exit is one drag through BoardViewV2._gui_input that
 ##      commits exactly one EXIT through the right gate; from every position on the way, a long
 ##      drag of a piece that is not lined up with a door commits no EXIT;
-##   6. no skin = the original layout (frame ratio) and no skin layers;
+##   4b. pieces (step 2b): one sprite per piece whose top face covers exactly its cells, inset
+##      only on free sides (seamless joins); it sits on its cell, under the frame lip; a resting
+##      sprite is never redrawn; dragging lifts it, release drops it, an exit fades and hides it;
+##   6. no skin = the original layout (frame ratio) and no skin layers or piece sprites;
 ##   7. user:// is unchanged (no progress, save or setting is read or written).
 ## Reads the design levels only (res://design/gate_proto/levels/, a .gdignore folder).
 ##   godot --headless --path . --script res://test/test_gp1_geometry.gd
@@ -55,6 +58,12 @@ func _initialize() -> void:
 	before = _checks
 	_rebuilds(view, levels)
 	print("  rebuilds: %d check(s)" % (_checks - before))
+	before = _checks
+	for name in LEVELS:
+		for size in [VIEWS[0], VIEWS[3]]:
+			_pieces(view, levels[name], size, "%s @%s" % [name, size])
+	_piece_motion(view, levels["proto_a"])
+	print("  pieces: %d check(s)" % (_checks - before))
 	before = _checks
 	var committed: Array = []
 	var record := func(a: PuzzleAction) -> void: committed.append(a)
@@ -181,6 +190,88 @@ func _rebuilds(view: BoardViewV2, levels: Dictionary) -> void:
 	view._layout()
 	_ok(view.skin.rebuilds == n + 2, "a new level rebuilds once")
 
+# ---------------------------------------------------------------- 4b: pieces (step 2b)
+
+## One sprite per piece; its top face covers exactly the piece's cells, inset only on free
+## sides (seamless joins), rounded; it sits on the piece's cell and is lit only when dragged.
+func _pieces(view: BoardViewV2, defn: Dictionary, size: Vector2, tag: String) -> void:
+	_layout(view, defn, size)
+	view._process(0.0)
+	var c := view.geometry.cell
+	var inset := c * view.skin.tokens.piece_inset
+	var sprites := view.piece_sprites()
+	var pieces: Array = defn.get("pieces", [])
+	_ok(sprites.size() == pieces.size(), "%s: one sprite per piece (%d of %d)" % [tag, sprites.size(), pieces.size()])
+	_ok(view.skin.bad_polygons == 0, "%s: no piece shape dropped" % tag)
+	for piece in pieces:
+		var id := str(piece["id"])
+		var body := view.skin.piece_body(id)
+		_ok(body.size() >= 3 and not Geometry2D.triangulate_polygon(body).is_empty(), "%s: %s body triangulates" % [tag, id])
+		var cells := {}
+		for cell in piece["cells"]:
+			cells[Vector2i(int(cell[0]), int(cell[1]))] = true
+		for cell in cells.keys():
+			var centre := (Vector2(cell) + Vector2(0.5, 0.5)) * c
+			_ok(Geometry2D.is_point_in_polygon(centre, body), "%s: %s covers cell %s" % [tag, id, cell])
+			for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var edge := centre + Vector2(d) * c * 0.5
+				if cells.has(cell + d):
+					_ok(Geometry2D.is_point_in_polygon(edge, body), "%s: %s join %s-%s is seamless" % [tag, id, cell, cell + d])
+				else:
+					var inside := edge - Vector2(d) * (inset + 1.0)
+					var outside := edge - Vector2(d) * (inset - 1.0)
+					_ok(Geometry2D.is_point_in_polygon(inside, body) and not Geometry2D.is_point_in_polygon(outside, body), "%s: %s free side %s of %s is inset %.1f px" % [tag, id, d, cell, inset])
+		var sprite: BoardSkin.PieceSprite = sprites.get(id)
+		if sprite == null:
+			continue
+		var pos := Vector2i(int(piece["pos"][0]), int(piece["pos"][1]))
+		_ok(sprite.visible and sprite.position.is_equal_approx(view.geometry.cell_px(pos)), "%s: %s sprite sits on its cell" % [tag, id])
+		_ok(not sprite.lifted and sprite.z_index == 0, "%s: %s rests unlifted" % [tag, id])
+		_ok(sprite.get_index() < view.skin_layers()[1].get_index() and view.skin_layers()[1].z_index > sprite.z_index, "%s: %s is drawn under the frame lip" % [tag, id])
+
+## Drag, release, exit and rest on proto A: the sprite follows the finger lifted, drops back,
+## fades out while exiting, then hides; no sprite redraws while nothing changes.
+func _piece_motion(view: BoardViewV2, defn: Dictionary) -> void:
+	_layout(view, defn, VIEWS[3])
+	view._process(0.0)
+	var sprite: BoardSkin.PieceSprite = view.piece_sprites()["red"]
+	var draws := sprite.draws
+	for _i in 30:
+		view._process(1.0 / 60.0)
+	_ok(sprite.draws == draws, "a resting piece sprite is not redrawn across 30 frames")
+	var start := view.cell_center(Vector2i(1, 0))
+	view._gui_input(_touch(start, true))
+	view._gui_input(_drag_event(start + Vector2(0, view._cell * 0.6)))
+	view._process(1.0 / 60.0)
+	_ok(sprite.lifted and sprite.z_index == 1, "the dragged piece is lifted above the others")
+	_ok(sprite.position.y > view.geometry.cell_px(Vector2i(1, 0)).y + 1.0, "the dragged sprite follows the finger")
+	view._gui_input(_touch(start + Vector2(0, view._cell * 0.6), false))
+	view._process(1.0 / 60.0)
+	_ok(not sprite.lifted and sprite.z_index == 0, "releasing drops the piece back")
+	# Exit: as GameScreen does it, note the exit, install the next state, let time run.
+	var state := view.state
+	var aligned := PuzzleState.from_definition(defn)
+	for item in PuzzleEngine.legal_actions(defn, aligned, "red"):
+		var a := item as PuzzleAction
+		if a != null and a.kind == PuzzleAction.MOVE and a.landing == Vector2i(1, 2):
+			aligned = PuzzleEngine.transition(aligned, a, defn)["next_state"]
+	view.show_state(defn, aligned)
+	view._process(1.0 / 60.0)
+	var exit := _engine_exit(defn, aligned, "red")
+	_ok(exit != null, "proto A: red can exit once lined up")
+	if exit == null:
+		return
+	var after: PuzzleState = PuzzleEngine.transition(aligned, exit, defn)["next_state"]
+	view.note_exit("red", exit.direction)
+	view.show_state(defn, after, true)
+	view._process(0.1)
+	_ok(sprite.visible and sprite.modulate.a < 1.0 and sprite.modulate.a > 0.0, "the exiting piece fades while it slides out")
+	_ok(sprite.position.x > view.geometry.cell_px(Vector2i(1, 2)).x, "the exiting piece slides towards its door")
+	for _i in 30:
+		view._process(1.0 / 60.0)
+	_ok(not sprite.visible, "the piece is hidden once its exit has played")
+	view.show_state(defn, state)
+
 # ---------------------------------------------------------------- 5: gate alignment
 
 func _play(view: BoardViewV2, defn: Dictionary, size: Vector2, committed: Array, tag: String) -> void:
@@ -288,7 +379,7 @@ func _unskinned(defn: Dictionary) -> void:
 	var legacy := BoardGeometry.fit(defn["board"], VIEWS[1], true)
 	_ok(plain.skin == null and plain.geometry.frame_ratio == BoardGeometry.FRAME_RATIO, "no skin: Classic frame ratio")
 	_ok(plain.geometry.cell == legacy.cell and plain.geometry.origin == legacy.origin, "no skin: layout equals BoardGeometry.fit")
-	_ok(plain.skin_layers()[0] == null and plain.get_child_count() == 0, "no skin: no skin layers created")
+	_ok(plain.skin_layers()[0] == null and plain.get_child_count() == 0 and plain.piece_sprites().is_empty(), "no skin: no skin layers or piece sprites created")
 	plain.queue_free()
 
 # ---------------------------------------------------------------- helpers

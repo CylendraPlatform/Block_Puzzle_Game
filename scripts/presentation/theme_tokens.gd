@@ -34,6 +34,10 @@ extends Resource
 @export var cell_inset := 0.05
 @export var cell_radius := 0.16
 @export var strip_width := 0.075
+@export var piece_inset := 0.075       # free sides only
+@export var piece_radius := 0.22
+@export var piece_thickness := 0.11
+@export var lift_shadow := 1.5         # shadow offset and blur while dragged
 
 ## Glyph per colour (GAME_DESIGN_SPEC section 6), so colour is never the only cue.
 const GLYPHS := {"red": "circle", "blue": "square", "green": "triangle", "yellow": "diamond",
