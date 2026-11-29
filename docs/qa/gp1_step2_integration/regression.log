@@ -25,9 +25,9 @@ test_game_screen exit=0 | == done: 0 failure(s) ==
 test_editor_input exit=0 | == done: 0 failure(s) ==
 test_board_geometry exit=0 | == done: 43784 check(s), 0 failure(s) ==
 test_board_geometry_core exit=0 | == done: 85406 check(s), 0 failure(s) ==
-test_gp1_geometry exit=0 | == done: 1798 check(s), 0 failure(s) ==
-test_gp1_isolation exit=0 | == done: 68 check(s), 0 failure(s) ==
+test_gp1_geometry exit=0 | == done: 2138 check(s), 0 failure(s) ==
+test_gp1_isolation exit=0 | == done: 88 check(s), 0 failure(s) ==
 test_appearance exit=0 | == done: 21 check(s), 0 failure(s) ==
-test_classic_equivalence exit=0 | SUMMARY levels=100 compared_states=81771 checks=1825 failures=0 secs=1494
+test_classic_equivalence exit=0 | SUMMARY levels=100 compared_states=81771 checks=1825 failures=0 secs=1490
 proto_gates_check exit=0 | == done: 0 failure(s) ==
-TOTAL_FAILED_SCRIPTS=0 of 32 (head d9dee2a + working tree, 2026-11-29T04:40:53Z)
+TOTAL_FAILED_SCRIPTS=0 of 32 (head ab0ed5c + working tree, 2026-11-29T06:30:47Z)

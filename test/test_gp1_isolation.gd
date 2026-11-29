@@ -8,7 +8,9 @@ extends SceneTree
 ##      restarting once on the way); each win is stored in the prototype store only;
 ##   4. the stand-in Classic store receives nothing, every other file in user:// (the real
 ##      settings.save, gate_proto/ and progress files included) is byte-identical before and after,
-##      and only *.save files are written to the prototype store.
+##      and only *.save files are written to the prototype store;
+##   5. navigation: Play and Levels after Gate Prototype reset the context, Levels on a prototype
+##      screen goes to the menu, and every later GameScreen opens Classic on the Classic store.
 ## Never touches real progress or settings: the prototype store, settings.save and the Classic
 ## store are redirected to test-only paths for the whole run, and those are deleted at the end.
 ##   godot --headless --path . --script res://test/test_gp1_isolation.gd
@@ -69,6 +71,7 @@ func _initialize() -> void:
 	analytics.remote_sink = sink
 	_settings.analytics_opt_out = opt_out
 	_ok(events.is_empty(), "the prototype route logs no analytics events (%d)" % events.size())
+	await _navigation(sentinel)
 	GameRoute.navigate_hook = Callable()
 	DevAccess.force = force_before
 	_settings.custom_level = custom_before
@@ -143,6 +146,7 @@ func _play_all() -> void:
 	_ok(screen._campaign == CampaignCatalog.GATE_PROTO and screen._proto_store != null, "the prototype screen uses the isolated store")
 	_ok(screen._board.skin != null and screen._board.skin.tokens.id == "carved_pearl", "the prototype board uses the Carved Pearl skin")
 	_ok(screen._title.text == "Prototype A — First Door", "title shows the prototype (%s)" % screen._title.text)
+	_ok(screen._win_layer.is_greater_than(screen._board.flash_layer()), "the win card is drawn over the board's flash layer")
 	for i in 3:
 		_ok(screen._index == i, "level %d is open (%d)" % [i, screen._index])
 		var entry: Dictionary = screen._entry
@@ -172,6 +176,57 @@ func _play_all() -> void:
 		if i < 2:
 			screen._on_next()
 	_close(screen)
+
+# ---------------------------------------------------------------- 4: navigation
+
+## After a prototype launch every way back into the game is Classic: Play and Levels on the menu
+## clear the prototype context, Levels on a prototype screen goes to the menu (never the Classic
+## level select), and each later GameScreen opens Classic on the Classic store.
+func _navigation(sentinel: ProgressStore) -> void:
+	var force_before := DevAccess.force
+	DevAccess.force = 1
+	for name in ["Play", "Levels"]:
+		var menu: Control = load("res://scenes/MainMenu.tscn").instantiate()
+		root.add_child(menu)
+		await process_frame
+		var proto := _find_button(menu, "Gate Prototype")
+		var target := _find_button(menu, name)
+		_ok(proto != null and target != null, "the dev menu shows Gate Prototype and %s" % name)
+		if proto == null or target == null:
+			menu.queue_free()
+			continue
+		proto.pressed.emit()
+		_ok(GameLaunch.campaign == CampaignCatalog.GATE_PROTO, "Gate Prototype sets the prototype context before %s" % name)
+		_routes.clear()
+		target.pressed.emit()
+		var want := GameRoute.game_scene() if name == "Play" else GameRoute.LEVELS_SCENE
+		_ok(_routes == [want], "%s after Gate Prototype goes to %s (%s)" % [name, want.get_file(), _routes])
+		_ok(GameLaunch.campaign == CampaignCatalog.CLASSIC, "%s after Gate Prototype resets the launch context to Classic" % name)
+		menu.queue_free()
+		await process_frame
+		_settings.custom_level = null
+		_settings.selected_level = -1 if name == "Play" else 0   # the level select picks a level
+		await _classic_launch("after %s" % name, sentinel)
+	# Levels on an active prototype screen.
+	GameLaunch.gate_proto()
+	var screen := await _open()
+	_ok(screen._campaign == CampaignCatalog.GATE_PROTO, "a prototype screen is open")
+	_routes.clear()
+	screen._on_levels()
+	_ok(_routes == [GameRoute.MENU_SCENE], "Levels on a prototype screen goes to the menu, not the Classic level select (%s)" % [_routes])
+	_close(screen)
+	await _classic_launch("after Levels on a prototype screen", sentinel)
+	DevAccess.force = force_before
+
+## The next GameScreen is Classic: Classic context, no skin, the Classic store and level list,
+## and opening it records nothing.
+func _classic_launch(tag: String, sentinel: ProgressStore) -> void:
+	var unlocked := sentinel.unlocked(CampaignCatalog.CLASSIC)
+	var screen := await _open()
+	_ok(screen._campaign == CampaignCatalog.CLASSIC and screen._proto_store == null and screen._board.skin == null, "%s: the next GameScreen opens Classic, unskinned" % tag)
+	_ok(screen._store() == sentinel and screen._entries == CampaignCatalog.levels(CampaignCatalog.CLASSIC) and not str(screen._entry.get("id", "")).begins_with("proto-"), "%s: it uses the Classic store and the Classic levels (%s)" % [tag, screen._entry.get("id", "")])
+	_close(screen)
+	_ok(sentinel.unlocked(CampaignCatalog.CLASSIC) == unlocked and sentinel.unlocked(CampaignCatalog.GATE_PROTO) == 0, "%s: Classic progress unchanged, no prototype progress in it" % tag)
 
 func _replay(screen: Control, solution: Array, from: int) -> void:
 	for k in range(from, solution.size()):

@@ -22,8 +22,13 @@ var tokens: ThemeTokens
 ## Diagnostics for tests and the benchmark.
 var rebuilds := 0
 var last_build_usec := 0
-## Shapes left out of the last build because they could not be triangulated (must stay 0).
+## Shapes left out of the last build because they were degenerate or could not be triangulated
+## (must stay 0).
 var bad_polygons := 0
+## Shapes drawn with a simpler safe fallback in the last build because the full shape failed: a
+## piece whose outline failed is drawn cell by cell, a side face that failed is the body shifted
+## down (must stay 0; a piece never disappears).
+var fallback_shapes := 0
 ## Built shapes (local coordinates of the board view).
 var recess: Array[PackedVector2Array] = []
 var lip: Array[PackedVector2Array] = []
@@ -122,6 +127,7 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 	thresholds.clear()
 	halos.clear()
 	bad_polygons = 0
+	fallback_shapes = 0
 	var c := g.cell
 	var f := g.frame_band()
 	var frame := g.frame_rect()
@@ -286,17 +292,65 @@ func _build_pieces(definition: Dictionary, c: float) -> void:
 		if id == "" or cells.is_empty():
 			continue
 		var body := piece_outline(cells, c, c * tokens.piece_inset, c * tokens.piece_radius)
-		if body.size() < 3:
-			bad_polygons += 1
-			continue
+		_add_piece(id, cells, str(piece.get("color", "")), c, body)
+
+## Records one piece's rest and lifted drawing. If its outline is unusable (empty, degenerate or
+## not triangulable) the piece is still drawn, cell by cell, so it can never disappear.
+func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float, body: PackedVector2Array) -> void:
+	var rest: Array[Dictionary] = []
+	var lifted: Array[Dictionary] = []
+	if is_drawable(body) and covers_cells(body, cells, c):
 		_piece_bodies[id] = body
-		var color_name := str(piece.get("color", ""))
-		var rest: Array[Dictionary] = []
-		var lifted: Array[Dictionary] = []
 		_build_piece(rest, body, cells, color_name, c, 1.0)
 		_build_piece(lifted, body, cells, color_name, c, tokens.lift_shadow)
-		_piece_ops[id] = rest
-		_piece_lifted_ops[id] = lifted
+	else:
+		fallback_shapes += 1
+		push_warning("BoardSkin: outline of piece %s failed at cell %.2f px; drawn cell by cell" % [id, c])
+		var box := Rect2(Vector2(cells[0]) * c, Vector2(c, c))
+		for cell in cells:
+			box = box.merge(Rect2(Vector2(cell) * c, Vector2(c, c)))
+		_piece_bodies[id] = rect_poly(box)
+		_build_cell_piece(rest, cells, color_name, c, 1.0)
+		_build_cell_piece(lifted, cells, color_name, c, tokens.lift_shadow)
+	_piece_ops[id] = rest
+	_piece_lifted_ops[id] = lifted
+
+## A shape the renderer can fill: at least a triangle with real area that triangulates.
+static func is_drawable(poly: PackedVector2Array) -> bool:
+	return poly.size() >= 3 and absf(signed_area(poly)) > 0.5 and not Geometry2D.triangulate_polygon(poly).is_empty()
+
+## True when the outline contains every cell's centre: a merge that kept only part of the piece
+## (the 411x891 single-cell bug) is caught here and drawn by the fallback instead.
+static func covers_cells(poly: PackedVector2Array, cells: Array[Vector2i], c: float) -> bool:
+	for cell in cells:
+		if not Geometry2D.is_point_in_polygon((Vector2(cell) + Vector2(0.5, 0.5)) * c, poly):
+			return false
+	return true
+
+## Safe fallback look: each cell as its own inset rectangle (inset only on free sides, so the
+## cells still meet), with a contact shadow, a side face and a flat top. No polygon union.
+func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float) -> void:
+	var t := tokens
+	var col := t.piece_color(color_name)
+	var h := c * t.piece_thickness
+	var inset := c * t.piece_inset
+	var occupied := {}
+	for cell in cells:
+		occupied[cell] = true
+	var tops: Array[PackedVector2Array] = []
+	for cell in cells:
+		var l := 0.0 if occupied.has(cell + Vector2i.LEFT) else inset
+		var r := 0.0 if occupied.has(cell + Vector2i.RIGHT) else inset
+		var u := 0.0 if occupied.has(cell + Vector2i.UP) else inset
+		var d := 0.0 if occupied.has(cell + Vector2i.DOWN) else inset
+		tops.append(rect_poly(Rect2(Vector2(cell) * c + Vector2(l, u), Vector2(c - l - r, c - u - d))))
+	for top in tops:
+		_soft_poly(ops, top, Vector2(c * 0.02, h + c * 0.03) * shadow_scale, c * 0.05 * shadow_scale, Color(t.shadow, 0.50))
+	# Every side face before any top face, so a lower cell's top covers the upper cell's side.
+	for top in tops:
+		_poly(ops, shifted(top, Vector2(0, h)), [col.lerp(Color.BLACK, 0.36)])
+	for top in tops:
+		_poly(ops, top, [col.lerp(Color.WHITE, 0.10)])
 
 ## One extruded enamel piece: ambient and contact shadow, side face, top face with a vertical
 ## gradient, a soft sheen, a bevel, a specular lip on its upward edges and an embossed glyph.
@@ -317,7 +371,13 @@ func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array
 	var side := col.lerp(Color.BLACK, 0.36)
 	var swept := body
 	for k in [0.34, 0.67, 1.0]:
-		swept = _largest(Geometry2D.merge_polygons(swept, shifted(body, Vector2(0, h * k))))
+		var merged := _largest(Geometry2D.merge_polygons(swept, shifted(body, Vector2(0, h * k))))
+		if merged.size() < 3:
+			# A failed merge would lose the side face: keep the body shifted down instead.
+			fallback_shapes += 1
+			swept = shifted(body, Vector2(0, h))
+			break
+		swept = merged
 	_poly(ops, swept, [side])
 	var lower := Geometry2D.clip_polygons(shifted(body, Vector2(0, h)), shifted(body, Vector2(0, h * 0.5)))
 	for part in lower:
@@ -568,6 +628,7 @@ static func _largest(polys: Array) -> PackedVector2Array:
 
 func _poly(ops: Array[Dictionary], pts: PackedVector2Array, cols) -> void:
 	if pts.size() < 3:
+		bad_polygons += 1   # a degenerate shape is a dropped shape too, never silent
 		return
 	if Geometry2D.triangulate_polygon(pts).is_empty():
 		bad_polygons += 1   # tests require zero: the renderer would drop this shape

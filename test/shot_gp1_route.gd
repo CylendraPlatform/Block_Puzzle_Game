@@ -79,6 +79,8 @@ func _run_size(case: Dictionary) -> void:
 			_fail("%s: level %d not open on the Pearl board (index %d)" % [tag, i, screen._index])
 			return
 		await _shot("%s_proto_%s_start.png" % [tag, letter])
+		if i == 2:
+			await _flash_check(screen, tag)
 		var steps: Array = screen._definition.get("authored_metrics", {}).get("solution", [])
 		for k in steps.size():
 			if not await _play_step(screen, steps[k]):
@@ -174,6 +176,36 @@ func _find_button(n: Node, text: String) -> Button:
 		if found != null:
 			return found
 	return null
+
+## A transition flash on a piece must show over the piece (GP-1 review M2): with a flash ring
+## added at a piece's centre, the rendered frame is clearly brighter on the ring than without it.
+func _flash_check(screen: Control, tag: String) -> void:
+	var board: BoardViewV2 = screen._board
+	var state: PuzzleState = screen._session.state
+	var id := str(state.pieces.keys()[0])
+	var offsets: Array = PuzzleEngine._geometry(screen._definition)[id]["offsets"]
+	var centre := board.cell_center(state.pieces[id]["pos"] + offsets[0])
+	var to_screen := board.get_global_transform_with_canvas()
+	await RenderingServer.frame_post_draw
+	var before := root.get_texture().get_image()
+	board._flashes.append({"pos": centre, "t": 0.0})
+	await RenderingServer.frame_post_draw
+	var after := root.get_texture().get_image()
+	var best := 0.0
+	for k in range(10, 46):
+		var p := Vector2i((to_screen * (centre + Vector2(board._cell * float(k) * 0.01, 0.0))).round())
+		if p.x >= 0 and p.y >= 0 and p.x < after.get_width() and p.y < after.get_height():
+			best = maxf(best, after.get_pixelv(p).get_luminance() - before.get_pixelv(p).get_luminance())
+	if best < 0.2:
+		_fail("%s: a flash on %s is not visible over the piece (luminance gain %.2f)" % [tag, id, best])
+	else:
+		print("  FLASH %s: ring over %s visible (luminance gain %.2f)" % [tag, id, best])
+	var path := _out.path_join("%s_flash_over_piece.png" % tag)
+	if after.save_png(path) == OK:
+		_shots += 1
+		print("  SHOT  ", path)
+	for _i in 30:   # let the flash expire before the level is played
+		await process_frame
 
 func _wipe_proto() -> void:
 	if DirAccess.dir_exists_absolute(PROTO):

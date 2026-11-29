@@ -1,5 +1,150 @@
 # GP-1 step 2: stacked PR integration readiness (#33, #34, #35)
 
+## Quality fixes before merge (M1, M2, M4, M5): resolved
+
+Committed on #35 after `ab0ed5c`; the commit is titled "fix(gp1): close review findings M1, M2, M4, M5 before merge".
+
+| Finding | Fix | Regression coverage | Break check (fix reverted) |
+|---|---|---|---|
+| **M1:** final door pulsed twice | The win presentation skips any door still pulsing for the winning exit, so `door_pulsed` and its haptic tick fire once per door per event (`board_view_v2.gd`, `_advance_feedback`). | `test_gp1_geometry`: per-door pulse counts for A, B and C played through the view, plus the proto A exit case | 6 failures, e.g. `{red_right: 2}` against a wanted `{red_right: 1}` |
+| **M2:** flash under pieces | Skinned flashes are drawn by the fx layer (`flash_layer()`, the board's last child): above the sprites and lip, and under GameScreen's cards. Unskinned drawing is unchanged. | `test_gp1_geometry` (layer order); `test_gp1_isolation` (the win card is later than the flash layer); `shot_gp1_route` pixel check, ring luminance gain 0.36–0.40 at all three sizes | 1 failure ("skinned: flashes are drawn by the fx layer") |
+| **M4:** silent piece loss | `_add_piece` validates the outline: it must have area, triangulate, and cover every cell's centre. If not, the piece is drawn cell by cell and counted in `fallback_shapes`. A failed side-face merge falls back to the shifted body, and a degenerate shape now counts in `bad_polygons` (`board_skin.gd`). | `test_gp1_geometry`: empty, collinear and partial (one-cell) outlines; full piece build at every cell size 20–130 px in 0.5 px steps; piece checks at all four view sizes | 7 failures |
+| **M5:** navigation untested | Tests only. | `test_gp1_isolation`: <br>• Play and Levels after Gate Prototype each reset the context to Classic; <br>• Levels on a prototype screen goes to the menu; <br>• each later GameScreen opens Classic on the Classic store; <br>• Classic progress is unchanged. | without `take()` on Play: 3 failures; with Levels always going to the level select: 1 failure |
+
+**Evidence (desktop):** every test ran with `user://` redirected to a sandbox, `%APPDATA%/BlockPuzzleTestSandbox`. That was done with a local, git-excluded `override.cfg`. The real user data was unchanged before and after.
+
+| Run | Result |
+|---|---|
+| `test_gp1_geometry` | exit code 0, 2,138 checks, 0 failures |
+| `test_gp1_isolation` | exit code 0, 88 checks, 0 failures |
+| `test_appearance`, `test_game_screen`, `test_m1_2_view` | exit code 0 |
+| Full regression (`regression.log`, 32 scripts) | `TOTAL_FAILED_SCRIPTS=0 of 32`; `test_classic_equivalence` 81,771 states, 0 failures |
+| `shot_gp1_route` (windowed) | exit code 0, 33 screenshots, 0 failures; A, B and C won in par at 360x800, 393x852 and 411x891 |
+| `test_layout` (windowed) | exit code 0, 85 screenshots, 0 failures |
+
+**Still open, as agreed:**
+- **M3** (skin build cost): needs Galaxy M31 profiling.
+- **M6** (older tests write desktop files): a separate test-isolation PR. In the sandbox those writes stayed out of real data.
+
+## Final review gate (2026-11-29)
+
+**Verdict:** no critical or high findings. CI is green on every PR head.
+- **Blocking:** only B1, owner approval. No PR has a review yet.
+- **Medium findings:** listed below; none blocks a merge.
+- **Merged:** nothing.
+
+### Exact SHAs and CI
+
+| PR | Branch | Head SHA | Base | CI run | `headless` | `classic-compat` |
+|---|---|---|---|---|---|---|
+| #33 | `feat/gp1-pearl-pieces` | `6cf37f11b2e0861a2e6ad3d288e2f45cadf950af` | `main` (`36c0d17`) | 46167706626 | pass (9m38s) | pass (12m59s) |
+| #34 | `feat/gp1-pearl-motion` | `7dbc8c5792f9c9a1a7a5f6121a7158b2ff316616` | `feat/gp1-pearl-pieces` | run on `7dbc8c5` | pass (9m40s) | pass (10m45s) |
+| #35 | `feat/gp1-pearl-route` | `ab0ed5c6bee9ef7dac9476c415da961bf724c733` | `feat/gp1-pearl-motion` | 46225905382 | pass (12m46s) | pass (19m42s) |
+
+- **State:** all three are drafts and mergeable, with no reviews.
+- **#33's CI:** it predates the retarget, but its tested base has the same files as `main` (see section 1).
+
+**Local evidence at `ab0ed5c`:**
+- full regression: 32 of 32 scripts exit code 0 (`regression.log`);
+- windowed route smoke run: 30 screenshots, 0 failures, at 360x800, 393x852 and 411x891;
+- the B2 breakage checks fail as intended (see "B2 fix").
+
+### Independent reviews
+
+**How they were done:**
+- one reviewer agent per PR, each reading the whole stack;
+- reading only: no Godot, no tests;
+- I checked the findings below against the code.
+
+**Critical: none. High: none.**
+
+**Medium:**
+
+| # | PR | Finding | Where (at `ab0ed5c`) | Still at head | Blocks merge |
+|---|---|---|---|---|---|
+| M1 | #34 | **Last door pulses twice on a winning move.** Its exit pulse fires, then the win presentation pulses every door again, including that one. The haptic tick fires twice for that door. | `scripts/game/board_view_v2.gd:380-387` (exit pulse) and `:445-449` (win stagger) | yes | no (feel only) |
+| M2 | #33 | **Event flashes are drawn under the piece sprites.** The board draws them (`_draw_dynamic`), and the piece sprites are child nodes drawn above. On a skinned board a reveal flash at a piece's centre is mostly hidden. A, B and C have no hidden pieces, so the prototype route can't show it today. | `scripts/game/board_view_v2.gd:754-758`; flashes added at `:281` | yes | no (unreachable now) |
+| M3 | #33 | **Skin build cost on level load and layout.** The lifted-piece drawing data is built eagerly for every piece. The desktop bench measured 6.5 ms median and 19.7 ms max per level build; a mid-range phone may hitch on load or rotation. No device data. | `scripts/presentation/board_skin.gd` (`_build_pieces`, `_build_piece`) | yes | no (needs M31 profiling) |
+| M4 | #33 | **A shape could drop silently.** `_poly` returns silently for fewer than 3 points, and only triangulation failures are counted. The piece checks run on A, B and C at two of four view sizes; the cell-size sweep added in #35 covers outlines only. | `scripts/presentation/board_skin.gd` (`_poly`); `test/test_gp1_geometry.gd` (`_pieces`) | yes | no |
+| M5 | #35 | **Launch-context paths untested.** No test covers Play or Levels after a prototype launch (`main_menu.gd:69,73`), or Levels on a prototype screen going to the menu (`game_screen.gd`, `_on_levels`). | `test/test_gp1_isolation.gd` (`_menu`, `_play_all`) | yes | no |
+| M6 | pre-existing (not in the stack) | **Older regression tests write real desktop files in `user://`:** <br>• `test_services` makes purchases that write `user://entitlements.save` (coins, remove-ads), then deletes it, and clears `user://analytics.log`; <br>• `test_v2_session` overwrites `user://pilot_v2.save` with `PilotCatalog.save_index(3)`; <br>• `test_td36_benchmarks` overwrites `user://td36_qa.save` with `Td36Catalog.save_index(0)`. | `test/test_services.gd:31-54`, `test/test_v2_session.gd:134`, `test/test_td36_benchmarks.gd:85` | yes | no (separate PR) |
+
+**Rejected:** the #35 reviewer said the stand-in Classic store "could not see a leak through
+`Progress`". The B2 breakage check shows it does. When GameScreen was changed to use
+`Progress.get_store()` for the prototype, the stand-in received `progress_v2.save`,
+`progress.save` and their backups, and the test failed with exit code 4.
+
+**Low (not tracked):**
+- `Settings.save_path` is a plain public var. Tests restore it on the normal path only, so a
+  crash leaves it redirected for that test process only.
+- `_exit_gate` falls back to the engine's private `PuzzleEngine._geometry`.
+
+### Classic progress and rules
+
+- **Unchanged files:** `scripts/core/rules.gd`, `puzzle_engine.gd`, `progress_store.gd`,
+  `catalog.gd`, `scripts/services/*` and `levels/` (100 files). `project.godot` still has
+  `engine="legacy"`.
+- **Additive changes:**
+  - `campaign_catalog.gd`: a new `GATE_PROTO` branch only;
+  - `settings.gd`: the optional `appearance` key and the `save_path` seam.
+- **GameScreen on Classic:** the same store, analytics, ads and level select as before.
+  Prototype-only branches are gated on `_campaign`.
+- **Tests:** `test_classic_equivalence` (81,771 states) and `validate_all` (100 levels) pass at
+  `ab0ed5c`.
+
+### Real data in regression and breakage tests
+
+**Classic progress:** no test writes it.
+- **Read only:** `progress.save` and `progress_v2.save` are read for digests by
+  `test_progress_store` and `test_m1_2_sequencing`.
+- **Temp copies:** the Catalog and store tests compile the legacy Catalog into temporary folders.
+
+**Settings and prototype progress:** after B2, no test writes `settings.save` or `gate_proto/`.
+The GP-1 tests delete only `user://gp1_*` paths.
+
+**Breakage tests:**
+- **This audit's checks:** they land in the stand-in store or in test files, and the real folder
+  matched its snapshot afterwards.
+- **The 2d incident:** the earlier mutation run was restored from a snapshot.
+
+**Exception (M6, pre-existing):** `entitlements.save`, `analytics.log`, `pilot_v2.save` and
+`td36_qa.save` on the desktop.
+- **Where it applies:** no device is involved, and CI runners start empty.
+
+### Old Godot processes
+
+| PID | Parent | Started | Command | Action |
+|---|---|---|---|---|
+| 39892 | 38708 (bash subshell) | 2026-11-25 16:09:32 | `Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://test/test_m1_1_phase_a.gd` | terminated |
+| 37580 | 39892 | 2026-11-25 16:09:32 | `Godot_v4.7.2-stable_win64.exe … test_m1_1_phase_a.gd` (about 42,500 CPU-seconds) | terminated |
+| 50396 | 50696 (bash loop) | 2026-11-25 22:40:25 | `Godot_v4.7.2-stable_win64_console.exe --headless --path . --script res://test/test_m1_1_fixes.gd` | **left running** |
+| 29604 | 50396 | 2026-11-25 22:40:25 | `Godot_v4.7.2-stable_win64.exe … test_m1_1_fixes.gd` (about 39,500 CPU-seconds) | **left running** |
+
+- **Where they came from:** both pairs were background subshells started by a Claude Code
+  shell on 25 November. No editor or GP-1 test was involved.
+- **Why the second pair is still running:** its parent, bash 50696, is a loop
+  (`for t in test_m1_1_fixes test_m1_1_phase_d test_v2_solver test_v2_pilot`). Killing only
+  50396 and 29604 would start three more old tests.
+- **To clean up:** terminate bash 50696 first, then 50396 and 29604. That needs owner approval.
+
+### Recommended merge order (after owner approval)
+
+1. **#33**, as a merge commit. Then change #34's base to `main`, and close and reopen it to run
+   CI. `headless` and `classic-compat` must pass.
+2. **#34**, as a merge commit. Then change #35's base to `main`, and close and reopen it. CI must
+   pass, and the windowed `test_layout` and `shot_gp1_route` runs locally.
+3. **#35**, as a merge commit. The push to `main` reruns CI, and it must pass.
+
+**Rules for the sequence:**
+- Do not squash: that breaks the stack.
+- Do not stop between merges: #33 and #34 carry rendering bugs that only #35 fixes.
+
+**Follow-ups, none blocking:**
+- **M1 and M2** could go into #35 before merge, or into a small follow-up.
+- **M3** needs Galaxy M31 profiling once exclusive device access is confirmed.
+- **M4 and M5** are test additions.
+- **M6** is a separate test-hygiene PR outside the GP-1 stack.
+
 Audit date 2026-11-29. Nothing was merged or signed, and no PR was retargeted beyond #33's base
 change the owner approved. The only push is the B2 fix to #35's branch. No device was used.
 
