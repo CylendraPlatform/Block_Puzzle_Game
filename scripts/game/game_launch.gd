@@ -8,6 +8,9 @@ extends RefCounted
 const PROTO_STORE_DIR := "user://gate_proto/"
 
 static var campaign := CampaignCatalog.CLASSIC
+## Where the prototype store lives. Tests point it at a test-only folder so they never touch
+## the real user://gate_proto/.
+static var proto_store_dir := PROTO_STORE_DIR
 
 static func gate_proto() -> void:
 	campaign = CampaignCatalog.GATE_PROTO
@@ -18,7 +21,7 @@ static func take() -> String:
 	campaign = CampaignCatalog.CLASSIC
 	return chosen
 
-## The isolated store for the prototype campaign. Only files under PROTO_STORE_DIR are written.
+## The isolated store for the prototype campaign. Only files under proto_store_dir are written.
 static func open_proto_store() -> ProgressStore:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PROTO_STORE_DIR))
-	return ProgressStore.open(PROTO_STORE_DIR, 0)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(proto_store_dir))
+	return ProgressStore.open(proto_store_dir, 0)

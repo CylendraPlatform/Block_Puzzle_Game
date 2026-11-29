@@ -4,8 +4,9 @@ extends SceneTree
 ## Prototype" (a real scene change to GameScreen), and plays A, B and C to their win cards with
 ## drags sent to the board's _gui_input (the authored solutions), in real time. Saves a shot of
 ## the dev menu, each level at its start and mid-solution, and each win card to
-## build/qa/gp1_step2d/. Every level must be won and every win saved to user://gate_proto/.
-## user://gate_proto/ and user://settings.save are restored as found.
+## build/qa/gp1_step2d/. Every level must be won and every win saved to the prototype store.
+## Never touches the real gate_proto/ or settings.save: the prototype store and settings.save are
+## redirected to test-only paths, which are deleted at the end.
 ##   godot --path . --script res://test/shot_gp1_route.gd
 
 ## Phone sizes with the safe-area insets test_layout.gd simulates for them.
@@ -14,7 +15,8 @@ const SIZES := [
 	{"name": "393x852", "size": Vector2i(393, 852), "insets": Vector4(0, 100, 0, 56)},
 	{"name": "411x891", "size": Vector2i(411, 891), "insets": Vector4(0, 100, 0, 56)},
 ]
-const PROTO := "user://gate_proto/"
+const PROTO := "user://gp1_test_proto/"
+const SETTINGS := "user://gp1_test_settings.save"
 const MAX_WAIT := 240
 
 var _shots := 0
@@ -28,28 +30,21 @@ func _initialize() -> void:
 	SafeArea.use_simulation = true
 	_out = ProjectSettings.globalize_path("res://build/qa/gp1_step2d")
 	DirAccess.make_dir_recursive_absolute(_out)
-	var settings_bytes := FileAccess.get_file_as_bytes("user://settings.save") if FileAccess.file_exists("user://settings.save") else PackedByteArray()
-	var proto_existed := DirAccess.dir_exists_absolute(PROTO)
-	var proto_files := {}
-	if proto_existed:
-		for f in DirAccess.get_files_at(PROTO):
-			proto_files[f] = FileAccess.get_file_as_bytes(PROTO + f)
+	var settings := root.get_node("Settings")
+	var path_before: String = settings.save_path
+	var proto_dir_before := GameLaunch.proto_store_dir
+	settings.save_path = SETTINGS
+	GameLaunch.proto_store_dir = PROTO
 	DevAccess.force = 1
 	for case in SIZES:
 		_wipe_proto()
 		await _run_size(case)
 	DevAccess.force = -1
 	_wipe_proto()
-	if not proto_existed:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO.trim_suffix("/")))
-	for name in proto_files.keys():
-		var pf := FileAccess.open(PROTO + str(name), FileAccess.WRITE)
-		pf.store_buffer(proto_files[name])
-		pf.close()
-	if not settings_bytes.is_empty():
-		var sf := FileAccess.open("user://settings.save", FileAccess.WRITE)
-		sf.store_buffer(settings_bytes)
-		sf.close()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO.trim_suffix("/")))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	settings.save_path = path_before
+	GameLaunch.proto_store_dir = proto_dir_before
 	print("== screenshots: %d  failures: %d ==" % [_shots, _fails])
 	quit(_fails)
 

@@ -110,8 +110,13 @@ Taken:
 - `piece_outline` guards an empty cell list, and the outline shape check above was added;
 - Play and Levels reset the launch context.
 
+Fixed after the integration audit (finding B2, `docs/qa/gp1_step2_integration/`):
+- **Tests on real files:** the three route tests used to delete and rewrite the real `user://gate_proto/` and `user://settings.save`, restoring them from memory at the end. A crash mid-test could lose both. They now redirect to test-only paths for the whole run:
+  - `GameLaunch.proto_store_dir` and `Settings.save_path` are new seams; both default to the real paths.
+  - `test_gp1_isolation` also swaps in a stand-in Classic store, `user://gp1_iso_sentinel/`. A prototype win leaking into Classic lands there and fails the test, so the developer's real progress is never written.
+  - Each test checks that the real files are byte-identical afterwards.
+
 Left, with reasons:
-- **Test interruption:** the new tests restore `user://` at their end only. GDScript has no `finally`, so a crash mid-test can leave `gate_proto/` or `settings.save` changed. They are meant to run sequentially, as in CI.
 - **Release builds:** the export include filter ships the three prototype JSON files in release builds too. They are unreachable there, because the button is dev-only. A separate release preset would be needed to drop them.
 - **Replaying a level:** a dev cannot pick an already-won prototype level; the route resumes at the highest unlocked one.
 

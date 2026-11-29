@@ -4,6 +4,8 @@ extends Node
 signal changed
 
 const SAVE_PATH := "user://settings.save"
+## Tests point this at a test-only file so they never rewrite the real settings.save.
+var save_path := SAVE_PATH
 
 var sfx := true
 var music := true
@@ -20,7 +22,7 @@ func _ready() -> void:
 	_load()
 
 func _load() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var f := FileAccess.open(save_path, FileAccess.READ)
 	if f == null:
 		return
 	var data: Variant = JSON.parse_string(f.get_as_text())
@@ -33,7 +35,7 @@ func _load() -> void:
 		appearance = str(look) if look is String and ThemeRegistry.IDS.has(look) else ThemeRegistry.DEFAULT
 
 func save() -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"sfx": sfx, "music": music, "haptics": haptics, "analytics_opt_out": analytics_opt_out, "appearance": appearance}))
 	changed.emit()

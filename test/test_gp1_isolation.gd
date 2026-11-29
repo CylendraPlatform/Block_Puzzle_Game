@@ -5,15 +5,19 @@ extends SceneTree
 ##   2. GATE_PROTO lists A, B and C (not Classic); the screen uses the Carved Pearl skin, the
 ##      isolated store and the prototype titles; a Classic screen stays unskinned;
 ##   3. A, B and C are played to a win through GameScreen (switching appearance mid-level and
-##      restarting once on the way); each win is stored in user://gate_proto/ only;
-##   4. every other file in user:// is byte-identical before and after, and only *.save files are
-##      written under user://gate_proto/.
-## Restores user://settings.save and user://gate_proto/ as they were found.
+##      restarting once on the way); each win is stored in the prototype store only;
+##   4. the stand-in Classic store receives nothing, every other file in user:// (the real
+##      settings.save, gate_proto/ and progress files included) is byte-identical before and after,
+##      and only *.save files are written to the prototype store.
+## Never touches real progress or settings: the prototype store, settings.save and the Classic
+## store are redirected to test-only paths for the whole run, and those are deleted at the end.
 ##   godot --headless --path . --script res://test/test_gp1_isolation.gd
 
 const DT := 0.05
 const MAX_FRAMES := 400
-const PROTO := "user://gate_proto/"
+const PROTO := "user://gp1_test_proto/"
+const SETTINGS := "user://gp1_test_settings.save"
+const SENTINEL := "user://gp1_iso_sentinel/"
 const CLASSIC_TMP := "user://gp1_iso_classic/"
 
 var _checks := 0
@@ -32,19 +36,28 @@ func _initialize() -> void:
 	print("== test_gp1_isolation ==")
 	_settings = root.get_node("Settings")
 	_progress = root.get_node("Progress")
-	var settings_bytes := _bytes("user://settings.save")
 	var appearance_before: String = _settings.appearance
 	var custom_before: Variant = _settings.custom_level
 	var selected_before: int = _settings.selected_level
 	var store_before: Variant = _progress.store
 	var force_before := DevAccess.force
-	var proto_backup := _backup(PROTO)
-	_wipe(PROTO)
+	var proto_dir_before := GameLaunch.proto_store_dir
+	var settings_path_before: String = _settings.save_path
+	for dir in [PROTO, SENTINEL, CLASSIC_TMP]:
+		_remove_dir(dir)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
 	var before := _user_digest()
+	# Redirect every store the route could write to; a leak then lands in a test folder.
+	GameLaunch.proto_store_dir = PROTO
+	_settings.save_path = SETTINGS
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(SENTINEL))
+	var sentinel := ProgressStore.open(SENTINEL)
+	var sentinel_files := DirAccess.get_files_at(SENTINEL)
+	_progress.store = sentinel
 	GameRoute.navigate_hook = func(path: String) -> void: _routes.append(path)
 	await _menu()
 	await _screens()
-	_progress.store = store_before
+	_progress.store = sentinel
 	# No analytics on the prototype route: capture every event while it is played.
 	var analytics := root.get_node("Analytics")
 	var sink: Callable = analytics.remote_sink
@@ -61,27 +74,25 @@ func _initialize() -> void:
 	_settings.custom_level = custom_before
 	_settings.selected_level = selected_before
 	_progress.store = store_before
-	var after := _user_digest()
-	_ok(after == before, "every user:// file outside gate_proto/ and settings.save is unchanged")
-	if after != before:
-		print("    before: ", before, "\n    after:  ", after)
+	var leaked := DirAccess.get_files_at(SENTINEL)
+	_ok(leaked == sentinel_files and sentinel.unlocked(CampaignCatalog.GATE_PROTO) == 0, "the Classic store receives nothing from the prototype route (%s)" % ", ".join(leaked))
 	var written := DirAccess.get_files_at(PROTO) if DirAccess.dir_exists_absolute(PROTO) else PackedStringArray()
 	var only_saves := not written.is_empty()
 	for f in written:
 		if not (f.ends_with(".save") or f.ends_with(".save.bak") or f.ends_with(".save.tmp")):
 			only_saves = false
-	_ok(only_saves, "user://gate_proto/ holds only save files (%s)" % ", ".join(written))
-	# Restore what was there.
-	_wipe(PROTO)
-	_restore(PROTO, proto_backup)
+	_ok(only_saves, "the prototype store holds only save files (%s)" % ", ".join(written))
+	# Undo the redirection and delete the test-only paths.
+	GameLaunch.proto_store_dir = proto_dir_before
+	_settings.save_path = settings_path_before
 	_settings.appearance = appearance_before
-	if settings_bytes.is_empty():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://settings.save"))
-	else:
-		var f := FileAccess.open("user://settings.save", FileAccess.WRITE)
-		f.store_buffer(settings_bytes)
-		f.close()
-	_ok(_bytes("user://settings.save") == settings_bytes, "settings.save restored")
+	for dir in [PROTO, SENTINEL, CLASSIC_TMP]:
+		_remove_dir(dir)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	var after := _user_digest()
+	_ok(after == before, "every real user:// file (settings.save, gate_proto/, progress) is unchanged")
+	if after != before:
+		print("    before: ", before, "\n    after:  ", after)
 	print("== done: %d check(s), %d failure(s) ==" % [_checks, _fails])
 	quit(_fails)
 
@@ -119,10 +130,9 @@ func _screens() -> void:
 	_settings.custom_level = null
 	_settings.selected_level = 0
 	var classic := await _open()
-	_ok(classic._campaign == CampaignCatalog.CLASSIC and classic._board.skin == null and classic._proto_store == null, "a plain GameScreen opens Classic, unskinned, with the real store")
+	_ok(classic._campaign == CampaignCatalog.CLASSIC and classic._board.skin == null and classic._proto_store == null, "a plain GameScreen opens Classic, unskinned, with the Classic store")
 	_close(classic)
-	_wipe(CLASSIC_TMP)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(CLASSIC_TMP))
+	_remove_dir(CLASSIC_TMP)
 
 # ---------------------------------------------------------------- 3: play A, B, C
 
@@ -158,7 +168,7 @@ func _play_all() -> void:
 		_ok(screen._win_layer.visible, "%s shows the win card after the win presentation" % entry["id"])
 		_ok(screen._save_status == "saved", "%s win is saved (%s)" % [entry["id"], screen._save_status])
 		var fresh := ProgressStore.open(PROTO, 0)
-		_ok(fresh.stars(CampaignCatalog.GATE_PROTO, str(entry["id"])) >= 1 and fresh.unlocked(CampaignCatalog.GATE_PROTO) >= i + 1, "%s is stored in user://gate_proto/" % entry["id"])
+		_ok(fresh.stars(CampaignCatalog.GATE_PROTO, str(entry["id"])) >= 1 and fresh.unlocked(CampaignCatalog.GATE_PROTO) >= i + 1, "%s is stored in the prototype store" % entry["id"])
 		if i < 2:
 			screen._on_next()
 	_close(screen)
@@ -226,11 +236,7 @@ func _find_button(n: Node, text: String) -> Button:
 			return found
 	return null
 
-func _bytes(path: String) -> PackedByteArray:
-	return FileAccess.get_file_as_bytes(path) if FileAccess.file_exists(path) else PackedByteArray()
-
-## name -> md5 for every file in user:// (recursively), except settings.save, gate_proto/ and
-## Godot's own logs/.
+## name -> md5 for every file in user:// (recursively), except Godot's own logs/.
 func _user_digest() -> Array:
 	var out: Array = []
 	_walk("user://", out)
@@ -240,35 +246,18 @@ func _user_digest() -> Array:
 func _walk(dir: String, out: Array) -> void:
 	for f in DirAccess.get_files_at(dir):
 		var path := dir.path_join(f)
-		if path == "user://settings.save":
-			continue
 		out.append("%s=%s" % [path, FileAccess.get_md5(path)])
 	for d in DirAccess.get_directories_at(dir):
 		var sub := dir.path_join(d)
-		if sub == "user://gate_proto" or sub == "user://logs":
+		if sub == "user://logs":
 			continue
 		_walk(sub, out)
 
-func _backup(dir: String) -> Dictionary:
-	var out := {}
-	if DirAccess.dir_exists_absolute(dir):
-		for f in DirAccess.get_files_at(dir):
-			out[f] = FileAccess.get_file_as_bytes(dir + f)
-	return out
-
-func _restore(dir: String, files: Dictionary) -> void:
-	if files.is_empty():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(dir.trim_suffix("/")))
-		return
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
-	for name in files.keys():
-		var f := FileAccess.open(dir + str(name), FileAccess.WRITE)
-		f.store_buffer(files[name])
-		f.close()
-
-## Removes the files this test may create in `dir` (no subfolders are ever created there).
-func _wipe(dir: String) -> void:
+## Deletes one of this test's own folders (flat: no subfolders are ever created there).
+func _remove_dir(dir: String) -> void:
+	assert(dir.begins_with("user://gp1_"), "only test-only folders may be deleted")
 	if not DirAccess.dir_exists_absolute(dir):
 		return
 	for f in DirAccess.get_files_at(dir):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(dir + f))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(dir.trim_suffix("/")))

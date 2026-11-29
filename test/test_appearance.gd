@@ -8,11 +8,13 @@ extends SceneTree
 ##   3. on the prototype GameScreen, a theme change mid-level rebuilds the board but keeps the
 ##      state, move count, undo depth and level index;
 ##   4. the dev-only Appearance row: shown in dev mode only, Midnight Glass greyed out.
-## Restores user://settings.save and user://gate_proto/ as they were found.
+## Never touches the real settings.save or gate_proto/: both are redirected to test-only paths,
+## which are deleted at the end.
 ##   godot --headless --path . --script res://test/test_appearance.gd
 
-const SETTINGS := "user://settings.save"
-const PROTO := "user://gate_proto/"
+const SETTINGS := "user://gp1_test_settings.save"
+const PROTO := "user://gp1_test_proto/"
+const REAL_SETTINGS := "user://settings.save"   # Settings.SAVE_PATH (autoloads are not in scope here)
 const DT := 0.05
 
 var _checks := 0
@@ -28,38 +30,45 @@ func _ok(c: bool, m: String) -> void:
 func _initialize() -> void:
 	print("== test_appearance ==")
 	_settings = root.get_node("Settings")
-	var saved := FileAccess.get_file_as_bytes(SETTINGS) if FileAccess.file_exists(SETTINGS) else PackedByteArray()
+	var real := _real_files()
 	var snapshot := {"sfx": _settings.sfx, "music": _settings.music, "haptics": _settings.haptics, "analytics_opt_out": _settings.analytics_opt_out, "appearance": _settings.appearance}
-	var proto_existed := DirAccess.dir_exists_absolute(PROTO)
-	var proto_files := {}
-	if proto_existed:
-		for f in DirAccess.get_files_at(PROTO):
-			proto_files[f] = FileAccess.get_file_as_bytes(PROTO + f)
+	var path_before: String = _settings.save_path
+	var proto_dir_before := GameLaunch.proto_store_dir
+	_cleanup()
+	_settings.save_path = SETTINGS
+	GameLaunch.proto_store_dir = PROTO
 	_registry()
 	_setting()
 	await _mid_level()
 	await _settings_row()
-	# Restore.
+	# Undo the redirection; the in-memory settings go back to what was loaded.
+	_settings.save_path = path_before
+	GameLaunch.proto_store_dir = proto_dir_before
 	for key in snapshot.keys():
 		_settings.set(key, snapshot[key])
-	if saved.is_empty():
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
-	else:
-		var f := FileAccess.open(SETTINGS, FileAccess.WRITE)
-		f.store_buffer(saved)
-		f.close()
-	if DirAccess.dir_exists_absolute(PROTO):
-		for name in DirAccess.get_files_at(PROTO):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO + name))
-		if not proto_existed:
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO.trim_suffix("/")))
-	for name in proto_files.keys():
-		var pf := FileAccess.open(PROTO + str(name), FileAccess.WRITE)
-		pf.store_buffer(proto_files[name])
-		pf.close()
-	_ok((FileAccess.get_file_as_bytes(SETTINGS) if FileAccess.file_exists(SETTINGS) else PackedByteArray()) == saved, "settings.save restored")
+	_cleanup()
+	_ok(_real_files() == real, "the real settings.save and gate_proto/ are untouched")
 	print("== done: %d check(s), %d failure(s) ==" % [_checks, _fails])
 	quit(_fails)
+
+## Bytes of the real files this test must never write.
+func _real_files() -> Dictionary:
+	var out := {}
+	if FileAccess.file_exists(REAL_SETTINGS):
+		out[REAL_SETTINGS] = FileAccess.get_file_as_bytes(REAL_SETTINGS)
+	var dir := GameLaunch.PROTO_STORE_DIR
+	if DirAccess.dir_exists_absolute(dir):
+		for f in DirAccess.get_files_at(dir):
+			out[dir + f] = FileAccess.get_file_as_bytes(dir + f)
+	return out
+
+## Deletes the test-only settings file and prototype folder.
+func _cleanup() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	if DirAccess.dir_exists_absolute(PROTO):
+		for f in DirAccess.get_files_at(PROTO):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO + f))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO.trim_suffix("/")))
 
 func _registry() -> void:
 	_ok(ThemeRegistry.is_available("carved_pearl") and ThemeRegistry.resolve("carved_pearl").id == "carved_pearl", "Carved Pearl is available")
