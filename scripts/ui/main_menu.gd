@@ -18,8 +18,8 @@ func _build() -> void:
 	safe.add_child(center)
 	var column := VBoxContainer.new()
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	# Dev builds stack four extra QA entries; a tighter gap keeps them inside the bottom
-	# safe inset on 360x800. The player-facing menu keeps its 16px spacing.
+	# Dev builds add three rows (paired QA routes, Gate Prototype); a tighter gap keeps them inside
+	# the bottom safe inset on 360x800. The player-facing menu keeps its 16px spacing.
 	column.add_theme_constant_override("separation", 12 if DevAccess.enabled() else 16)
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(column)
@@ -37,21 +37,24 @@ func _build() -> void:
 	TD35Theme.style_button(levels, false)
 	column.add_child(levels)
 	if DevAccess.enabled():
-		var editor := UIKit.button("Editor", _on_editor)
-		TD35Theme.style_button(editor, false)
-		column.add_child(editor)
-		var pilot := UIKit.button("v2 Pilot", _on_pilot)
-		TD35Theme.style_button(pilot, false)
-		column.add_child(pilot)
-		var td36 := UIKit.button("TD-3.6 QA", _on_td36)
-		TD35Theme.style_button(td36, false)
-		column.add_child(td36)
-		var advanced := UIKit.button("Advanced QA", _on_advanced)
-		TD35Theme.style_button(advanced, false)
-		column.add_child(advanced)
+		# Dev tools two to a row so the stack stays inside the safe area on 360x800.
+		column.add_child(_dev_row([["Editor", _on_editor], ["v2 Pilot", _on_pilot]]))
+		column.add_child(_dev_row([["TD-3.6 QA", _on_td36], ["Advanced QA", _on_advanced]]))
+		var proto := UIKit.button("Gate Prototype", _on_gate_proto)
+		TD35Theme.style_button(proto, false)
+		column.add_child(proto)
 	var settings := UIKit.button("Settings", _on_settings)
 	TD35Theme.style_button(settings, false)
 	column.add_child(settings)
+
+func _dev_row(entries: Array) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	for entry in entries:
+		var b := UIKit.button(str(entry[0]), entry[1])
+		TD35Theme.style_button(b, false)
+		row.add_child(b)
+	return row
 
 ## Classic progress from the route the engine flag selects (legacy: progress.save via Catalog,
 ## already resynchronised by the Progress autoload at startup; v2: ProgressStore).
@@ -63,9 +66,11 @@ static func _unlocked() -> int:
 func _on_play() -> void:
 	Settings.selected_level = -1   # resume at saved progress
 	Settings.custom_level = null
+	GameLaunch.take()   # Play is always Classic, whatever an earlier route left behind
 	GameRoute.go(get_tree(), GameRoute.game_scene())
 
 func _on_levels() -> void:
+	GameLaunch.take()
 	GameRoute.go(get_tree(), GameRoute.LEVELS_SCENE)
 
 func _on_editor() -> void:
@@ -79,6 +84,13 @@ func _on_td36() -> void:
 
 func _on_advanced() -> void:
 	get_tree().change_scene_to_file("res://scenes/AdvancedQa.tscn")
+
+## GP-1 prototype levels A, B and C on the shared GameScreen, with their own progress store.
+## Independent of the engine flag; Classic keeps opening the way the flag says.
+func _on_gate_proto() -> void:
+	Settings.custom_level = null
+	GameLaunch.gate_proto()
+	GameRoute.go(get_tree(), GameRoute.V2_SCENE)
 
 func _on_settings() -> void:
 	get_tree().change_scene_to_file("res://scenes/SettingsScreen.tscn")

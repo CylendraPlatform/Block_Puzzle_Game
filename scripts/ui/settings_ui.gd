@@ -32,6 +32,34 @@ func _build() -> void:
 	box.add_child(_toggle("Haptics", Settings.haptics, func(v): Settings.set_haptics(v)))
 	box.add_child(_toggle("Share Analytics", not Settings.analytics_opt_out, func(v): Settings.set_analytics_opt_out(not v)))
 	box.add_child(_shop_row())
+	# GP-1: the board theme only affects the dev prototype route so far, so the row is dev-only.
+	if DevAccess.enabled():
+		box.add_child(_appearance_row())
+
+## Appearance picker: Carved Pearl, and Midnight Glass greyed out until its skin ships.
+func _appearance_row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 16)
+	var l := Label.new()
+	l.text = "Appearance"
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.custom_minimum_size = Vector2(0, UIKit.touch_size(UIKit.TOUCH_H))
+	l.add_theme_font_size_override("font_size", 22)
+	row.add_child(l)
+	var pick := OptionButton.new()
+	pick.custom_minimum_size = Vector2(200, UIKit.touch_size(UIKit.TOUCH_H))
+	for i in ThemeRegistry.IDS.size():
+		var id: String = ThemeRegistry.IDS[i]
+		var t := ThemeRegistry.tokens(id)
+		pick.add_item(t.display_name if t.available else "%s (coming later)" % t.display_name, i)
+		pick.set_item_disabled(i, not t.available)
+	pick.select(maxi(0, ThemeRegistry.IDS.find(ThemeRegistry.resolve_id(Settings.appearance))))
+	pick.item_selected.connect(func(index: int) -> void:
+		if Audio: Audio.sfx("tap")
+		Settings.set_appearance(str(ThemeRegistry.IDS[index])))
+	row.add_child(pick)
+	return row
 
 func _shop_row() -> HBoxContainer:
 	var row := HBoxContainer.new()
