@@ -65,6 +65,18 @@ func _initialize() -> void:
 			if view.skin.bad_polygons > 0:
 				_fails += 1
 			await _shot(out, "%s_%s.png" % [case["name"], level])
+		# Mid-drag: proto C's blue T (cells from (1,4)) held and pulled 0.45 cell to the left.
+		var proto_c := _load("proto_c")
+		view.show_state(proto_c, PuzzleState.from_definition(proto_c))
+		await process_frame
+		var grab := view.cell_center(Vector2i(2, 4))
+		view._gui_input(_touch(grab, true))
+		view._gui_input(_drag(grab + Vector2(-view._cell * 0.45, 0)))
+		await process_frame
+		await process_frame
+		await _shot(out, "%s_proto_c_dragging.png" % case["name"])
+		view._gui_input(_touch(grab + Vector2(-view._cell * 0.45, 0), false))
+		await process_frame
 	print("== screenshots: %d  failures: %d ==" % [_shots, _fails])
 	quit(_fails)
 
@@ -75,6 +87,17 @@ func _load(level: String) -> Dictionary:
 		print("  FAIL  %s does not load" % level)
 		return {}
 	return loaded["definition"]
+
+func _touch(pos: Vector2, pressed: bool) -> InputEventScreenTouch:
+	var e := InputEventScreenTouch.new()
+	e.position = pos
+	e.pressed = pressed
+	return e
+
+func _drag(pos: Vector2) -> InputEventScreenDrag:
+	var e := InputEventScreenDrag.new()
+	e.position = pos
+	return e
 
 func _shot(dir: String, file_name: String) -> void:
 	await RenderingServer.frame_post_draw

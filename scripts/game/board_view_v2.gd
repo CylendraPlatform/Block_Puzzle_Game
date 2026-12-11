@@ -39,6 +39,7 @@ var center_vertically := false
 var skin: BoardSkin = null
 var _skin_base: BoardSkin.Layer = null
 var _skin_lip: BoardSkin.Layer = null
+var _skin_pieces := {}   # piece id -> BoardSkin.PieceSprite
 var _skin_def: Dictionary = {}
 var _skin_cell := -1.0
 var _skin_origin := Vector2.INF
@@ -310,6 +311,7 @@ func _process(delta: float) -> void:
 				_visual[id] = current.lerp(target, minf(1.0, delta * EASE_SPEED))
 			else:
 				_visual[id] = target
+	_sync_piece_sprites()
 	queue_redraw()
 
 ## The frame is fitted together with the board: its outer edge spans the view's width (the
@@ -327,6 +329,69 @@ func _layout() -> void:
 			_skin_origin = _origin
 			_skin_base.queue_redraw()
 			_skin_lip.queue_redraw()
+			_rebuild_piece_sprites()
+
+## One sprite per piece, between the base and the lip layer; the lip stays on top so a piece
+## leaving through an opening passes under the frame.
+func _rebuild_piece_sprites() -> void:
+	_clear_piece_sprites()
+	if skin == null:
+		return
+	for id in skin.piece_ids():
+		var sprite := BoardSkin.PieceSprite.new()
+		sprite.skin = skin
+		sprite.piece_id = str(id)
+		sprite.visible = false
+		add_child(sprite)
+		_skin_pieces[str(id)] = sprite
+	move_child(_skin_lip, get_child_count() - 1)
+	_sync_piece_sprites()
+
+func _clear_piece_sprites() -> void:
+	for sprite in _skin_pieces.values():
+		remove_child(sprite)
+		sprite.queue_free()
+	_skin_pieces.clear()
+
+## Places every piece sprite from the same values the unskinned drawing uses: the eased
+## position, the drag offset, the exit slide and fade, and the shown reveal state.
+func _sync_piece_sprites() -> void:
+	if skin == null or state == null or _skin_pieces.is_empty():
+		return
+	var flags := shown_state()
+	var exiting := {}
+	for item in _exits:
+		exiting[str(item["id"])] = item
+	for id in _skin_pieces.keys():
+		var sprite: BoardSkin.PieceSprite = _skin_pieces[id]
+		if exiting.has(id):
+			var item: Dictionary = exiting[id]
+			var travel := clampf(float(item["t"]) / 0.34, 0.0, 1.0)
+			var from: Vector2 = item["from"]
+			sprite.position = from + Vector2(_dir(str(item["dir"]))) * _cell * (0.35 + travel * 1.2)
+			sprite.modulate.a = 1.0 - travel
+			sprite.lifted = false
+			sprite.z_index = 0
+			sprite.visible = true
+			continue
+		if not state.pieces.has(id) or not bool(state.pieces[id]["active"]):
+			sprite.visible = false
+			continue
+		if flags.pieces.has(id) and not bool(flags.pieces[id].get("revealed", true)):
+			sprite.visible = false
+			continue
+		var dragged: bool = _dragging and id == _drag_id
+		var base: Vector2 = _visual.get(id, _px(state.pieces[id]["pos"]))
+		if dragged:
+			base = _px(state.pieces[id]["pos"]) + _drag_offset()
+		sprite.position = base
+		sprite.modulate.a = 1.0
+		sprite.lifted = dragged
+		sprite.z_index = 1 if dragged else 0
+		sprite.visible = true
+
+func piece_sprites() -> Dictionary:
+	return _skin_pieces
 
 ## Installs a theme skin, or removes it with null (the original drawing returns). The frame
 ## band follows the skin's tokens; cell_at and every drawing call read the same geometry.
@@ -338,8 +403,11 @@ func set_skin(next: BoardSkin) -> void:
 		_skin_base.show_behind_parent = true
 		_skin_lip = BoardSkin.Layer.new()
 		_skin_lip.is_lip = true
+		_skin_lip.z_index = 2
 		add_child(_skin_base)
 		add_child(_skin_lip)
+	if next == null:
+		_clear_piece_sprites()
 	if _skin_base != null:
 		_skin_base.skin = next
 		_skin_lip.skin = next
@@ -438,11 +506,15 @@ func _draw_dynamic() -> void:
 			for offset in geometry[id]["offsets"]:
 				_draw_hidden(origin + offset)
 			continue
+		if skin != null:
+			continue   # skinned: piece sprites draw the pieces (_sync_piece_sprites)
 		var base := _px(origin)
 		if _visual.has(id):
 			base = _visual[id]
 		_draw_piece(str(id), geometry[id], base, 1.0)
 	for item in _exits:
+		if skin != null:
+			break
 		var exit_id := str(item["id"])
 		if not geometry.has(exit_id):
 			continue
