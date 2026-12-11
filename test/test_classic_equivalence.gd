@@ -93,7 +93,9 @@ func _test_catalog() -> void:
 	_check(int(e37.get("order", -1)) == 36 and str(e37.get("path", "")).ends_with("level_037.json"), "find legacy-37 -> order 36, level_037.json")
 	_check(CampaignCatalog.find(CampaignCatalog.CLASSIC, "legacy-101").is_empty(), "find unknown id -> {}")
 	_check(CampaignCatalog.find(CampaignCatalog.CLASSIC, "legacy-01").is_empty(), "ids are not zero-padded")
-	_check(CampaignCatalog.levels(CampaignCatalog.CHAPTER1).is_empty(), "chapter1 has no content yet")
+	var ch1 := CampaignCatalog.build(CampaignCatalog.CHAPTER1)
+	var ch1_ids: Array = (ch1["levels"] as Array).map(func(e): return str(e["id"]))
+	_check(ch1_ids == ["ch1-01", "ch1-02", "ch1-03", "ch1-04", "ch1-05"] and (ch1["diagnostics"] as PackedStringArray).is_empty(), "chapter1 lists ch1-01..ch1-05, apart from Classic (%s)" % [ch1_ids])
 	var unknown := CampaignCatalog.build("nope")
 	_check((unknown["levels"] as Array).is_empty() and not (unknown["diagnostics"] as PackedStringArray).is_empty(), "unknown campaign -> no levels, one diagnostic")
 
