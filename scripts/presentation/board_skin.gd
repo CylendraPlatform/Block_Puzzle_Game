@@ -145,28 +145,30 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 				layers.append(rounded_rect(g.opening_rect(gate, 0.0).grow(grow), c * 0.08 + grow))
 			halos.append(layers)
 	# Recess = well plus one channel per opening, inside the frame. Lip = frame minus recess.
-	var cut := well
-	for rect in openings:
-		cut = _largest(Geometry2D.merge_polygons(cut, rect_poly(rect)))
+	var cut_rects: Array[Rect2] = openings.duplicate()
 	if openings.is_empty():
 		# No opening: a hairline slit keeps the lip a simple polygon (draw_polygon has no holes).
 		var mid := frame.position.x + frame.size.x * 0.5
-		cut = _largest(Geometry2D.merge_polygons(cut, rect_poly(Rect2(mid, frame.position.y - 1.0, 0.5, f + c))))
+		cut_rects.append(Rect2(mid, frame.position.y - 1.0, 0.5, f + c))
+	var parts := frame_parts(well, outer, cut_rects)
+	if parts.is_empty():
+		fallback_shapes += 1
+		push_warning("BoardSkin: explicit frame construction failed at cell %.2f px; using polygon clipping" % c)
+		parts = _clipped_frame_parts(well, outer, cut_rects)
 	well_shape = well
 	well_rim = well.duplicate()
 	if well_rim.size() > 0:
 		well_rim.append(well_rim[0])
-	for poly in Geometry2D.intersect_polygons(cut, outer):
-		recess.append(poly)
-	for poly in Geometry2D.clip_polygons(outer, cut):
-		lip.append(poly)
-	_build_base(definition, g, outer, well, gates)
-	_build_lip(g)
+	recess.assign(parts["recess"])
+	lip.assign(parts["lip"])
+	var channels: Array = parts["channels"]
+	_build_base(definition, g, outer, gates, channels)
+	_build_lip(g, outer)
 	_build_pieces(definition, c)
 	rebuilds += 1
 	last_build_usec = Time.get_ticks_usec() - started
 
-func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2Array, well: PackedVector2Array, gates: Array) -> void:
+func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2Array, gates: Array, channels: Array) -> void:
 	var t := tokens
 	var c := g.cell
 	var frame := g.frame_rect()
@@ -199,9 +201,9 @@ func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2A
 			_line(_base_ops, Vector2(rect.position.x + r, rect.end.y - w * 0.5), rect.end - Vector2(r, w * 0.5), Color(1, 1, 1, 0.10), w)
 	# 4. one channel per opening.
 	for i in gates.size():
-		_build_channel(gates[i], openings[i], g, outer, well)
+		_build_channel(gates[i], openings[i], g, channels[i])
 
-func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, outer: PackedVector2Array, well: PackedVector2Array) -> void:
+func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, chans: Array) -> void:
 	var t := tokens
 	var c := g.cell
 	var accepts: Array = gate.get("accept", [])
@@ -217,14 +219,13 @@ func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, outer: Pack
 	var depth := absf(outer_edge - inner_edge)
 	var floor_in := t.floor_bot.lerp(door, 0.30)
 	var floor_out := floor_in.lerp(t.hole, 0.80)
-	for hole_part in Geometry2D.intersect_polygons(rect_poly(rect), outer):
-		for chan in Geometry2D.clip_polygons(hole_part, well):
-			var cols := PackedColorArray()
-			for p in chan:
-				var along := p.x if outward.x != 0.0 else p.y
-				var k := clampf(absf(along - inner_edge) / maxf(depth, 0.001), 0.0, 1.0)
-				cols.append(floor_in.lerp(floor_out, k))
-			_poly(_base_ops, chan, cols)
+	for chan: PackedVector2Array in chans:
+		var cols := PackedColorArray()
+		for p in chan:
+			var along := p.x if outward.x != 0.0 else p.y
+			var k := clampf(absf(along - inner_edge) / maxf(depth, 0.001), 0.0, 1.0)
+			cols.append(floor_in.lerp(floor_out, k))
+		_poly(_base_ops, chan, cols)
 	# Threshold strip on the board edge, full door colour.
 	var th := c * t.strip_width
 	var e := c * 0.07
@@ -250,22 +251,25 @@ func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, outer: Pack
 	_poly(_base_ops, PackedVector2Array([tip, back + across * k2, back - across * k2]), [Color(door.lerp(Color.WHITE, 0.65), 0.95)])
 	_poly(_base_ops, glyph(ThemeTokens.glyph_for(color_name), base_pt + outward * depth * 0.30, c * 0.075), [Color(door.lerp(Color.WHITE, 0.75), 0.85)])
 
-func _build_lip(g: BoardGeometry) -> void:
+func _build_lip(g: BoardGeometry, outer: PackedVector2Array) -> void:
 	var t := tokens
 	var c := g.cell
 	var frame := g.frame_rect()
 	var d := c * t.tray_thickness
+	# The shadow and jamb shapes are the shifted lip clipped to the convex frame outline only:
+	# the part that falls on the lip itself is painted over by the opaque lip face drawn next,
+	# so what shows is exactly the part inside the recess, without a general polygon boolean.
 	# Shadow the frame casts into the recess (light from the top-left), over the pieces.
 	for spec in [[Vector2(c * 0.012, c * 0.04), 0.20], [Vector2(c * 0.025, c * 0.08), 0.30], [Vector2(c * 0.04, c * 0.13), 0.14]]:
 		for poly in lip:
-			for r in recess:
-				for part in Geometry2D.intersect_polygons(shifted(poly, spec[0]), r):
-					_poly(_lip_ops, part, [Color(t.shadow, float(spec[1]))])
+			var part := clip_convex(shifted(poly, spec[0]), outer)
+			if part.size() >= 3:
+				_poly(_lip_ops, part, [Color(t.shadow, float(spec[1]))])
 	# South-facing jambs inside the recess show the frame's thickness.
 	for poly in lip:
-		for r in recess:
-			for part in Geometry2D.intersect_polygons(shifted(poly, Vector2(0, d)), r):
-				_poly(_lip_ops, part, [t.tray_side])
+		var part := clip_convex(shifted(poly, Vector2(0, d)), outer)
+		if part.size() >= 3:
+			_poly(_lip_ops, part, [t.tray_side])
 	# Frame top face and a double bevel (wide soft, then narrow crisp).
 	for poly in lip:
 		_poly(_lip_ops, poly, vgrad(poly, frame.position.y, frame.end.y, t.tray_top, t.tray_bot))
@@ -524,6 +528,216 @@ func _bevel_into(ops: Array[Dictionary], poly: PackedVector2Array, width: float,
 		var col := hi if facing > 0.0 else lo
 		col.a *= minf(1.0, absf(facing) * 1.4)
 		_line(ops, a + inward, b + inward, col, width)
+
+# ---------------------------------------------------------------- frame construction (static)
+#
+# The frame is built from the convex well and frame outlines and the rectangular openings
+# with explicit crossings, not with polygon booleans. The general clipper drops arc vertices
+# and misplaces crossings when the ARM build runs under an x86 emulator's ARM translation
+# (rounded outlines lose every other vertex); rectangle-only booleans were unaffected. This
+# construction uses only segment intersections and vertex walks, so it gives the same
+# polygons on every platform, and every result is validated before use.
+
+## Recess, lip pieces and per-rect channel floors for `rects` cut through the band between
+## the convex clockwise loops `well` (inside) and `outer`. Each rect must start inside the
+## well and end outside the frame, and the rects must not overlap. Returns {} when any of
+## that fails or a result does not validate, so the caller can fall back.
+static func frame_parts(well: PackedVector2Array, outer: PackedVector2Array, rects: Array[Rect2]) -> Dictionary:
+	if rects.is_empty() or well.size() < 3 or outer.size() < 3:
+		return {}
+	var spans: Array = []
+	for i in rects.size():
+		var span := _channel_span(well, outer, rects[i])
+		if span.is_empty():
+			return {}
+		span["index"] = i
+		spans.append(span)
+	spans.sort_custom(func(a, b): return float(a["aw"]) < float(b["aw"]))
+	if not _spans_ordered(spans, "aw", "bw", well.size()) or not _spans_ordered(spans, "ao", "bo", outer.size()):
+		return {}
+	var recess_poly := PackedVector2Array()
+	var lips: Array[PackedVector2Array] = []
+	var channels: Array = []
+	channels.resize(rects.size())
+	var m := spans.size()
+	for k in m:
+		var s: Dictionary = spans[k]
+		var nxt: Dictionary = spans[(k + 1) % m]
+		_add_points(recess_poly, [s["pw"], s["po"]])
+		_add_points(recess_poly, _between(outer, s["ao"], s["bo"]))
+		_add_points(recess_poly, [s["qo"], s["qw"]])
+		_add_points(recess_poly, _between(well, s["bw"], nxt["aw"]))
+		var piece := PackedVector2Array()
+		_add_points(piece, [s["qo"]])
+		_add_points(piece, _between(outer, s["bo"], nxt["ao"]))
+		_add_points(piece, [nxt["po"], nxt["pw"]])
+		var back := _between(well, s["bw"], nxt["aw"])
+		back.reverse()
+		_add_points(piece, back)
+		_add_points(piece, [s["qw"]])
+		lips.append(_closed(piece))
+		var chan := PackedVector2Array()
+		_add_points(chan, [s["pw"], s["po"]])
+		_add_points(chan, _between(outer, s["ao"], s["bo"]))
+		_add_points(chan, [s["qo"], s["qw"]])
+		var inner := _between(well, s["aw"], s["bw"])
+		inner.reverse()
+		_add_points(chan, inner)
+		var chans: Array[PackedVector2Array] = [_closed(chan)]
+		channels[int(s["index"])] = chans
+	recess_poly = _closed(recess_poly)
+	# Validation: every shape fillable and clockwise, and the pieces tile the frame exactly.
+	var lip_area := 0.0
+	for poly in lips:
+		if not is_drawable(poly) or signed_area(poly) <= 0.0:
+			return {}
+		lip_area += signed_area(poly)
+	var chan_area := 0.0
+	for chans in channels:
+		for poly in chans:
+			if not is_drawable(poly) or signed_area(poly) <= 0.0:
+				return {}
+			chan_area += signed_area(poly)
+	if not is_drawable(recess_poly) or signed_area(recess_poly) <= 0.0:
+		return {}
+	var tol := signed_area(outer) * 1e-6 + 0.01
+	if absf(signed_area(recess_poly) + lip_area - signed_area(outer)) > tol:
+		return {}
+	if absf(signed_area(recess_poly) - signed_area(well) - chan_area) > tol:
+		return {}
+	var recess_list: Array[PackedVector2Array] = [recess_poly]
+	return {"recess": recess_list, "lip": lips, "channels": channels}
+
+## The old clipper-based construction, kept only as the fallback when frame_parts() refuses.
+static func _clipped_frame_parts(well: PackedVector2Array, outer: PackedVector2Array, rects: Array[Rect2]) -> Dictionary:
+	var cut := well
+	for rect in rects:
+		cut = _largest(Geometry2D.merge_polygons(cut, rect_poly(rect)))
+	var recess_list: Array[PackedVector2Array] = []
+	var lips: Array[PackedVector2Array] = []
+	for poly in Geometry2D.intersect_polygons(cut, outer):
+		recess_list.append(poly)
+	for poly in Geometry2D.clip_polygons(outer, cut):
+		lips.append(poly)
+	var channels: Array = []
+	for rect in rects:
+		var chans: Array[PackedVector2Array] = []
+		for hole_part in Geometry2D.intersect_polygons(rect_poly(rect), outer):
+			for chan in Geometry2D.clip_polygons(hole_part, well):
+				chans.append(chan)
+		channels.append(chans)
+	return {"recess": recess_list, "lip": lips, "channels": channels}
+
+## Where a rect's two side edges cross the well and the frame. "a" is the side met first
+## walking the well clockwise. Params are edge index + fraction along the edge.
+static func _channel_span(well: PackedVector2Array, outer: PackedVector2Array, rect: Rect2) -> Dictionary:
+	var corners := rect_poly(rect)
+	var inside: Array[bool] = []
+	for p in corners:
+		inside.append(Geometry2D.is_point_in_polygon(p, well))
+	var sides: Array = []
+	for k in 4:
+		var p := corners[k]
+		var q := corners[(k + 1) % 4]
+		if inside[k] == inside[(k + 1) % 4]:
+			continue
+		var from := p if inside[k] else q
+		var to := q if inside[k] else p
+		if not Geometry2D.is_point_in_polygon(from, outer) or Geometry2D.is_point_in_polygon(to, outer):
+			return {}
+		var hw := _crossing(well, from, to)
+		var ho := _crossing(outer, from, to)
+		if hw.is_empty() or ho.is_empty():
+			return {}
+		sides.append([hw, ho])
+	if sides.size() != 2:
+		return {}
+	var n := float(well.size())
+	var first: Array = sides[0]
+	var second: Array = sides[1]
+	if fposmod(float(second[0][0]) - float(first[0][0]), n) > n * 0.5:
+		first = sides[1]
+		second = sides[0]
+	return {"aw": first[0][0], "pw": first[0][1], "ao": first[1][0], "po": first[1][1],
+		"bw": second[0][0], "qw": second[0][1], "bo": second[1][0], "qo": second[1][1]}
+
+## The single crossing of segment from-to with a closed loop: [param, point], or [] if the
+## segment crosses it zero or several times.
+static func _crossing(poly: PackedVector2Array, from: Vector2, to: Vector2) -> Array:
+	var found: Array = []
+	var n := poly.size()
+	for j in n:
+		var a := poly[j]
+		var b := poly[(j + 1) % n]
+		var hit: Variant = Geometry2D.segment_intersects_segment(a, b, from, to)
+		if hit == null:
+			continue
+		var pt: Vector2 = hit
+		var dup := false
+		for f in found:
+			if (f[1] as Vector2).distance_to(pt) < 1e-4:
+				dup = true
+		if not dup:
+			found.append([float(j) + clampf(a.distance_to(pt) / maxf(a.distance_to(b), 1e-9), 0.0, 0.999999), pt])
+	return found[0] if found.size() == 1 else []
+
+## True when the spans, in their order, are disjoint and wind once round a loop of n edges.
+static func _spans_ordered(spans: Array, a: String, b: String, n: int) -> bool:
+	var total := 0.0
+	var m := spans.size()
+	for k in m:
+		var inside := fposmod(float(spans[k][b]) - float(spans[k][a]), float(n))
+		var gap := fposmod(float(spans[(k + 1) % m][a]) - float(spans[k][b]), float(n))
+		if inside <= 0.0 or (m > 1 and gap <= 0.0):
+			return false
+		total += inside + gap
+	return absf(total - float(n)) < 1e-6 if m > 1 else true
+
+## Loop vertices strictly after param `from` up to param `to`, walking clockwise.
+static func _between(poly: PackedVector2Array, from: float, to: float) -> PackedVector2Array:
+	var n := poly.size()
+	var i0 := int(floor(from))
+	var count := posmod(int(floor(to)) - i0, n)
+	if count == 0 and to < from:
+		count = n
+	var out := PackedVector2Array()
+	for k in range(1, count + 1):
+		out.append(poly[(i0 + k) % n])
+	return out
+
+static func _add_points(out: PackedVector2Array, pts) -> void:
+	for p: Vector2 in pts:
+		if out.is_empty() or out[out.size() - 1].distance_to(p) > 1e-3:
+			out.append(p)
+
+static func _closed(poly: PackedVector2Array) -> PackedVector2Array:
+	while poly.size() > 1 and poly[0].distance_to(poly[poly.size() - 1]) <= 1e-3:
+		poly.remove_at(poly.size() - 1)
+	return poly
+
+## Sutherland-Hodgman: `subject` clipped to the convex clockwise loop `clip`. Exact for a
+## connected result, which is all the lip shadows need.
+static func clip_convex(subject: PackedVector2Array, clip: PackedVector2Array) -> PackedVector2Array:
+	var out := subject
+	var n := clip.size()
+	for i in n:
+		if out.size() < 3:
+			return PackedVector2Array()
+		var a := clip[i]
+		var e := clip[(i + 1) % n] - a
+		var input := out
+		out = PackedVector2Array()
+		var m := input.size()
+		for j in m:
+			var p := input[j]
+			var q := input[(j + 1) % m]
+			var dp := e.cross(p - a)
+			var dq := e.cross(q - a)
+			if dp >= -1e-6:
+				_add_points(out, [p])
+			if (dp >= -1e-6) != (dq >= -1e-6):
+				_add_points(out, [p + (q - p) * clampf(dp / (dp - dq), 0.0, 1.0)])
+	return _closed(out)
 
 # ---------------------------------------------------------------- shape helpers (static)
 
