@@ -59,3 +59,26 @@ static func carved_pearl() -> ThemeTokens:
 	t.id = "carved_pearl"
 	t.display_name = "Carved Pearl"
 	return t
+
+## Palette only (render_art_selection.py "glass"); not offered until its skin ships, so
+## ThemeRegistry resolves it to Carved Pearl.
+static func midnight_glass() -> ThemeTokens:
+	var t := ThemeTokens.new()
+	t.id = "midnight_glass"
+	t.display_name = "Midnight Glass"
+	t.available = false
+	t.page = Color8(26, 32, 62)
+	t.tray_top = Color8(54, 64, 108)
+	t.tray_bot = Color8(27, 33, 62)
+	t.tray_side = Color8(10, 12, 26)
+	t.tray_hi = Color8(196, 214, 255)
+	t.floor_top = Color8(14, 18, 36)
+	t.floor_bot = Color8(9, 12, 26)
+	t.cell_hi = Color8(36, 44, 80)
+	t.cell = Color8(25, 32, 60)
+	t.hole = Color8(2, 3, 8)
+	t.shadow = Color8(0, 0, 6)
+	t.pieces = {"red": Color8(255, 90, 112), "blue": Color8(64, 168, 255), "green": Color8(80, 220, 140),
+		"yellow": Color8(255, 206, 72), "orange": Color("#FF8E3C"), "purple": Color("#9C68E6")}
+	t.piece_radius = 0.18
+	return t

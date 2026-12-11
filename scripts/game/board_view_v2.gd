@@ -396,6 +396,8 @@ func _process(delta: float) -> void:
 				live.append(flash)
 		_flashes = live
 		queue_redraw()
+		if flash_layer() != self:
+			flash_layer().queue_redraw()
 	advance_transition(delta)
 	if state == null:
 		return
@@ -445,8 +447,14 @@ func _advance_feedback(delta: float) -> void:
 	if _win_pending:
 		if _win_t < 0.0 and _steps.is_empty() and _exits.is_empty():
 			_win_t = 0.0
+			# One pulse per door per event: a door still pulsing for the winning exit is not
+			# pulsed (and its haptic tick not fired) a second time by the win.
+			var pulsing := {}
+			for pulse in _pulses:
+				pulsing[str(pulse["gate"])] = true
 			for i in skin.gate_ids.size():
-				_start_pulse(skin.gate_ids[i], -WIN_STAGGER * float(i + 1))
+				if not pulsing.has(skin.gate_ids[i]):
+					_start_pulse(skin.gate_ids[i], -WIN_STAGGER * float(i + 1))
 		elif _win_t >= 0.0:
 			_win_t += delta
 			if _win_t >= win_duration():
@@ -468,10 +476,25 @@ func _start_pulse(gate_id: String, t: float) -> void:
 	if t >= 0.0:
 		door_pulsed.emit(gate_id)
 
-## Door pulses (a halo in the door colour) and the win rim glow, drawn over the frame lip.
+## Where transition flashes are drawn. Skinned: the fx layer, the board's last child, so a flash
+## shows over the piece sprites and the frame lip but stays under anything GameScreen layers over
+## the board (win and pause cards). Unskinned: the view itself, over its own piece drawing.
+func flash_layer() -> CanvasItem:
+	return _fx if skin != null and _fx != null else self
+
+## An expanding, fading ring at each committed event's location.
+func _draw_flashes(canvas: CanvasItem) -> void:
+	for flash in _flashes:
+		var ft := clampf(float(flash["t"]) / FLASH_TIME, 0.0, 1.0)
+		var radius := _cell * (0.2 + ft * 0.5)
+		canvas.draw_arc(flash["pos"], radius, 0.0, TAU, 24, Color(1, 1, 1, (1.0 - ft) * 0.9), maxf(2.0, _cell * 0.07))
+
+## Door pulses (a halo in the door colour), the win rim glow and transition flashes, drawn over
+## the pieces and the frame lip.
 func _draw_fx() -> void:
 	if skin == null:
 		return
+	_draw_flashes(_fx)
 	for pulse in _pulses:
 		var t := float(pulse["t"])
 		var i := skin.gate_index(str(pulse["gate"]))
@@ -554,7 +577,6 @@ func _sync_piece_sprites() -> void:
 			sprite.position = from + Vector2(_dir(str(item["dir"]))) * float(item.get("dist", 0.0)) * travel * travel - clip
 			sprite.modulate.a = 1.0
 			sprite.lifted = false
-			sprite.z_index = 0
 			sprite.visible = true
 			continue
 		if not state.pieces.has(id) or not bool(state.pieces[id]["active"]):
@@ -573,7 +595,10 @@ func _sync_piece_sprites() -> void:
 		sprite.position = base - clip
 		sprite.modulate.a = 1.0
 		sprite.lifted = dragged
-		sprite.z_index = 1 if dragged else 0
+		# The held piece draws over the others by child order (last), not z_index: z_index ranks
+		# across the whole canvas and would put the piece over modal cards too.
+		if dragged and sprite.get_index() != _piece_clip.get_child_count() - 1:
+			_piece_clip.move_child(sprite, -1)
 		sprite.visible = true
 
 func piece_sprites() -> Dictionary:
@@ -616,11 +641,12 @@ func set_skin(next: BoardSkin) -> void:
 		_piece_clip = Control.new()
 		_piece_clip.clip_contents = true
 		_piece_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# Layering is child order only (base behind the view's own drawing, then the piece clip,
+		# the lip, the fx). No z_index: it ranks across the whole canvas, so a lip at z 2 drew
+		# over GameScreen's win and pause cards.
 		_skin_lip = BoardSkin.Layer.new()
 		_skin_lip.is_lip = true
-		_skin_lip.z_index = 2
 		_fx = Node2D.new()
-		_fx.z_index = 3
 		_fx.draw.connect(_draw_fx)
 		add_child(_skin_base)
 		add_child(_piece_clip)
@@ -748,11 +774,9 @@ func _draw_dynamic() -> void:
 		var from: Vector2 = item["from"]
 		var slide := from + Vector2(_dir(str(item["dir"]))) * _cell * (0.35 + travel * 1.2)
 		_draw_piece(exit_id, geometry[exit_id], slide, 1.0 - travel)
-	# Transition flashes: an expanding, fading ring at each committed event's location.
-	for flash in _flashes:
-		var ft := clampf(float(flash["t"]) / FLASH_TIME, 0.0, 1.0)
-		var radius := _cell * (0.2 + ft * 0.5)
-		draw_arc(flash["pos"], radius, 0.0, TAU, 24, Color(1, 1, 1, (1.0 - ft) * 0.9), maxf(2.0, _cell * 0.07))
+	# Transition flashes: on a skinned board the fx layer draws them over the piece sprites.
+	if flash_layer() == self:
+		_draw_flashes(self)
 
 func _draw_preview(geometry: Dictionary) -> void:
 	if not _dragging or _axis == "" or _drag_id == "" or not geometry.has(_drag_id):
