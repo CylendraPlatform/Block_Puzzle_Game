@@ -15,10 +15,13 @@ extends SceneTree
 ##     a gate of its colour.
 ## Exit code = number of failures.
 ##   godot --headless --path . --script res://test/proto_gates_check.gd
+## Another design folder (Chapter 1) is checked the same way, without the prototype count:
+##   godot --headless --path . --script res://test/proto_gates_check.gd -- res://design/chapter1/levels/
 
 const DIR := "res://design/gate_proto/levels/"
 
 var _fails := 0
+var _dir := DIR
 
 func _ok(c: bool, m: String) -> void:
 	print("  %s  %s" % ["PASS" if c else "FAIL", m])
@@ -26,21 +29,27 @@ func _ok(c: bool, m: String) -> void:
 		_fails += 1
 
 func _initialize() -> void:
-	print("== proto_gates_check ==")
-	var files := DirAccess.get_files_at(DIR)
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 0:
+		_dir = args[0]
+	print("== proto_gates_check %s ==" % _dir)
+	var files := DirAccess.get_files_at(_dir)
 	files.sort()
 	var count := 0
 	for f in files:
 		if f.ends_with(".json"):
 			count += 1
 			_check(f)
-	_ok(count == 3, "three prototype levels found (%d)" % count)
+	if _dir == DIR:
+		_ok(count == 3, "three prototype levels found (%d)" % count)
+	else:
+		_ok(count > 0, "levels found in %s (%d)" % [_dir, count])
 	_policy_self_test()
 	print("== done: %d failure(s) ==" % _fails)
 	quit(_fails)
 
 func _check(file: String) -> void:
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIR + file))
+	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(_dir + file))
 	var loaded := LevelLoader.load_definition(raw if raw is Dictionary else {})
 	print("-- %s" % file)
 	_ok(bool(loaded["ok"]) and str(loaded["source"]) == "v2", "%s loads as schema v2 (%s)" % [file, loaded.get("diagnostics", [])])
@@ -63,7 +72,11 @@ func _check(file: String) -> void:
 	_ok(bool(m["shortest_path_count_complete"]), "%s optimal-sequence count is complete (%d)" % [file, m["shortest_path_count"]])
 	if _required_count(defn) > 1:
 		_ok(bool(m["dependency_proven"]), "%s pieces proven to depend on each other" % file)
-		_ok(bool(m["genuine_multi_piece"]), "%s genuine multi-piece interaction" % file)
+		# Tutorial levels (Chapter 1 01-04 only, by spec) may teach a one-way block.
+		if str(metrics.get("tier", "")) == "tutorial" and not bool(m["genuine_multi_piece"]):
+			print("  WAIVED  %s genuine multi-piece interaction (tutorial tier)" % file)
+		else:
+			_ok(bool(m["genuine_multi_piece"]), "%s genuine multi-piece interaction" % file)
 	var first_exit := false
 	for a in PuzzleEngine.legal_actions(defn, start):
 		first_exit = first_exit or (a as PuzzleAction).kind == PuzzleAction.EXIT
