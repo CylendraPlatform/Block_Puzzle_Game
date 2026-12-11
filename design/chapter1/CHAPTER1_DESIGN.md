@@ -135,9 +135,20 @@ Objective checks, run by
 8. Multi-piece levels: **pieces proven to depend on each other**, and **genuine multi-piece
    interaction** (at least two pieces each blocked by another, at least one exit delayed).
    **Tutorial exception:** a level with `"tier": "tutorial"` in `authored_metrics` may skip the
-   genuine-interaction check; the dependency check still applies, and the checker prints a
-   `WAIVED` line instead of passing silently. Only Levels 01-04 may be tutorial; only 03 uses
-   the waiver.
+   genuine-interaction check, and nothing else. The checker enforces the limits:
+   - the waiver is allowed only for ids `ch1-01` to `ch1-04`, only under the matching file name
+     (`ch1_03.json` for `ch1-03`), and only in `design/chapter1/levels/`;
+   - any other level that sets a tier fails, including `ch1-05` to `ch1-20` and the
+     prototypes, and so does a file whose name does not match its id (no impersonation);
+   - solvability, par, replay, reachability, the dependency check, no exit on move 1, gate
+     binding and the grammar all still apply to tutorial levels;
+   - each waiver prints a `WAIVED` line and is counted in the summary line
+     (`== done: F failure(s), W waiver(s), P pass(es) ==`), apart from passes and failures.
+   Today 02 and 03 are marked tutorial and only 03 uses the waiver. CI requires exactly
+   one waiver in Chapter 1, so a new one needs a spec change.
+   The checker's waiver self-test proves these limits on every run: 13 rule cases, and six
+   whole-level runs of planted levels (eligible, a later level, an impersonator, a prototype,
+   a wrong par, a full-edge gate).
 
 Recorded for every level (not pass or fail, but reviewed): optimal-sequence count, branching
 per step, the dependency table, the structural fingerprint, explored states and check time.
@@ -245,9 +256,16 @@ bar lies across red's way to column 1.
 
 ### 6.2 Measured results
 
-2026-12-11, Windows 10, Godot 4.7.2 headless, desktop. Commands:
-`proto_gates_check.gd -- res://design/chapter1/levels/` (02-04, exit code 0) and
-`proto_gates_check.gd` with no argument (prototypes A, B, C; exit code 0).
+2026-12-11, Windows 10, Godot 4.7.2 headless, desktop. Commands and results (after the waiver
+was hardened):
+- `proto_gates_check.gd -- res://design/chapter1/levels/` (02-04 plus the self-tests):
+  exit code 0, `0 failure(s), 1 waiver(s), 87 pass(es)`.
+- `proto_gates_check.gd` with no argument (prototypes A, B, C plus the self-tests):
+  exit code 0, `0 failure(s), 0 waiver(s), 103 pass(es)`; `three prototype levels found (3)` passes as before.
+
+CI (`.github/workflows/godot-ci.yml`, `headless` job) runs both commands, fails on any
+failure, and requires the prototype run to report the three-level count and 0 waivers and the
+Chapter 1 run to report exactly 1 waiver.
 
 | Level | Par (proven) | Optimal sequences | All gates full-edge | Each gate full-edge alone | Dependencies (PuzzleMetrics) | Similarity to previous |
 |---|---|---|---|---|---|---|

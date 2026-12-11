@@ -17,15 +17,28 @@ extends SceneTree
 ##   godot --headless --path . --script res://test/proto_gates_check.gd
 ## Another design folder (Chapter 1) is checked the same way, without the prototype count:
 ##   godot --headless --path . --script res://test/proto_gates_check.gd -- res://design/chapter1/levels/
+## Every level's file name must match its id (`ch1-03` is `ch1_03.json`).
+## Tutorial waiver (design/chapter1/CHAPTER1_DESIGN.md section 4): a level whose
+## authored_metrics.tier is "tutorial" skips only the genuine-interaction check, and only if it
+## is ch1-01 to ch1-04, in the Chapter 1 folder, under its own file name. Any other level that
+## sets a tier fails. Waivers are printed (WAIVED) and counted in the summary line.
 
 const DIR := "res://design/gate_proto/levels/"
+const CHAPTER1_DIR := "res://design/chapter1/levels/"
+const TUTORIAL_IDS := ["ch1-01", "ch1-02", "ch1-03", "ch1-04"]
+const ALLOWED := "allowed"
+const NO_TIER := "none"
 
 var _fails := 0
+var _passes := 0
+var _waivers := 0
 var _dir := DIR
 
 func _ok(c: bool, m: String) -> void:
 	print("  %s  %s" % ["PASS" if c else "FAIL", m])
-	if not c:
+	if c:
+		_passes += 1
+	else:
 		_fails += 1
 
 func _initialize() -> void:
@@ -45,11 +58,15 @@ func _initialize() -> void:
 	else:
 		_ok(count > 0, "levels found in %s (%d)" % [_dir, count])
 	_policy_self_test()
-	print("== done: %d failure(s) ==" % _fails)
+	_waiver_self_test()
+	print("== done: %d failure(s), %d waiver(s), %d pass(es) ==" % [_fails, _waivers, _passes])
 	quit(_fails)
 
 func _check(file: String) -> void:
-	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(_dir + file))
+	_check_raw(JSON.parse_string(FileAccess.get_file_as_string(_dir + file)), file, _dir)
+
+## All checks for one level document `raw`, read from `file` in folder `dir`.
+func _check_raw(raw: Variant, file: String, dir: String) -> void:
 	var loaded := LevelLoader.load_definition(raw if raw is Dictionary else {})
 	print("-- %s" % file)
 	_ok(bool(loaded["ok"]) and str(loaded["source"]) == "v2", "%s loads as schema v2 (%s)" % [file, loaded.get("diagnostics", [])])
@@ -57,6 +74,10 @@ func _check(file: String) -> void:
 		return
 	var defn: Dictionary = loaded["definition"]
 	var metrics: Dictionary = defn.get("authored_metrics", {})
+	_ok(file == _file_for(str(defn.get("id", ""))), "%s file name matches level id %s" % [file, defn.get("id", "")])
+	var waiver := _waiver_status(defn, file, dir)
+	if waiver != NO_TIER:
+		_ok(waiver == ALLOWED, "%s tier %s is allowed (%s)" % [file, metrics.get("tier"), waiver])
 	var par := int(metrics.get("par", -1))
 	var start := PuzzleState.from_definition(defn)
 	var solved := SolverV2.solve(defn, start, 500000)
@@ -72,8 +93,9 @@ func _check(file: String) -> void:
 	_ok(bool(m["shortest_path_count_complete"]), "%s optimal-sequence count is complete (%d)" % [file, m["shortest_path_count"]])
 	if _required_count(defn) > 1:
 		_ok(bool(m["dependency_proven"]), "%s pieces proven to depend on each other" % file)
-		# Tutorial levels (Chapter 1 01-04 only, by spec) may teach a one-way block.
-		if str(metrics.get("tier", "")) == "tutorial" and not bool(m["genuine_multi_piece"]):
+		# Only the genuine-interaction check can be waived, and only for an allowed tutorial.
+		if waiver == ALLOWED and not bool(m["genuine_multi_piece"]):
+			_waivers += 1
 			print("  WAIVED  %s genuine multi-piece interaction (tutorial tier)" % file)
 		else:
 			_ok(bool(m["genuine_multi_piece"]), "%s genuine multi-piece interaction" % file)
@@ -150,6 +172,88 @@ func _policy_self_test() -> void:
 	# wide > 3 cells; red has 2 gates; wide / twin overlap; wide / corner share (4,4); the
 	# square (2 tall) cannot pass the 1-cell blue gate. The tall red bar fits (1 wide at the bottom).
 	_ok(caught == 5, "grammar checks catch the 5 planted violations (%d)" % caught)
+
+## "allowed" when the level may use the tutorial waiver, "none" when it sets no tier, otherwise
+## why its tier is refused. The id alone is not trusted: the file name and folder must agree.
+func _waiver_status(defn: Dictionary, file: String, dir: String) -> String:
+	var metrics: Dictionary = defn.get("authored_metrics", {})
+	if not metrics.has("tier"):
+		return NO_TIER
+	var id := str(defn.get("id", ""))
+	if str(metrics["tier"]) != "tutorial":
+		return "unknown tier"
+	if not TUTORIAL_IDS.has(id):
+		return "only ch1-01 to ch1-04 may be tutorial, not %s" % id
+	if file != _file_for(id):
+		return "%s claims id %s" % [file, id]
+	if _norm(dir) != _norm(CHAPTER1_DIR):
+		return "tutorial levels live in %s" % CHAPTER1_DIR
+	return ALLOWED
+
+func _file_for(id: String) -> String:
+	return id.replace("-", "_") + ".json"
+
+func _norm(dir: String) -> String:
+	return ProjectSettings.globalize_path(dir).simplify_path().trim_suffix("/")
+
+## The waiver must stay narrow. Unit cases for _waiver_status, then whole-level runs of planted
+## documents (counted, then discarded): an eligible tutorial is waived and passes; a later level,
+## an impersonator and a prototype marked tutorial are rejected and not waived; a tutorial with a
+## wrong par or a full-edge gate still fails those checks.
+func _waiver_self_test() -> void:
+	var cases := [
+		["ch1-01", "ch1_01.json", CHAPTER1_DIR, "tutorial", ALLOWED],
+		["ch1-03", "ch1_03.json", CHAPTER1_DIR, "tutorial", ALLOWED],
+		["ch1-04", "ch1_04.json", CHAPTER1_DIR, "tutorial", ALLOWED],
+		["ch1-03", "ch1_03.json", "res://design/chapter1/levels", "tutorial", ALLOWED],
+		["ch1-05", "ch1_05.json", CHAPTER1_DIR, "tutorial", "rejected"],
+		["ch1-07", "ch1_07.json", CHAPTER1_DIR, "tutorial", "rejected"],
+		["ch1-20", "ch1_20.json", CHAPTER1_DIR, "tutorial", "rejected"],
+		["ch1-02", "ch1_07.json", CHAPTER1_DIR, "tutorial", "rejected"],
+		["ch1-03", "ch1_03.json", DIR, "tutorial", "rejected"],
+		["proto-b", "proto_b.json", DIR, "tutorial", "rejected"],
+		["ch1-03", "ch1_03.json", CHAPTER1_DIR, "easy", "rejected"],
+		["ch1-03", "ch1_03.json", CHAPTER1_DIR, null, NO_TIER],
+		["proto-b", "proto_b.json", DIR, null, NO_TIER],
+	]
+	for c in cases:
+		var defn := {"id": c[0], "authored_metrics": {} if c[3] == null else {"tier": c[3]}}
+		var got := _waiver_status(defn, c[1], c[2])
+		var want: String = c[4]
+		_ok(got == want if want != "rejected" else (got != ALLOWED and got != NO_TIER), "waiver rule: %s as %s in %s, tier %s -> %s" % [c[0], c[1], c[2], c[3], got])
+	var tutorial: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(CHAPTER1_DIR + "ch1_03.json"))
+	var proto_a: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIR + "proto_a.json"))
+	var later := tutorial.duplicate(true)
+	later["id"] = "ch1-07"
+	var proto_tutorial := proto_a.duplicate(true)
+	proto_tutorial["authored_metrics"]["tier"] = "tutorial"
+	var wrong_par := tutorial.duplicate(true)
+	wrong_par["authored_metrics"]["par"] = 3
+	var wide_gate := tutorial.duplicate(true)
+	wide_gate["gates"][0]["lo"] = 0
+	wide_gate["gates"][0]["hi"] = 4
+	# [document, file, folder, wanted failures, wanted waivers]
+	var runs := [
+		[tutorial, "ch1_03.json", CHAPTER1_DIR, 0, 1],
+		[later, "ch1_07.json", CHAPTER1_DIR, 2, 0],
+		[tutorial, "ch1_07.json", CHAPTER1_DIR, 3, 0],
+		[proto_tutorial, "proto_a.json", DIR, 1, 0],
+		[wrong_par, "ch1_03.json", CHAPTER1_DIR, -1, 1],
+		[wide_gate, "ch1_03.json", CHAPTER1_DIR, -1, 1],
+	]
+	print("-- waiver self-test (FAIL lines below are expected)")
+	var results: Array = []
+	for r in runs:
+		var saved := [_fails, _passes, _waivers]
+		_check_raw(r[0], r[1], r[2])
+		results.append([r[1], int(r[3]), int(r[4]), _fails - saved[0], _waivers - saved[2]])
+		_fails = saved[0]
+		_passes = saved[1]
+		_waivers = saved[2]
+	for i in results.size():
+		var res: Array = results[i]
+		var fails_ok: bool = res[3] == res[1] if res[1] >= 0 else res[3] >= 1
+		_ok(fails_ok and res[4] == res[2], "waiver run %d (%s): %d failure(s), %d waiver(s); wanted %s, %d" % [i + 1, res[0], res[3], res[4], "at least 1" if res[1] < 0 else str(res[1]), res[2]])
 
 ## Board corners a gate's span touches, as "x,y".
 func _corner_cells(g: Dictionary, cols: int, rows: int) -> Array:

@@ -77,6 +77,18 @@ jobs:
             exit 1
           fi
 
+      # Positioned-gate levels: the three prototypes (no argument, unchanged behaviour) and the
+      # Chapter 1 design levels. Both runs include the grammar and tutorial-waiver self-tests.
+      # Chapter 1 must report exactly one waiver (Level 03); a new waiver needs a spec change.
+      - name: Positioned-gate level checks (prototype and Chapter 1)
+        run: |
+          set -o pipefail
+          ./godot --headless --path . --script res://test/proto_gates_check.gd | tee proto_gates.log
+          grep -q "PASS  three prototype levels found (3)" proto_gates.log
+          grep -q "^== done: 0 failure(s), 0 waiver(s)" proto_gates.log
+          ./godot --headless --path . --script res://test/proto_gates_check.gd -- res://design/chapter1/levels/ | tee chapter1_gates.log
+          grep -q "^== done: 0 failure(s), 1 waiver(s)" chapter1_gates.log
+
   # Slow Classic compatibility gate (M1.3-B): legacy vs v2 rules on all 100 levels plus the
   # v2 par checks for 021/080/090 (~25 min). Separate job so it reports independently of the
   # headless suite; both must pass before merge. Deterministic: fixed caps and seeds.
