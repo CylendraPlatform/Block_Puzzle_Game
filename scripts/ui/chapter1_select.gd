@@ -8,7 +8,7 @@ var _store: ProgressStore
 var _buttons: Array[Button] = []
 
 func _ready() -> void:
-	_store = GameLaunch.open_store(CampaignCatalog.CHAPTER1)
+	_store = Progress.store_for(CampaignCatalog.CHAPTER1)
 	_build()
 
 func _build() -> void:

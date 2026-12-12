@@ -73,7 +73,7 @@ func _store() -> ProgressStore:
 ## Isolated route (GP-1 prototype, Chapter 1): its own store, Carved Pearl board (the appearance
 ## setting), and a light haptic tick on each door pulse.
 func _open_isolated() -> void:
-	_proto_store = GameLaunch.open_store(_campaign)
+	_proto_store = Progress.store_for(_campaign)
 	_apply_appearance()
 	if Settings:
 		Settings.changed.connect(_apply_appearance)

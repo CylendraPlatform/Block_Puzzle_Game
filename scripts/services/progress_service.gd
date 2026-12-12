@@ -23,3 +23,17 @@ func get_store() -> ProgressStore:
 	if store == null:
 		open_store("user://")
 	return store
+
+## The progress interface (R1, D4): one ProgressStore per campaign, each in its own folder.
+##   classic    -> the shared Classic store in user:// (progress_v2.save + legacy progress.save)
+##   chapter1   -> user://chapter1/   (GameLaunch.chapter1_store_dir)
+##   gate_proto -> user://gate_proto/ (GameLaunch.proto_store_dir)
+## Isolated stores are opened fresh on each call and read or write only files in their own
+## folder. Unknown campaign: null (and an error), never a fallback to another campaign's store.
+func store_for(campaign: String) -> ProgressStore:
+	if campaign == CampaignCatalog.CLASSIC:
+		return get_store()
+	if GameLaunch.is_isolated(campaign):
+		return GameLaunch.open_store(campaign)
+	push_error("Progress: unknown campaign '%s'" % campaign)
+	return null
