@@ -4,6 +4,8 @@ extends RefCounted
 
 const LEVELS_DIR := "res://levels"
 const SAVE_PATH := "user://progress.save"
+## Test seam, never set in production: an AtomicFile step at which the next progress write stops.
+static var fault := ""
 
 static func list_paths() -> Array[String]:
 	var out: Array[String] = []
@@ -55,26 +57,46 @@ static func load_progress() -> Dictionary:
 			out["stars"] = data["stars"]
 	return out
 
-static func save_progress(p: Dictionary) -> void:
-	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(p))
+## Writes progress.save with AtomicFile (R1): tmp, flush, read-back, .bak of the valid current
+## file, rename, confirm. The file format is unchanged. Returns OK only when confirmed on disk;
+## on failure the previous progress.save stays in place.
+static func save_progress(p: Dictionary) -> Error:
+	return AtomicFile.write(SAVE_PATH, JSON.stringify(p), AtomicFile.is_json_object, fault)
 
-static func save_unlocked(n: int) -> void:
+## Never lowers the unlocked count: a stale caller cannot roll progress back.
+static func save_unlocked(n: int) -> Error:
 	var p := load_progress()
+	if n <= int(p["unlocked"]):
+		return OK
 	p["unlocked"] = n
-	save_progress(p)
+	return save_progress(p)
 
 static func get_stars(index: int) -> int:
 	return int(load_progress()["stars"].get(str(index), 0))
 
 ## Record stars for a level (only upgrades an existing rating).
-static func set_stars(index: int, stars: int) -> void:
+static func set_stars(index: int, stars: int) -> Error:
 	var p := load_progress()
 	var key := str(index)
 	if stars > int(p["stars"].get(key, 0)):
 		p["stars"][key] = stars
-		save_progress(p)
+		return save_progress(p)
+	return OK
+
+## One win on the legacy route as a single write: unlocked becomes at least index + 1 and the
+## stars only ever improve. Repeating it changes nothing (no second write). OK when nothing
+## needed saving or the write was confirmed.
+static func record_win(index: int, stars: int) -> Error:
+	var p := load_progress()
+	var key := str(index)
+	var changed := false
+	if index + 1 > int(p["unlocked"]):
+		p["unlocked"] = index + 1
+		changed = true
+	if stars > int(p["stars"].get(key, 0)):
+		p["stars"][key] = stars
+		changed = true
+	return save_progress(p) if changed else OK
 
 ## Star rating from moves taken vs the level's par (shortest solution).
 static func star_rating(moves: int, par: int) -> int:
