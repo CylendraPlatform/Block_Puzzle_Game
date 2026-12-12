@@ -45,7 +45,7 @@ This matrix states, per mechanic, how far it is integrated end to end, from leve
 ## 4. Interaction with campaign systems
 
 - **Hints (D6, 02 §5):** hint tables are keyed by the solver's canonical state key. The key must cover gate phase, counters, locks, reveals and blockers, and must not include fields that do not affect play (for example the raw move number beyond the colour phase), otherwise equivalent states would be stored twice (INFERRED from `puzzle_state.gd` and `puzzle_search_context.gd`; proved by a test in R5-a).
-- **Boosters (D7):** a booster is an engine action applying an existing effect. Colour-switch phase is tied to `move_number`, so a booster must not advance `move_number`, or it would change gate colours (design rule; tested in R6). Booster actions carry the wallet `txn` id (04 §6) so the session can refuse duplicates.
+- **Boosters (D7):** a booster is an engine action applying an existing effect. Colour-switch phase is tied to `move_number`, so a booster must not advance `move_number`, or it would change gate colours (design rule; tested in R6). Booster actions carry the wallet `txn` id and an application number `app_seq`, and the session keeps a live-application record that Undo restores with the board (04 §6.3), so duplicates are refused and an undone booster can be reapplied without a second charge.
 - **Par and stars:** par comes from SolverV2 over the full mechanic set. Mechanics add state, so solver cost and hint-table size must be measured per level (D9, R8).
 - **Undo:** snapshot undo covers every mechanic (VERIFIED, `puzzle_session_v2.gd:28-35`).
 

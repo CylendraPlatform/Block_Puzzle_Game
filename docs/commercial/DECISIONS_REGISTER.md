@@ -44,4 +44,4 @@ The owner answered OI-1 to OI-11 in the PR #40 review. Each decision below is re
 3. The pre-release validation-round plan (OI-9).
 4. Final earn and spend values (OI-10), after playtest data.
 5. Sink design (OI-6), after playtests.
-6. Proposed technical budgets in 02 §5 (Tier A ≤ 20,000 reachable states; on-device search 5,000 states / 100 ms; hint data ≤ 8 MB). These are engineering proposals, not owner decisions; they are confirmed or revised at R8.
+6. Hint budgets in 02 §5 (Tier A ≤ 20,000 reachable states; on-device search 5,000 states / 100 ms; hint data ≤ 8 MB) are **provisional until R8 profiling**. They are engineering proposals, not owner decisions; R8 confirms or revises them.

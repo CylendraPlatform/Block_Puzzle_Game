@@ -51,7 +51,7 @@ Rules: no force-push; no history rewrite on shared branches; a rollback is alway
 | Crash during a progress write | previous file or `.bak` loads; committed stars are kept | fault injection (exists for `ProgressStore`) |
 | Crash during a ledger append | corrupt last line dropped; earlier balance valid; a dropped `settle` leads to a release on recovery | 04 §6.4, §8 |
 | Crash between coin reserve and booster effect, or after the effect | reservation released on next load; no coin loss | 04 §6.4 |
-| Duplicate or retried booster request | same `txn`: charged once, applied once | 04 §6.5 property test |
+| Duplicate or retried booster request, or Undo and reapply | same `txn`: one `reserve`; at most one live application; settlement from the live-application record | 04 §8 items 3 and 3a |
 | Player takes a valid route different from the stored solution | classified ON_OPTIMAL or SOLVABLE_OFF_PATH, never DEAD_END | QG-HINT (2) |
 | Edited ledger file | chain check fails; read-only safe mode with the last valid balance | 04 §8 |
 | Unknown level-file field | validator rejects the level; it is not playable | exists (`level_validator.gd:550`) |

@@ -68,10 +68,10 @@ A single stored optimal solution cannot represent every valid player route. Hint
 
 | Tier | When used | What ships with the level |
 |---|---|---|
-| **A — full solvable-state table** | the level's whole reachable state space fits the offline cap (proposal: ≤ 20,000 reachable states; final cap from R8 profiling) | every reachable **solvable** state, keyed by the solver's canonical state key, with its exact optimal distance to a win. Because the enumeration is complete, any reachable state missing from the table is a **proven dead end**. |
+| **A — full solvable-state table** | the level's whole reachable state space fits the offline cap (**provisional until R8 profiling:** ≤ 20,000 reachable states) | every reachable **solvable** state, keyed by the solver's canonical state key, with its exact optimal distance to a win. Because the enumeration is complete, any reachable state missing from the table is a **proven dead end**. |
 | **B — optimal-solution graph** | larger levels | every state on any optimal solution (the graph SolverV2 already explores when counting optimal solutions), with distances. |
 
-Size budget: proposal ≤ 8 MB of hint data for all campaign levels, measured in R5-a. A level that cannot meet its tier's budget is simplified or deferred.
+Size budget, **provisional until R8 profiling:** ≤ 8 MB of hint data for all campaign levels, measured when the data is exported in R5-a. A level that cannot meet its tier's budget is simplified or deferred.
 
 ### 5.2 State classification at hint time
 
@@ -82,7 +82,7 @@ Size budget: proposal ≤ 8 MB of hint data for all campaign levels, measured in
 | **DEAD_END** | no win is reachable from this state | Tier A: reachable state absent from the table; Tier B: bounded search exhausts every reachable state without a win | "This position can't be solved. Rewind?" with the last solvable state named | free |
 | **UNKNOWN** | not decidable within budget | Tier B bounded search hits its budget | "No hint found quickly." Offers rewind to the last state known to be solvable. | free (coins are not taken) |
 
-Bounded on-device search: breadth-first from the current state, capped by state count and wall-clock time (proposal 5,000 states / 100 ms; final values from R8 measurements on reference hardware, ARM only with authorization). No unbounded live search (D6).
+Bounded on-device search: breadth-first from the current state, capped by state count and wall-clock time (**provisional until R8 profiling:** 5,000 states / 100 ms; final values from R8 measurements on reference hardware, ARM only with authorization). No unbounded live search (D6).
 
 ### 5.3 Rewind (optional and reversible)
 - Rewind is offered, never forced. It moves the board back to the most recent state in this attempt's history that is known solvable (ON_OPTIMAL or SOLVABLE_OFF_PATH), using ordinary undo steps.

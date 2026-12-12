@@ -119,20 +119,33 @@ Sensitivity of the struggling archetype against baseline: late_hint_demand_x2 fi
 ### 6.3 Lifecycle of a spend
 
 ```
- request(txn) ──> RESERVED ──engine accepts──> APPLIED ──attempt ends──> SETTLED   (coins spent)
-                     │                            │
-                     │ engine rejects             │ effect undone and not re-applied
-                     v                            v  (board boosters only)
-                  RELEASED <──────────────────────┘  RELEASED (coins returned)
+ request(txn) ──> RESERVED ──apply(txn, 1) accepted──> APPLIED ──attempt ends, live──> SETTLED   (coins spent)
+                     │                                  │    ^
+                     │ engine rejects                   │    │ apply(txn, n+1) accepted
+                     │                                  v    │ (same attempt, same item)
+                     │                               DORMANT ┘   (Undo removed the live application)
+                     │                                  │
+                     v                                  │ attempt ends, not live
+                  RELEASED <────────────────────────────┘   RELEASED (coins returned)
                      ^
-                     └── recovery on next load: any RESERVED or APPLIED without a terminal entry
+                     └── recovery on next load: any txn without a terminal entry
 ```
+
+States RESERVED, APPLIED and DORMANT are in-memory states of one reservation; the ledger records only `reserve` and the terminal `settle` or `release`. APPLIED means the reservation has a **live application** in the current session state; DORMANT means it had one and Undo removed it.
 
 1. **Request.** On confirm, the UI creates a `txn` id (128-bit random) and disables the button until the call returns. Retries of the same request reuse the same `txn`.
 2. **Reserve.** `Wallet.reserve(txn, item, cost, level, attempt)`: if a `reserve` with this `txn` exists, return its current state and write nothing (idempotent). If balance < cost, refuse and write nothing. Otherwise append `reserve` durably, then return RESERVED. The effect is never attempted before the reservation is durable.
-3. **Apply.** `PuzzleSessionV2` applies the booster action carrying `txn`. The session refuses an action whose `txn` already appears in its history (idempotent apply). If the engine rejects the action (illegal target, not on the level allow-list, target gone), `Wallet.release(txn, "rejected")` is called immediately.
+3. **Apply.** `PuzzleSessionV2` applies a booster action carrying `(txn, app_seq)`, where `app_seq` counts applications of that `txn` (1 for the first, 2 after one Undo and reapply, and so on). The session accepts it only if all of these hold:
+   - the reservation is open (RESERVED or DORMANT) and belongs to this level and attempt, for the same booster kind;
+   - the current session state holds **no live application** for this `txn` (at most one simultaneous effect per `txn`);
+   - `app_seq` is exactly one more than the highest `app_seq` the session has accepted for this `txn` (a repeated or stale `(txn, app_seq)` is refused, so a retried signal cannot apply twice);
+   - no other application of this `txn` is pending.
+
+   An accepted action records a **live application** `{txn, app_seq, kind, target}` in the session state, next to the effect it produced. If the engine rejects the action (illegal target, not on the level allow-list, target gone): for `app_seq = 1` the wallet calls `release(txn, "rejected")` at once; for a later `app_seq` the reservation stays DORMANT and is closed at attempt end like any other.
+3a. **Undo and reapply.** The live-application record is part of the snapshot that Undo restores (`puzzle_session_v2.gd:28-35` snapshots the whole session state). Undoing the booster move therefore removes the effect **and** its live-application record together; the reservation becomes DORMANT. The player can reapply the same booster kind in the same attempt: the UI reuses the open `txn` with the next `app_seq`, and **no new `reserve` is written**, so nothing is charged again. While a DORMANT reservation exists, the booster button for that kind reapplies it instead of creating a new `txn`. Undo across a reapplication works the same way.
+3b. **Pending guard.** Between the tap and the session's answer, the reservation is marked `pending` in memory and the button is disabled. A second activation while `pending` (double tap, repeated signal, a second button press from another UI path) returns the pending state and starts nothing: no second `reserve`, no second application.
 4. **Hints** follow the same lifecycle: reserve, compute; if no next move is delivered (DEAD_END or UNKNOWN) release; if delivered, settle at once.
-5. **Settle.** Information items (hint, reveal piece) settle immediately after delivery. Board-changing boosters settle when the attempt ends (win, leave, restart, quit to menu): settle if the effect is present in the final session state, otherwise release with reason `undone`.
+5. **Settle.** Information items (hint, reveal piece) settle immediately after delivery. Board-changing boosters settle when the attempt ends (win, leave, restart, quit to menu): settle **only if the final session state holds a live application for this `txn`**, otherwise release with reason `undone`. The decision reads the tracked application record, never the board: a board that merely looks as if the booster had acted (for example, the same blocker gone or the same piece revealed because a natural trigger fired) does not settle a reservation whose application was undone. Conversely, a live application settles even if a natural trigger would later have produced the same result, because the booster delivered the effect first. A natural trigger acting on a target the booster already changed is a normal engine event and does not touch the reservation.
 6. **Recovery.** On wallet load, every `txn` whose last entry is `reserve` is released with reason `recovered_unsettled`. This is justified because in-level play state is not persisted (§2): if the app died mid-attempt, the board, and with it any applied effect, is gone.
 
 ### 6.4 Failure cases
@@ -142,9 +155,10 @@ Sensitivity of the struggling archetype against baseline: late_hint_demand_x2 fi
 | Debit succeeds, booster execution fails | engine rejection triggers `release(rejected)`; if the app dies first, recovery releases | returned | not applied |
 | Crash after durable debit, before the effect | recovery finds RESERVED and releases | returned | not applied |
 | Crash after the effect, before any session save | the attempt's board is lost (not persisted); recovery releases | returned | lost with the board |
-| Retry after an uncertain outcome | same `txn`: reserve is a no-op returning the current state; apply is refused if already in history | charged at most once | applied at most once |
-| Duplicate requests (double tap, repeated signal) | same `txn` or button disabled; second reserve is a no-op | charged once | applied once |
-| Undo after a board booster | board restored; reservation stays open; re-applying the same booster kind in the same attempt reuses it (no new charge); if the attempt ends with the effect undone, release(`undone`) | returned unless the effect is present at the end | player's choice |
+| Retry after an uncertain outcome | same `txn`: reserve is a no-op returning the current state; a repeated `(txn, app_seq)` is refused | charged at most once | applied at most once per `app_seq` |
+| Duplicate activation while an application is pending | `pending` guard returns the pending state; no second `reserve`, no second application (§6.3 step 3b) | charged once | one live application |
+| Undo after a board booster | Undo removes the effect and its live-application record together; reservation becomes DORMANT; reapplying the same kind in the same attempt reuses the `txn` with the next `app_seq` (no new charge); at attempt end, release(`undone`) unless an application is live | returned unless an application is live at the end | at most one live at a time |
+| Same result reached by a natural trigger | settlement reads the live-application record, not the board (§6.3 step 5) | settled only for a live booster application | — |
 | Undo after an information item (hint, reveal) | board restored; the information was delivered | spent | delivered |
 | Ledger tail corrupt (crash mid-append) | last partial line dropped. If it was a `reserve`, nothing was charged; if it was a `settle`, the reservation is released on recovery (player keeps the coins) | never lost | — |
 | Chain broken before the tail (file edited) | read-only safe mode with the last valid balance; spending disabled, earning queued; never zeroes the balance | kept | — |
@@ -154,11 +168,11 @@ Sensitivity of the struggling archetype against baseline: late_hint_demand_x2 fi
 
 Invariants, each enforced by code and test:
 - **I1.** A `txn` has at most one `reserve` entry (checked on append and on load).
-- **I2.** A session applies a booster action only if its `txn` has an open reservation, and at most once per `txn` (history check).
+- **I2.** A session accepts a booster action `(txn, app_seq)` only if the `txn` has an open reservation for this level, attempt and kind, no live application of that `txn` exists in the current state, no application is pending, and `app_seq` is the next unused number. Consequently at most one application of a `txn` is live at any time, and each `app_seq` is applied at most once.
 - **I3.** Every `reserve` receives exactly one terminal entry, `settle` or `release`: at delivery, at attempt end, or by recovery on the next load.
-- **I4.** `settle` is written only when the item was delivered: the hint was shown, the piece revealed, or the board booster's effect is present when the attempt ends.
+- **I4.** `settle` is written only when the item was delivered: the hint was shown, the piece revealed, or the final session state holds a live application record for the board booster's `txn`.
 
-From I1 and I2, retries and duplicate requests can neither charge twice nor apply twice, because they reuse the same `txn`. From I3 and I4, coins leave the wallet permanently only for a delivered item; every other path ends in `release`. Every recovery path errs in the player's favour; the worst case is a free item after a crash, which is acceptable for an offline game with no paid currency.
+From I1, every reapplication within an attempt reuses the one `reserve`, so Undo and reapply never charge twice. From I2, retries, stale signals and duplicate activations can never create a second simultaneous effect. I4 ties settlement to the tracked application, so an independent natural trigger can neither cause a charge nor prevent a refund. From I3 and I4, coins leave the wallet permanently only for a delivered item; every other path ends in `release`. Every recovery path errs in the player's favour; the worst case is a free item after a crash, which is acceptable for an offline game with no paid currency.
 
 **Accepted limitation:** killing the app right after an information item is delivered but before its `settle` is written (a window of one file append) refunds that item. The information leak is minor and documented (RK-17); no mitigation beyond the immediate settle is proposed.
 
@@ -178,7 +192,16 @@ No sink may affect puzzle difficulty, stars or progression. **No wallet caps** (
 
 1. Ledger unit tests: idempotent earn keys; chain verification; corrupt-tail recovery; snapshot rebuild; refusal of `verified_purchase` and `test_only` in a release parse.
 2. Lifecycle tests for every row of §6.4, using fault injection after reserve, after apply, before settle and mid-append; each test checks I1–I4 and the final balance.
-3. Property test: a random sequence of requests, duplicates, retries, undos, crashes and reloads never produces a double application or a charge without delivery.
+3. Property test: a random sequence of requests, duplicates, retries, undos, reapplications, natural triggers, crashes and reloads never produces two live applications of one `txn`, more than one `reserve` per `txn`, or a `settle` without a live application or delivery.
+3a. Scenario tests (board booster, cost 50, starting balance 100; each checks the ledger, the final balance and I1–I4):
+
+| Scenario | Expected ledger for the `txn` | Final balance | Effect |
+|---|---|---|---|
+| Apply → Undo → Reapply → Win | `reserve` once; `settle` once | 50 | live at the win (`app_seq` 2) |
+| Apply → Undo → Reapply → Restart | `reserve` once; `settle` once at the restart, because an application was live when the attempt ended (same rule as any attempt end); the new attempt starts without the effect and needs a new `txn` | 50 | not carried into the new attempt |
+| Apply → Undo; the same board result then occurs through a natural trigger; Win | `reserve` once; `release(undone)` | 100 | produced by the natural trigger, not the booster |
+| Natural trigger first removes the target, then the booster is requested on it | `reserve`; engine rejects (target gone); `release(rejected)` | 100 | none |
+| Duplicate activation while the first application is pending | one `reserve`; second activation returns the pending state; one `settle` or `release` | 50 or 100 per the first application's outcome | one live application |
 4. Atomic-write fault injection for `wallet.save` (pattern of `test_progress_store`).
 5. No wallet access to `entitlements.save` (CI grep).
 6. Every vertical-slice level solvable with a zero balance (solver check).
