@@ -95,8 +95,8 @@ Boosters are optional, cost coins, and act only through deterministic engine act
 
 | Booster (proposal) | Engine semantics | Consumption rule | Star cap |
 |---|---|---|---|
-| Clear blocker | applies the existing `remove_blocker` effect (`scripts/core/effects.gd`) to one chosen blocker | consumed only if the blocker is still removed when the attempt ends (undone and not re-applied = refunded) | 2 |
-| Reveal piece | applies the existing `reveal_piece` effect to one hidden piece | consumed when applied (the information has been delivered) | 2 |
+| Clear blocker | applies the existing `remove_blocker` effect (`scripts/core/effects.gd`) to one chosen blocker | charged only if the level is won with this booster's own application active; Restart, leaving the level, or winning after undoing it refunds it; Undo → Reapply in the same attempt costs nothing extra | 2 |
+| Reveal piece | applies the existing `reveal_piece` effect to one hidden piece | charged when applied (the information has been delivered); Undo, Restart and Leave do not refund it | 2 |
 
 Rules: a booster is recorded as an action in the session history; each level has an allow-list so a booster cannot remove the lesson; the level must remain solvable with and without the booster (checked offline); no booster skips a level. Re-applying the same booster kind after undoing it in the same attempt uses the existing purchase (no second charge).
 

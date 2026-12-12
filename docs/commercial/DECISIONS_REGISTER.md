@@ -37,6 +37,14 @@ The owner answered OI-1 to OI-11 in the PR #40 review. Each decision below is re
 | OI-10 | Earn and spend numbers are approved only as simulation parameters. | 04 §3–5 | final values after playtest data |
 | OI-11 | A 14-level vertical slice is approved, subject to genuine representation of advanced mechanics, progression, hints, rewards, boosters and the chapter map. | 05 §4; 06 R7; 07 QG-SLICE | slice sign-off at QG-SLICE |
 
+### 2.1 Booster refund policy (owner-confirmed, PR #40 final review)
+
+| Item | Owner policy | Applied in |
+|---|---|---|
+| Board-changing boosters | Restart refunds the active reservation; leaving an unfinished attempt refunds it; Undo → Reapply reuses the same reservation without another debit; a win settles only when the booster's own application record is active; crash recovery is safe and idempotent | 02 §6; 04 §6.3–6.5, §8 item 3a; 07 QG-ECON; 08 §3 |
+| Information items | Hint and Reveal Piece settle once the information is delivered; Undo, Restart and Leave do not refund delivered information | 02 §6; 04 §6.3–6.4 |
+| Transaction integrity | SETTLED and RELEASED are mutually exclusive terminal outcomes; no double refunds, double charges or double effect applications; tests for repeated Restart, duplicate refund requests, crash recovery and Undo → Reapply → Restart | 04 §6.5, §8; 07 QG-ECON |
+
 ## 3. Decisions still needing owner confirmation
 
 1. R2 standards adoption (OI-1).
