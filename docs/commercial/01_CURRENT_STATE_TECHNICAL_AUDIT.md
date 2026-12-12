@@ -33,7 +33,7 @@ Status: DRAFT · Audit date 2026-12-12 · Code baseline `origin/main` 8b62f3f (i
 | A-02 | Advanced mechanics appear only in `levels_v2/benchmark_advanced` (`adv-001`–`003`, dev QA); no level file uses `unlock_when` | VERIFIED | 05, 06 R9 |
 | A-03 | Pearl skin freezes colour-switch gates at `accepts[0]` (`board_skin.gd:208`); locked and counter gates only partly drawn from state | VERIFIED / INFERRED | 03, 06 R2 (D8) |
 | A-04 | Validator accepts an unrevealable hidden piece; blocker `counter_remaining` is dead data | VERIFIED | 03 M-05, M-06 |
-| A-05 | No hints, boosters, wallet or ledger; coins exist only in the IAP stub | VERIFIED | 04, 06 R5, R6 |
+| A-05 | No hints, boosters, wallet or ledger; coins exist only in the IAP stub | VERIFIED | 04, 06 R5-a, R5-b, R6 |
 | A-06 | No optional challenge model (move budget, timer) | VERIFIED | 02 §4, 06 R4 |
 | A-07 | Saves other than `ProgressStore` are overwritten in place (Catalog on the live Classic route, settings, entitlements) | VERIFIED | 06 R1 |
 | A-08 | Similarity check compares metadata only; the TD36 dependency rule and Chapter 1 criteria 9–11 are not enforced | VERIFIED | 06 R9-a |

@@ -1,6 +1,6 @@
 # Commercial execution pack
 
-Status: DRAFT for owner review · Prepared 2026-12-12 · Code baseline `origin/main` 8b62f3f · Governance: G1 Standard / P3 under AADOS v1.4 (provisional, D1)
+Status: DRAFT rev 2 (owner review of PR #40) · Prepared 2026-12-12 · Code baseline `origin/main` 8b62f3f · Governance: G1 Standard / P3 under AADOS v1.4 (provisional, D1)
 
 This pack turns the owner's decisions D1–D10 into an executable plan for the commercial release. It is documentation only: it changes no gameplay code, levels, saves, signing or settings.
 
@@ -16,7 +16,7 @@ This pack turns the owner's decisions D1–D10 into an executable plan for the c
 | 06 | [Dependency-Aware Implementation Roadmap](06_IMPLEMENTATION_ROADMAP.md) | R0–R11, dependencies, risk, rollback |
 | 07 | [QA and Acceptance Gates](07_QA_AND_ACCEPTANCE_GATES.md) | QG gates, evidence classes, playtest protocol |
 | 08 | [Risk Register and Rollback Plan](08_RISK_REGISTER_AND_ROLLBACK.md) | risks, rollback per change class, failure scenarios |
-| — | [Decisions Register](DECISIONS_REGISTER.md) | D1–D10 as approved; open items OI-1…OI-11 |
+| — | [Decisions Register](DECISIONS_REGISTER.md) | D1–D10 and OI-1…OI-11 as decided by the owner; items still open |
 | — | [Traceability Matrix](TRACEABILITY_MATRIX.md) | requirement → spec → roadmap → gate → status |
 | — | [Documentation Reconciliation](DOC_RECONCILIATION.md) | 17 contradictions and their resolution; document status |
 | — | [Standards R2 Comparison](STANDARDS_R2_COMPARISON.md) | D1: v1.4 set vs R2, approval check |
@@ -39,9 +39,9 @@ Solver results (par, state counts) verify solvability and shortest length. They 
 1. The engine is ready; the product is not. The gap is the campaign, economy, hints, rendering of mechanic state, and content.
 2. Two blockers stand before any advanced-mechanic content: state-true rendering (D8, R2) and human playtests (QG-PLAY).
 3. Save safety (R1) comes first among implementation items, because the wallet and the campaign depend on it.
-4. In the model, an earn-only economy keeps hints affordable for struggling players, but coins pile up for skilled players (04 §5).
+4. In the model (simulation parameters only, OI-10), an earn-only economy keeps hints affordable for struggling players in the baseline, but late hint demand, lower completion and frequent boosters raise the number of hints or boosters a player cannot afford; skilled players accumulate coins (04 §5).
 5. Build a 14-level vertical slice and pass QG-SLICE before producing chapters.
 
 ## 4. Scope limits of this pack
 
-No gameplay changes, no level files, no merges of PRs #36/#37/#38, no monetization, no signing change, no device access. Status banners were added to stale documents (`DOC_RECONCILIATION.md` §2); `README.md`, `CLAUDE.md` and `AGENTS.md` were left for owner review.
+No gameplay changes, no level files, no merges of PRs #36/#37/#38, no monetization, no signing change, no device access. Status banners were added to stale documents (`DOC_RECONCILIATION.md` §2); `CLAUDE.md` and `AGENTS.md` were left for owner review. Rev 2 removes the third-party title from `README.md:3` (OI-8) and changes nothing else in that file.

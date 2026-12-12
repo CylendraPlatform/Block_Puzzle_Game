@@ -1,12 +1,12 @@
 # 05 — 100-Level Chapter Blueprint
 
-Status: DRAFT · Baseline: launch target of at least 100 original levels in 10 chapters; a vertical slice of 12–15 polished levels first; **no bulk level generation in this phase** (owner requirements 5–7).
+Status: DRAFT rev 2 (owner review of PR #40) · Baseline: launch target of at least 100 original levels in 10 chapters; a 14-level vertical slice first (OI-11); **no bulk level generation in this phase** (owner requirements 5–7).
 
 This is a blueprint, not content. No level files are produced by this document. Every par, difficulty and state count below is a **target (UNVERIFIED)** unless marked proven. Solver move counts are not evidence of a commercial difficulty curve; only human playtests are (owner requirement 4, QG-PLAY in 07).
 
 ## 1. Structure
 
-- 10 chapters × 10 levels = 100 campaign levels (proposal; the owner set "at least 100 across 10 chapters", so uneven chapters remain possible, OI-7).
+- **Baseline: 10 chapters × 10 levels = 100 campaign levels (OI-7, approved).** Allocation between chapters may change when playtesting supports it; the launch total stays at least 100 levels.
 - Each chapter introduces **at most one** new mechanic (03), in this order: teach → practise → relief → combine → peak.
 - Classic's 100 levels are a separate mode and do not count toward the 100.
 
@@ -52,35 +52,47 @@ Board limits: at most 7 columns; no single-cell pieces on 7-column boards (touch
 7. Solvable with zero coins, no hints and no boosters.
 8. Human playtest evidence recorded (07, QG-PLAY) before the level ships.
 
-## 4. Vertical slice (12–15 levels, before any mass production)
+## 4. Vertical slice (14 levels, OI-11 approved, before any mass production)
 
-Proposal: **14 levels** that exercise every commercial system at least once.
+The slice must genuinely represent the commercial game: advanced mechanics and their interactions, campaign progression, hints, rewards, boosters and the chapter map (OI-11). It is organised as three slice chapters so that the chapter-unlock rule (OI-4) is exercised twice.
 
-| # | Level | Purpose | Status |
-|---|---|---|---|
-| 1–5 | Ch1 01–05 | onboarding, stars, par | built (PR #37), solver-proven, not playtested |
-| 6 | Ch1 06 Three Lanes | first three-piece loop | concept |
-| 7 | Ch1 07 Square Peg | O4 shape | concept |
-| 8 | Ch1 09 Hook | first irregular shape | concept |
-| 9 | Ch3 teach | locked gate tutorial card | concept |
-| 10 | Ch3 practise | key plus ordering | concept |
-| 11 | Ch4 teach | counter gate, badge readability | concept |
-| 12 | Ch5 teach | blocker, plus the "clear blocker" booster on its allow-list | concept |
-| 13 | Ch8 teach | colour-switch gate; **only after D8 rendering passes** | concept; may be swapped for a Ch6 teach level if D8 is late |
-| 14 | Slice finale | two mechanics combined | concept |
+| # | Slice chapter | Level | Mechanics | Systems exercised | Status |
+|---|---|---|---|---|---|
+| 1 | A | Ch1 01 First Door | gates | onboarding, map, first stars | built (PR #37), solver-proven, not playtested |
+| 2 | A | Ch1 02 Around the Stone | gates, walls | Undo-scoring note (OI-2) | built |
+| 3 | A | Ch1 03 Make Way | gates, order | first hint tutorial (ON_OPTIMAL) | built |
+| 4 | A | Ch1 04 Crossing | mutual block | hint on an alternative route (SOLVABLE_OFF_PATH) | built |
+| 5 | A | Ch1 05 Who Goes First | three-piece chain | dead-end check and optional rewind | built |
+| 6 | A | Ch2 13 Deadlock | L4 irregular shape, mutual lock | optional move-budget challenge | concept |
+| 7 | B | Ch3 teach | **locked gate** + `piece_exited` → `unlock_gate` | first-time card | concept |
+| 8 | B | Ch4 teach | **counter gate** (two keys) | badge readability; optional timer challenge | concept |
+| 9 | B | Ch5 teach | **blocker** + `remove_blocker` trigger | "clear blocker" booster on the allow-list; undo-after-booster refund path | concept |
+| 10 | B | Ch6 teach | **hidden piece** + `reveal_piece` | "reveal piece" booster | concept |
+| 11 | C | Combo 1 | **counter gate + blocker**: each key exit decrements the counter; one exit also clears the blocker sealing the last lane | two-mechanic chain | concept |
+| 12 | C | Combo 2 | **hidden piece + locked gate**: the revealed piece's own gate stays locked until another piece exits | two-mechanic chain; Tier B hint expected | concept |
+| 13 | C | Combo 3 | **colour-switch gate + locked gate** | phase readability under undo | concept; **blocked by D8 (M-01)** |
+| 14 | C | Slice finale | three of: locked, counter, hidden, blocker (colour-switch if D8 has passed) | everything above; optional move-budget challenge | concept |
 
-Two of these carry an optional move-budget challenge and one an optional timer challenge (02 §4).
+- At least three levels (11–13, plus 14) combine two or more existing advanced mechanics.
+- `unlock_when` is not in the slice: it needs the condition cue (M-04) first.
+- **D8 dependency:** if M-01 has not passed QG-MECH and QG-VIS when the slice is assembled, level 13 is replaced by a **counter gate + hidden piece** combination and the slice report states that colour switching is not yet represented. QG-SLICE cannot be marked fully passed for colour switching until M-01 passes.
+- Every slice level: QG-LEVEL, solvable with a zero balance, hint data (Tier A or B) shipped, booster allow-list declared.
 
-The slice also needs: chapter map, hints with stored paths, wallet and ledger, star caps for assisted attempts, first-time cards, colour-blind symbols, Classic untouched.
+**End-to-end tests required for the slice (M-09, QG-SLICE):**
+- per mechanic, through the player route with real input events: locked gate (opens after the trigger exit, stays drawn as locked before), counter (badge equals `remaining` after each decrement and after undo), hidden piece (revealed on the event, "?" before), blocker (removed by trigger and by booster; restored by undo), colour switching (rendered colour equals the state phase after every move and undo, **only when M-01 has passed**);
+- progression: completing slice chapter A unlocks B without stars; B unlocks C;
+- economy: coins earned for first clears, star tiers and chapter clears; one hint purchase settled; one booster refunded after undo; recovery after a simulated crash between reserve and settle (04 §6.4);
+- hints: each class (ON_OPTIMAL, SOLVABLE_OFF_PATH, DEAD_END, UNKNOWN where reachable) shown once; rewind and "return to where I was" reversibility;
+- Classic untouched (QG-CLASSIC).
 
-**Slice exit criteria:** QG-SLICE in 07, including the human playtest bar. Content production (roadmap R9) does not start until QG-SLICE passes.
+**Slice exit criteria:** QG-SLICE in 07, including the exploratory playtest round. Content production (roadmap R9) does not start until QG-SLICE passes.
 
 ## 5. Production pipeline after the slice
 
 1. Concept card per level (intent, new idea, dependency, relief or peak role).
 2. Hand authoring in the level editor or JSON, with solver feedback.
 3. Offline checks (§3) in CI per chapter folder, as `proto_gates_check.gd` does for Chapter 1.
-4. Solution path export for hints (stored per level).
+4. Hint data export per level: Tier A solvable-state table, or Tier B optimal-solution graph (02 §5.1), with its size recorded.
 5. Designer review against neighbours (similarity and intent).
 6. Playtest per chapter (QG-PLAY), then chapter lock.
 
