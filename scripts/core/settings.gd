@@ -6,6 +6,12 @@ signal changed
 const SAVE_PATH := "user://settings.save"
 ## Tests point this at a test-only file so they never rewrite the real settings.save.
 var save_path := SAVE_PATH
+## primary | backup | none (R1 recovery source of the last load).
+var load_source := ""
+## Result of the last save(): OK, or why the file was not replaced.
+var last_save_error := OK
+## Test seam, never set in production: an AtomicFile step at which the next save stops.
+var fault := ""
 
 var sfx := true
 var music := true
@@ -21,11 +27,16 @@ var custom_level = null   ## transient: editor level dict to test-play (null = n
 func _ready() -> void:
 	_load()
 
+## Reads settings.save, or its .bak when the primary is missing or not a JSON object (R1).
+## Unknown or missing keys keep their defaults, so every earlier format still loads.
 func _load() -> void:
-	var f := FileAccess.open(save_path, FileAccess.READ)
-	if f == null:
+	var found := AtomicFile.read_valid(save_path, AtomicFile.is_json_object)
+	load_source = str(found["source"])
+	if load_source == "none":
 		return
-	var data: Variant = JSON.parse_string(f.get_as_text())
+	if load_source == "backup":
+		push_warning("Settings: %s was unreadable; loaded its backup" % save_path.get_file())
+	var data: Variant = JSON.parse_string(str(found["text"]))
 	if typeof(data) == TYPE_DICTIONARY:
 		sfx = bool(data.get("sfx", true))
 		music = bool(data.get("music", true))
@@ -34,11 +45,16 @@ func _load() -> void:
 		var look: Variant = data.get("appearance", ThemeRegistry.DEFAULT)
 		appearance = str(look) if look is String and ThemeRegistry.IDS.has(look) else ThemeRegistry.DEFAULT
 
-func save() -> void:
-	var f := FileAccess.open(save_path, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify({"sfx": sfx, "music": music, "haptics": haptics, "analytics_opt_out": analytics_opt_out, "appearance": appearance}))
+## Atomic write (AtomicFile). The in-memory preference always applies for this session; the
+## result says whether it will survive a restart. A failure keeps the previous file and is
+## reported (warning + last_save_error), never shown as saved.
+func save() -> Error:
+	var text := JSON.stringify({"sfx": sfx, "music": music, "haptics": haptics, "analytics_opt_out": analytics_opt_out, "appearance": appearance})
+	last_save_error = AtomicFile.write(save_path, text, AtomicFile.is_json_object, fault)
+	if last_save_error != OK:
+		push_warning("Settings save not confirmed (%s)" % error_string(last_save_error))
 	changed.emit()
+	return last_save_error
 
 ## Stores any known id (an unavailable one is kept, and resolved to Pearl when used).
 func set_appearance(id: String) -> void:
