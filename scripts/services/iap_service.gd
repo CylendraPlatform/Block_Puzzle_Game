@@ -41,6 +41,9 @@ const CATALOG := {
 ## remove authority, never add it.
 var force_release_for_tests := false
 var save_path := DEFAULT_SAVE_PATH
+## Test seam, never set in production: an AtomicFile step at which the next save stops. It can
+## only make a save fail; it never grants anything.
+var fault := ""
 
 var _entitlements := {}                 ## product_id -> provenance
 var _coins := {TEST_ONLY: 0, LEGACY_UNVERIFIED: 0}
@@ -72,8 +75,10 @@ func purchase(product_id: String) -> void:
 	var result := _purchase_block_reason(product_id)
 	var ok := result == ""
 	if ok:
-		_grant_test_only(product_id)
-		result = "simulated_ok"
+		# The simulated grant applies for this session either way. "simulated_unconfirmed" means the
+		# save was not confirmed: it may or may not survive a restart (AtomicFile can fail after the
+		# rename), so it never claims either outcome.
+		result = "simulated_ok" if _grant_test_only(product_id) == OK else "simulated_unconfirmed"
 	if Analytics:
 		Analytics.log_event("iap_purchase", {"product": product_id, "result": result})
 	purchase_result.emit(product_id, ok)
@@ -96,26 +101,33 @@ func _purchase_block_reason(product_id: String) -> String:
 		return "release_blocked"
 	return ""
 
-func _grant_test_only(product_id: String) -> void:
+func _grant_test_only(product_id: String) -> Error:
 	var info: Dictionary = CATALOG[product_id]
 	if info["type"] == "consumable":
 		_coins[TEST_ONLY] = int(_coins[TEST_ONLY]) + int(info.get("coins", 0))
 	elif _entitlements.get(product_id, "") != VERIFIED_PURCHASE:
 		_entitlements[product_id] = TEST_ONLY
-	_save()
+	var err := _save()
 	products_changed.emit()
+	return err
 
 ## Migrates format 1 in memory on every load (idempotent). The file is rewritten only by a
 ## later grant, which keeps the legacy records.
 func _load() -> void:
 	_entitlements = {}
 	_coins = {TEST_ONLY: 0, LEGACY_UNVERIFIED: 0}
-	var f := FileAccess.open(save_path, FileAccess.READ)
-	if f == null:
+	if not FileAccess.file_exists(save_path) and not FileAccess.file_exists(save_path + ".bak"):
 		return
-	var data: Variant = JSON.parse_string(f.get_as_text())
-	if typeof(data) != TYPE_DICTIONARY:
+	# R1: a torn or missing primary falls back to its .bak. The backup goes through exactly the
+	# same classification below, so it can never yield VERIFIED_PURCHASE.
+	var found := AtomicFile.read_valid(save_path, AtomicFile.is_json_object)
+	if str(found["source"]) == "none":
 		push_warning("IAP: %s is not a JSON object; ignored" % save_path)
+		return
+	if str(found["source"]) == "backup":
+		push_warning("IAP: %s was unreadable; loaded its backup" % save_path.get_file())
+	var data: Variant = JSON.parse_string(str(found["text"]))
+	if typeof(data) != TYPE_DICTIONARY:
 		return
 	var v1: bool = not data.has("format")
 	var ents: Variant = data.get("entitlements", {})
@@ -144,10 +156,14 @@ func _whole(value: Variant) -> int:
 		return maxi(int(value), 0)
 	return 0
 
-func _save() -> void:
+## Atomic write (AtomicFile, R1). The format and the provenance rules are unchanged. On
+## failure the previous file stays in place and the error is returned.
+func _save() -> Error:
 	var ents := {}
 	for id in _entitlements.keys():
 		ents[id] = {"provenance": _entitlements[id]}
-	var f := FileAccess.open(save_path, FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify({"format": FORMAT, "entitlements": ents, "coins": _coins}))
+	var text := JSON.stringify({"format": FORMAT, "entitlements": ents, "coins": _coins})
+	var err := AtomicFile.write(save_path, text, AtomicFile.is_json_object, fault)
+	if err != OK:
+		push_warning("IAP: %s save not confirmed (%s)" % [save_path.get_file(), error_string(err)])
+	return err
