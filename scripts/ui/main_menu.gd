@@ -40,9 +40,7 @@ func _build() -> void:
 		# Dev tools two to a row so the stack stays inside the safe area on 360x800.
 		column.add_child(_dev_row([["Editor", _on_editor], ["v2 Pilot", _on_pilot]]))
 		column.add_child(_dev_row([["TD-3.6 QA", _on_td36], ["Advanced QA", _on_advanced]]))
-		var proto := UIKit.button("Gate Prototype", _on_gate_proto)
-		TD35Theme.style_button(proto, false)
-		column.add_child(proto)
+		column.add_child(_dev_row([["Gate Prototype", _on_gate_proto], ["Chapter 1", _on_chapter1]]))
 	var settings := UIKit.button("Settings", _on_settings)
 	TD35Theme.style_button(settings, false)
 	column.add_child(settings)
@@ -91,6 +89,12 @@ func _on_gate_proto() -> void:
 	Settings.custom_level = null
 	GameLaunch.gate_proto()
 	GameRoute.go(get_tree(), GameRoute.V2_SCENE)
+
+## Chapter 1 levels 01-05 (dev only): the Chapter 1 list, isolated store, Carved Pearl board.
+func _on_chapter1() -> void:
+	Settings.custom_level = null
+	GameLaunch.take()
+	GameRoute.go(get_tree(), GameRoute.CHAPTER1_SCENE)
 
 func _on_settings() -> void:
 	get_tree().change_scene_to_file("res://scenes/SettingsScreen.tscn")

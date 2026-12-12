@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "id": "ch1-03",
+  "name": "Make Way",
+  "board": {"cols": 5, "rows": 5, "walls": []},
+  "pieces": [
+    {"id": "red_bar", "color": "red", "cells": [[0, 0], [0, 1]], "pos": [0, 0], "required": true, "reveal": "visible"},
+    {"id": "red_dot", "color": "red", "cells": [[0, 0]], "pos": [1, 1], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "red_bottom", "side": "bottom", "lo": 2, "hi": 2, "accept": ["red"], "initial_state": "open"}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 4,
+    "tier": "tutorial",
+    "solution": [["red_dot", "right", [2, 1]], ["red_dot", "exit"], ["red_bar", "right", [2, 0]], ["red_bar", "exit"]],
+    "prompt": "Blocks get in each other's way.",
+    "intent": "Two red blocks share one one-cell door at the bottom of column 2. The dot sits beside the bar and stops it sliding over to column 2. Sending the dot out first (through the same door) clears the bar's way; moving the bar around the dot costs a move."
+  }
+}

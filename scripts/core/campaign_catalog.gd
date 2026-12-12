@@ -5,7 +5,8 @@ extends RefCounted
 ##
 ## Classic = the 100 legacy levels, in exactly the order Catalog uses for the legacy save
 ## index, with ids "legacy-<file id>" (the ids V1Adapter and ProgressStore.classic_id use).
-## Chapter 1 has no content until M1.3-E.
+## Chapter 1 = the positioned-gate chapter (design/chapter1/CHAPTER1_DESIGN.md). Levels 01-05 are
+## built so far; they play on the dev-only route with an isolated store (GameLaunch).
 
 const CLASSIC := "classic"
 const CHAPTER1 := "chapter1"
@@ -14,6 +15,8 @@ const CHAPTER1 := "chapter1"
 const GATE_PROTO := "gate_proto"
 const GATE_PROTO_DIR := "res://levels_v2/gate_proto/"
 const GATE_PROTO_FILES := ["proto_a.json", "proto_b.json", "proto_c.json"]
+const CHAPTER1_DIR := "res://levels_v2/chapter1/"
+const CHAPTER1_FILES := ["ch1_01.json", "ch1_02.json", "ch1_03.json", "ch1_04.json", "ch1_05.json"]
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -22,9 +25,11 @@ static func build(campaign: String) -> Dictionary:
 	if campaign == CLASSIC:
 		return _build_classic()
 	if campaign == CHAPTER1:
-		return {"levels": [], "diagnostics": PackedStringArray()}
+		return _build_v2_list(CHAPTER1, CHAPTER1_DIR, CHAPTER1_FILES, func(order: int, name: String) -> String:
+			return "Chapter 1 — %02d %s" % [order + 1, name])
 	if campaign == GATE_PROTO:
-		return _build_gate_proto()
+		return _build_v2_list(GATE_PROTO, GATE_PROTO_DIR, GATE_PROTO_FILES, func(order: int, name: String) -> String:
+			return "Prototype %s — %s" % [String.chr(65 + order), name])
 	return {"levels": [], "diagnostics": PackedStringArray(["unknown campaign '%s'" % campaign])}
 
 static func levels(campaign: String) -> Array:
@@ -62,12 +67,13 @@ static func _build_classic() -> Dictionary:
 		out.append({"id": id, "campaign": CLASSIC, "order": order, "path": path, "par": par, "legacy_id": legacy_id})
 	return {"levels": out, "diagnostics": diags}
 
-## Entries carry a "title" ("Prototype A — First Door") instead of a legacy number.
-static func _build_gate_proto() -> Dictionary:
+## Schema-v2 campaigns listed by file. Entries carry a "title" ("Prototype A — First Door",
+## "Chapter 1 — 01 First Door") instead of a legacy number.
+static func _build_v2_list(campaign: String, dir: String, files: Array, title: Callable) -> Dictionary:
 	var out: Array = []
 	var diags := PackedStringArray()
-	for order in GATE_PROTO_FILES.size():
-		var path: String = GATE_PROTO_DIR + str(GATE_PROTO_FILES[order])
+	for order in files.size():
+		var path: String = dir + str(files[order])
 		var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if not raw is Dictionary or not raw.has("id"):
 			diags.append("%s: unreadable or has no id" % path.get_file())
@@ -75,7 +81,6 @@ static func _build_gate_proto() -> Dictionary:
 		var par := int(raw.get("authored_metrics", {}).get("par", 0))
 		if par <= 0:
 			diags.append("%s: missing par" % path.get_file())
-		var letter := String.chr(65 + order)
-		out.append({"id": str(raw["id"]), "campaign": GATE_PROTO, "order": order, "path": path, "par": par, "legacy_id": 0,
-			"title": "Prototype %s — %s" % [letter, str(raw.get("name", ""))]})
+		out.append({"id": str(raw["id"]), "campaign": campaign, "order": order, "path": path, "par": par, "legacy_id": 0,
+			"title": title.call(order, str(raw.get("name", "")))})
 	return {"levels": out, "diagnostics": diags}

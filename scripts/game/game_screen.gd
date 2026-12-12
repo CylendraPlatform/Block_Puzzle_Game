@@ -5,8 +5,9 @@ extends Control
 ## V1Adapter, never recorded). PuzzleSessionV2 owns state; BoardViewV2 only presents it;
 ## ClassicScore counts accepted actions and is never refunded by Undo.
 
-## Launch context (GameLaunch): Classic, or the dev-only GP-1 prototype campaign, which uses
-## its own store under user://gate_proto/, the themed board and no analytics or ads.
+## Launch context (GameLaunch): Classic, or a dev-only isolated campaign (the GP-1 prototype,
+## Chapter 1), which uses its own store (user://gate_proto/, user://chapter1/), the themed board
+## and no analytics or ads.
 var _campaign := CampaignCatalog.CLASSIC
 var _proto_store: ProgressStore = null
 var _entries: Array = []
@@ -43,10 +44,11 @@ const UNSAVED_LEAVE_NOTE := "This win could not be saved. If you leave now it wi
 const UNSAVED_RETRY_FAILED := "Saving failed again. If you leave now this win will be lost when the game closes, unless a later save succeeds."
 
 func _ready() -> void:
-	_campaign = GameLaunch.take()
+	var request := GameLaunch.take_request()
+	_campaign = request["campaign"]
 	_build()
-	if _campaign == CampaignCatalog.GATE_PROTO:
-		_open_gate_proto()
+	if GameLaunch.is_isolated(_campaign):
+		_open_isolated()
 	elif Settings and Settings.custom_level != null:
 		_custom = true
 		_next.text = "Back to Editor"
@@ -60,16 +62,18 @@ func _ready() -> void:
 	var start := unlocked
 	if _campaign == CampaignCatalog.CLASSIC and Settings and Settings.selected_level >= 0:
 		start = Settings.selected_level
+	elif _campaign == CampaignCatalog.CHAPTER1 and int(request["level"]) >= 0:
+		start = int(request["level"])   # replay from the Chapter 1 list
 	# Gating: never open a level past the player's progress, whatever the caller asked for.
 	_load_index(clampi(mini(start, unlocked), 0, _entries.size() - 1))
 
 func _store() -> ProgressStore:
 	return _proto_store if _proto_store != null else Progress.get_store()
 
-## GP-1 prototype route: isolated store, Carved Pearl board (the appearance setting), and a
-## light haptic tick on each door pulse.
-func _open_gate_proto() -> void:
-	_proto_store = GameLaunch.open_proto_store()
+## Isolated route (GP-1 prototype, Chapter 1): its own store, Carved Pearl board (the appearance
+## setting), and a light haptic tick on each door pulse.
+func _open_isolated() -> void:
+	_proto_store = GameLaunch.open_store(_campaign)
 	_apply_appearance()
 	if Settings:
 		Settings.changed.connect(_apply_appearance)
@@ -443,10 +447,11 @@ func _on_menu() -> void:
 	if not _confirm_if_unsaved(_leave.bind(GameRoute.MENU_SCENE)):
 		_leave(GameRoute.MENU_SCENE)
 
-## The prototype campaign has no level select (it is not in the Classic list): Levels goes to
-## the menu.
+## Classic: the level select. Chapter 1: its own level list. The prototype has no list (it is not
+## in the Classic list): Levels goes to the menu.
 func _on_levels() -> void:
-	var target := GameRoute.LEVELS_SCENE if _campaign == CampaignCatalog.CLASSIC else GameRoute.MENU_SCENE
+	var targets := {CampaignCatalog.CLASSIC: GameRoute.LEVELS_SCENE, CampaignCatalog.CHAPTER1: GameRoute.CHAPTER1_SCENE}
+	var target: String = targets.get(_campaign, GameRoute.MENU_SCENE)
 	if not _confirm_if_unsaved(_leave.bind(target)):
 		_leave(target)
 
