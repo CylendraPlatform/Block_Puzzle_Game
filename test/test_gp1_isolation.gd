@@ -47,7 +47,8 @@ func _initialize() -> void:
 	var settings_path_before: String = _settings.save_path
 	for dir in [PROTO, SENTINEL, CLASSIC_TMP]:
 		_remove_dir(dir)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS + suffix))
 	var before := _user_digest()
 	# Redirect every store the route could write to; a leak then lands in a test folder.
 	GameLaunch.proto_store_dir = PROTO
@@ -91,7 +92,8 @@ func _initialize() -> void:
 	_settings.appearance = appearance_before
 	for dir in [PROTO, SENTINEL, CLASSIC_TMP]:
 		_remove_dir(dir)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS + suffix))
 	var after := _user_digest()
 	_ok(after == before, "every real user:// file (settings.save, gate_proto/, progress) is unchanged")
 	if after != before:

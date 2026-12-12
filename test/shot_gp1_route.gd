@@ -42,7 +42,8 @@ func _initialize() -> void:
 	DevAccess.force = -1
 	_wipe_proto()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO.trim_suffix("/")))
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS + suffix))
 	settings.save_path = path_before
 	GameLaunch.proto_store_dir = proto_dir_before
 	print("== screenshots: %d  failures: %d ==" % [_shots, _fails])

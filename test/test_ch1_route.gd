@@ -40,7 +40,8 @@ func _initialize() -> void:
 		"force": DevAccess.force, "ch1_dir": GameLaunch.chapter1_store_dir, "settings_path": _settings.save_path}
 	for dir in [CH1, SENTINEL]:
 		_remove_dir(dir)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS + suffix))
 	var before := _user_digest()
 	GameLaunch.chapter1_store_dir = CH1
 	_settings.save_path = SETTINGS
@@ -80,7 +81,8 @@ func _initialize() -> void:
 	_settings.save_path = saved["settings_path"]
 	for dir in [CH1, SENTINEL]:
 		_remove_dir(dir)
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS + suffix))
 	var after := _user_digest()
 	_ok(after == before, "every real user:// file (Classic progress, settings, chapter1/) is unchanged")
 	if after != before:

@@ -56,8 +56,8 @@ func _initialize() -> void:
 
 func _fresh(name: String, content: String = "") -> String:
 	var path := SANDBOX + name
-	if FileAccess.file_exists(path):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	for suffix in ["", ".bak", ".tmp"]:  # a stale .bak from a previous case would be loaded
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path + suffix))
 	if content != "":
 		var f := FileAccess.open(path, FileAccess.WRITE)
 		f.store_string(content)
