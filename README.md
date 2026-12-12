@@ -1,6 +1,6 @@
 # Block Puzzle Game
 
-An **original** mobile sliding-block puzzle for Android, inspired by the gameplay *feel* of the color-matched-exit genre (e.g. Color Block Jam). Slide colored polyomino blocks around a grid and push each out through the matching-color gate. Original code, art, branding, and levels. English-only UI.
+An **original** mobile sliding-block puzzle for Android in the colour-matched-exit genre. Slide coloured polyomino blocks around a grid and push each out through the matching-colour gate. Original code, art, branding, and levels. English-only UI.
 
 > Status: **Phase 0-1 complete** (audit + reference spec). Awaiting engine decision before Phase 3 coding.
 

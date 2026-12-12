@@ -1,5 +1,7 @@
 # M1.3 — Unified Gameplay Experience: Architecture and Migration Plan
 
+> **Status (2026-12-12): plan, superseded where it conflicts with owner decisions D1–D10.** See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-01). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 **Status:** Phase 1 plan, revision 2 — direction approved by the owner on 2026-11-26 with
 decisions D1–D5 (§0.1) and five required refinements (folded in below). No gameplay route,
 save file or level was changed to produce this plan. **Baseline:** `main` at `dc95d45`.

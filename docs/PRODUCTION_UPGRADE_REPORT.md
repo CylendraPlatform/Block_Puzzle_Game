@@ -1,5 +1,7 @@
 # Production Upgrade Report
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](commercial/DOC_RECONCILIATION.md) (C-14, C-15). The commercial plan of record is [`docs/commercial/`](commercial/README.md).
+
 _Commercial-grade upgrade of the existing Block Puzzle Game. Godot 4.7.2.
 Baseline `76820a1` -> upgrade phases A-G._
 
