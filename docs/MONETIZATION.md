@@ -1,5 +1,7 @@
 # Monetization & Analytics (stub architecture)
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](commercial/DOC_RECONCILIATION.md) (C-07, C-10). The commercial plan of record is [`docs/commercial/`](commercial/README.md).
+
 All monetization and analytics are **disabled by default** and ship with **no real
 SDKs, no billing, and no network calls**. The interfaces exist so real providers
 can be plugged in later without touching gameplay code. Nothing charges anyone or

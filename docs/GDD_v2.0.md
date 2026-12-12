@@ -1,5 +1,7 @@
 # BLOCK PUZZLE GAME — GAME DESIGN DOCUMENT v2.0
 
+> **Status (2026-12-12): plan, superseded where it conflicts with owner decisions D1–D10.** See [`docs/commercial/DOC_RECONCILIATION.md`](commercial/DOC_RECONCILIATION.md) (C-06, C-08, C-11). The commercial plan of record is [`docs/commercial/`](commercial/README.md).
+
 **Status:** Product design proposal / NOT implementation approval  
 **Date:** 2026-11-24  
 **Audience:** Product owner, Game Designer, Cursor, Claude Code, Godot Engineering, QA  

@@ -1,5 +1,7 @@
 # Solver v2 movement and search
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-02). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 Live play still uses `Rules` and `BoardView`. `PuzzleEngine` and `SolverV2` are the v2 authority for tests and later milestones. They do not rewrite `levels/` or `progress.save`.
 
 ## Actions
