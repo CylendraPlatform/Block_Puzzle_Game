@@ -1,5 +1,7 @@
 # Game Systems Architecture V3 (Phase REA-02 proposal — for review)
 
+> **Status (2026-12-12): plan, superseded where it conflicts with owner decisions D1–D10.** See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-02, C-05, C-06, C-08, C-11). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 Goal: reach broad *functional* parity with the reference's single-player gameplay depth
 while keeping our **deterministic, solver-verified, original** foundation. This proposal
 **extends** the v2 engine; it does **not** rewrite it. Live-ops/monetization layers are

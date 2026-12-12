@@ -1,5 +1,7 @@
 # Godot Gap Analysis — v2 engine vs Color Block Jam (Phase REA-02)
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-02, C-05). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 How our existing Godot/GDScript project compares to the reference feature inventory.
 "Ours" is verified by source inspection on branch `feat/td36-puzzle-depth-production`
 (files cited). Reference items carry the confidence tags from the inventory.

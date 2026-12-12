@@ -1,5 +1,7 @@
 # Commercial Game Roadmap (Phase REA-02 — for review)
 
+> **Status (2026-12-12): plan, superseded where it conflicts with owner decisions D1–D10.** See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-09, C-11). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 Dependency-ordered, independently testable milestones toward a complete, playable,
 original game. Each milestone has acceptance criteria, tests, and (where relevant) an
 APK. Nothing here starts until the research + architecture are reviewed. Monetization and
