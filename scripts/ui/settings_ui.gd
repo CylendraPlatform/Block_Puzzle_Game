@@ -1,6 +1,8 @@
 extends Control
 ## Settings screen: toggle SFX, Music, Haptics (persisted via Settings autoload).
 
+var _shop_button: Button
+
 func _ready() -> void:
 	_build()
 
@@ -31,7 +33,9 @@ func _build() -> void:
 	box.add_child(_toggle("Music", Settings.music, func(v): Settings.set_music(v)))
 	box.add_child(_toggle("Haptics", Settings.haptics, func(v): Settings.set_haptics(v)))
 	box.add_child(_toggle("Share Analytics", not Settings.analytics_opt_out, func(v): Settings.set_analytics_opt_out(not v)))
-	box.add_child(_shop_row())
+	# SEC-IAP-001: no purchase UI in player builds. Debug builds get a labelled simulation.
+	if IAP and IAP.simulation_allowed():
+		box.add_child(_shop_row())
 	# GP-1: the board theme only affects the dev prototype route so far, so the row is dev-only.
 	if DevAccess.enabled():
 		box.add_child(_appearance_row())
@@ -70,21 +74,26 @@ func _shop_row() -> HBoxContainer:
 	l.add_theme_font_size_override("font_size", 22)
 	l.custom_minimum_size = Vector2(0, UIKit.touch_size(UIKit.TOUCH_H))
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var owned: bool = IAP and IAP.has_entitlement("remove_ads")
-	l.text = "Remove Ads"
+	l.text = "Remove Ads (dev simulation, no charge)"
 	row.add_child(l)
-	var price := "Owned" if owned else IAP.CATALOG["remove_ads"]["price"]
-	var b := UIKit.button(price, func() -> void:
-		if IAP:
-			IAP.purchase("remove_ads"))
-	b.disabled = owned
-	b.size_flags_horizontal = Control.SIZE_SHRINK_END
-	b.custom_minimum_size = Vector2(120, UIKit.touch_size(UIKit.TOUCH_H))
-	b.pressed.connect(func() -> void:
-		b.text = "Owned"
-		b.disabled = true)
-	row.add_child(b)
+	_shop_button = UIKit.button("", func() -> void: IAP.purchase("remove_ads"))
+	_shop_button.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_shop_button.custom_minimum_size = Vector2(160, UIKit.touch_size(UIKit.TOUCH_H))
+	# Owned is shown only from the service's state after a reported result, never on press.
+	IAP.purchase_result.connect(_on_purchase_result)
+	_refresh_shop_button()
+	row.add_child(_shop_button)
 	return row
+
+func _on_purchase_result(_product_id: String, _success: bool) -> void:
+	_refresh_shop_button()
+
+func _refresh_shop_button() -> void:
+	if _shop_button == null:
+		return
+	var owned: bool = IAP.has_entitlement("remove_ads")
+	_shop_button.text = "Test-owned" if owned else "Simulate"
+	_shop_button.disabled = owned
 
 func _toggle(label: String, value: bool, cb: Callable) -> HBoxContainer:
 	var row := HBoxContainer.new()

@@ -38,9 +38,17 @@ func _initialize() -> void:
 	D.provider = "none"
 	_ok(D.is_enabled() == false, "ads disabled by default (provider none)")
 
+	# Sandbox the entitlement file so the developer's real user://entitlements.save is untouched.
+	var real_path: String = I.save_path
+	var sandbox := "user://test_services_entitlements.save"
+	if FileAccess.file_exists(sandbox):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(sandbox))
+	I.load_from(sandbox)
+
 	I.purchase("remove_ads")
 	await process_frame
-	_ok(I.has_entitlement("remove_ads") == true, "stub purchase grants remove_ads")
+	_ok(I.has_entitlement("remove_ads") == true, "debug simulation grants remove_ads")
+	_ok(I.entitlement_provenance("remove_ads") == I.TEST_ONLY, "simulated grant is TEST_ONLY")
 
 	D.provider = "fake"
 	_ok(D.is_enabled() == false, "remove_ads keeps ads disabled")
@@ -50,8 +58,9 @@ func _initialize() -> void:
 	await process_frame
 	_ok(I.coins == before + 100, "coin pack adds coins")
 
-	if FileAccess.file_exists(I.SAVE_PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(I.SAVE_PATH))
+	if FileAccess.file_exists(sandbox):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(sandbox))
+	I.load_from(real_path)
 
 	print("== done: %d failure(s) ==" % _fails)
 	quit(_fails)

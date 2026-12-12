@@ -1,5 +1,7 @@
 # Current — M1.1 and M1.2 integrated on `main` (2026-11-26)
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-03). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 **Status:** PR #6–#12 are merged into `main` with merge commits, in dependency order:
 #6 `33af34a`, #7 `2e0fe26`, #8 `88f52b6`, #9 `a53366b`, #10 `424167e`, #11 `212bd6e`,
 #12 `7e2eae9`. M1.1 (effect/trigger runtime) and M1.2 (advanced-mechanics visual
