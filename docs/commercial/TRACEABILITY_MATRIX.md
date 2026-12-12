@@ -1,0 +1,57 @@
+# Traceability matrix
+
+Each owner requirement maps to where it is specified, the roadmap item that implements it, the QA gate that proves it, and its evidence status today. "Status today" describes the code on `origin/main` 8b62f3f, not the plan.
+
+## 1. Owner decisions
+
+| Req | Requirement (short) | Specified in | Roadmap | Gate | Status today |
+|---|---|---|---|---|---|
+| D1 | v1.4 standards provisionally; compare R2; verify its approval | `STANDARDS_R2_COMPARISON.md`, `PROJECT_MANIFEST.md` | — | — | comparison done; approval UNVERIFIED (self-asserted) |
+| D2 | G1/P3; HIGH tasks; G2 before billing/ads/analytics; manifest | `PROJECT_MANIFEST.md`, 06 §2 risk column | all | owner sign-off in QG-SAVE, QG-ECON, QG-RELEASE | manifest added in this PR |
+| D3 | campaign on v2 with its own route; Classic on legacy and intact | 02 §1 | R3 | QG-CLASSIC, QG-CI | Classic intact (VERIFIED); campaign route not built |
+| D4 | isolated stores; progress interface; atomic writes; backup; migration path | 06 R1, `PROJECT_MANIFEST.md` storage record | R1, R3 | QG-SAVE | only `ProgressStore` is atomic (VERIFIED) |
+| D5 | par stars; optional move budget and timer; no universal fail; fair assisted scoring; solvable without purchases | 02 §4, 04 §4 | R4 | QG-LEVEL item 7, QG-ECON | par stars exist (VERIFIED); challenges not built |
+| D6 | precomputed hints; on-path next move; reversible rewind; no progress reset; no unbounded live search | 02 §5 | R5 | QG-HINT | not built |
+| D7 | coins only; earned; not sold; wallet and ledger separate from entitlements; provenance; boosters as engine actions; monetization off | 04 | R6 | QG-ECON | not built; monetization off (VERIFIED, SEC-IAP-001) |
+| D8 | state-true rendering; colour-blind symbols; regression tests; advanced content blocked until validated | 03 §3, §5 | R2 | QG-MECH, QG-VIS, QG-A11Y | defect VERIFIED at `board_skin.gd:208` |
+| D9 | offline bounded solving; profile before optimizing; ARM only with authorization | 05 §6 | R8 | QG-CI | desktop throughput VERIFIED; ARM UNVERIFIED |
+| D10 | #38 → #37 (both CI entries, security kept) → combined CI → close #36 | 01 §6 | R0-a, R0-b, R0-c | QG-CI, QG-VIS | open drafts |
+
+## 2. Additional requirements
+
+| Req | Requirement | Specified in | Roadmap | Gate | Status today |
+|---|---|---|---|---|---|
+| A1 | reconcile documentation contradictions | `DOC_RECONCILIATION.md` (17 items); banners on stale docs | R0-d (remaining code comment and CLAUDE.md items) | — | done in this PR, except items left for owner review |
+| A2 | VERIFIED / INFERRED / UNVERIFIED labels | README §2; every document | — | — | applied |
+| A3 | missing playtests are a commercial blocker | 07 §3, 08 RK-01 | R7, R9 | QG-PLAY, QG-SLICE, QG-CHAPTER | no playtest recorded (VERIFIED) |
+| A4 | no difficulty-curve claim from solver counts alone | 05 header, `DOC_RECONCILIATION.md` C-14 | R9 | QG-PLAY | old claim downgraded |
+| A5 | at least 100 original levels in 10 chapters | 05 §1–2 | R9 | QG-CHAPTER, QG-RELEASE | 5 campaign levels exist (PR #37) |
+| A6 | vertical slice of 12–15 levels first | 05 §4 | R7 | QG-SLICE | not built |
+| A7 | no bulk level generation now | 05 §5 | — | — | no level files in this PR |
+
+## 3. Standing constraints
+
+| Constraint | Where enforced |
+|---|---|
+| No merge or close of PRs without explicit approval | `PROJECT_MANIFEST.md` approval authority; 06 §5 |
+| No real billing, ads or remote analytics | 04 §1; `PROJECT_MANIFEST.md`; QG-RELEASE |
+| No release-signing change | `PROJECT_MANIFEST.md`; 06 §5 |
+| No shared-device access without authorization | `PROJECT_MANIFEST.md`; 07 E5; 08 RK-14 |
+| Classic levels and all progress preserved | QG-CLASSIC, QG-SAVE |
+| Game completable without purchases | 02 §2; QG-LEVEL item 7 |
+| No user-controlled flag grants real entitlements | 04 §6; SEC-IAP-001 tests |
+
+## 4. Gate coverage
+
+| Gate | Used by |
+|---|---|
+| QG-CI | every R item |
+| QG-CLASSIC | R1, R3, R7 |
+| QG-SAVE | R1, R3, R6 |
+| QG-LEVEL | R4, R7, R9 |
+| QG-MECH, QG-VIS, QG-A11Y | R0-a, R2, R7 |
+| QG-HINT | R5, R7 |
+| QG-ECON | R6, R7 |
+| QG-PLAY, QG-SLICE | R7 |
+| QG-CHAPTER | R9 |
+| QG-RELEASE | R10 |

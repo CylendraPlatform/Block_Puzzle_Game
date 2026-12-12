@@ -1,5 +1,7 @@
 # Technical Design
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](commercial/DOC_RECONCILIATION.md) (C-10, C-15). The commercial plan of record is [`docs/commercial/`](commercial/README.md).
+
 ## Engine & platform
 - **Godot 4.7.2 stable**, GDScript, 2D, mobile renderer. Portrait 720×1280 reference,
   `canvas_items` stretch, `expand` aspect. Target Android (SDK 35/36, NDK 27). See

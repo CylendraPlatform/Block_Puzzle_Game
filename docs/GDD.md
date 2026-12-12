@@ -1,5 +1,7 @@
 # Game Design Document — Block Puzzle Game
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](commercial/DOC_RECONCILIATION.md) (C-14). The commercial plan of record is [`docs/commercial/`](commercial/README.md).
+
 ## 1. Concept
 A single-screen spatial puzzle for Android. The board holds colored polyomino
 blocks; the board edges have colored exit gates. The player slides blocks around

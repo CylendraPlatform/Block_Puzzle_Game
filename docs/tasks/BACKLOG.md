@@ -1,5 +1,7 @@
 # Prioritized Backlog
 
+> **Status (2026-12-12): stale.** Parts of this document no longer match the code. See [`docs/commercial/DOC_RECONCILIATION.md`](../commercial/DOC_RECONCILIATION.md) (C-04). The commercial plan of record is [`docs/commercial/`](../commercial/README.md).
+
 - **TD-3 [implemented, not device-accepted]** Playable v2 pilot, connected pieces, and precise gates. See `docs/tasks/CURRENT_TASK.md`. TD-4 is not started.
 - **TD-2 [done]** Complete legal movement and Solver v2. Merged as PR #5.
 - **TD-0 / TD-1 [done]** Versioned puzzle-state foundation. Historical evidence stays in `docs/tasks/CURRENT_TASK.md`.
