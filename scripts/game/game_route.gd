@@ -12,6 +12,8 @@ const V2_SCENE := "res://scenes/GameScreen.tscn"
 const MENU_SCENE := "res://scenes/MainMenu.tscn"
 const LEVELS_SCENE := "res://scenes/LevelSelect.tscn"
 const EDITOR_SCENE := "res://scenes/Editor.tscn"
+## Dev-only Chapter 1 level list (isolated store; never the Classic level select).
+const CHAPTER1_SCENE := "res://scenes/Chapter1Select.tscn"
 
 ## Test seam, never set in production: when valid, go() calls it with the scene path
 ## instead of changing scene.

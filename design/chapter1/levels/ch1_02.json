@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "ch1-02",
+  "name": "Around the Stone",
+  "board": {"cols": 5, "rows": 5, "walls": [[0, 1], [1, 1]]},
+  "pieces": [
+    {"id": "blue_bar", "color": "blue", "cells": [[0, 0], [1, 0], [2, 0]], "pos": [0, 3], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "blue_right", "side": "right", "lo": 0, "hi": 0, "accept": ["blue"], "initial_state": "open"}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 3,
+    "tier": "tutorial",
+    "solution": [["blue_bar", "right", [2, 3]], ["blue_bar", "up", [2, 0]], ["blue_bar", "exit"]],
+    "prompt": "Stones don't move. Go around.",
+    "intent": "A three-wide blue bar and a one-cell door at the top of the right edge: the bar can only leave end-first along row 0. Two stones over columns 0-1 stop it from rising where it starts, so it must slide right first, then rise, then leave. Without the stones it takes 2 moves; with a full-edge door, 1."
+  }
+}
