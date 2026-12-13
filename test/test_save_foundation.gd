@@ -13,6 +13,13 @@ const REAL := ["user://progress.save", "user://progress_v2.save", "user://settin
 const OLD := "{\"v\":1,\"name\":\"previous\"}"
 const NEW := "{\"v\":2,\"name\":\"next save\",\"pad\":\"xxxxxxxxxxxx\"}"
 
+## Each section ends with _end(name); _run checks that it did. A SCRIPT ERROR or an early return
+## aborts a section without a FAIL line, so a missing sentinel fails the run.
+const SECTIONS := ["_atomic_fault_matrix", "_atomic_first_write", "_atomic_torn_copies_rejected", "_atomic_backup_failure_detected", "_after_rename_semantics", "_progress_store_every_step", "_progress_recovery_interrupted_and_repeated", "_progress_fixtures", "_catalog", "_catalog_recovery", "_keep_invalid_preservation", "_settings", "_iap", "_iap_purchase_result", "_settings_ui_live", "_interface_and_isolation", "_recovery_never_crosses_campaigns"]
+## Every check made before the final count check: section checks, one end check per section and
+## the real-data hash check. A lower count (a skipped loop, a section that did less) fails the run.
+const EXPECTED_CHECKS := 222
+var _ended := ""
 var _fails := 0
 var _checks := 0
 
@@ -25,24 +32,17 @@ func _run() -> void:
 	var real := _real_hashes()
 	_remove_tree(ROOT)
 	DirAccess.make_dir_recursive_absolute(ROOT)
-	_atomic_fault_matrix()
-	_atomic_first_write()
-	_atomic_torn_copies_rejected()
-	_atomic_backup_failure_detected()
-	_after_rename_semantics()
-	_progress_store_every_step()
-	_progress_recovery_interrupted_and_repeated()
-	_progress_fixtures()
-	_catalog()
-	_settings()
-	_iap()
-	_interface_and_isolation()
-	_recovery_never_crosses_campaigns()
+	for name in SECTIONS:
+		_ended = ""
+		call(name)
+		_ok(_ended == name, "section %s ran to its end" % name)
 	_remove_tree(ROOT)
 	var after := _real_hashes()
 	for i in REAL.size():
 		print("  SHA256  %s  before=%s  after=%s" % [REAL[i], real[i], after[i]])
 	_ok(after == real, "the real save files (progress, settings, entitlements, chapter1/, gate_proto/) are unchanged (SHA-256)")
+	var ran := _checks
+	_ok(ran == EXPECTED_CHECKS, "every expected check ran (%d of %d, plus this one)" % [ran, EXPECTED_CHECKS])
 	print("== done: %d check(s), %d failure(s) ==" % [_checks, _fails])
 	quit(mini(_fails, 255))
 
@@ -61,6 +61,7 @@ func _atomic_fault_matrix() -> void:
 		var again := AtomicFile.write(path, NEW, AtomicFile.is_json_object)
 		_ok(again == OK and _read(path) == NEW and AtomicFile.is_json_object(_read(path + ".bak")),
 			"%s: the next save succeeds and leaves a valid .bak" % step)
+	_end("_atomic_fault_matrix")
 
 func _atomic_first_write() -> void:
 	for step in AtomicFile.STEPS:
@@ -73,6 +74,7 @@ func _atomic_first_write() -> void:
 			continue
 		var ok := err != OK and (str(got["text"]) == NEW if step == "after_rename" else str(got["source"]) == "none")
 		_ok(ok, "%s on a first save: nothing half-written is ever read (source %s)" % [step, got["source"]])
+	_end("_atomic_first_write")
 
 func _atomic_torn_copies_rejected() -> void:
 	var dir := _case("torn")
@@ -87,7 +89,7 @@ func _atomic_torn_copies_rejected() -> void:
 	_put(path + ".bak", "{\"v\"")
 	_put(path + ".tmp", NEW)
 	_ok(str(AtomicFile.read_valid(path, AtomicFile.is_json_object)["source"]) == "none", "torn primary and torn .bak: nothing is accepted, and an unconfirmed .tmp is never applied")
-
+	_end("_atomic_torn_copies_rejected")
 
 ## Review item 2: with a valid save present, a backup failure is really injected (a torn .bak
 ## is on disk) and detected (error returned); a real copy failure is detected the same way.
@@ -108,6 +110,7 @@ func _atomic_backup_failure_detected() -> void:
 	var real_err := AtomicFile.write(real_path, NEW, AtomicFile.is_json_object)
 	_ok(real_err != OK and _read(real_path) == OLD, "a real (non-injected) backup failure is reported and the previous save is untouched (%s)" % error_string(real_err))
 	DirAccess.remove_absolute(real_path + ".bak")
+	_end("_atomic_backup_failure_detected")
 
 ## Review item 3: crash after the rename, before the confirmation.
 func _after_rename_semantics() -> void:
@@ -161,6 +164,7 @@ func _after_rename_semantics() -> void:
 		"IAP after_rename: failure reported; the grant is present exactly once on every reload; classification unchanged")
 	i2.free()
 	i3.free()
+	_end("_after_rename_semantics")
 
 ## Review item 6: recovery of one campaign's store never reads or writes another campaign's folder.
 func _recovery_never_crosses_campaigns() -> void:
@@ -195,6 +199,7 @@ func _recovery_never_crosses_campaigns() -> void:
 		"Classic recovery restores Classic only and imports no Chapter 1 progress")
 	_ok(c2.load_source == "primary" and c2.unlocked("classic") == 10 and _dir_hashes(ch1_dir) == snap_ch1 and _dir_hashes(proto_dir) == snap_proto,
 		"repeated Classic recovery is idempotent and leaves the Chapter 1 and Gate Prototype folders untouched")
+	_end("_recovery_never_crosses_campaigns")
 
 # --- ProgressStore -------------------------------------------------------------------
 
@@ -213,6 +218,7 @@ func _progress_store_every_step() -> void:
 			_ok(first.unlocked("classic") == 37 and first.stars("classic", "legacy-37") == 2 and first.stars("classic", "legacy-36") == 1,
 				"%s %s: relaunch keeps every completion (no rollback)" % [file, step])
 			_ok(second.unlocked("classic") == 37 and second.load_source == "primary", "%s %s: a second relaunch is stable" % [file, step])
+	_end("_progress_store_every_step")
 
 func _progress_recovery_interrupted_and_repeated() -> void:
 	var dir := _case("ps_recovery")
@@ -235,6 +241,7 @@ func _progress_recovery_interrupted_and_repeated() -> void:
 	_ok(healed.unlocked("classic") == 6 and again.load_source == "primary" and again.unlocked("classic") == 6,
 		"the next recovery heals the primary; the one after loads it directly")
 	_ok(third.unlocked("classic") == 6 and FileAccess.get_md5(dir + "progress_v2.save") == hash_a, "repeated recovery is idempotent: no further write, no change")
+	_end("_progress_recovery_interrupted_and_repeated")
 
 func _progress_fixtures() -> void:
 	var legacy := _case("fx_legacy")
@@ -252,6 +259,7 @@ func _progress_fixtures() -> void:
 	_ok(t.load_source == "primary" and t.unlocked("classic") == 36 and t.stars("chapter1", "ch1-01") == 2 and t.stars("classic", "legacy-36") == 1,
 		"progress_v2.save fixture loads as primary with Classic and Chapter 1 intact")
 	_ok([FileAccess.get_md5(both + "progress.save"), FileAccess.get_md5(both + "progress_v2.save")] == hashes, "loading the v2 fixtures writes nothing")
+	_end("_progress_fixtures")
 
 # --- Catalog (legacy route) ----------------------------------------------------------
 
@@ -287,6 +295,108 @@ func _catalog() -> void:
 		_ok(C.record_win(index, 3) == OK and int(C.load_progress()["unlocked"]) == index + 1 and int(C.load_progress()["stars"][str(index)]) == 3,
 			"Catalog %s: retrying the win saves it exactly once" % step)
 		index += 1
+	_end("_catalog")
+
+## R1-F01: every Catalog read recovers from a valid .bak; nothing unreadable is silently replaced.
+func _catalog_recovery() -> void:
+	var fixture := FileAccess.get_file_as_string(FIX + "legacy_progress.save")
+	# Corrupt primary + valid backup holding the real historical Classic progress.
+	var dir := _case("cat_rec_corrupt")
+	var path := dir + "progress.save"
+	var C := _catalog_at(dir)
+	var torn := "{\"unlocked\": 4"
+	_put(path, torn)
+	_put(path + ".bak", fixture)
+	var hashes := [FileAccess.get_sha256(path), FileAccess.get_sha256(path + ".bak")]
+	var p: Dictionary = C.load_progress()
+	_ok(str(C.get("load_source")) == "backup" and int(p["unlocked"]) == 36 and int(p["stars"]["0"]) == 3 and int(p["stars"]["1"]) == 2
+		and int(p["stars"]["35"]) == 1 and int(C.load_unlocked()) == 36 and int(C.get_stars(35)) == 1,
+		"corrupt progress.save + valid .bak: unlocked levels and stars come from the backup (never empty progress)")
+	C.load_progress()
+	C.load_unlocked()
+	_ok([FileAccess.get_sha256(path), FileAccess.get_sha256(path + ".bak")] == hashes and str(C.get("load_source")) == "backup",
+		"repeated recovery returns the same progress and writes nothing")
+	_ok(C.record_win(36, 2) == OK, "a win after recovering from the backup is saved")
+	p = C.load_progress()
+	_ok(str(C.get("load_source")) == "primary" and int(p["unlocked"]) == 37 and int(p["stars"]["0"]) == 3 and int(p["stars"]["36"]) == 2,
+		"the saved progress builds on the recovered backup (no level or star lost)")
+	_ok(_read(path + ".bak") == fixture, "the recovery write never overwrites the valid backup")
+	var kept := "%s.unreadable-%s" % [path, str(hashes[0])]
+	_ok(_read(kept) == torn, "the unreadable primary's exact bytes are kept beside it, not destroyed")
+	# Missing primary + valid backup.
+	var dir2 := _case("cat_rec_missing")
+	var C2 := _catalog_at(dir2)
+	_put(dir2 + "progress.save.bak", fixture)
+	_ok(int(C2.load_unlocked()) == 36 and str(C2.get("load_source")) == "backup" and int(C2.get_stars(0)) == 3,
+		"missing progress.save + valid .bak: progress comes from the backup")
+	_ok(not FileAccess.file_exists(dir2 + "progress.save"), "recovery from a missing primary writes nothing")
+	# Malformed structures are never accepted as valid progress (primary or backup).
+	var malformed := ["[1, 2]", "\"text\"", "{}", "{\"stars\": {}}", "{\"unlocked\": \"lots\", \"stars\": {}}", "{\"unlocked\": -1}",
+		"{\"unlocked\": 2.5}", "{\"unlocked\": 3, \"stars\": [3]}", "{\"unlocked\": 3, \"stars\": {\"0\": \"x\"}}", "{\"unlocked\": null}", "{\"unlocked\": 1e30}"]
+	for bad in malformed:
+		_ok(not C.is_valid_progress(bad), "malformed progress is rejected: %s" % bad)
+	var historical := [fixture, "{\"unlocked\": 7}", "{\"unlocked\": 0, \"stars\": {}}", "{\"unlocked\": 36.0, \"stars\": {\"0\": 3.0}}"]
+	for good in historical:
+		_ok(C.is_valid_progress(good), "historical Classic progress is accepted: %s" % good)
+	var dir3 := _case("cat_rec_malformed")
+	var C3 := _catalog_at(dir3)
+	_put(dir3 + "progress.save", "{\"unlocked\": \"lots\", \"stars\": {}}")
+	_put(dir3 + "progress.save.bak", fixture)
+	_ok(int(C3.load_unlocked()) == 36 and str(C3.get("load_source")) == "backup", "a parseable but malformed primary falls back to the valid backup")
+	# Both copies invalid: defaults in memory, reported, bytes preserved before any overwrite.
+	var dir4 := _case("cat_rec_none")
+	var path4 := dir4 + "progress.save"
+	var C4 := _catalog_at(dir4)
+	_put(path4, "{")
+	_put(path4 + ".bak", "[\"nope\"]")
+	var h4 := [FileAccess.get_sha256(path4), FileAccess.get_sha256(path4 + ".bak")]
+	p = C4.load_progress()
+	C4.load_progress()
+	_ok(str(C4.get("load_source")) == "unreadable" and int(p["unlocked"]) == 0 and p["stars"].is_empty()
+		and [FileAccess.get_sha256(path4), FileAccess.get_sha256(path4 + ".bak")] == h4,
+		"both copies invalid: reported as unreadable, defaults only in memory, nothing on disk changed")
+	var blocker := "%s.unreadable-%s" % [path4, str(h4[0])]
+	DirAccess.make_dir_recursive_absolute(blocker)
+	_ok(C4.record_win(0, 1) != OK and FileAccess.get_sha256(path4) == h4[0], "if the unreadable bytes cannot be kept, the save is refused and nothing is overwritten")
+	DirAccess.remove_absolute(blocker)
+	_ok(C4.record_win(0, 1) == OK and C4.record_win(1, 2) == OK and int(C4.load_unlocked()) == 2, "once the bytes are kept, saving works again")
+	var kept_files := Array(DirAccess.get_files_at(dir4)).filter(func(f: String) -> bool: return f.contains(".unreadable-"))
+	_ok(kept_files.size() == 2 and _read(blocker) == "{" and _read("%s.bak.unreadable-%s" % [path4, str(h4[1])]) == "[\"nope\"]",
+		"both unreadable copies are kept byte for byte, exactly once, across repeated saves")
+	# ProgressStore legacy migration agrees with Catalog's recovery.
+	var dir5 := _case("cat_rec_store")
+	_put(dir5 + "progress.save", torn)
+	_put(dir5 + "progress.save.bak", fixture)
+	var s := ProgressStore.open(dir5)
+	var C5 := _catalog_at(dir5)
+	_ok(s.unlocked("classic") == 36 and s.stars("classic", "legacy-1") == 3 and s.stars("classic", "legacy-36") == 1
+		and int(C5.load_unlocked()) == 36 and int(C5.get_stars(35)) == 1 and _read(dir5 + "progress.save.bak") == fixture,
+		"ProgressStore migration and Catalog both recover the backup's progress; the backup is kept")
+	# Startup path: the Progress autoload resyncs progress.save before any Catalog read.
+	var dir6 := _case("cat_rec_store_none")
+	_put(dir6 + "progress.save", "{")
+	_put(dir6 + "progress.save.bak", "[\"nope\"]")
+	var h6 := [FileAccess.get_sha256(dir6 + "progress.save"), FileAccess.get_sha256(dir6 + "progress.save.bak")]
+	ProgressStore.open(dir6)
+	_ok([FileAccess.get_sha256(dir6 + "progress.save"), FileAccess.get_sha256(dir6 + "progress.save.bak")] == h6,
+		"startup with both copies unreadable and no v2 progress: nothing is rewritten, both files byte-identical")
+	var dir6b := _case("cat_rec_store_none_v2")
+	ProgressStore.open(dir6b).record_completion("classic", "legacy-1", 0, 2)
+	_put(dir6b + "progress.save", "{")
+	_put(dir6b + "progress.save.bak", "[\"nope\"]")
+	var s6 := ProgressStore.open(dir6b)
+	_ok(s6.v1_resynced and _read("%sprogress.save.unreadable-%s" % [dir6b, h6[0]]) == "{" and _read("%sprogress.save.bak.unreadable-%s" % [dir6b, h6[1]]) == "[\"nope\"]"
+		and int(_catalog_at(dir6b).load_unlocked()) == 1,
+		"startup resync from v2 over two unreadable copies keeps their exact bytes first; Catalog then reads the v2 progress")
+	var dir7 := _case("cat_rec_store_malformed")
+	var malformed_primary := "{\"unlocked\": \"lots\", \"stars\": {}}"
+	_put(dir7 + "progress.save", malformed_primary)
+	_put(dir7 + "progress.save.bak", fixture)
+	var s7 := ProgressStore.open(dir7)
+	_ok(s7.unlocked("classic") == 36 and _read(dir7 + "progress.save.bak") == fixture
+		and _read("%sprogress.save.unreadable-%s" % [dir7, malformed_primary.sha256_text()]) == malformed_primary,
+		"startup resync never copies a malformed primary over the valid .bak; the malformed bytes are kept")
+	_end("_catalog_recovery")
 
 ## The real Catalog source with only SAVE_PATH pointed into `dir`.
 func _catalog_at(dir: String) -> GDScript:
@@ -296,6 +406,83 @@ func _catalog_at(dir: String) -> GDScript:
 	script.source_code = src
 	script.reload()
 	return script
+
+## Review item 3: AtomicFile.keep_invalid never overwrites a kept copy, never leaves a torn one
+## under the final name, and a failed preservation blocks the write and is reported.
+func _keep_invalid_preservation() -> void:
+	var dir := _case("keep_invalid")
+	var path := dir + "progress.save"
+	var C := _catalog_at(dir)
+	var torn := "{\"unlocked\": 9"
+	_put(path, torn)
+	var sha := FileAccess.get_sha256(path)
+	var copy := "%s.unreadable-%s" % [path, sha]
+	# A different file already under the final name: never overwritten, write refused.
+	_put(copy, "someone else's bytes")
+	var other := FileAccess.get_sha256(copy)
+	var err: int = C.record_win(0, 1)
+	_ok(err == ERR_ALREADY_EXISTS and FileAccess.get_sha256(copy) == other and FileAccess.get_sha256(path) == sha,
+		"an existing kept copy with other bytes is never overwritten; the write is refused (%s) and the original stays" % error_string(err))
+	DirAccess.remove_absolute(copy)
+	# A torn .part from an earlier crash never counts as kept; it is replaced by a verified copy.
+	_put(copy + ".part", torn.left(3))
+	_ok(AtomicFile.keep_invalid(path, C.is_valid_progress) == OK and _read(copy) == torn and FileAccess.get_sha256(copy) == sha,
+		"a leftover torn .part is not trusted; the kept copy is verified byte for byte")
+	# Repeated preservation is idempotent: same single copy, same bytes, original untouched.
+	var listing := Array(DirAccess.get_files_at(dir))
+	_ok(AtomicFile.keep_invalid(path, C.is_valid_progress) == OK and AtomicFile.keep_invalid(path, C.is_valid_progress) == OK
+		and Array(DirAccess.get_files_at(dir)) == listing and FileAccess.get_sha256(copy) == sha and FileAccess.get_sha256(path) == sha,
+		"repeated preservation adds nothing and changes nothing")
+	# A real copy failure (directory in the way) blocks the write; nothing is destroyed.
+	var dir2 := _case("keep_invalid_fail")
+	var path2 := dir2 + "progress.save"
+	var C2 := _catalog_at(dir2)
+	_put(path2, torn)
+	_put(path2 + ".bak", "[1]")
+	var bak_sha := FileAccess.get_sha256(path2 + ".bak")
+	DirAccess.make_dir_recursive_absolute("%s.unreadable-%s.part" % [path2, sha])
+	var err2: int = C2.record_win(0, 1)
+	_ok(err2 != OK and FileAccess.get_sha256(path2) == sha and FileAccess.get_sha256(path2 + ".bak") == bak_sha
+		and not FileAccess.file_exists("%s.unreadable-%s" % [path2, sha]),
+		"a failed preservation is reported (%s), the write is refused, and both originals stay" % error_string(err2))
+	# The same failure on the startup resync path: reported in the store's warnings, nothing rewritten.
+	var dir3 := _case("keep_invalid_store")
+	ProgressStore.open(dir3).record_completion("classic", "legacy-1", 0, 2)
+	_put(dir3 + "progress.save", torn)
+	DirAccess.make_dir_recursive_absolute("%sprogress.save.unreadable-%s.part" % [dir3, sha])
+	var s3 := ProgressStore.open(dir3)
+	_ok(not s3.v1_resynced and s3.pending_v1 and FileAccess.get_sha256(dir3 + "progress.save") == sha
+		and Array(s3.warnings).any(func(w: String) -> bool: return w.contains("could not keep an unreadable copy")) and s3.unlocked("classic") == 1,
+		"startup resync: a failed preservation is reported in the warnings and progress.save is not rewritten; v2 progress intact")
+	_end("_keep_invalid_preservation")
+
+## Review item 4: the real Settings screen, built by its own _ready, driven by a real button press.
+func _settings_ui_live() -> void:
+	var iap := root.get_node("IAP")
+	var real_path: String = iap.save_path
+	iap.load_from(_case("settings_ui_live") + "entitlements.save")
+	var ui: Control = load("res://scripts/ui/settings_ui.gd").new()
+	root.add_child(ui)
+	var button: Button = ui._shop_button
+	_ok(button != null and button.text == "Simulate" and not button.disabled, "debug Settings shows the simulation button, not owned")
+	iap.fault = "after_rename"
+	button.pressed.emit()
+	_ok(button.text == "Not saved: retry" and not button.disabled and iap.last_purchase_result == "simulated_unconfirmed",
+		"after_rename: the pressed button shows 'Not saved: retry' (never 'Test-owned') via the screen's own signal connection")
+	iap.fault = ""
+	button.pressed.emit()
+	_ok(button.text == "Test-owned" and button.disabled and iap.last_purchase_result == "simulated_ok", "the retry is confirmed: 'Test-owned', disabled")
+	root.remove_child(ui)
+	ui.free()
+	iap.force_release_for_tests = true
+	var rel: Control = load("res://scripts/ui/settings_ui.gd").new()
+	root.add_child(rel)
+	_ok(rel._shop_button == null, "release behaviour: Settings builds no purchase button (SEC-IAP-001)")
+	root.remove_child(rel)
+	rel.free()
+	iap.force_release_for_tests = false
+	iap.load_from(real_path)
+	_end("_settings_ui_live")
 
 # --- Settings ------------------------------------------------------------------------
 
@@ -332,6 +519,7 @@ func _settings() -> void:
 	var e2: Node = _settings_at(path)
 	_ok(e2.load_source == "backup" and FileAccess.get_file_as_string(path) == "{\"sfx\": fa", "repeated recovery reads the same backup and writes nothing")
 	e2.free()
+	_end("_settings")
 
 func _settings_at(path: String) -> Node:
 	var s: Node = load("res://scripts/core/settings.gd").new()
@@ -386,10 +574,77 @@ func _iap() -> void:
 	_ok(e.coins == 100 and e.entitlement_provenance("coins_large") == e.LEGACY_UNVERIFIED and e.entitlement_provenance("remove_ads") == e.TEST_ONLY,
 		"torn entitlements.save: the backup loads through the same fail-closed classification")
 	e.free()
+	var fx2 := FileAccess.get_file_as_string(FIX + "entitlements_format2.save")
+	for bad in ["[]", "{}", "{\"format\": 2, \"entitlements\": \"x\"}", "{\"entitlements\": {}, \"coins\": \"lots\"}", "{\"format\": \"two\"}"]:
+		_put(v2, bad)
+		_put(v2 + ".bak", fx2)
+		var m: Node = _iap_at(v2)
+		_ok(not m.is_valid_entitlements(bad) and m.coins == 100 and m.entitlement_provenance("remove_ads") == m.TEST_ONLY and m.entitlement_provenance("coins_large") == m.LEGACY_UNVERIFIED,
+			"malformed entitlements are never valid; the backup loads, fail-closed: %s" % bad)
+		m.free()
+	for good in [fx2, FileAccess.get_file_as_string(FIX + "entitlements_format1.save")]:
+		_ok(load("res://scripts/services/iap_service.gd").is_valid_entitlements(good), "historical entitlements format is accepted: %s" % good.left(40))
 	_put(v2 + ".bak", "{")
 	var f: Node = _iap_at(v2)
 	_ok(f.coins == 0 and f.entitlement_provenance("remove_ads") == "", "torn file and torn backup: nothing is granted")
 	f.free()
+	_end("_iap")
+
+## R1-F02: purchase_result(success) is true only for a grant confirmed on disk.
+func _iap_purchase_result() -> void:
+	for step in ["after_tmp", "after_rename"]:
+		for id in ["remove_ads", "coins_small"]:
+			var path := _case("iap_result_%s_%s" % [step, id]) + "entitlements.save"
+			DirAccess.copy_absolute(FIX + "entitlements_format1.save", path)
+			var i: Node = _iap_at(path)
+			var coins_before: int = i.coins
+			var events: Array = []
+			i.products_changed.connect(func() -> void: events.append(["products_changed", i.unconfirmed_grant(id)]))
+			i.purchase_result.connect(func(pid: String, ok: bool) -> void: events.append([pid, ok, i.unconfirmed_grant(id)]))
+			i.fault = step
+			i.purchase(id)
+			_ok(events == [["products_changed", true], [id, false, true]] and i.last_purchase_result == "simulated_unconfirmed",
+				"%s %s: purchase_result reports false (not confirmed); state is final before products_changed and purchase_result" % [step, id])
+			_ok(i.unconfirmed_grant(id) and (i.has_entitlement(id) if id == "remove_ads" else i.coins == coins_before + 100),
+				"%s %s: the simulated grant applies in memory for this session and is marked unconfirmed" % [step, id])
+			var r: Node = _iap_at(path)
+			var on_disk: bool = r.entitlement_provenance(id) == r.TEST_ONLY if id == "remove_ads" else r.coins == coins_before + 100
+			_ok(on_disk == (step == "after_rename") and not r.unconfirmed_grant(id) and r.entitlement_provenance("remove_ads") != r.VERIFIED_PURCHASE,
+				"%s %s: on reload the grant is %s; legacy records stay unverified" % [step, id, "present (the rename happened)" if step == "after_rename" else "absent"])
+			r.free()
+			i.fault = ""
+			events.clear()
+			i.purchase(id)
+			_ok(events.back() == [id, true, false] and i.last_purchase_result == "simulated_ok" and not i.unconfirmed_grant(id),
+				"%s %s: the retry is confirmed and reported true" % [step, id])
+			i.free()
+	var rel: Node = _iap_at(_case("iap_result_release") + "entitlements.save")
+	rel.force_release_for_tests = true
+	var got: Array = []
+	rel.purchase_result.connect(func(pid: String, ok: bool) -> void: got.append([pid, ok]))
+	rel.purchase("remove_ads")
+	_ok(got == [["remove_ads", false]] and rel.last_purchase_result == "release_blocked" and not rel.unconfirmed_grant("remove_ads") and not rel.has_entitlement("remove_ads"),
+		"release build: still blocked, false, nothing granted (SEC-IAP-001 unchanged)")
+	rel.free()
+	# Settings UI: an unconfirmed grant is never shown as owned; it offers a retry.
+	var iap := root.get_node("IAP")
+	var real_path: String = iap.save_path
+	iap.load_from(_case("iap_result_ui") + "entitlements.save")
+	var ui: Control = load("res://scripts/ui/settings_ui.gd").new()
+	ui._shop_button = Button.new()
+	iap.purchase_result.connect(ui._on_purchase_result)
+	iap.fault = "after_tmp"
+	iap.purchase("remove_ads")
+	var unsaved := [ui._shop_button.text, ui._shop_button.disabled]
+	iap.fault = ""
+	iap.purchase("remove_ads")
+	_ok(unsaved == ["Not saved: retry", false] and ui._shop_button.text == "Test-owned" and ui._shop_button.disabled,
+		"Settings: an unconfirmed grant shows 'Not saved: retry'; only a confirmed one shows 'Test-owned'")
+	iap.purchase_result.disconnect(ui._on_purchase_result)
+	ui._shop_button.free()
+	ui.free()
+	iap.load_from(real_path)
+	_end("_iap_purchase_result")
 
 func _iap_at(path: String) -> Node:
 	var i: Node = load("res://scripts/services/iap_service.gd").new()
@@ -426,8 +681,12 @@ func _interface_and_isolation() -> void:
 	progress.store = store_before
 	GameLaunch.chapter1_store_dir = ch1_before
 	GameLaunch.proto_store_dir = proto_before
+	_end("_interface_and_isolation")
 
 # --- helpers -------------------------------------------------------------------------
+
+func _end(name: String) -> void:
+	_ended = name
 
 func _ok(condition: bool, message: String) -> void:
 	_checks += 1

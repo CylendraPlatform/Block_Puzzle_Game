@@ -47,6 +47,9 @@ var fault := ""
 
 var _entitlements := {}                 ## product_id -> provenance
 var _coins := {TEST_ONLY: 0, LEGACY_UNVERIFIED: 0}
+var _unconfirmed := {}                  ## product_id -> true: granted, save not confirmed
+## Last purchase() outcome: "simulated_ok", "simulated_unconfirmed" or a block reason.
+var last_purchase_result := ""
 
 ## Spendable coins. Only TEST_ONLY coins exist today, and only a debug build may use them.
 var coins: int:
@@ -70,18 +73,27 @@ func has_entitlement(product_id: String) -> bool:
 func legacy_unverified_coins() -> int:
 	return int(_coins[LEGACY_UNVERIFIED])
 
+## True when `product_id` was granted this session but its save was not confirmed: it applies
+## in memory and may or may not survive a restart. Cleared by the next confirmed save or a load.
+func unconfirmed_grant(product_id: String) -> bool:
+	return _unconfirmed.has(product_id)
+
 ## Begin a purchase. Only a debug-build simulation can succeed, and it is TEST_ONLY.
+## R1-F02 compatibility: purchase_result's `success` is true only for a grant confirmed on disk.
+## A simulated grant whose save was not confirmed reports false ("simulated_unconfirmed"), still
+## applies for this session (each press is one simulated purchase, so a consumable pressed again
+## adds again), and is told apart by unconfirmed_grant(). Order: memory state and
+## the confirmation flag are final first, then products_changed, then purchase_result.
 func purchase(product_id: String) -> void:
 	var result := _purchase_block_reason(product_id)
-	var ok := result == ""
-	if ok:
-		# The simulated grant applies for this session either way. "simulated_unconfirmed" means the
-		# save was not confirmed: it may or may not survive a restart (AtomicFile can fail after the
-		# rename), so it never claims either outcome.
-		result = "simulated_ok" if _grant_test_only(product_id) == OK else "simulated_unconfirmed"
+	var confirmed := false
+	if result == "":
+		confirmed = _grant_test_only(product_id) == OK
+		result = "simulated_ok" if confirmed else "simulated_unconfirmed"
+	last_purchase_result = result
 	if Analytics:
 		Analytics.log_event("iap_purchase", {"product": product_id, "result": result})
-	purchase_result.emit(product_id, ok)
+	purchase_result.emit(product_id, confirmed)
 
 ## No store is integrated, so there is nothing to restore. Legacy grants stay unverified.
 func restore() -> void:
@@ -108,6 +120,10 @@ func _grant_test_only(product_id: String) -> Error:
 	elif _entitlements.get(product_id, "") != VERIFIED_PURCHASE:
 		_entitlements[product_id] = TEST_ONLY
 	var err := _save()
+	if err == OK:
+		_unconfirmed.clear()  # the confirmed file holds every in-memory grant
+	else:
+		_unconfirmed[product_id] = true
 	products_changed.emit()
 	return err
 
@@ -116,13 +132,14 @@ func _grant_test_only(product_id: String) -> Error:
 func _load() -> void:
 	_entitlements = {}
 	_coins = {TEST_ONLY: 0, LEGACY_UNVERIFIED: 0}
+	_unconfirmed = {}
 	if not FileAccess.file_exists(save_path) and not FileAccess.file_exists(save_path + ".bak"):
 		return
 	# R1: a torn or missing primary falls back to its .bak. The backup goes through exactly the
 	# same classification below, so it can never yield VERIFIED_PURCHASE.
-	var found := AtomicFile.read_valid(save_path, AtomicFile.is_json_object)
+	var found := AtomicFile.read_valid(save_path, is_valid_entitlements)
 	if str(found["source"]) == "none":
-		push_warning("IAP: %s is not a JSON object; ignored" % save_path)
+		push_warning("IAP: %s has no valid copy; ignored" % save_path)
 		return
 	if str(found["source"]) == "backup":
 		push_warning("IAP: %s was unreadable; loaded its backup" % save_path.get_file())
@@ -142,6 +159,21 @@ func _load() -> void:
 	elif c is Dictionary:
 		_coins[TEST_ONLY] = _whole(c.get(TEST_ONLY, 0))
 		_coins[LEGACY_UNVERIFIED] = _whole(c.get(LEGACY_UNVERIFIED, 0))
+
+## An entitlements file in format 1 or 2: a JSON object with at least one of these keys, whose "format" (if present) is a number,
+## "entitlements" (if present) an object and "coins" (if present) a number or an object. Only the
+## shape is checked; every value still goes through the fail-closed classification on load.
+static func is_valid_entitlements(text: String) -> bool:
+	var json := JSON.new()
+	if json.parse(text) != OK or not json.data is Dictionary:
+		return false
+	var d: Dictionary = json.data
+	if not (d.has("format") or d.has("entitlements") or d.has("coins")):
+		return false
+	var format: Variant = d.get("format", 1)
+	var coins: Variant = d.get("coins", 0)
+	return (typeof(format) == TYPE_INT or typeof(format) == TYPE_FLOAT) and d.get("entitlements", {}) is Dictionary \
+		and (typeof(coins) == TYPE_INT or typeof(coins) == TYPE_FLOAT or coins is Dictionary)
 
 ## Disk is never proof of purchase: anything other than TEST_ONLY loads as legacy.
 func _loaded_provenance(value: Variant, v1: bool) -> String:
@@ -163,7 +195,7 @@ func _save() -> Error:
 	for id in _entitlements.keys():
 		ents[id] = {"provenance": _entitlements[id]}
 	var text := JSON.stringify({"format": FORMAT, "entitlements": ents, "coins": _coins})
-	var err := AtomicFile.write(save_path, text, AtomicFile.is_json_object, fault)
+	var err := AtomicFile.write(save_path, text, is_valid_entitlements, fault)
 	if err != OK:
 		push_warning("IAP: %s save not confirmed (%s)" % [save_path.get_file(), error_string(err)])
 	return err

@@ -81,6 +81,35 @@ static func read_valid(path: String, is_valid: Callable) -> Dictionary:
 			return {"text": text, "source": str(item[1])}
 	return {"text": "", "source": "none"}
 
+## Before a write can replace an invalid `path` or `path.bak`, copies its exact bytes to
+## "<file>.unreadable-<sha256>" so no save is destroyed (R1-F01). Returns OK only when every
+## invalid copy is preserved and verified; otherwise the caller must not write.
+## - The copy goes to "<copy>.part" first, is verified, then renamed: a crash never leaves a
+##   torn file under the final name.
+## - A final copy that already holds these bytes is kept as it is (idempotent, never rewritten).
+## - A final copy holding other bytes is never overwritten: ERR_ALREADY_EXISTS.
+static func keep_invalid(path: String, is_valid: Callable) -> Error:
+	for file in [path, path + ".bak"]:
+		if not FileAccess.file_exists(file) or bool(is_valid.call(FileAccess.get_file_as_string(file))):
+			continue
+		var sha := FileAccess.get_sha256(file)
+		var copy := "%s.unreadable-%s" % [file, sha]
+		if FileAccess.file_exists(copy):
+			if FileAccess.get_sha256(copy) == sha:
+				continue
+			return ERR_ALREADY_EXISTS
+		var part := copy + ".part"
+		var err := DirAccess.copy_absolute(file, part)
+		if err == OK and FileAccess.get_sha256(part) != sha:
+			err = ERR_FILE_CORRUPT
+		if err == OK:
+			err = DirAccess.rename_absolute(part, copy)
+		if err == OK and FileAccess.get_sha256(copy) != sha:
+			err = ERR_FILE_CORRUPT
+		if err != OK:
+			return err
+	return OK
+
 ## True when `text` parses as a JSON object (the shape of every R1 save file).
 static func is_json_object(text: String) -> bool:
 	var json := JSON.new()

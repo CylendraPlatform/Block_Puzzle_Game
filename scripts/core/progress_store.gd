@@ -319,10 +319,14 @@ func _write_v2() -> Error:
 		return not parsed.is_empty() and not parsed.has("newer"))
 
 ## Writes progress.save in exactly the format the legacy Catalog writes.
+## R1-F01: the same validity rule as Catalog, and an unreadable copy's bytes are kept first, so
+## the startup resync can never replace the valid .bak with a malformed primary or destroy one.
 func _write_v1() -> Error:
-	return _atomic_write(V1_FILE, JSON.stringify(_legacy_payload()), func(text: String) -> bool:
-		var parsed: Variant = _parse_json(text)
-		return parsed is Dictionary and parsed.has("unlocked") and parsed.has("stars"))
+	var kept := AtomicFile.keep_invalid(_path(V1_FILE), Catalog.is_valid_progress)
+	if kept != OK:
+		warnings.append("progress.save: could not keep an unreadable copy (%s); not rewritten" % error_string(kept))
+		return kept
+	return _atomic_write(V1_FILE, JSON.stringify(_legacy_payload()), Catalog.is_valid_progress)
 
 ## Classic as the legacy Catalog stores it: {"unlocked", "stars": {"<0-based index>": n}}.
 func _legacy_payload() -> Dictionary:
