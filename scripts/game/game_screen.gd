@@ -28,6 +28,7 @@ var _save_status := ""
 var _board: BoardViewV2
 var _title: Label
 var _moves: Label
+var _gate_note: Label
 var _win_layer: Control
 var _win_name: Label
 var _win_stars: Label
@@ -144,6 +145,13 @@ func _build() -> void:
 			Audio.sfx("bump")
 			Audio.haptic(12))
 	column.add_child(_board)
+	# Readable gate and hidden-block notes (R2 M-04): what opens each locked door, a switching
+	# door's current and next colour. Hidden when the level has nothing to explain (Classic).
+	_gate_note = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
+	_gate_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_gate_note.visible = false
+	column.add_child(_gate_note)
+	_board.shown_changed.connect(_refresh_gate_note)
 	var win := _modal(safe, "Level Complete!")
 	_win_layer = win["layer"]
 	var wv: VBoxContainer = win["box"]
@@ -198,8 +206,15 @@ func _modal_button(box: VBoxContainer, text: String, callback: Callable, primary
 func _set_pause(on: bool) -> void:
 	_pause_layer.visible = on
 
+## The board's readable notes for the state on screen (follows the presentation, never ahead).
+func _refresh_gate_note() -> void:
+	var notes := _board.gate_notes()
+	_gate_note.text = "\n".join(notes)
+	_gate_note.visible = not notes.is_empty()
+
 func _refresh() -> void:
 	_moves.text = "Moves %d" % _score.moves
+	_refresh_gate_note()
 
 # --- Level flow ----------------------------------------------------------------------------
 

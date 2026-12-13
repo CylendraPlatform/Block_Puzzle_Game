@@ -8,6 +8,8 @@ signal grabbed
 signal bumped
 ## A door pulse started (skinned path): the controller may add a light haptic tick.
 signal door_pulsed(gate_id: String)
+## The mechanic state on screen changed (a step played, undo, restart): gate_notes() may differ.
+signal shown_changed
 
 const EASE_SPEED := 16.0
 ## GP-1 step 2c feedback, skinned path only (ART_SPEC motion table). The unskinned drawing and
@@ -61,6 +63,13 @@ var _skin_origin := Vector2.INF
 var _piece_clip: Control = null
 var _fx: Node2D = null
 var _fx_live := false
+## R2 state-true layers (skinned): the doors layer replays each door's look for the shown state
+## (behind the view's own drawing, after the base); the cues layer, over the lip, draws the
+## padlocks, counts, next-colour chips, unlock requirements and piece markers (cue_plan()).
+var _skin_doors: Node2D = null
+var _cues: Node2D = null
+var _door_sig := ""
+var _notes_sig := ""
 var _drop := {}                    # {id, px}: where the last drag was released
 var _bump := {}                    # {id, dir, t}
 var _align := {}                   # gate id -> 0..1 threshold highlight
@@ -177,6 +186,7 @@ func show_state(next_definition: Dictionary, next_state: PuzzleState, keep_exits
 	# Skinned win presentation: plays once the winning move's steps and exit have finished.
 	_win_pending = skin != null and PuzzleEngine.is_won(next_definition, next_state)
 	_win_t = -1.0
+	_refresh_state_layers()
 	queue_redraw()
 
 func set_locked(locked: bool) -> void:
@@ -278,7 +288,7 @@ func _begin_step(step: Dictionary) -> void:
 	_apply_step(step)
 	var pos = _event_center(kind, str(step["subject"]))
 	if pos != null:
-		_flashes.append({"pos": pos, "t": 0.0})
+		_flashes.append({"pos": pos, "t": 0.0, "kind": kind, "subject": str(step["subject"])})
 
 ## Copy one event's end-visual from the authoritative state into the presentation copy.
 ## shortcut: a counter is shown at its committed value, so two decrements of one gate in a
@@ -292,6 +302,12 @@ func _apply_step(step: Dictionary) -> void:
 			for gid in state.gates.keys():
 				if state.gates[gid].has("phase") and _shown.gates.has(gid):
 					_shown.gates[gid]["phase"] = int(state.gates[gid]["phase"])
+			# The pieces that left on this move are gone once it has played; exit-based
+			# conditions (unlock_when, triggers) read these two fields.
+			for pid in state.pieces.keys():
+				if _shown.pieces.has(pid):
+					_shown.pieces[pid]["active"] = bool(state.pieces[pid]["active"])
+			_shown.event_counters = state.event_counters.duplicate()
 		PuzzleEvent.GATE_COUNTER_CHANGED:
 			if state.gates.has(subject) and _shown.gates.has(subject):
 				_shown.gates[subject]["counter_remaining"] = int(state.gates[subject]["counter_remaining"])
@@ -401,6 +417,10 @@ func _process(delta: float) -> void:
 	advance_transition(delta)
 	if state == null:
 		return
+	var notes_sig := shown_state().canonical_text()
+	if notes_sig != _notes_sig:
+		_notes_sig = notes_sig
+		shown_changed.emit()
 	_layout()
 	for id in state.pieces.keys():
 		var piece: Dictionary = state.pieces[id]
@@ -420,7 +440,20 @@ func _process(delta: float) -> void:
 				_visual[id] = target
 	_drop = {}
 	_sync_piece_sprites()
+	_refresh_state_layers()
 	queue_redraw()
+
+## Skinned: redraw the doors layer when the shown gate state changes (a replay of prebuilt
+## looks), and the cues layer every frame (markers follow moving pieces; a few small shapes).
+func _refresh_state_layers() -> void:
+	if skin == null or _skin_doors == null:
+		return
+	var shown := shown_state()
+	var sig := str(shown.gates) if shown != null else ""
+	if sig != _door_sig:
+		_door_sig = sig
+		_skin_doors.queue_redraw()
+	_cues.queue_redraw()
 
 ## Skinned feedback clocks: bump, threshold highlight, door pulses and the win presentation.
 func _advance_feedback(delta: float) -> void:
@@ -488,6 +521,12 @@ func _draw_flashes(canvas: CanvasItem) -> void:
 		var ft := clampf(float(flash["t"]) / FLASH_TIME, 0.0, 1.0)
 		var radius := _cell * (0.2 + ft * 0.5)
 		canvas.draw_arc(flash["pos"], radius, 0.0, TAU, 24, Color(1, 1, 1, (1.0 - ft) * 0.9), maxf(2.0, _cell * 0.07))
+		# Unlock (skinned): an opened padlock fades where the closed one was, so the change is
+		# shown by shape, not only by the door's colour returning.
+		if skin != null and str(flash.get("kind", "")) == PuzzleEvent.GATE_UNLOCKED:
+			var i := skin.gate_index(str(flash.get("subject", "")))
+			if i >= 0:
+				_glyph_lock_on(canvas, skin.lock_points[i], true, 1.0 - ft)
 
 ## Door pulses (a halo in the door colour), the win rim glow and transition flashes, drawn over
 ## the pieces and the frame lip.
@@ -501,7 +540,7 @@ func _draw_fx() -> void:
 		if t < 0.0 or i < 0:
 			continue
 		var k := 1.0 - clampf(t / PULSE_TIME, 0.0, 1.0)
-		var colour: Color = skin.door_colors[i]
+		var colour: Color = skin.live_door_colour(i, definition, shown_state())
 		colour.a = skin.tokens.pulse_alpha * k * k
 		for layer in skin.halos[i]:
 			_fx.draw_colored_polygon(layer, colour)
@@ -533,6 +572,9 @@ func _layout() -> void:
 			_skin_base.queue_redraw()
 			_skin_lip.queue_redraw()
 			_fx.queue_redraw()
+			_skin_doors.queue_redraw()
+			_cues.queue_redraw()
+			_door_sig = ""
 			_rebuild_piece_sprites()
 
 ## One sprite per piece, inside the frame-sized clip box between the base and the lip layer;
@@ -648,9 +690,18 @@ func set_skin(next: BoardSkin) -> void:
 		_skin_lip.is_lip = true
 		_fx = Node2D.new()
 		_fx.draw.connect(_draw_fx)
+		_skin_doors = Node2D.new()
+		_skin_doors.show_behind_parent = true
+		_skin_doors.draw.connect(func() -> void:
+			if skin != null:
+				skin.draw_doors(_skin_doors, definition, shown_state()))
+		_cues = Node2D.new()
+		_cues.draw.connect(func() -> void: _draw_cues(_cues))
 		add_child(_skin_base)
+		add_child(_skin_doors)
 		add_child(_piece_clip)
 		add_child(_skin_lip)
+		add_child(_cues)   # gate cues over the lip; the fx layer (flashes) stays the last child
 		add_child(_fx)
 	if next == null:
 		_clear_piece_sprites()
@@ -658,8 +709,9 @@ func set_skin(next: BoardSkin) -> void:
 	if _skin_base != null:
 		_skin_base.skin = next
 		_skin_lip.skin = next
-		for node in [_skin_base, _piece_clip, _skin_lip, _fx]:
+		for node in [_skin_base, _skin_doors, _piece_clip, _skin_lip, _fx, _cues]:
 			node.visible = next != null
+	_door_sig = ""
 	_skin_def = {}
 	_skin_cell = -1.0
 	queue_redraw()
@@ -707,9 +759,8 @@ func _draw() -> void:
 			var lit := float(_align.get(skin.gate_ids[i], 0.0))
 			if lit > 0.0:
 				draw_colored_polygon(skin.thresholds[i], Color(1, 1, 1, skin.tokens.align_boost * lit))
-		for gate in definition.get("gates", []):
-			if typeof(gate) == TYPE_DICTIONARY:
-				_draw_gate_marks(gate)
+		# Doors and gate cues are their own layers (_skin_doors, _cues), refreshed by
+		# _refresh_state_layers() from _process and show_state().
 	else:
 		_draw_board(board, cols, rows)
 	_draw_dynamic()
@@ -823,19 +874,204 @@ func _draw_gate(gate: Dictionary, cols: int, rows: int) -> void:
 	if remaining > 0:
 		_badge(lip.get_center(), str(remaining))
 
-## Skinned path: the skin draws the opening itself; the view adds only the dynamic gate marks
-## (lock glyph, counter badge) from the shown state, centred in the opening's frame part.
-func _draw_gate_marks(gate: Dictionary) -> void:
-	var gstate: Dictionary = shown_state().gates.get(str(gate.get("id", "")), {})
-	var remaining := int(gstate.get("counter_remaining", -1))
-	var locked := str(gstate.get("mode", "OPEN")) == "LOCKED"
-	if not locked and remaining <= 0:
+## Readable lines for the shown state (GameScreen shows them under the board): locked gates and
+## what opens them, colour-switching gates now / next, hidden pieces and what reveals them.
+func gate_notes() -> PackedStringArray:
+	var shown := shown_state()
+	if shown == null or definition.is_empty():
+		return PackedStringArray()
+	return GateLook.notes(definition, shown)
+
+## Each door's look in the shown state (skinned): {gate id: {key, colours, locked}}.
+func door_plan() -> Dictionary:
+	return skin.door_plan(definition, shown_state()) if skin != null and shown_state() != null else {}
+
+## Everything the cues layer draws for the shown state, in draw order (skinned path). Every item
+## comes from GateLook, so it is exactly the engine's state, never a guess:
+##   {kind "lock", gate, pos}                         padlock on a locked door's bar
+##   {kind "count", gate, value, pos}                 live counter, beside the door
+##   {kind "next", gate, colour, glyph, pos}          colour after the next move (switching door)
+##   {kind "join", gate, text, pos}                   "+" (all) or "or" (any) between requirements
+##   {kind "group", gate, text, pos}                  "(" or ")" around a nested group of them
+##   {kind "req", gate, colour, glyph, label, met, pos}  one unlock requirement (marker number
+##                                                    or count), ticked once met
+##   {kind "marker", piece, number, pos}              number on a piece a requirement names
+func cue_plan() -> Array[Dictionary]:
+	var plan: Array[Dictionary] = []
+	var shown := shown_state()
+	if skin == null or shown == null or definition.is_empty() or _cell < 4.0:
+		return plan
+	var named := {}
+	for i in skin.gate_ids.size():
+		var gate := _gate_def(skin.gate_ids[i])
+		if gate.is_empty():
+			continue
+		var look := GateLook.describe(definition, gate, shown)
+		if bool(look["locked"]):
+			plan.append({"kind": "lock", "gate": look["id"], "pos": skin.lock_points[i]})
+		var chips: Array[Dictionary] = []
+		if bool(look["switching"]):
+			chips.append({"kind": "next", "gate": look["id"], "colour": look["next_colour"], "glyph": look["next_glyph"]})
+		if int(look["remaining"]) > 0 and bool(look["locked"]):
+			chips.append({"kind": "count", "gate": look["id"], "value": int(look["remaining"])})
+		if bool(look["locked"]):
+			var reqs: Array = look["requirements"]
+			for token in look["sequence"]:
+				match str(token["t"]):
+					"join":
+						chips.append({"kind": "join", "gate": look["id"], "text": "+" if str(token["join"]) == "all" else "or"})
+						continue
+					"open", "close":
+						chips.append({"kind": "group", "gate": look["id"], "text": "(" if str(token["t"]) == "open" else ")"})
+						continue
+				var req: Dictionary = reqs[int(token["index"])]
+				var label := str(req["marker"]) if str(req["kind"]) == "piece" else "%d/%d" % [mini(int(req["have"]), int(req["count"])), int(req["count"])]
+				chips.append({"kind": "req", "gate": look["id"], "colour": req["colour"], "glyph": req["glyph"], "label": label, "met": bool(req["met"])})
+				if str(req["kind"]) == "piece" and not bool(req["met"]):
+					named[str(req["piece_id"])] = int(req["marker"])
+		_place_chips(gate, chips)
+		plan.append_array(chips)
+	# Pieces a hidden piece's reveal depends on are numbered too.
+	var markers := GateLook.piece_markers(definition)
+	for note_piece in _reveal_sources(shown):
+		named[note_piece] = int(markers.get(note_piece, 0))
+	var ids: Array = named.keys()
+	ids.sort()
+	for pid in ids:
+		if not shown.pieces.has(pid) or not bool(shown.pieces[pid]["active"]) or not state.pieces.has(pid):
+			continue
+		var origin := sprite_origin(pid) if _skin_pieces.has(pid) else _px(state.pieces[pid]["pos"])
+		plan.append({"kind": "marker", "piece": pid, "number": int(named[pid]), "pos": origin + Vector2(_cell, _cell) * 0.26})
+	return plan
+
+## Chip radius on the cues layer: readable at phone sizes (at least 11 px), at most 20 px.
+func cue_radius() -> float:
+	return clampf(_cell * 0.22, CUE_MIN_RADIUS, 20.0)
+
+const CUE_MIN_RADIUS := 11.0
+const CUE_MIN_FONT := 11
+## Dark ink of the cue chips (navy), shared with the counter badge.
+const CUE_INK := Color(0.1, 0.12, 0.2)
+
+## White or navy, whichever contrasts more with `fill` (WCAG relative luminance), so a symbol or
+## number on a yellow chip is navy and on a blue chip white.
+static func ink_for(fill: Color) -> Color:
+	return Color.WHITE if contrast_ratio(Color.WHITE, fill) >= contrast_ratio(CUE_INK, fill) else CUE_INK
+
+## WCAG 2 contrast ratio between two opaque colours.
+static func contrast_ratio(a: Color, b: Color) -> float:
+	var la := _luminance(a)
+	var lb := _luminance(b)
+	return (maxf(la, lb) + 0.05) / (minf(la, lb) + 0.05)
+
+static func _luminance(c: Color) -> float:
+	var ch := func(v: float) -> float: return v / 12.92 if v <= 0.04045 else pow((v + 0.055) / 1.055, 2.4)
+	return 0.2126 * ch.call(c.r) + 0.7152 * ch.call(c.g) + 0.0722 * ch.call(c.b)
+
+## Places a gate's chips in a row on the frame band beside its opening, on the side with more
+## room, so they never cover the channel, the door symbol or the bar.
+func _place_chips(gate: Dictionary, chips: Array[Dictionary]) -> void:
+	if chips.is_empty():
 		return
-	var centre := geometry.opening_rect(gate, 0.0).get_center()
-	if locked:
-		_glyph_lock(centre)
-	if remaining > 0:
-		_badge(centre, str(remaining))
+	var side := str(gate.get("side", ""))
+	var open := geometry.opening_rect(gate, 0.0)
+	var frame := frame_rect()
+	var board := board_rect()
+	var horizontal := side in ["top", "bottom"]
+	var r := cue_radius()
+	var step := r * 2.25
+	# Middle of the frame band on that side.
+	var band := 0.0
+	match side:
+		"left": band = (frame.position.x + board.position.x) * 0.5
+		"right": band = (frame.end.x + board.end.x) * 0.5
+		"top": band = (frame.position.y + board.position.y) * 0.5
+		_: band = (frame.end.y + board.end.y) * 0.5
+	var lo := open.position.x if horizontal else open.position.y
+	var hi := open.end.x if horizontal else open.end.y
+	var edge_lo := frame.position.x if horizontal else frame.position.y
+	var edge_hi := frame.end.x if horizontal else frame.end.y
+	var forward := (edge_hi - hi) >= (lo - edge_lo)
+	# The row always reads left to right (top to bottom): before the opening it ends beside it.
+	var start := hi + r * 1.2 if forward else lo - r * 1.2 - float(chips.size() - 1) * step
+	for k in chips.size():
+		var along := start + float(k) * step
+		chips[k]["pos"] = Vector2(along, band) if horizontal else Vector2(band, along)
+
+func _gate_def(gate_id: String) -> Dictionary:
+	for gate in definition.get("gates", []):
+		if typeof(gate) == TYPE_DICTIONARY and str(gate.get("id", "")) == gate_id:
+			return gate
+	return {}
+
+## Piece ids named by the reveal trigger of a hidden piece still unrevealed in `shown`.
+func _reveal_sources(shown: PuzzleState) -> Array:
+	var out: Array = []
+	for trigger in definition.get("triggers", []):
+		if typeof(trigger) != TYPE_DICTIONARY or typeof(trigger.get("effect", null)) != TYPE_DICTIONARY:
+			continue
+		var effect: Dictionary = trigger["effect"]
+		var pid := str(effect.get("piece_id", ""))
+		if str(effect.get("type", "")) != "reveal_piece" or not shown.pieces.has(pid) or bool(shown.pieces[pid]["revealed"]):
+			continue
+		var leaves: Array = []
+		GateLook._leaves(definition, trigger.get("when", {}), shown, {}, leaves)
+		for leaf in leaves:
+			if str(leaf["kind"]) == "piece" and not bool(leaf["met"]):
+				out.append(str(leaf["piece_id"]))
+	return out
+
+## Draws cue_plan() on `canvas` (the cues layer, over the lip and the pieces).
+func _draw_cues(canvas: CanvasItem) -> void:
+	var r := cue_radius()
+	var font := ThemeDB.fallback_font
+	for item in cue_plan():
+		var pos: Vector2 = item["pos"]
+		match str(item["kind"]):
+			"lock":
+				_glyph_lock_on(canvas, pos)
+			"count":
+				_badge_on(canvas, pos, str(item["value"]), r)
+			"next":
+				# Colour after the next move: a ring in that colour around its symbol, with a small
+				# arrow pointing into it from the door side so it reads as "next", not "now".
+				var colour := skin.tokens.piece_color(str(item["colour"]))
+				canvas.draw_circle(pos, r, CUE_INK)
+				canvas.draw_arc(pos, r * 0.8, 0.0, TAU, 24, colour, maxf(2.0, r * 0.24))
+				canvas.draw_colored_polygon(BoardSkin.glyph(str(item["glyph"]), pos, r * 0.42), Color.WHITE)
+				# A small arrow on the chip's rim pointing into it: "this one comes next".
+				var tip := pos + Vector2(-r * 0.98, 0)
+				canvas.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-r * 0.45, -r * 0.34), tip + Vector2(-r * 0.45, r * 0.34)]), Color.WHITE)
+			"join", "group":
+				var fs := maxi(CUE_MIN_FONT, int(r * 0.95))
+				var text := str(item["text"])
+				var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+				canvas.draw_circle(pos, r * 0.8, Color(CUE_INK, 0.9))
+				canvas.draw_string(font, pos + Vector2(-w * 0.5, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+			"req":
+				# A requirement chip: its colour, that colour's symbol, and the marker number (or
+				# "have/need" for a colour count). Ink is white or navy, whichever reads on the fill.
+				var fill := skin.tokens.piece_color(str(item["colour"]))
+				var met := bool(item["met"])
+				if met:
+					fill = fill.lerp(Color.WHITE, 0.55)
+				var ink := ink_for(fill)
+				canvas.draw_circle(pos, r, fill)
+				canvas.draw_arc(pos, r, 0.0, TAU, 24, CUE_INK, maxf(1.5, r * 0.12))
+				canvas.draw_colored_polygon(BoardSkin.glyph(str(item["glyph"]), pos + Vector2(-r * 0.38, -r * 0.3), r * 0.32), ink)
+				var fs := maxi(CUE_MIN_FONT, int(r * 0.8))
+				canvas.draw_string(font, pos + Vector2(-r * 0.05, r * 0.6), str(item["label"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+				if met:
+					# A tick, so "done" is shown by shape as well as by the paler fill.
+					canvas.draw_polyline(PackedVector2Array([pos + Vector2(-r * 0.55, 0), pos + Vector2(-r * 0.1, r * 0.45), pos + Vector2(r * 0.6, -r * 0.5)]), CUE_INK, maxf(2.0, r * 0.22))
+			"marker":
+				var mr := clampf(_cell * 0.16, 9.0, 14.0)
+				canvas.draw_circle(pos, mr, Color.WHITE)
+				canvas.draw_arc(pos, mr, 0.0, TAU, 20, CUE_INK, maxf(1.5, mr * 0.18))
+				var fs := maxi(CUE_MIN_FONT, int(mr * 1.3))
+				var num := str(item["number"])
+				var w := font.get_string_size(num, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
+				canvas.draw_string(font, pos + Vector2(-w * 0.5, fs * 0.36), num, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, CUE_INK)
 
 ## A gate's slot in local coordinates (BoardGeometry.gate_slot).
 func gate_slot(gate: Dictionary, cols: int, rows: int) -> Rect2:
@@ -843,23 +1079,35 @@ func gate_slot(gate: Dictionary, cols: int, rows: int) -> Rect2:
 
 ## A small padlock glyph (shackle arc + body) so a locked gate reads without colour.
 func _glyph_lock(center: Vector2) -> void:
+	_glyph_lock_on(self, center)
+
+## Padlock on any canvas. `open` lifts the shackle off to one side (the unlock flash), so the
+## change reads by shape as well as by the bar disappearing.
+func _glyph_lock_on(canvas: CanvasItem, center: Vector2, open := false, alpha := 1.0) -> void:
 	var s := clampf(_cell * 0.22, 8.0, 20.0)
+	var ink := Color(0, 0, 0, 0.85 * alpha)
+	var white := Color(1, 1, 1, alpha)
 	var body := Rect2(center - Vector2(s * 0.5, s * 0.1), Vector2(s, s * 0.7))
-	draw_rect(body, Color.WHITE)
-	draw_rect(body, Color(0, 0, 0, 0.85), false, maxf(1.5, s * 0.08))
+	canvas.draw_rect(body, white)
+	canvas.draw_rect(body, ink, false, maxf(1.5, s * 0.08))
 	var r := s * 0.32
-	draw_arc(center - Vector2(0, s * 0.1), r, PI, TAU, 10, Color.WHITE, maxf(2.0, s * 0.12))
-	draw_circle(center + Vector2(0, s * 0.22), maxf(1.5, s * 0.08), Color(0, 0, 0, 0.85))
+	var hinge := center - Vector2(0, s * 0.1)
+	if open:
+		hinge += Vector2(s * 0.3, -s * 0.28)
+	canvas.draw_arc(hinge, r, PI, TAU, 10, white, maxf(2.0, s * 0.12))
+	canvas.draw_circle(center + Vector2(0, s * 0.22), maxf(1.5, s * 0.08), ink)
 
 ## A high-contrast numeric badge (counter remaining), legible on a dense small screen.
 func _badge(center: Vector2, text: String) -> void:
-	var r := clampf(_cell * 0.2, 9.0, 18.0)
-	draw_circle(center, r, Color(0.1, 0.12, 0.2, 0.95))
-	draw_arc(center, r, 0.0, TAU, 20, Color.WHITE, maxf(1.5, r * 0.14))
+	_badge_on(self, center, text, clampf(_cell * 0.2, 9.0, 18.0))
+
+func _badge_on(canvas: CanvasItem, center: Vector2, text: String, r: float) -> void:
+	canvas.draw_circle(center, r, Color(0.1, 0.12, 0.2, 0.95))
+	canvas.draw_arc(center, r, 0.0, TAU, 20, Color.WHITE, maxf(1.5, r * 0.14))
 	var font := ThemeDB.fallback_font
 	var fs := int(r * 1.2)
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-	draw_string(font, center + Vector2(-w * 0.5, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+	canvas.draw_string(font, center + Vector2(-w * 0.5, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
 
 ## An active blocker: a distinct hatched obstacle tile (shape + cross-hatch, not colour).
 func _draw_blocker(cell: Vector2i) -> void:
