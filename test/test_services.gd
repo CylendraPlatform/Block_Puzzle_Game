@@ -41,8 +41,8 @@ func _initialize() -> void:
 	# Sandbox the entitlement file so the developer's real user://entitlements.save is untouched.
 	var real_path: String = I.save_path
 	var sandbox := "user://test_services_entitlements.save"
-	if FileAccess.file_exists(sandbox):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(sandbox))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(sandbox + suffix))
 	I.load_from(sandbox)
 
 	I.purchase("remove_ads")
@@ -58,8 +58,8 @@ func _initialize() -> void:
 	await process_frame
 	_ok(I.coins == before + 100, "coin pack adds coins")
 
-	if FileAccess.file_exists(sandbox):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(sandbox))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(sandbox + suffix))
 	I.load_from(real_path)
 
 	print("== done: %d failure(s) ==" % _fails)

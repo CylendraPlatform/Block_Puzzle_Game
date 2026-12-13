@@ -70,9 +70,20 @@ func _v2_text(seq: int, campaigns: Dictionary) -> String:
 func _camps(classic_unlocked: int, classic_stars := {}) -> Dictionary:
 	return {"classic": {"unlocked": classic_unlocked, "stars": classic_stars}, "chapter1": {"unlocked": 0, "stars": {}}}
 
-## The real legacy Catalog source, compiled with only SAVE_PATH pointed into `dir`: what an
-## older binary or the legacy engine would load.
+## The legacy Catalog source as shipped before R1 (main at 527ab5c, frozen byte for byte in
+## test/fixtures/legacy/), compiled with only SAVE_PATH pointed into `dir`: what an older binary
+## reads. R1's Catalog also reads progress.save.bak, so the live file no longer models it.
 func _legacy_catalog(dir: String) -> GDScript:
+	var src := FileAccess.get_file_as_string("res://test/fixtures/legacy/catalog_pre_r1.gd.txt")
+	assert(src.contains("static func load_progress()"), "the frozen legacy Catalog fixture is missing")
+	src = src.replace("class_name Catalog\n", "").replace("const SAVE_PATH := \"user://progress.save\"", "const SAVE_PATH := \"%sprogress.save\"" % dir)
+	var script := GDScript.new()
+	script.source_code = src
+	script.reload()
+	return script
+
+## The live (R1) Catalog source, compiled the same way.
+func _live_catalog(dir: String) -> GDScript:
 	var src := FileAccess.get_file_as_string("res://scripts/core/catalog.gd")
 	src = src.replace("class_name Catalog\n", "").replace("const SAVE_PATH := \"user://progress.save\"", "const SAVE_PATH := \"%sprogress.save\"" % dir)
 	var script := GDScript.new()
@@ -80,9 +91,9 @@ func _legacy_catalog(dir: String) -> GDScript:
 	script.reload()
 	return script
 
-## Legacy Catalog's view as {unlocked, stars{index: int}}.
-func _legacy(dir: String) -> Dictionary:
-	var p: Dictionary = _legacy_catalog(dir).load_progress()
+## Legacy Catalog's view as {unlocked, stars{index: int}}; `live` reads with the R1 Catalog.
+func _legacy(dir: String, live := false) -> Dictionary:
+	var p: Dictionary = (_live_catalog(dir) if live else _legacy_catalog(dir)).load_progress()
 	var st := {}
 	for k in p["stars"].keys():
 		st[str(k)] = int(p["stars"][k])
@@ -296,6 +307,7 @@ func _separate_campaigns() -> void:
 
 func _legacy_view_matches_catalog() -> void:
 	var dir := _case("legacy_view")
+	var live_agrees := true
 	var texts := ["", "{\"unlocked\": 37, \"sta", JSON.stringify({"unlocked": 30, "stars": {"0": 1}}), JSON.stringify({"unlocked": 37, "stars": {"35": 3, "36": 2}})]
 	var agree := true
 	for text in texts:
@@ -309,7 +321,9 @@ func _legacy_view_matches_catalog() -> void:
 		for k in mine["stars"].keys():
 			mine_stars[str(k)] = int(mine["stars"][k])
 		agree = agree and int(mine["unlocked"]) == theirs["unlocked"] and mine_stars == theirs["stars"]
+		live_agrees = live_agrees and _legacy(dir, true) == theirs
 	_ok(agree, "store's legacy view equals the real Catalog for missing, torn, older and current files")
+	_ok(live_agrees, "with no .bak, the R1 Catalog reads exactly what the pre-R1 Catalog reads for the same files")
 
 func _reported_crash_layout() -> void:
 	# The db6e492 crash state: progress.save moved to .bak, new .tmp written, final rename not done.
@@ -318,6 +332,7 @@ func _reported_crash_layout() -> void:
 	_write(dir + "progress.save.bak", JSON.stringify({"unlocked": 36, "stars": {"35": 1}}))
 	_write(dir + "progress.save.tmp", JSON.stringify({"unlocked": 37, "stars": {"35": 3, "36": 2}}))
 	_ok(_legacy(dir)["unlocked"] == 0, "reproduced: with progress.save absent the legacy Catalog shows no progress")
+	_ok(_legacy(dir, true)["unlocked"] == 36 and _legacy(dir, true)["stars"].get("35", 0) == 1, "R1 Catalog, same layout: progress.save absent, the valid .bak is read (unlocked 36)")
 	var s := ProgressStore.open(dir)
 	var view := _legacy(dir)
 	_ok(s.v1_resynced and view["unlocked"] == 37 and view["stars"].get("35", 0) == 3 and view["stars"].get("36", 0) == 2, "next launch restores progress.save; the legacy Catalog sees the real progress")

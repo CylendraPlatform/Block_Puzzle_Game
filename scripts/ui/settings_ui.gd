@@ -92,8 +92,10 @@ func _refresh_shop_button() -> void:
 	if _shop_button == null:
 		return
 	var owned: bool = IAP.has_entitlement("remove_ads")
-	_shop_button.text = "Test-owned" if owned else "Simulate"
-	_shop_button.disabled = owned
+	# R1-F02: a grant whose save was not confirmed is never shown as owned; pressing retries it.
+	var unsaved: bool = owned and IAP.unconfirmed_grant("remove_ads")
+	_shop_button.text = "Not saved: retry" if unsaved else ("Test-owned" if owned else "Simulate")
+	_shop_button.disabled = owned and not unsaved
 
 func _toggle(label: String, value: bool, cb: Callable) -> HBoxContainer:
 	var row := HBoxContainer.new()

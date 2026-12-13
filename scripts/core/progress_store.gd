@@ -32,8 +32,9 @@ var pending_v1 := false
 var v1_resynced := false
 var warnings: PackedStringArray = []
 ## Test seam, never set in production: comma-separated "<file>:<step>" entries stop
-## _atomic_write at that step (steps: open = the write fails before touching disk; after_tmp,
-## after_backup = the process died there), e.g. "progress_v2.save:open,progress.save:open".
+## _atomic_write at that step (AtomicFile.STEPS: open = the write fails before touching disk;
+## mid_tmp, after_tmp, mid_backup, after_backup, after_rename = the process died there),
+## e.g. "progress_v2.save:open,progress.save:open".
 var _crash_at := ""
 
 ## Loads (with recovery, migration and the v1 merge) from `base_dir`.
@@ -318,10 +319,14 @@ func _write_v2() -> Error:
 		return not parsed.is_empty() and not parsed.has("newer"))
 
 ## Writes progress.save in exactly the format the legacy Catalog writes.
+## R1-F01: the same validity rule as Catalog, and an unreadable copy's bytes are kept first, so
+## the startup resync can never replace the valid .bak with a malformed primary or destroy one.
 func _write_v1() -> Error:
-	return _atomic_write(V1_FILE, JSON.stringify(_legacy_payload()), func(text: String) -> bool:
-		var parsed: Variant = _parse_json(text)
-		return parsed is Dictionary and parsed.has("unlocked") and parsed.has("stars"))
+	var kept := AtomicFile.keep_invalid(_path(V1_FILE), Catalog.is_valid_progress)
+	if kept != OK:
+		warnings.append("progress.save: could not keep an unreadable copy (%s); not rewritten" % error_string(kept))
+		return kept
+	return _atomic_write(V1_FILE, JSON.stringify(_legacy_payload()), Catalog.is_valid_progress)
 
 ## Classic as the legacy Catalog stores it: {"unlocked", "stars": {"<0-based index>": n}}.
 func _legacy_payload() -> Dictionary:
@@ -367,47 +372,21 @@ func _v1_matches() -> bool:
 			return false
 	return true
 
-## Crash-safe replace (plan §5.3):
-##   1. write X.tmp and read it back (must match byte for byte);
-##   2. if the current X is valid, COPY it to X.bak — X itself stays in place;
-##   3. rename X.tmp over X.
-## This code never deletes or moves the live file first, so a reader that only knows X (the
-## legacy Catalog or an older binary) never finds it missing because of our own steps.
-## Step 3 is the platform rename: POSIX rename (Android) replaces atomically; on Windows Godot's
-## rename replaces an existing file but is not documented as atomic. A corrupt current X is
-## never copied over a good X.bak.
+## Crash-safe replace (plan §5.3), shared with the other save files: AtomicFile.write (tmp,
+## flush, read-back, copy the valid current file to .bak, rename, confirm).
 func _atomic_write(name: String, text: String, is_valid: Callable) -> Error:
-	var target := _path(name)
-	var tmp := target + ".tmp"
-	var bak := target + ".bak"
-	if _fault(name, "open"):
-		return ERR_CANT_OPEN
-	var file := FileAccess.open(tmp, FileAccess.WRITE)
-	if file == null:
-		var open_err := FileAccess.get_open_error()
-		return open_err if open_err != OK else ERR_CANT_OPEN
-	file.store_string(text)
-	file.flush()
-	var write_err := file.get_error()
-	file.close()
-	if write_err != OK:
-		return write_err
-	if FileAccess.get_file_as_string(tmp) != text:
-		return ERR_FILE_CORRUPT
-	if _fault(name, "after_tmp"):
-		return ERR_UNAVAILABLE
-	if FileAccess.file_exists(target) and bool(is_valid.call(FileAccess.get_file_as_string(target))):
-		var copy_err := DirAccess.copy_absolute(target, bak)
-		if copy_err != OK:
-			return copy_err
-	if _fault(name, "after_backup"):
-		return ERR_UNAVAILABLE
-	return DirAccess.rename_absolute(tmp, target)
+	return AtomicFile.write(_path(name), text, is_valid, _fault_step(name))
 
 # --- helpers -------------------------------------------------------------------------
 
-func _fault(name: String, step: String) -> bool:
-	return _crash_at != "" and _crash_at.split(",").has(name + ":" + step)
+## The AtomicFile step _crash_at names for `name` ("" = none).
+func _fault_step(name: String) -> String:
+	if _crash_at == "":
+		return ""
+	for entry in _crash_at.split(","):
+		if entry.begins_with(name + ":"):
+			return entry.trim_prefix(name + ":")
+	return ""
 
 func _path(name: String) -> String:
 	return dir + name

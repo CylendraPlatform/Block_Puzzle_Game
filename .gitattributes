@@ -10,3 +10,4 @@
 *.cfg text eol=lf
 *.wav binary
 *.png binary
+*.gd.txt text eol=lf

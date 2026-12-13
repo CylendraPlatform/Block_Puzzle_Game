@@ -174,13 +174,15 @@ func _on_resume() -> void:
 
 func _on_won() -> void:
 	var stars := Catalog.star_rating(_moves, _par)
+	var save_err := OK
 	if not _custom:
-		if _index + 1 > _unlocked:
-			_unlocked = _index + 1
-			Catalog.save_unlocked(_unlocked)
-		Catalog.set_stars(_index, stars)
+		_unlocked = maxi(_unlocked, _index + 1)
+		# One atomic write for unlock + stars (R1). On failure, disk holds the previous save or this one, never a mix.
+		save_err = Catalog.record_win(_index, stars)
+		if save_err != OK:
+			push_warning("Progress save not confirmed (%s)" % error_string(save_err))
 	_win_name.text = _level_name
-	_win_stars.text = "%d / 3 Stars" % stars
+	_win_stars.text = "%d / 3 Stars" % stars if save_err == OK else "%d / 3 Stars (save not confirmed)" % stars
 	if Audio:
 		Audio.sfx("win")
 	if Analytics:

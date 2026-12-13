@@ -64,7 +64,8 @@ func _real_files() -> Dictionary:
 
 ## Deletes the test-only settings file and prototype folder.
 func _cleanup() -> void:
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS))
+	for suffix in ["", ".bak", ".tmp"]:  # AtomicFile leaves .bak/.tmp beside the file
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS + suffix))
 	if DirAccess.dir_exists_absolute(PROTO):
 		for f in DirAccess.get_files_at(PROTO):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(PROTO + f))
