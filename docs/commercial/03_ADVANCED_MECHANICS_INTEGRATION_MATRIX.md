@@ -52,3 +52,22 @@ This matrix states, per mechanic, how far it is integrated end to end, from leve
 ## 5. Release rule (D8)
 
 No campaign level that uses colour-switch, locked, counter or `unlock_when` gates is released, and none is counted toward QG-SLICE, until M-01–M-04 pass QG-MECH and QG-VIS on the rendering path players use. Levels using only positioned gates, walls and irregular shapes are not blocked by this rule. The Carved Pearl state-rendering defect (M-01) stays a blocking dependency for the slice's colour-switch level (05 §4).
+
+## 6. R2 status (branch `feat/r2-state-true-rendering`, draft PR, not merged)
+
+Details and evidence: `docs/architecture/STATE_TRUE_RENDERING_R2.md`; M-06:
+`docs/commercial/M06_BLOCKER_COUNTER_ASSESSMENT.md`. Tables 2 and 3 above keep their audit-time
+wording. This section records what R2 changes once merged. Desktop evidence only: no device run.
+
+| ID | R2 result |
+|---|---|
+| M-01 | Pearl door shows the live phase colour and symbol, a next-colour chip and text. Tested every phase, after move, Undo and Restart, and against the engine's own acceptance (`test_r2_state_rendering`). The M-01 defect in table 2 is fixed on this branch |
+| M-02 | Locked look from live state: darkened tint, bar instead of chevron, padlock. Unlock step flashes an open padlock. Tested |
+| M-03 | Live count chip beside the opening; tested after each decrement, Undo, unlock and Restart |
+| M-04 | Requirement chips with the authored `all` / `any` structure (joins and brackets), piece markers, and exact text. Tested per leaf against `Conditions.satisfied` |
+| M-05 | `CampaignRules` rejects a hidden piece with no usable reveal; solver confirmation helper; enforced by `proto_gates_check` |
+| M-06 | Deprecated for new campaign content (`CampaignRules`), still parsed. Assessment written; owner decision pending |
+| M-08 | Symbol on every coloured cue in every phase; colour-blind simulation and contrast tests; renders in `docs/qa/r2/` |
+
+The D8 release rule (section 5) still applies: M-01 to M-04 must also pass on the player route,
+which R3 adds (M-09).
