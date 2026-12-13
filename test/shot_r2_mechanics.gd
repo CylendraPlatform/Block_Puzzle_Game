@@ -67,6 +67,7 @@ func _initialize() -> void:
 		await _counter()
 		await _hidden()
 		await _unlock_when()
+		await _cue_layout()
 	settings.save_path = saved_path
 	GameLaunch.chapter1_store_dir = saved_dir
 	_remove_dir(STORE)
@@ -159,6 +160,17 @@ func _unlock_when() -> void:
 	await _capture(node, "unlock_when_a_b_left", true)
 	await _close(node)
 
+## R2-V01: a nested row beside its door, a long nested condition and a five-step counter in
+## their compact form, a short row; then a met leaf and Undo.
+func _cue_layout() -> void:
+	var node: Node = await _open(R2.CUE_LAYOUT_LEVEL.duplicate(true), "R2 cue layout")
+	await _capture(node, "cue_layout_start", true)
+	await _play(node, "a")
+	await _capture(node, "cue_layout_a_left", false)
+	await _undo(node)
+	await _capture(node, "cue_layout_undo", false)
+	await _close(node)
+
 # ------------------------------------------------------------------------------ capture
 
 func _capture(node: Node, scene: String, cvd: bool) -> void:
@@ -168,6 +180,7 @@ func _capture(node: Node, scene: String, cvd: bool) -> void:
 		_ok(false, "%s %s: empty frame" % [_size_name, scene])
 		return
 	_save(img, "%s_%s.png" % [_size_name, scene])
+	_check_layout(node, scene)
 	# Pieces cast their shadow over the strip of a door they sit next to, so the strip colour
 	# is read from a second frame with only the piece layer hidden.
 	node._board._piece_clip.visible = false
@@ -178,6 +191,31 @@ func _capture(node: Node, scene: String, cvd: bool) -> void:
 	if cvd and _size_name == CVD_SIZE:
 		for kind in R2.CVD:
 			_save(_simulate(img, R2.CVD[kind]), "%s_%s_%s.png" % [_size_name, scene, kind])
+
+## The real screen's chips: the board-level layout rules (test_r2_state_rendering), and in
+## window coordinates every chip clear of the HUD bar and the note, and inside the window.
+func _check_layout(node: Node, scene: String) -> void:
+	var board: BoardViewV2 = node._board
+	var why := R2._layout_problem(board, node._definition)
+	_ok(why == "", "%s %s: chips on the band, clear of corners, doors, board and each other, beside their doors %s" % [_size_name, scene, why])
+	var xf := board.get_global_transform_with_canvas()
+	var hud: Control = node._title.get_parent().get_parent()
+	var keep_out := [hud.get_global_rect()]
+	if node._gate_note_box.visible:
+		keep_out.append(node._gate_note_box.get_global_rect())
+		_ok(node._gate_note_box.size.y <= root.get_visible_rect().size.y * node.NOTE_MAX_SHARE + 1.0, "%s %s: note area %.0f px, within its cap (it scrolls past that)" % [_size_name, scene, node._gate_note_box.size.y])
+	var window := Rect2(Vector2.ZERO, root.get_visible_rect().size)
+	var clear := true
+	var chips := 0
+	for item in board.cue_plan():
+		if not item.has("rect"):
+			continue
+		chips += 1
+		var at: Rect2 = xf * (item["rect"] as Rect2)
+		clear = clear and window.encloses(at)
+		for area in keep_out:
+			clear = clear and not at.intersects(area)
+	_ok(clear, "%s %s: %d chips inside the window, clear of the HUD and the note" % [_size_name, scene, chips])
 
 ## Each door's threshold strip, sampled in the captured frame, has the colour the live state asks
 ## for. The door symbol sits over the strip's middle, so the samples are taken a quarter of the

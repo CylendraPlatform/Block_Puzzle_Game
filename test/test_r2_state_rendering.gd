@@ -11,9 +11,9 @@ extends SceneTree
 
 const SECTIONS := ["_colour_switch", "_colour_switch_presentation_order", "_locked_counter", "_unlock_when",
 	"_trigger_unlock", "_hidden_and_reveal_rules", "_blocker_counter_deprecation", "_accessibility",
-	"_counter_chip_visibility", "_transition_coherence", "_unskinned_and_classic_untouched",
+	"_counter_chip_visibility", "_transition_coherence", "_cue_layout", "_unskinned_and_classic_untouched",
 	"_door_looks_cover_all_levels"]
-const EXPECTED_CHECKS := 421   # fixed from the first complete run; never lowered to pass
+const EXPECTED_CHECKS := 501   # fixed from the first complete run; never lowered to pass (421 before R2-V01)
 const VIEW := Vector2(392, 700)
 
 var _checks := 0
@@ -372,17 +372,18 @@ func _unlock_when() -> void:
 			for k in mini(flat.size(), reqs.size()):
 				agree = agree and bool(reqs[k]["met"]) == Conditions.satisfied(flat[k], s)
 			_ok(agree, "%s: %s requirement ticks equal Conditions.satisfied per leaf" % [tag, gid])
-			_ok(_items(view, "req", gid).size() == (flat.size() if locked else 0), "%s: %s shows %d requirement chips" % [tag, gid, _items(view, "req", gid).size()])
+			# Locked: the whole row, or (no room beside the door) the compact form and the note.
+			var shown_reqs := _items(view, "req", gid).size()
+			var compact := _items(view, "more", gid).size()
+			var right := (shown_reqs == flat.size() and compact == 0) or (shown_reqs == 0 and compact == 1) if locked else shown_reqs + compact == 0
+			_ok(right, "%s: %s shows %d requirement chips, %d compact chip(s)" % [tag, gid, shown_reqs, compact])
 	check.call("start")
 	var joins_all := _items(view, "join", "green_bottom")
 	_ok(joins_all.size() == 1 and str(joins_all[0]["text"]) == "+", "all: requirements joined by +")
-	var joins_any := _items(view, "join", "yellow_right")
-	_ok(not joins_any.is_empty() and str(joins_any[0]["text"]) == "or", "any: requirements joined by or")
-	# The chip row keeps the nesting: each separator is its own group's join, and a nested group
-	# is bracketed, so "3 or (1 + 2)" never reads as "3 or 1 or 2".
+	# The nested any row (7 chips) is longer than the band beside its door at this size: compact.
+	_ok(_items(view, "more", "yellow_right").size() == 1 and _row(view, "yellow_right").is_empty(), "nested any row too long for the band beside its door: one compact chip, no partial row")
 	_ok(_row(view, "green_bottom") == ["red 1", "+", "blue 0/2"], "all row reads red 1 + blue 0/2 (%s)" % [_row(view, "green_bottom")])
-	_ok(_row(view, "yellow_right") == ["green 3", "or", "(", "red 1", "+", "blue 2", ")"], "nested any row reads green 3 or (red 1 + blue 2) (%s)" % [_row(view, "yellow_right")])
-	_ok(_reads_in_order(view, "green_bottom", true) and _reads_in_order(view, "yellow_right", false), "both chip rows read left to right / top to bottom in sequence order")
+	_ok(_reads_in_order(view, "green_bottom", true), "the all row reads left to right in sequence order")
 	var inverse := {"all": [{"any": [{"event": "piece_exited", "piece_id": "a"}, {"event": "piece_exited", "piece_id": "b"}]}, {"event": "piece_exited", "piece_id": "g"}]}
 	var tokens: Array = []
 	for t in GateLook.describe(defn, {"id": "x", "side": "top", "lo": 0, "hi": 0, "accept": ["red"], "initial_state": "locked", "unlock_when": inverse}, session.state)["sequence"]:
@@ -583,7 +584,7 @@ func _incoherence(view: BoardViewV2, defn: Dictionary) -> String:
 		if not locked and reqs > 0:
 			return "%s open but shows %d requirement chips" % [gid, reqs]
 		var start := int(initial.gates[gid]["counter_remaining"])
-		if locked and start > 0 and ticks != start - remaining:
+		if locked and start > 0 and reqs > 0 and ticks != start - remaining:
 			return "%s %d requirements ticked but count went %d -> %d" % [gid, ticks, start, remaining]
 		if gate.has("unlock_when"):
 			var holds := Conditions.satisfied(gate["unlock_when"], shown)
@@ -596,7 +597,175 @@ func _incoherence(view: BoardViewV2, defn: Dictionary) -> String:
 			var pid := str(item["piece"])
 			if not bool(shown.pieces[pid]["active"]) or not bool(shown.pieces[pid]["revealed"]):
 				return "marker on %s, which is not on the board" % pid
+	return _layout_problem(view, defn)
+
+# ------------------------------------------------------------------------------ R2-V01 layout
+
+## "" when every chip of the cue plan sits wholly on the frame band beside the board (not on a
+## rounded corner, the board, any door opening, another chip or outside the view), and each
+## door's chips stay next to that door; otherwise the first problem found.
+static func _layout_problem(view: BoardViewV2, defn: Dictionary) -> String:
+	var frame := view.frame_rect()
+	var board := view.board_rect()
+	var reach := view.geometry.frame_band() + view.cue_clearance() + 1.0
+	var openings := {}
+	for gate in defn["gates"]:
+		openings[str(gate["id"])] = view.geometry.opening_rect(gate, 0.0)
+	var chips: Array = []
+	for item in view.cue_plan():
+		if not str(item["kind"]) in ["lock", "marker"]:
+			chips.append(item)
+	var nearest := {}
+	# Containment allows float rounding (a row's end lands on the lane's end to within 0.05 px).
+	frame = frame.grow(LAYOUT_EPS)
+	var lane_board := board.grow(LAYOUT_EPS)
+	board = board.grow(-LAYOUT_EPS)
+	for k in chips.size():
+		var chip: Dictionary = chips[k]
+		var rect: Rect2 = chip["rect"]
+		var tag := "%s %s at %s" % [chip["gate"], chip["kind"], rect]
+		if not Rect2(Vector2.ZERO, view.size).grow(LAYOUT_EPS).encloses(rect) or not frame.encloses(rect):
+			return tag + " leaves the frame or the view"
+		if rect.intersects(board):
+			return tag + " covers the board"
+		var on_side_band := rect.get_center().x < board.position.x or rect.get_center().x > board.end.x
+		var along_ok := rect.position.y >= lane_board.position.y and rect.end.y <= lane_board.end.y if on_side_band else rect.position.x >= lane_board.position.x and rect.end.x <= lane_board.end.x
+		if not along_ok:
+			return tag + " sits on a frame corner"
+		# A requirement label sits inside its chip, with its padding, never past the outline.
+		if str(chip["kind"]) == "req" and view.req_label_width(str(chip["label"])) + view.cue_radius() * BoardViewV2.LABEL_PAD * 2.0 > rect.size.x + LAYOUT_EPS:
+			return "%s label %s wider than its chip" % [tag, chip["label"]]
+		for gid in openings:
+			if rect.intersects(openings[gid]):
+				return tag + " covers door " + gid
+		for j in range(k + 1, chips.size()):
+			if rect.intersects(chips[j]["rect"]):
+				return tag + " overlaps " + str(chips[j]["gate"]) + " " + str(chips[j]["kind"])
+			# Rows of different doors keep their separation, so they read as separate rows.
+			if chips[j]["gate"] != chip["gate"] and _rect_gap(rect, chips[j]["rect"]) < view.cue_radius() * BoardViewV2.ROW_SEPARATION - LAYOUT_EPS:
+				return "%s too close to %s %s (%.1f px)" % [tag, chips[j]["gate"], chips[j]["kind"], _rect_gap(rect, chips[j]["rect"])]
+		var gap := _rect_gap(rect, openings[str(chip["gate"])])
+		nearest[chip["gate"]] = minf(float(nearest.get(chip["gate"], INF)), gap)
+	for gid in nearest:
+		if float(nearest[gid]) > reach:
+			return "%s chips start %.1f px from their door (more than %.1f)" % [gid, nearest[gid], reach]
 	return ""
+
+const LAYOUT_EPS := 0.05
+
+## Shortest distance between two rects (0 when they touch or overlap).
+static func _rect_gap(a: Rect2, b: Rect2) -> float:
+	var dx := maxf(0.0, maxf(b.position.x - a.end.x, a.position.x - b.end.x))
+	var dy := maxf(0.0, maxf(b.position.y - a.end.y, a.position.y - b.end.y))
+	return Vector2(dx, dy).length()
+
+## Layout fixture: a nested condition that fits beside its door (top, first column), a long nested
+## one that cannot fit anywhere (right) and must collapse to the compact chip, and a short one.
+const CUE_LAYOUT_LEVEL := {
+	"schema_version": 2, "id": "r2-cl", "name": "cue layout",
+	"board": {"cols": 5, "rows": 5, "walls": []},
+	"pieces": [
+		{"id": "a", "color": "red", "cells": [[0, 0]], "pos": [1, 1], "required": true, "reveal": "visible"},
+		{"id": "b", "color": "blue", "cells": [[0, 0]], "pos": [2, 1], "required": true, "reveal": "visible"},
+		{"id": "c", "color": "blue", "cells": [[0, 0]], "pos": [3, 1], "required": true, "reveal": "visible"},
+		{"id": "d", "color": "purple", "cells": [[0, 0]], "pos": [1, 3], "required": true, "reveal": "visible"},
+		{"id": "g", "color": "green", "cells": [[0, 0]], "pos": [2, 3], "required": true, "reveal": "visible"},
+		{"id": "o", "color": "orange", "cells": [[0, 0]], "pos": [4, 2], "required": true, "reveal": "visible"},
+		{"id": "y", "color": "yellow", "cells": [[0, 0]], "pos": [0, 4], "required": true, "reveal": "visible"},
+	],
+	"gates": [
+		{"id": "open_left", "side": "left", "lo": 1, "hi": 3, "accept": ["red", "blue", "green", "purple"], "initial_state": "open"},
+		{"id": "nested_top", "side": "top", "lo": 0, "hi": 0, "accept": ["yellow"], "initial_state": "locked",
+			"unlock_when": {"any": [{"event": "piece_exited", "piece_id": "g"}, {"all": [{"event": "piece_exited", "piece_id": "a"}, {"event": "piece_exited", "piece_id": "b"}]}]}},
+		{"id": "long_right", "side": "right", "lo": 2, "hi": 2, "accept": ["orange"], "initial_state": "locked",
+			"unlock_when": {"any": [
+				{"all": [{"event": "piece_exited", "piece_id": "a"}, {"event": "piece_exited", "piece_id": "b"}, {"event": "piece_exited", "piece_id": "c"}]},
+				{"all": [{"event": "piece_exited", "piece_id": "d"}, {"any": [{"event": "piece_exited", "piece_id": "g"}, {"event": "color_exits_at_least", "color": "blue", "count": 2}]}]},
+				{"all": [{"event": "piece_exited", "piece_id": "y"}, {"event": "color_exits_at_least", "color": "red", "count": 1}]}]}},
+		{"id": "short_bottom", "side": "bottom", "lo": 4, "hi": 4, "accept": ["purple"], "initial_state": "locked",
+			"unlock_when": {"all": [{"event": "piece_exited", "piece_id": "a"}, {"event": "color_exits_at_least", "color": "blue", "count": 2}]}},
+		# A counter with five steps: its row (count + 5 chips) cannot fit, so the compact form keeps
+		# the count chip and adds the "more" chip.
+		{"id": "count_right", "side": "right", "lo": 0, "hi": 0, "accept": ["red"], "initial_state": "locked", "counter": {"remaining": 5}},
+	],
+	"triggers": [
+		{"id": "t_a", "when": {"event": "piece_exited", "piece_id": "a"}, "effect": {"type": "decrement_counter", "gate_id": "count_right"}},
+		{"id": "t_b", "when": {"event": "piece_exited", "piece_id": "b"}, "effect": {"type": "decrement_counter", "gate_id": "count_right"}},
+		{"id": "t_c", "when": {"event": "piece_exited", "piece_id": "c"}, "effect": {"type": "decrement_counter", "gate_id": "count_right"}},
+		{"id": "t_d", "when": {"event": "piece_exited", "piece_id": "d"}, "effect": {"type": "decrement_counter", "gate_id": "count_right"}},
+		{"id": "t_g", "when": {"event": "piece_exited", "piece_id": "g"}, "effect": {"type": "decrement_counter", "gate_id": "count_right"}},
+	],
+	"goals": {"all_required_pieces_exited": true},
+}
+
+## Phone-sized board views: about the board area GameScreen gives at 360x800, 393x852 and
+## 720x1560 (shot_r2_mechanics checks the real screens), plus the sizes used elsewhere here.
+const LAYOUT_SIZES := [Vector2(331, 504), Vector2(360, 500), Vector2(392, 700), Vector2(393, 560), Vector2(662, 983), Vector2(720, 1250)]
+
+func _cue_layout() -> void:
+	var defn: Dictionary = CUE_LAYOUT_LEVEL.duplicate(true)
+	_ok(LevelValidator.validate_v2(defn).is_empty(), "layout fixture is schema-valid (%s)" % [LevelValidator.validate_v2(defn)])
+	var levels := {"cue layout": defn, "unlock_when": UNLOCK_WHEN_LEVEL.duplicate(true), "trigger": TRIGGER_LEVEL.duplicate(true)}
+	for path in AdvancedCatalog.list_paths():
+		levels[path.get_file()] = AdvancedCatalog.read_definition(path)
+	for size in LAYOUT_SIZES:
+		for name in levels:
+			var view := _board(levels[name], size)
+			var why := _layout_problem(view, levels[name])
+			_ok(why == "" and view.cue_radius() >= BoardViewV2.CUE_MIN_RADIUS, "%s at %s: every chip on the band, clear of corners, doors, board and other chips, beside its door %s" % [name, size, why])
+			view.queue_free()
+		var view := _board(defn, size)
+		var nested := _row(view, "nested_top")
+		_ok(nested == ["green 5", "or", "(", "red 1", "+", "blue 2", ")"], "%s: nested row fits beside its door and keeps its grouping (%s)" % [size, nested])
+		_ok(_reads_in_order(view, "nested_top", true), "%s: nested row reads left to right" % size)
+		_ok(_items(view, "more", "long_right").size() == 1 and _row(view, "long_right").is_empty(), "%s: long nested condition collapses to one compact chip, never a partial row" % size)
+		_ok(_row(view, "short_bottom") == ["red 1", "+", "blue 0/2"] or _items(view, "more", "short_bottom").size() == 1, "%s: short row whole or compact (%s)" % [size, _row(view, "short_bottom")])
+		var counts := _items(view, "count", "count_right")
+		_ok(counts.size() == 1 and int(counts[0]["value"]) == 5 and _items(view, "more", "count_right").size() <= 1 and _items(view, "req", "count_right").is_empty(), "%s: five-step counter: compact form keeps its count chip (5), adds the more chip where it fits (%d)" % [size, _items(view, "more", "count_right").size()])
+		var notes := view.gate_notes()
+		_ok(notes.size() == 4 and notes.has(LONG_NOTE), "%s: the note spells out every locked door, the long one with its brackets (%s)" % [size, notes])
+		view.queue_free()
+	# A wide label ("0/12") widens its chip into a pill along a horizontal row, so the text stays
+	# inside the outline; across a vertical row it cannot widen, so such a row would go compact.
+	var wide: Dictionary = defn.duplicate(true)
+	for gate in wide["gates"]:
+		if str(gate["id"]) == "short_bottom":
+			gate["unlock_when"]["all"][1]["count"] = 12
+	for size in [Vector2(360, 500), Vector2(393, 560), Vector2(720, 1250)]:
+		var wv := _board(wide, size)
+		var pill: Array = []
+		for chip in _items(wv, "req", "short_bottom"):
+			if str(chip["label"]) == "0/12":
+				pill.append(chip)
+		var why := _layout_problem(wv, wide)
+		_ok(pill.size() == 1 and (pill[0]["rect"] as Rect2).size.x > wv.cue_radius() * 2.0 and why == "", "%s: label 0/12 gets a pill chip wider than the circle, layout clean %s" % [size, why])
+		wv.queue_free()
+	# A board drawn so small that its band cannot hold a readable chip: no chips at all (never an
+	# overflowing one), padlocks kept, every condition in the note.
+	var tiny := _board(defn, Vector2(240, 300))
+	var tiny_chips := 0
+	for item in tiny.cue_plan():
+		tiny_chips += int(item.has("rect"))
+	_ok(not tiny.cues_fit_band() and tiny_chips == 0 and _items(tiny, "lock").size() == 4 and tiny.gate_notes().size() == 4, "band %.1f px too thin for an 11 px chip: no chips, 4 padlocks, 4 note lines" % tiny.geometry.frame_band())
+	tiny.queue_free()
+	# A met leaf ticks inside the nested row, the layout holds, and Undo brings the row back.
+	var view := _board(defn, Vector2(360, 500))
+	var session := PuzzleSessionV2.open(defn)
+	view.show_state(defn, session.state)
+	var exit_a := _exit_action(defn, session.state, "a")
+	_ok(exit_a != null, "red block a can leave by the open left door")
+	if exit_a != null:
+		_commit(view, session, exit_a)
+		var ticked := 0
+		for chip in _items(view, "req", "nested_top"):
+			ticked += int(bool(chip["met"]))
+		_ok(ticked == 1 and _layout_problem(view, defn) == "", "after a left: one tick in the nested row, layout still clean (%s)" % _layout_problem(view, defn))
+		_undo(view, session)
+		_ok(_row(view, "nested_top") == ["green 5", "or", "(", "red 1", "+", "blue 2", ")"] and _layout_problem(view, defn) == "", "undo: nested row back, unticked, layout clean")
+	view.queue_free()
+	_end("_cue_layout")
+
+const LONG_NOTE := "Right door (row 3) locked until (red block 1 leaves and blue block 2 leaves and blue block 3 leaves) or (purple block 4 leaves and (green block 5 leaves or 2 blue blocks have left (0 so far))) or (yellow block 6 leaves and 1 red block has left (0 so far))."
 
 # ------------------------------------------------------------------------------ M-05
 

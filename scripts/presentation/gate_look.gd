@@ -180,7 +180,7 @@ static func _cond_text(definition: Dictionary, node: Variant, state: PuzzleState
 			return "%s block %d leaves%s" % [leaf["colour"], int(leaf["marker"]), " (done)" if bool(leaf["met"]) else ""]
 		"colour":
 			var n := int(leaf["count"])
-			return "%d %s block%s have left (%d so far)" % [n, leaf["colour"], "" if n == 1 else "s", int(leaf["have"])]
+			return "%d %s %s left (%d so far)" % [n, leaf["colour"], "block has" if n == 1 else "blocks have", int(leaf["have"])]
 	return "an unsupported condition holds"
 
 ## A condition leaf as the player sees it.

@@ -895,13 +895,18 @@ func door_plan() -> Dictionary:
 ##   {kind "group", gate, text, pos}                  "(" or ")" around a nested group of them
 ##   {kind "req", gate, colour, glyph, label, met, pos}  one unlock requirement (marker number
 ##                                                    or count), ticked once met
+##   {kind "more", gate, pos}                         compact form: the row did not fit beside the
+##                                                    door, the note under the board spells it out
 ##   {kind "marker", piece, number, pos}              number on a piece a requirement names
+## Every chip (not lock or marker) also carries `rect`, its drawn bounds, and `axis`, the
+## direction its row reads in.
 func cue_plan() -> Array[Dictionary]:
 	var plan: Array[Dictionary] = []
 	var shown := shown_state()
 	if skin == null or shown == null or definition.is_empty() or _cell < 4.0:
 		return plan
 	var named := {}
+	var rows: Array = []
 	for i in skin.gate_ids.size():
 		var gate := _gate_def(skin.gate_ids[i])
 		if gate.is_empty():
@@ -927,10 +932,16 @@ func cue_plan() -> Array[Dictionary]:
 				var req: Dictionary = reqs[int(token["index"])]
 				var label := str(req["marker"]) if str(req["kind"]) == "piece" else "%d/%d" % [mini(int(req["have"]), int(req["count"])), int(req["count"])]
 				chips.append({"kind": "req", "gate": look["id"], "colour": req["colour"], "glyph": req["glyph"], "label": label, "met": bool(req["met"])})
+				# The number stays on the piece in the compact form too: the note names it.
 				if str(req["kind"]) == "piece" and not bool(req["met"]):
 					named[str(req["piece_id"])] = int(req["marker"])
-		_place_chips(gate, chips)
-		plan.append_array(chips)
+		if not chips.is_empty():
+			rows.append({"gate": gate, "chips": chips, "room": _corner_room(gate)})
+	# Doors nearest a corner have the least room beside them, so their rows are placed first.
+	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["room"]) < float(b["room"]))
+	var lanes := _cue_lanes()
+	for row in rows:
+		plan.append_array(_place_chips(row["gate"], row["chips"], lanes))
 	# Pieces a hidden piece's reveal depends on are numbered too.
 	var markers := GateLook.piece_markers(definition)
 	for note_piece in _reveal_sources(shown):
@@ -944,11 +955,17 @@ func cue_plan() -> Array[Dictionary]:
 		plan.append({"kind": "marker", "piece": pid, "number": int(named[pid]), "pos": origin + Vector2(_cell, _cell) * 0.26})
 	return plan
 
-## Chip radius on the cues layer: readable at phone sizes (at least 11 px), at most 20 px.
+## Chip radius on the cues layer: as large as the frame band holds (a chip sits inside the band,
+## CUE_BAND_MARGIN clear of both its edges), at least 11 px so it stays readable, at most 20 px.
 func cue_radius() -> float:
-	return clampf(_cell * 0.22, CUE_MIN_RADIUS, 20.0)
+	return clampf(geometry.frame_band() * 0.5 - CUE_BAND_MARGIN, CUE_MIN_RADIUS, CUE_MAX_RADIUS)
 
 const CUE_MIN_RADIUS := 11.0
+const CUE_MAX_RADIUS := 20.0
+const CUE_BAND_MARGIN := 1.0
+## Half a chip's length along its row, in cue radii, before and after its centre. Joins and
+## brackets are smaller; the "next" chip's arrow sticks out before it.
+const CHIP_REACH := {"join": [0.75, 0.75], "group": [0.75, 0.75], "next": [1.45, 1.0]}
 const CUE_MIN_FONT := 11
 ## Dark ink of the cue chips (navy), shared with the counter badge.
 const CUE_INK := Color(0.1, 0.12, 0.2)
@@ -968,35 +985,177 @@ static func _luminance(c: Color) -> float:
 	var ch := func(v: float) -> float: return v / 12.92 if v <= 0.04045 else pow((v + 0.055) / 1.055, 2.4)
 	return 0.2126 * ch.call(c.r) + 0.7152 * ch.call(c.g) + 0.0722 * ch.call(c.b)
 
-## Places a gate's chips in a row on the frame band beside its opening, on the side with more
-## room, so they never cover the channel, the door symbol or the bar.
-func _place_chips(gate: Dictionary, chips: Array[Dictionary]) -> void:
-	if chips.is_empty():
-		return
-	var side := str(gate.get("side", ""))
-	var open := geometry.opening_rect(gate, 0.0)
+## False when the frame band is too thin for a readable chip (a board drawn very small): then no
+## chips are drawn at all, the padlocks stay and the note under the board carries the conditions.
+func cues_fit_band() -> bool:
+	return geometry.frame_band() * 0.5 - CUE_BAND_MARGIN >= CUE_MIN_RADIUS
+
+## Gap between a chip row and its door's opening (clear of the posts and the door art).
+func cue_clearance() -> float:
+	return maxf(6.0, cue_radius() * 0.5)
+
+func _cue_gap() -> float:
+	return maxf(3.0, cue_radius() * 0.25)
+
+## Where chip rows may go on each frame side: the band's middle line, the stretch beside the
+## board (the rounded corners are left alone), and the stretches already taken: every door's
+## opening with its clearance, then each row as it is placed.
+func _cue_lanes() -> Dictionary:
 	var frame := frame_rect()
 	var board := board_rect()
-	var horizontal := side in ["top", "bottom"]
+	var lanes := {
+		"left": {"horizontal": false, "band": (frame.position.x + board.position.x) * 0.5},
+		"right": {"horizontal": false, "band": (frame.end.x + board.end.x) * 0.5},
+		"top": {"horizontal": true, "band": (frame.position.y + board.position.y) * 0.5},
+		"bottom": {"horizontal": true, "band": (frame.end.y + board.end.y) * 0.5},
+	}
+	for side in lanes:
+		var lane: Dictionary = lanes[side]
+		lane["lo"] = board.position.x if lane["horizontal"] else board.position.y
+		lane["hi"] = board.end.x if lane["horizontal"] else board.end.y
+		lane["taken"] = []
+	for gate in definition.get("gates", []):
+		if typeof(gate) == TYPE_DICTIONARY and lanes.has(str(gate.get("side", ""))):
+			var lane: Dictionary = lanes[str(gate["side"])]
+			lane["taken"].append(_span_of(geometry.opening_rect(gate, 0.0), lane["horizontal"]).grow(cue_clearance()))
+	return lanes
+
+## A rect's extent along a row as a 1D interval (x = start, y = end, via Rect2 for grow()).
+static func _span_of(rect: Rect2, horizontal: bool) -> Rect2:
+	return Rect2(rect.position.x if horizontal else rect.position.y, 0.0, rect.size.x if horizontal else rect.size.y, 0.0)
+
+## Lays out a gate's chips in one row on the frame band right beside its opening, within its
+## side's free stretch, and returns what is drawn. A row too long for the room beside the door
+## becomes the compact form (next / count chips, then one "more" chip); the full condition,
+## grouping included, is always in the note under the board (gate_notes). Never overflows.
+func _place_chips(gate: Dictionary, chips: Array[Dictionary], lanes: Dictionary) -> Array[Dictionary]:
+	var lane: Dictionary = lanes.get(str(gate.get("side", "")), {})
+	if chips.is_empty() or lane.is_empty() or not cues_fit_band():
+		return [] as Array[Dictionary]
+	var opening := _span_of(geometry.opening_rect(gate, 0.0), lane["horizontal"]).grow(cue_clearance())
+	var tries: Array = [chips]
+	var compact: Array[Dictionary] = []
+	for chip in chips:
+		if str(chip["kind"]) in ["next", "count"]:
+			compact.append(chip)
+	if compact.size() < chips.size():
+		# Next / count chips are the live state, so they outlast the "more" chip when room runs out.
+		if not compact.is_empty():
+			tries.append(compact + [{"kind": "more", "gate": chips[0]["gate"]}])
+			tries.append(compact)
+		tries.append([{"kind": "more", "gate": chips[0]["gate"]}] as Array[Dictionary])
+	# Beside the opening first. A row with no requirement chips (next / count / more) may go on
+	# the neighbouring band from the corner nearest the door when its own side has no room; a
+	# requirement row never leaves its door's side, it goes compact instead.
+	var spots := [[lane, opening], _corner_spot(gate, lanes)]
+	for row in tries:
+		for k in spots.size():
+			if k > 0 and row.any(func(chip: Dictionary) -> bool: return str(chip["kind"]) == "req"):
+				continue
+			var start := _row_start(spots[k][0], row, spots[k][1])
+			if not is_nan(start):
+				return _lay_row(spots[k][0], row, start)
+	return [] as Array[Dictionary]
+
+## Distance along its side from a gate's opening to the nearer end of that side (the board corner).
+func _corner_room(gate: Dictionary) -> float:
+	var horizontal := str(gate.get("side", "")) in ["top", "bottom"]
+	var span := _span_of(geometry.opening_rect(gate, 0.0), horizontal)
+	var side := _span_of(board_rect(), horizontal)
+	return minf(span.position.x - side.position.x, side.end.x - span.end.x)
+
+## The neighbouring lane at the corner nearest a gate's opening, with that corner as a zero-length
+## "opening" for _row_start, so a row placed there starts (or ends) at the corner.
+func _corner_spot(gate: Dictionary, lanes: Dictionary) -> Array:
+	var side := str(gate.get("side", ""))
+	var centre := geometry.opening_rect(gate, 0.0).get_center()
+	var mid := board_rect().get_center()
+	var lane: Dictionary = {}
+	var at_low := true
+	if side in ["left", "right"]:
+		lane = lanes["top" if centre.y < mid.y else "bottom"]
+		at_low = side == "left"
+	else:
+		lane = lanes["left" if centre.x < mid.x else "right"]
+		at_low = side == "top"
+	return [lane, Rect2(float(lane["lo"] if at_low else lane["hi"]), 0.0, 0.0, 0.0)]
+
+## Length of a row of chips along its lane.
+func _row_length(row: Array, horizontal: bool) -> float:
+	var total := _cue_gap() * float(row.size() - 1)
+	for chip in row:
+		var reach := _reach(chip, horizontal)
+		total += reach.x + reach.y
+	return total
+
+## A chip's length before and after its centre along a row, in px. A requirement chip widens into
+## a pill along a horizontal row when its label ("0/2", "10/12") is wider than the circle holds;
+## across a vertical row it cannot widen, so it does not fit there (INF) and the row goes compact.
+func _reach(chip: Dictionary, horizontal: bool) -> Vector2:
 	var r := cue_radius()
-	var step := r * 2.25
-	# Middle of the frame band on that side.
-	var band := 0.0
-	match side:
-		"left": band = (frame.position.x + board.position.x) * 0.5
-		"right": band = (frame.end.x + board.end.x) * 0.5
-		"top": band = (frame.position.y + board.position.y) * 0.5
-		_: band = (frame.end.y + board.end.y) * 0.5
-	var lo := open.position.x if horizontal else open.position.y
-	var hi := open.end.x if horizontal else open.end.y
-	var edge_lo := frame.position.x if horizontal else frame.position.y
-	var edge_hi := frame.end.x if horizontal else frame.end.y
-	var forward := (edge_hi - hi) >= (lo - edge_lo)
-	# The row always reads left to right (top to bottom): before the opening it ends beside it.
-	var start := hi + r * 1.2 if forward else lo - r * 1.2 - float(chips.size() - 1) * step
-	for k in chips.size():
-		var along := start + float(k) * step
-		chips[k]["pos"] = Vector2(along, band) if horizontal else Vector2(band, along)
+	var reach: Array = CHIP_REACH.get(str(chip["kind"]), [1.0, 1.0])
+	if str(chip["kind"]) != "req":
+		return Vector2(float(reach[0]), float(reach[1])) * r
+	var half := maxf(r, (req_label_width(str(chip["label"])) + r * LABEL_PAD * 2.0) * 0.5)
+	if half > r and not horizontal:
+		return Vector2(INF, INF)
+	return Vector2(half, half)
+
+## Width of a requirement chip's label at the size it is drawn.
+func req_label_width(label: String) -> float:
+	return ThemeDB.fallback_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, req_font_size()).x
+
+func req_font_size() -> int:
+	return maxi(CUE_MIN_FONT, int(cue_radius() * 0.8))
+
+## Clear space each side of a requirement label inside its chip, in cue radii.
+const LABEL_PAD := 0.2
+
+## Where a row starts so it ends or begins right at the opening, on the side with more room
+## first; NAN when it fits on neither side without leaving the lane or touching a taken stretch.
+func _row_start(lane: Dictionary, row: Array, opening: Rect2) -> float:
+	var length := _row_length(row, lane["horizontal"])
+	var after := opening.end.x
+	var before := opening.position.x - length
+	var order := [after, before] if lane["hi"] - opening.end.x >= opening.position.x - lane["lo"] else [before, after]
+	for start in order:
+		if start < lane["lo"] or start + length > lane["hi"]:
+			continue
+		var free := true
+		for taken in lane["taken"]:
+			free = free and (start + length <= taken.position.x or start >= taken.end.x)
+		if free:
+			return start
+	return NAN
+
+## Gives each chip of a row its position and drawn bounds, and marks the stretch taken.
+func _lay_row(lane: Dictionary, row: Array, start: float) -> Array[Dictionary]:
+	var r := cue_radius()
+	var horizontal: bool = lane["horizontal"]
+	var axis := Vector2.RIGHT if horizontal else Vector2.DOWN
+	var cross := Vector2.DOWN if horizontal else Vector2.RIGHT
+	var band: float = lane["band"]
+	var out: Array[Dictionary] = []
+	var cursor := start
+	for chip in row:
+		var reach := _reach(chip, horizontal)
+		var before := reach.x
+		var after := reach.y
+		var half := minf(minf(before, after), r)
+		var along := cursor + before
+		var pos := axis * along + cross * band
+		var placed: Dictionary = chip.duplicate()
+		placed["pos"] = pos
+		placed["axis"] = axis
+		placed["rect"] = Rect2(pos - axis * before - cross * half, axis * (before + after) + cross * half * 2.0).abs()
+		out.append(placed)
+		cursor += before + after + _cue_gap()
+	# Rows of different doors stay ROW_SEPARATION radii apart, so one never reads as part of another.
+	var keep := r * ROW_SEPARATION
+	lane["taken"].append(Rect2(start - keep, 0.0, cursor - _cue_gap() - start + keep * 2.0, 0.0))
+	return out
+
+const ROW_SEPARATION := 1.5
 
 func _gate_def(gate_id: String) -> Dictionary:
 	for gate in definition.get("gates", []):
@@ -1039,15 +1198,25 @@ func _draw_cues(canvas: CanvasItem) -> void:
 				canvas.draw_circle(pos, r, CUE_INK)
 				canvas.draw_arc(pos, r * 0.8, 0.0, TAU, 24, colour, maxf(2.0, r * 0.24))
 				canvas.draw_colored_polygon(BoardSkin.glyph(str(item["glyph"]), pos, r * 0.42), Color.WHITE)
-				# A small arrow on the chip's rim pointing into it: "this one comes next".
-				var tip := pos + Vector2(-r * 0.98, 0)
-				canvas.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(-r * 0.45, -r * 0.34), tip + Vector2(-r * 0.45, r * 0.34)]), Color.WHITE)
+				# A small arrow on the chip's rim pointing into it along the row: "this one comes
+				# next". It sits in the room CHIP_REACH keeps before the chip.
+				var axis: Vector2 = item["axis"]
+				var side := Vector2(-axis.y, axis.x) * r * 0.34
+				var tip := pos - axis * r * 0.98
+				canvas.draw_colored_polygon(PackedVector2Array([tip, tip - axis * r * 0.45 - side, tip - axis * r * 0.45 + side]), Color.WHITE)
 			"join", "group":
 				var fs := maxi(CUE_MIN_FONT, int(r * 0.95))
 				var text := str(item["text"])
 				var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-				canvas.draw_circle(pos, r * 0.8, Color(CUE_INK, 0.9))
+				canvas.draw_circle(pos, r * 0.75, Color(CUE_INK, 0.9))
 				canvas.draw_string(font, pos + Vector2(-w * 0.5, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+			"more":
+				# Compact form: three dots on a navy chip ("more, see the note"), drawn as shapes so
+				# no font glyph is needed.
+				canvas.draw_circle(pos, r, CUE_INK)
+				canvas.draw_arc(pos, r, 0.0, TAU, 24, Color.WHITE, maxf(1.5, r * 0.12))
+				for k in [-1, 0, 1]:
+					canvas.draw_circle(pos + Vector2(float(k) * r * 0.42, 0.0), maxf(1.5, r * 0.13), Color.WHITE)
 			"req":
 				# A requirement chip: its colour, that colour's symbol, and the marker number (or
 				# "have/need" for a colour count). Ink is white or navy, whichever reads on the fill.
@@ -1056,11 +1225,16 @@ func _draw_cues(canvas: CanvasItem) -> void:
 				if met:
 					fill = fill.lerp(Color.WHITE, 0.55)
 				var ink := ink_for(fill)
-				canvas.draw_circle(pos, r, fill)
-				canvas.draw_arc(pos, r, 0.0, TAU, 24, CUE_INK, maxf(1.5, r * 0.12))
-				canvas.draw_colored_polygon(BoardSkin.glyph(str(item["glyph"]), pos + Vector2(-r * 0.38, -r * 0.3), r * 0.32), ink)
-				var fs := maxi(CUE_MIN_FONT, int(r * 0.8))
-				canvas.draw_string(font, pos + Vector2(-r * 0.05, r * 0.6), str(item["label"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+				# A circle, or a pill as wide as the layout made it when the label needs the room;
+				# the symbol on top, the label centred under it, both inside the outline.
+				var body: Rect2 = item["rect"]
+				_pill_on(canvas, body, fill)
+				_pill_outline_on(canvas, body, CUE_INK, maxf(1.5, r * 0.12))
+				canvas.draw_colored_polygon(BoardSkin.glyph(str(item["glyph"]), pos + Vector2(0.0, -r * 0.42), r * 0.28), ink)
+				var fs := req_font_size()
+				var label := str(item["label"])
+				var lw := req_label_width(label)
+				canvas.draw_string(font, pos + Vector2(-lw * 0.5, r * 0.62), label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
 				if met:
 					# A tick, so "done" is shown by shape as well as by the paler fill.
 					canvas.draw_polyline(PackedVector2Array([pos + Vector2(-r * 0.55, 0), pos + Vector2(-r * 0.1, r * 0.45), pos + Vector2(r * 0.6, -r * 0.5)]), CUE_INK, maxf(2.0, r * 0.22))
@@ -1072,6 +1246,27 @@ func _draw_cues(canvas: CanvasItem) -> void:
 				var num := str(item["number"])
 				var w := font.get_string_size(num, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 				canvas.draw_string(font, pos + Vector2(-w * 0.5, fs * 0.36), num, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, CUE_INK)
+
+## A filled capsule over `rect` (a circle when it is square).
+func _pill_on(canvas: CanvasItem, rect: Rect2, colour: Color) -> void:
+	var rad := minf(rect.size.x, rect.size.y) * 0.5
+	var a := rect.get_center() - Vector2(rect.size.x * 0.5 - rad, 0.0)
+	var b := rect.get_center() + Vector2(rect.size.x * 0.5 - rad, 0.0)
+	canvas.draw_circle(a, rad, colour)
+	canvas.draw_circle(b, rad, colour)
+	if b.x > a.x:
+		canvas.draw_rect(Rect2(a.x, a.y - rad, b.x - a.x, rad * 2.0), colour)
+
+## The outline of _pill_on.
+func _pill_outline_on(canvas: CanvasItem, rect: Rect2, colour: Color, width: float) -> void:
+	var rad := minf(rect.size.x, rect.size.y) * 0.5
+	var a := rect.get_center() - Vector2(rect.size.x * 0.5 - rad, 0.0)
+	var b := rect.get_center() + Vector2(rect.size.x * 0.5 - rad, 0.0)
+	canvas.draw_arc(a, rad, PI * 0.5, PI * 1.5, 16, colour, width)
+	canvas.draw_arc(b, rad, -PI * 0.5, PI * 0.5, 16, colour, width)
+	if b.x > a.x:
+		canvas.draw_line(Vector2(a.x, a.y - rad), Vector2(b.x, b.y - rad), colour, width)
+		canvas.draw_line(Vector2(a.x, a.y + rad), Vector2(b.x, b.y + rad), colour, width)
 
 ## A gate's slot in local coordinates (BoardGeometry.gate_slot).
 func gate_slot(gate: Dictionary, cols: int, rows: int) -> Rect2:
