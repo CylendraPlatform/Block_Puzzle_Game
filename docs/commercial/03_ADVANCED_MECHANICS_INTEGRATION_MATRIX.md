@@ -66,7 +66,7 @@ wording. This section records what R2 changes once merged. Desktop evidence only
 | M-03 | Live count chip beside the opening; tested after each decrement, Undo, unlock and Restart |
 | M-04 | Requirement chips with the authored `all` / `any` structure (joins and brackets), piece markers, and exact text. Tested per leaf against `Conditions.satisfied` |
 | M-05 | `CampaignRules` rejects a hidden piece with no usable reveal; solver confirmation helper; enforced by `proto_gates_check` |
-| M-06 | Deprecated for new campaign content (`CampaignRules`), still parsed. Assessment written; owner decision pending |
+| M-06 | Deprecated for new campaign content (`CampaignRules`), still parsed. Owner decision (PR #42 review): **alternative B**, remove the field in a separately reviewed schema change before R5 hint-table generation; not removed in R2, deprecation and campaign restriction kept through R3 |
 | M-08 | Symbol on every coloured cue in every phase; colour-blind simulation and contrast tests; renders in `docs/qa/r2/` |
 
 The D8 release rule (section 5) still applies: M-01 to M-04 must also pass on the player route,

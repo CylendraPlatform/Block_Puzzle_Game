@@ -1,8 +1,9 @@
 # M-06 Assessment: blocker `counter_remaining`
 
-Status: assessment for an owner decision (OI-5). Nothing here is implemented beyond what OI-5
-already approved: the field stays in the schema, and new commercial campaign content may not
-use it. Base: `main` `a3490fe`, branch `feat/r2-state-true-rendering`.
+Status: **owner decision recorded: alternative B** (see section 6). Not implemented in PR #42.
+Until the removal lands, the OI-5 position holds: the field stays in the schema, and new
+commercial campaign content may not use it. Base: `main` `a3490fe`, branch
+`feat/r2-state-true-rendering`.
 
 ## 1. What the field does today (VERIFIED)
 
@@ -96,4 +97,16 @@ Decide before R5 starts building hint tables.
 - If level design wants counting blockers, take **A** as a full new mechanic, scheduled like any
   other (tutorial, tests, solver cost), not as a quick fix.
 
-Owner decision required. Neither alternative is implemented in this PR.
+## 6. Owner decision (recorded in PR #42 review)
+
+**Alternative B.** Remove the unused blocker `counter_remaining` field in a separately reviewed
+compatibility and schema change, **before R5 hint-table generation**.
+
+- It is **not** removed in PR #42. This PR records the decision only.
+- Through R3 the existing position stays: the field is deprecated, still parsed and validated,
+  and `CampaignRules` rejects it in new campaign content (`DEPRECATED_FIELD`).
+- The removal is its own change with its own review. Scope as in section 4 B: schema version
+  bump, loader handling of older files, canonical blocker line without `counter=`, engine
+  integrity check, the two tests, the docs. It must land before any hint table or other
+  persistent data is keyed on state text.
+- Alternative A (decrement semantics) is not planned.
