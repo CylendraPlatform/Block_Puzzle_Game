@@ -84,6 +84,9 @@ func _check_raw(raw: Variant, file: String, dir: String) -> void:
 	var defn: Dictionary = loaded["definition"]
 	var metrics: Dictionary = defn.get("authored_metrics", {})
 	_ok(file == _file_for(str(defn.get("id", ""))), "%s file name matches level id %s" % [file, defn.get("id", "")])
+	# Campaign content rules (R2 M-05 hidden-piece reveal, M-06 deprecated blocker counter).
+	var campaign := CampaignRules.check(defn)
+	_ok(campaign.is_empty(), "%s meets the campaign content rules (%s)" % [file, campaign])
 	var waiver := _waiver_status(defn, file, dir)
 	if waiver != NO_TIER:
 		_ok(waiver == ALLOWED, "%s tier %s is allowed (%s)" % [file, metrics.get("tier"), waiver])

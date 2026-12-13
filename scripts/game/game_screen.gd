@@ -28,6 +28,10 @@ var _save_status := ""
 var _board: BoardViewV2
 var _title: Label
 var _moves: Label
+var _gate_note: Label
+var _gate_note_box: ScrollContainer
+## Largest share of the screen height the gate note may take before it scrolls.
+const NOTE_MAX_SHARE := 0.22
 var _win_layer: Control
 var _win_name: Label
 var _win_stars: Label
@@ -144,6 +148,20 @@ func _build() -> void:
 			Audio.sfx("bump")
 			Audio.haptic(12))
 	column.add_child(_board)
+	# Readable gate and hidden-block notes (R2 M-04): what opens each locked door, a switching
+	# door's current and next colour. Hidden when the level has nothing to explain (Classic).
+	# The note area is capped at NOTE_MAX_SHARE of the screen height and scrolls past that, so a
+	# long condition never squeezes the board (R2-V01).
+	_gate_note = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
+	_gate_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_gate_note_box = ScrollContainer.new()
+	_gate_note_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_gate_note_box.visible = false
+	_gate_note_box.add_child(_gate_note)
+	column.add_child(_gate_note_box)
+	_gate_note.minimum_size_changed.connect(_fit_gate_note)
+	get_viewport().size_changed.connect(_fit_gate_note)
+	_board.shown_changed.connect(_refresh_gate_note)
 	var win := _modal(safe, "Level Complete!")
 	_win_layer = win["layer"]
 	var wv: VBoxContainer = win["box"]
@@ -198,8 +216,21 @@ func _modal_button(box: VBoxContainer, text: String, callback: Callable, primary
 func _set_pause(on: bool) -> void:
 	_pause_layer.visible = on
 
+## The board's readable notes for the state on screen (follows the presentation, never ahead).
+func _refresh_gate_note() -> void:
+	var notes := _board.gate_notes()
+	_gate_note.text = "\n".join(notes)
+	_gate_note_box.visible = not notes.is_empty()
+	_fit_gate_note()
+
+## Note area height: the text's own height, at most NOTE_MAX_SHARE of the screen.
+func _fit_gate_note() -> void:
+	var cap := get_viewport_rect().size.y * NOTE_MAX_SHARE
+	_gate_note_box.custom_minimum_size.y = minf(_gate_note.get_combined_minimum_size().y, cap)
+
 func _refresh() -> void:
 	_moves.text = "Moves %d" % _score.moves
+	_refresh_gate_note()
 
 # --- Level flow ----------------------------------------------------------------------------
 

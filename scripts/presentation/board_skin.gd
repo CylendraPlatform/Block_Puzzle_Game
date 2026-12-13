@@ -2,10 +2,13 @@ class_name BoardSkin
 extends RefCounted
 ## Static board layers for a themed board (GP-1 step 2a: Carved Pearl board and openings).
 ##
-## The skin never sees PuzzleState or actions: it gets a level definition and the shared
-## BoardGeometry, and builds two lists of draw operations once per level, view size or theme:
-##   base - page shadows, slab side, recessed well, cell dimples, walls, opening channels with
-##          their threshold strip, chevron and colour glyph (drawn behind the pieces);
+## The skin never writes PuzzleState or sees actions: it gets a level definition and the shared
+## BoardGeometry, and builds its draw operations once per level, view size or theme:
+##   base - page shadows, slab side, recessed well, cell dimples, walls (behind the pieces);
+##   doors - per opening, one prebuilt look per colour and lock state the gate can take: the
+##          channel tint, threshold strip, chevron or locked bar, and colour symbols (R2, D8).
+##          The view's doors layer replays the look GateLook derives from the shown state, so a
+##          colour-switching, locked or counter gate always shows its live state;
 ##   lip  - the frame top face with every opening cut out, its bevel, and the shadow it casts
 ##          into the recess (drawn over the pieces, so a piece leaving through an opening
 ##          passes under the frame lip).
@@ -40,6 +43,8 @@ var gate_ids: Array[String] = []
 var door_colors: Array[Color] = []
 var thresholds: Array[PackedVector2Array] = []
 var halos: Array = []
+## Per opening (R2): where a locked door's bar and padlock sit, on the channel floor.
+var lock_points: Array[Vector2] = []
 var well_rim := PackedVector2Array()
 var well_shape := PackedVector2Array()
 var _base_ops: Array[Dictionary] = []
@@ -47,6 +52,8 @@ var _lip_ops: Array[Dictionary] = []
 var _piece_ops := {}
 var _piece_lifted_ops := {}
 var _piece_bodies := {}
+## One record per opening: its gate, geometry, and prebuilt ops per look (door_key).
+var _doors: Array[Dictionary] = []
 
 func _init(theme_tokens: ThemeTokens = null) -> void:
 	tokens = theme_tokens if theme_tokens != null else ThemeTokens.carved_pearl()
@@ -101,6 +108,9 @@ func op_count() -> int:
 	var n := _base_ops.size() + _lip_ops.size()
 	for id in _piece_ops.keys():
 		n += (_piece_ops[id] as Array).size()
+	for door in _doors:
+		for look in (door["looks"] as Dictionary).values():
+			n += (look as Array).size()
 	return n
 
 ## Index of a gate in `openings` and the lists beside it, or -1.
@@ -126,6 +136,8 @@ func rebuild(definition: Dictionary, g: BoardGeometry) -> void:
 	door_colors.clear()
 	thresholds.clear()
 	halos.clear()
+	lock_points.clear()
+	_doors.clear()
 	bad_polygons = 0
 	fallback_shapes = 0
 	var c := g.cell
@@ -203,12 +215,91 @@ func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2A
 	for i in gates.size():
 		_build_channel(gates[i], openings[i], g, channels[i])
 
+## Records one door and builds its look for every colour set and lock state the gate can take
+## (R2): a colour-switching gate gets one look per scheduled colour, a lockable gate a locked
+## look beside the open one. Nothing door-coloured is in the static base, so the doors layer
+## shows the live state by replaying a prebuilt list.
 func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, chans: Array) -> void:
+	_doors.append({"gate": gate, "rect": rect, "g": g, "chans": chans, "looks": {}})
+	var i := _doors.size() - 1
+	var sets: Array = []
+	if GateRules.is_color_switching(gate):
+		for colour in gate["color_schedule"]:
+			if not sets.has([str(colour)]):
+				sets.append([str(colour)])
+	else:
+		var accepts: Array = []
+		for colour in gate.get("accept", []):
+			accepts.append(str(colour))
+		sets.append(accepts)
+	var lock_states := [false, true] if str(gate.get("initial_state", "open")) == "locked" else [false]
+	for colours in sets:
+		for locked in lock_states:
+			_door_look(i, colours, locked)
+	# Shape and anchor lists beside `openings`, independent of the look.
+	thresholds.append(_doors[i]["strip"])
+	door_colors.append(door_colour(sets[0], false))
+	lock_points.append(_doors[i]["lock_point"])
+
+## Door tint for an accepted colour set: the colour itself, neutral when several colours are
+## accepted (each then shows its own symbol), dimmed and desaturated while locked.
+func door_colour(colours: Array, locked: bool) -> Color:
+	var door: Color = tokens.piece_color(str(colours[0])) if colours.size() == 1 else tokens.tray_bot
+	if locked:
+		door = door.darkened(0.45)
+		door.s *= 0.5
+	return door
+
+## Look key of a door: its accepted colours and lock state.
+static func door_key(colours: Array, locked: bool) -> String:
+	return ",".join(PackedStringArray(colours)) + ("|locked" if locked else "")
+
+## Prebuilt ops of door `i` for a look (built now if the look was not foreseen).
+func door_ops(i: int, colours: Array, locked: bool) -> Array:
+	var key := door_key(colours, locked)
+	if not (_doors[i]["looks"] as Dictionary).has(key):
+		_door_look(i, colours, locked)
+	return _doors[i]["looks"][key]
+
+## Look of every door in `shown`, by gate id: what draw_doors replays (tests compare it with state).
+func door_plan(definition: Dictionary, shown: PuzzleState) -> Dictionary:
+	var plan := {}
+	for door in _doors:
+		var look := GateLook.describe(definition, door["gate"], shown)
+		plan[str(look["id"])] = {"key": door_key(look["colours"], bool(look["locked"])), "colours": look["colours"], "locked": bool(look["locked"])}
+	return plan
+
+## Replays each door's look for `shown` (the view's doors layer).
+func draw_doors(item: CanvasItem, definition: Dictionary, shown: PuzzleState) -> void:
+	if shown == null:
+		return
+	for i in _doors.size():
+		var look := GateLook.describe(definition, _doors[i]["gate"], shown)
+		_replay(item, door_ops(i, look["colours"], bool(look["locked"])))
+
+## Current tint of door `i` in `shown` (door pulses follow the live colour).
+func live_door_colour(i: int, definition: Dictionary, shown: PuzzleState) -> Color:
+	if shown == null or i < 0 or i >= _doors.size():
+		return door_colors[i] if i >= 0 and i < door_colors.size() else Color.WHITE
+	var look := GateLook.describe(definition, _doors[i]["gate"], shown)
+	return door_colour(look["colours"], bool(look["locked"]))
+
+func _door_look(i: int, colours: Array, locked: bool) -> void:
+	var ops: Array[Dictionary] = []
+	_build_door(ops, _doors[i], colours if not colours.is_empty() else ["red"], locked)
+	_doors[i]["looks"][door_key(colours, locked)] = ops
+
+## One door look: channel floor tinted by the door, the threshold strip, then either the exit
+## chevron (open) or a bar across the channel (locked; the view puts its padlock on the bar),
+## and one colour symbol per accepted colour on the channel floor.
+func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, locked: bool) -> void:
+	var gate: Dictionary = record["gate"]
+	var rect: Rect2 = record["rect"]
+	var g: BoardGeometry = record["g"]
+	var chans: Array = record["chans"]
 	var t := tokens
 	var c := g.cell
-	var accepts: Array = gate.get("accept", [])
-	var color_name := str(accepts[0]) if not accepts.is_empty() else "red"
-	var door := t.piece_color(color_name)
+	var door := door_colour(colours, locked)
 	var side := str(gate.get("side", ""))
 	var board := g.board_rect()
 	var frame := g.frame_rect()
@@ -225,7 +316,7 @@ func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, chans: Arra
 			var along := p.x if outward.x != 0.0 else p.y
 			var k := clampf(absf(along - inner_edge) / maxf(depth, 0.001), 0.0, 1.0)
 			cols.append(floor_in.lerp(floor_out, k))
-		_poly(_base_ops, chan, cols)
+		_poly(ops, chan, cols)
 	# Threshold strip on the board edge, full door colour.
 	var th := c * t.strip_width
 	var e := c * 0.07
@@ -239,17 +330,32 @@ func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, chans: Arra
 			strip = Rect2(rect.position.x + e, board.position.y - th - c * 0.03, rect.size.x - e * 2.0, th)
 		_:
 			strip = Rect2(rect.position.x + e, board.end.y + c * 0.03, rect.size.x - e * 2.0, th)
-	_poly(_base_ops, rounded_rect(strip, th * 0.5), [door])
-	thresholds.append(rounded_rect(strip, th * 0.5))
-	door_colors.append(door)
-	# One chevron (pointing out) and the colour glyph on the channel floor.
+	_poly(ops, rounded_rect(strip, th * 0.5), [door])
+	record["strip"] = rounded_rect(strip, th * 0.5)
 	var across := Vector2(absf(outward.y), absf(outward.x))
 	var base_pt := rect.get_center() * across + Vector2(inner_edge, inner_edge) * outward.abs()
 	var k2 := c * 0.10
-	var tip := base_pt + outward * (depth * 0.70 + k2)
-	var back := base_pt + outward * (depth * 0.70 - k2 * 0.6)
-	_poly(_base_ops, PackedVector2Array([tip, back + across * k2, back - across * k2]), [Color(door.lerp(Color.WHITE, 0.65), 0.95)])
-	_poly(_base_ops, glyph(ThemeTokens.glyph_for(color_name), base_pt + outward * depth * 0.30, c * 0.075), [Color(door.lerp(Color.WHITE, 0.75), 0.85)])
+	record["lock_point"] = base_pt + outward * depth * 0.68
+	if locked:
+		# A bar across the channel where the chevron would be: the door reads shut by shape.
+		var bar_len := (rect.size * across).length() - c * 0.14
+		var bar_w := c * 0.13
+		var mid: Vector2 = record["lock_point"]
+		var bar := Rect2(mid - (across * bar_len + outward.abs() * bar_w) * 0.5, across * bar_len + outward.abs() * bar_w)
+		_poly(ops, rounded_rect(bar, bar_w * 0.5), [t.wall])
+		_poly(ops, rounded_rect(bar.grow(-c * 0.025), bar_w * 0.35), [Color(t.cell_hi, 0.9)])
+	else:
+		# One chevron pointing out.
+		var tip := base_pt + outward * (depth * 0.70 + k2)
+		var back := base_pt + outward * (depth * 0.70 - k2 * 0.6)
+		_poly(ops, PackedVector2Array([tip, back + across * k2, back - across * k2]), [Color(door.lerp(Color.WHITE, 0.65), 0.95)])
+	# One colour symbol per accepted colour, side by side across the channel floor. A single
+	# colour keeps the original pale-on-tint look; several colours each draw in their own colour.
+	var r := c * 0.075
+	for k in colours.size():
+		var offset := (float(k) - float(colours.size() - 1) * 0.5) * r * 2.6
+		var tint: Color = door.lerp(Color.WHITE, 0.75) if colours.size() == 1 else t.piece_color(str(colours[k])).lerp(Color.WHITE, 0.25)
+		_poly(ops, glyph(ThemeTokens.glyph_for(str(colours[k])), base_pt + outward * depth * 0.30 + across * offset, r), [Color(tint, 0.85)])
 
 func _build_lip(g: BoardGeometry, outer: PackedVector2Array) -> void:
 	var t := tokens

@@ -16,6 +16,9 @@ const RULE_FIELDS := ["rotation", "timer_seconds"]
 const PIECE_FIELDS := ["id", "cells", "pos", "color", "required", "reveal"]
 const GATE_FIELDS := ["id", "side", "lo", "hi", "accept", "initial_state", "unlock_when", "counter", "color_schedule"]
 const TRIGGER_FIELDS := ["id", "when", "effect"]
+## counter_remaining is DEPRECATED (OI-5, R2 M-06): still accepted here so existing files parse
+## unchanged, never decremented by the engine, and refused for new campaign content by
+## CampaignRules. See docs/commercial/M06_BLOCKER_COUNTER_ASSESSMENT.md before changing it.
 const BLOCKER_FIELDS := ["id", "cell", "counter_remaining"]
 const COUNTER_FIELDS := ["remaining"]
 
