@@ -9,44 +9,74 @@ extends RefCounted
 
 const PROTO_STORE_DIR := "user://gate_proto/"
 const CHAPTER1_STORE_DIR := "user://chapter1/"
+const CAMPAIGN_STORE_DIR := "user://campaign/"
 
 static var campaign := CampaignCatalog.CLASSIC
 ## The level index the next GameScreen should open (-1: resume at the player's progress). Only
 ## the isolated campaigns use it; GameScreen still never opens a level past the unlocked one.
 static var level := -1
+static var level_id := ""
 ## Where the isolated stores live. Tests point them at test-only folders so they never touch
-## the real user://gate_proto/ or user://chapter1/.
+## the real user://gate_proto/, user://chapter1/, or user://campaign/.
 static var proto_store_dir := PROTO_STORE_DIR
 static var chapter1_store_dir := CHAPTER1_STORE_DIR
+static var campaign_store_dir := CAMPAIGN_STORE_DIR
 
 static func gate_proto() -> void:
 	campaign = CampaignCatalog.GATE_PROTO
 	level = -1
+	level_id = ""
 
 static func chapter1(index := -1) -> void:
 	campaign = CampaignCatalog.CHAPTER1
 	level = index
+	level_id = ""
+
+static func commercial(id := "") -> void:
+	campaign = CampaignCatalog.COMMERCIAL
+	level = -1
+	level_id = id
 
 ## Returns the requested campaign and resets the context to Classic.
 static func take() -> String:
 	return take_request()["campaign"]
 
-## {campaign, level}, then resets the context to Classic.
+## {campaign, level, level_id}, then resets the context to Classic.
 static func take_request() -> Dictionary:
-	var request := {"campaign": campaign, "level": level}
+	var request := {"campaign": campaign, "level": level, "level_id": level_id}
 	campaign = CampaignCatalog.CLASSIC
 	level = -1
+	level_id = ""
 	return request
 
 static func is_isolated(name: String) -> bool:
-	return name == CampaignCatalog.GATE_PROTO or name == CampaignCatalog.CHAPTER1
+	return name == CampaignCatalog.GATE_PROTO or name == CampaignCatalog.CHAPTER1 or name == CampaignCatalog.COMMERCIAL
 
 ## The isolated store for the prototype campaign. Only files under proto_store_dir are written.
 static func open_proto_store() -> ProgressStore:
 	return open_store(CampaignCatalog.GATE_PROTO)
 
-## The isolated store of `name` (GATE_PROTO or CHAPTER1). Only files under its folder are written.
+## The isolated store of `name` (GATE_PROTO, CHAPTER1, or COMMERCIAL). Returns null on directory error.
 static func open_store(name: String) -> ProgressStore:
-	var dir := chapter1_store_dir if name == CampaignCatalog.CHAPTER1 else proto_store_dir
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
-	return ProgressStore.open(dir, 0)
+	var dir := proto_store_dir
+	if name == CampaignCatalog.CHAPTER1:
+		dir = chapter1_store_dir
+	elif name == CampaignCatalog.COMMERCIAL:
+		dir = campaign_store_dir
+	var abs_dir := ProjectSettings.globalize_path(dir)
+	var err := DirAccess.make_dir_recursive_absolute(abs_dir)
+	if err != OK and not DirAccess.dir_exists_absolute(abs_dir):
+		push_error("GameLaunch: cannot create isolated store dir '%s' (%s)" % [dir, error_string(err)])
+		return null
+	if name == CampaignCatalog.COMMERCIAL:
+		return ProgressStore.open_configured(dir, {
+			"classic_count": 0,
+			"dual_write_v1": false,
+			"migrate_v1": false,
+			"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+		})
+	return ProgressStore.open_configured(dir, {
+		"classic_count": 0,
+		"dual_write_v1": false,
+		"migrate_v1": true,
+	})

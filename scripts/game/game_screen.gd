@@ -51,8 +51,12 @@ func _ready() -> void:
 	var request := GameLaunch.take_request()
 	_campaign = request["campaign"]
 	_build()
-	if GameLaunch.is_isolated(_campaign):
+	if _campaign != CampaignCatalog.CLASSIC:
 		_open_isolated()
+		if _proto_store == null:
+			_session = null
+			_title.text = "Campaign storage unavailable"
+			return
 	elif Settings and Settings.custom_level != null:
 		_custom = true
 		_next.text = "Back to Editor"
@@ -62,17 +66,30 @@ func _ready() -> void:
 	if _entries.is_empty():
 		_title.text = "No levels found"
 		return
-	var unlocked := _store().unlocked(_campaign)
+	var store := _store()
+	if store == null:
+		_session = null
+		_title.text = "Campaign storage unavailable"
+		return
+	var unlocked := store.unlocked(_campaign)
 	var start := unlocked
 	if _campaign == CampaignCatalog.CLASSIC and Settings and Settings.selected_level >= 0:
 		start = Settings.selected_level
 	elif _campaign == CampaignCatalog.CHAPTER1 and int(request["level"]) >= 0:
 		start = int(request["level"])   # replay from the Chapter 1 list
+	elif _campaign == CampaignCatalog.COMMERCIAL and str(request.get("level_id", "")) != "":
+		var req_id := str(request["level_id"])
+		for idx in _entries.size():
+			if str(_entries[idx].get("id", "")) == req_id:
+				start = idx
+				break
 	# Gating: never open a level past the player's progress, whatever the caller asked for.
 	_load_index(clampi(mini(start, unlocked), 0, _entries.size() - 1))
 
 func _store() -> ProgressStore:
-	return _proto_store if _proto_store != null else Progress.get_store()
+	if _campaign != CampaignCatalog.CLASSIC:
+		return _proto_store
+	return Progress.get_store()
 
 ## Isolated route (GP-1 prototype, Chapter 1): its own store, Carved Pearl board (the appearance
 ## setting), and a light haptic tick on each door pulse.
@@ -329,7 +346,11 @@ func _record_win() -> void:
 ## written copy is durable; neither written is not.
 func _persist_win() -> void:
 	var store := _store()
-	var result := store.record_completion(_campaign, str(_entry["id"]), _index, _earned)
+	if store == null:
+		_save_status = "failed"
+		_show_save_status()
+		return
+	var result := store.record_confirmed_completion(_campaign, str(_entry["id"]), _index, _earned) if _campaign == CampaignCatalog.COMMERCIAL else store.record_completion(_campaign, str(_entry["id"]), _index, _earned)
 	var v2_ok := int(result.get("v2", FAILED)) == OK
 	var v1 := int(result.get("v1", -1))
 	var v1_ok := v1 == OK

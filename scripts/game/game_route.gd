@@ -5,6 +5,7 @@ extends RefCounted
 ## v2 opens the unified GameScreen. Any other value falls back to legacy.
 
 const ENGINE_SETTING := "gameplay/engine"
+const COMMERCIAL_SETTING := "gameplay/commercial_campaign"
 const LEGACY := "legacy"
 const V2 := "v2"
 const LEGACY_SCENE := "res://scenes/Game.tscn"
@@ -14,6 +15,9 @@ const LEVELS_SCENE := "res://scenes/LevelSelect.tscn"
 const EDITOR_SCENE := "res://scenes/Editor.tscn"
 ## Dev-only Chapter 1 level list (isolated store; never the Classic level select).
 const CHAPTER1_SCENE := "res://scenes/Chapter1Select.tscn"
+
+static func is_commercial_enabled() -> bool:
+	return bool(ProjectSettings.get_setting(COMMERCIAL_SETTING, false))
 
 ## Test seam, never set in production: when valid, go() calls it with the scene path
 ## instead of changing scene.

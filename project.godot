@@ -32,6 +32,7 @@ window/stretch/aspect="expand"
 [gameplay]
 
 engine="legacy"
+commercial_campaign=false
 exit_past=0.34
 exit_past_edge=0.12
 

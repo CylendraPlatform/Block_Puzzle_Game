@@ -18,6 +18,10 @@ var dir := "user://"
 var classic_count := 100
 ## Classic completions are also written to progress.save in the legacy format.
 var dual_write_v1 := true
+## Controls whether _load() reads/migrates legacy progress.save. Disabled for isolated commercial stores.
+var migrate_v1 := true
+## Campaign keys ensured on load. Empty = legacy defaults (CLASSIC + CHAPTER1).
+var _ensure_campaigns_list: Array = []
 ## {campaign: {"unlocked": int, "stars": {level_id: int}}}
 var campaigns := {}
 var seq := 0
@@ -39,9 +43,18 @@ var _crash_at := ""
 
 ## Loads (with recovery, migration and the v1 merge) from `base_dir`.
 static func open(base_dir := "user://", classic_levels := 100) -> ProgressStore:
+	return open_configured(base_dir, {"classic_count": classic_levels})
+
+## Opens a ProgressStore with isolation/migration options applied BEFORE _load().
+static func open_configured(base_dir := "user://", options: Dictionary = {}) -> ProgressStore:
 	var store := ProgressStore.new()
 	store.dir = base_dir if base_dir.ends_with("/") else base_dir + "/"
-	store.classic_count = classic_levels
+	store.classic_count = int(options.get("classic_count", 100))
+	store.dual_write_v1 = bool(options.get("dual_write_v1", true))
+	store.migrate_v1 = bool(options.get("migrate_v1", true))
+	var ensure: Variant = options.get("ensure_campaigns", [])
+	if ensure is Array:
+		store._ensure_campaigns_list = ensure.duplicate()
 	store._load()
 	return store
 
@@ -53,6 +66,45 @@ func unlocked(campaign: String) -> int:
 
 func stars(campaign: String, level_id: String) -> int:
 	return int(_campaign(campaign)["stars"].get(level_id, 0))
+
+## Records a completed level with durable confirmation (R3-IR-003).
+## Rolls back in-memory mutations if the write fails and persisted disk state does not confirm it.
+func record_confirmed_completion(campaign: String, level_id: String, order_index: int, earned: int) -> Dictionary:
+	if read_only:
+		return {"ok": false, "status": "read_only", "v2": ERR_UNAUTHORIZED, "v1": ERR_UNAUTHORIZED}
+	var c := _campaign(campaign)
+	var prev_unlocked := int(c["unlocked"])
+	var prev_stars: Dictionary = (c["stars"] as Dictionary).duplicate(true)
+	var prev_seq := seq
+	var s := clampi(earned, 1, MAX_STARS)
+	var target_stars := maxi(s, int(c["stars"].get(level_id, 0)))
+	var target_unlocked := maxi(prev_unlocked, order_index + 1)
+	c["stars"][level_id] = target_stars
+	c["unlocked"] = target_unlocked
+	var res := save()
+	if int(res.get("v2", FAILED)) == OK:
+		return {"ok": true, "status": "saved", "v2": OK, "v1": int(res.get("v1", -1))}
+	# Ambiguous write (e.g. crash/error after rename): resolve against persisted primary on disk.
+	if _persisted_has_completion(campaign, level_id, target_stars, target_unlocked):
+		return {"ok": true, "status": "saved", "v2": OK, "v1": int(res.get("v1", -1))}
+	c["unlocked"] = prev_unlocked
+	c["stars"] = prev_stars
+	seq = prev_seq
+	return {"ok": false, "status": "failed", "v2": int(res.get("v2", FAILED)), "v1": int(res.get("v1", -1))}
+
+func _persisted_has_completion(campaign: String, level_id: String, min_stars: int, min_unlocked: int) -> bool:
+	var p := _path(V2_FILE)
+	if not FileAccess.file_exists(p):
+		return false
+	var parsed := _parse_v2(FileAccess.get_file_as_string(p))
+	if parsed.is_empty() or parsed.has("newer"):
+		return false
+	var camps: Dictionary = parsed.get("campaigns", {})
+	if not camps.has(campaign) or not (camps[campaign] is Dictionary):
+		return false
+	var c: Dictionary = camps[campaign]
+	var stars_dict: Dictionary = c.get("stars", {}) if c.get("stars", {}) is Dictionary else {}
+	return int(stars_dict.get(level_id, 0)) >= min_stars and int(c.get("unlocked", 0)) >= min_unlocked
 
 ## Records a completed level: stars only ever improve; `unlocked` becomes at least
 ## order_index + 1 (order_index is the level's 0-based position in its campaign).
@@ -127,7 +179,7 @@ func _load() -> void:
 			best_source = str(item[1])
 	var changed := false
 	if best.is_empty():
-		var v1 := _read_v1()
+		var v1 := _read_v1() if migrate_v1 else {}
 		campaigns = {}
 		_ensure_campaigns()
 		if not v1.is_empty():
@@ -138,10 +190,10 @@ func _load() -> void:
 		migration = {
 			"from": V1_FILE,
 			"source_version": 1,
-			"source_sha256": FileAccess.get_sha256(_path(V1_FILE)) if FileAccess.file_exists(_path(V1_FILE)) else "",
+			"source_sha256": FileAccess.get_sha256(_path(V1_FILE)) if migrate_v1 and FileAccess.file_exists(_path(V1_FILE)) else "",
 			"at_unix": int(Time.get_unix_time_from_system()),
 		}
-		changed = true
+		changed = migrate_v1 or not _ensure_campaigns_list.is_empty()
 	else:
 		campaigns = best["campaigns"]
 		seq = int(best["seq"])
@@ -151,7 +203,7 @@ func _load() -> void:
 		if best_source != "primary":
 			warnings.append("recovered progress from %s" % best_source)
 			changed = true
-		if _merge_classic(_read_v1()):
+		if migrate_v1 and _merge_classic(_read_v1()):
 			changed = true
 	if changed:
 		var err := _write_v2()
@@ -397,5 +449,9 @@ func _campaign(name: String) -> Dictionary:
 	return campaigns[name]
 
 func _ensure_campaigns() -> void:
+	if not _ensure_campaigns_list.is_empty():
+		for c in _ensure_campaigns_list:
+			_campaign(str(c))
+		return
 	_campaign(CLASSIC)
 	_campaign(CHAPTER1)

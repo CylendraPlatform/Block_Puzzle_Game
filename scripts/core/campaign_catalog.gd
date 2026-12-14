@@ -9,6 +9,7 @@ extends RefCounted
 ## built so far; they play on the dev-only route with an isolated store (GameLaunch).
 
 const CLASSIC := "classic"
+const COMMERCIAL := "campaign"
 const CHAPTER1 := "chapter1"
 ## GP-1 prototype levels A, B and C (dev route only; isolated progress store). Never part of
 ## Classic, Chapter 1 or the level select.
@@ -30,7 +31,135 @@ static func build(campaign: String) -> Dictionary:
 	if campaign == GATE_PROTO:
 		return _build_v2_list(GATE_PROTO, GATE_PROTO_DIR, GATE_PROTO_FILES, func(order: int, name: String) -> String:
 			return "Prototype %s — %s" % [String.chr(65 + order), name])
+	if campaign == COMMERCIAL:
+		var comm := build_commercial()
+		return {"levels": comm["levels"], "diagnostics": comm["diagnostics"]}
 	return {"levels": [], "diagnostics": PackedStringArray(["unknown campaign '%s'" % campaign])}
+
+## Strict commercial campaign catalog (R3-IR-004). Any diagnostic sets ok=false and blocks launch.
+static func build_commercial(chapters_override: Variant = null) -> Dictionary:
+	var chapters_spec: Array = chapters_override if chapters_override is Array else _default_commercial_chapters()
+	var diags := PackedStringArray()
+	if chapters_spec.is_empty():
+		diags.append("commercial catalog has no chapters")
+		return {"ok": false, "chapters": [], "levels": [], "diagnostics": diags}
+	var seen_chapters := {}
+	var seen_levels := {}
+	var out_chapters: Array = []
+	var out_levels: Array = []
+	var global_order := 0
+	for expected_order in chapters_spec.size():
+		var ch_raw: Variant = chapters_spec[expected_order]
+		if not (ch_raw is Dictionary):
+			diags.append("chapter %d is not a Dictionary" % expected_order)
+			continue
+		var ch: Dictionary = ch_raw
+		if typeof(ch.get("id", null)) != TYPE_STRING or str(ch["id"]).is_empty():
+			diags.append("chapter %d: missing or non-string id" % expected_order)
+			continue
+		var ch_id := str(ch["id"])
+		if seen_chapters.has(ch_id):
+			diags.append("duplicate chapter id '%s'" % ch_id)
+			continue
+		seen_chapters[ch_id] = true
+		if typeof(ch.get("order", null)) != TYPE_INT or int(ch["order"]) != expected_order:
+			diags.append("chapter '%s': order must be %d" % [ch_id, expected_order])
+		if typeof(ch.get("title", null)) != TYPE_STRING or str(ch["title"]).is_empty():
+			diags.append("chapter '%s': missing or non-string title" % ch_id)
+		var ch_levels_raw: Variant = ch.get("levels", null)
+		if not (ch_levels_raw is Array) or (ch_levels_raw as Array).is_empty():
+			diags.append("chapter '%s': levels must be a non-empty Array" % ch_id)
+			continue
+		var ch_levels: Array = []
+		var mandatory_count := 0
+		for lv_raw in (ch_levels_raw as Array):
+			if not (lv_raw is Dictionary):
+				diags.append("chapter '%s': level entry is not a Dictionary" % ch_id)
+				continue
+			var lv: Dictionary = lv_raw
+			if typeof(lv.get("id", null)) != TYPE_STRING or str(lv["id"]).is_empty():
+				diags.append("chapter '%s': level missing string id" % ch_id)
+				continue
+			var lid := str(lv["id"])
+			if seen_levels.has(lid):
+				diags.append("duplicate level id '%s'" % lid)
+				continue
+			seen_levels[lid] = true
+			if typeof(lv.get("path", null)) != TYPE_STRING or not str(lv["path"]).begins_with("res://levels_v2/"):
+				diags.append("level '%s': disallowed or invalid path '%s'" % [lid, str(lv.get("path", ""))])
+				continue
+			var lpath := str(lv["path"])
+			if not FileAccess.file_exists(lpath):
+				diags.append("level '%s': file not found '%s'" % [lid, lpath])
+				continue
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(lpath))
+			if not (parsed is Dictionary):
+				diags.append("level '%s': invalid JSON at '%s'" % [lid, lpath])
+				continue
+			var def: Dictionary = parsed
+			if str(def.get("id", "")) != lid:
+				diags.append("level '%s': manifest id does not match JSON id '%s'" % [lid, str(def.get("id", ""))])
+				continue
+			var vdiags := LevelValidator.validate_v2(def)
+			if not vdiags.is_empty():
+				diags.append("level '%s': failed v2 validation (%s)" % [lid, vdiags[0]])
+				continue
+			var par := int(def.get("authored_metrics", {}).get("par", 0))
+			if par <= 0:
+				diags.append("level '%s': authored_metrics.par must be > 0" % lid)
+				continue
+			var mandatory := true
+			if lv.has("mandatory"):
+				if typeof(lv["mandatory"]) != TYPE_BOOL:
+					diags.append("level '%s': mandatory must be bool" % lid)
+					continue
+				mandatory = bool(lv["mandatory"])
+			if mandatory:
+				mandatory_count += 1
+			var entry := {
+				"id": lid,
+				"campaign": COMMERCIAL,
+				"chapter_id": ch_id,
+				"order": global_order,
+				"path": lpath,
+				"par": par,
+				"mandatory": mandatory,
+				"legacy_id": 0,
+				"title": "%s — %s" % [str(ch.get("title", ch_id)), str(def.get("name", lid))],
+			}
+			ch_levels.append(entry)
+			out_levels.append(entry)
+			global_order += 1
+		if mandatory_count == 0:
+			diags.append("chapter '%s': must contain at least one mandatory level" % ch_id)
+		out_chapters.append({
+			"id": ch_id,
+			"order": expected_order,
+			"title": str(ch.get("title", ch_id)),
+			"levels": ch_levels,
+		})
+	var ok := diags.is_empty()
+	return {
+		"ok": ok,
+		"chapters": out_chapters if ok else [],
+		"levels": out_levels if ok else [],
+		"diagnostics": diags,
+	}
+
+static func _default_commercial_chapters() -> Array:
+	var ch1_levels: Array = []
+	for i in CHAPTER1_FILES.size():
+		ch1_levels.append({
+			"id": "ch1-%02d" % (i + 1),
+			"path": CHAPTER1_DIR + CHAPTER1_FILES[i],
+			"mandatory": true,
+		})
+	return [{
+		"id": "ch-01",
+		"order": 0,
+		"title": "Chapter 1",
+		"levels": ch1_levels,
+	}]
 
 static func levels(campaign: String) -> Array:
 	return build(campaign)["levels"]
