@@ -35,7 +35,7 @@ Documentation is not proof; verify code/runtime behavior and record discrepancie
 - Levels & verification: `levels/` (100 Classic), `levels_v2/` (`pilot/`, `td36/`, `gate_proto/`, `chapter1/`, `benchmark*`), `test/`, `tools/`
 
 ## Required checks
-Run sequentially from repo root using the actual installed Godot binary (never concurrently, as processes share `user://`; on Windows, override `$env:APPDATA` to an isolated temp directory when isolating test saves from real player data):
+Run sequentially from repo root using the actual installed Godot binary (never concurrently, as processes share `user://`). Before running state-writing tests on Windows, establish a unique isolated directory via `$env:APPDATA`, verify actual `OS.get_user_data_dir()` resolution, and restore `$env:APPDATA` after execution. Preserve complete test logs (exact command, full stdout, full stderr, exit code, duration, assertion summary) and explicitly record any Godot `ERROR` or `WARNING` output even when the exit code is `0`:
 ```sh
 godot --headless --path . --script res://test/test_rules.gd
 godot --headless --path . --script res://test/validate_all.gd

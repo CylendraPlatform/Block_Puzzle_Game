@@ -27,7 +27,7 @@ See `PROJECT_MANIFEST.md`, `docs/commercial/06_IMPLEMENTATION_ROADMAP.md`, `docs
 - Godot editor (console): `D:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe` (`4.7.2.stable`)
 - Android SDK: `D:\Android\Sdk` (platforms 35/36, NDK 27, build-tools 35–37). Validated baseline: **JDK 21** (host currently has **JDK 25.0.3** installed; do not assume JDK 25 compatibility without validation).
 - Export templates: installed under `%APPDATA%\Godot\export_templates\4.7.2.stable`.
-- Windows shell note: PowerShell 5.1 uses `;` instead of `&&` and `& "$GODOT" ...`; bash scripts under `tools/release/` run via Git Bash (`C:\Program Files\Git\bin\bash.exe`). Isolate `user://` in Windows tests by overriding `$env:APPDATA` to a temp directory.
+- Windows shell note: PowerShell 5.1 uses `;` instead of `&&` and `& "$GODOT" ...`; bash scripts under `tools/release/` run via Git Bash (`C:\Program Files\Git\bin\bash.exe`). For isolated Windows test runs, set `$env:APPDATA` to a unique temp directory, verify `OS.get_user_data_dir()` resolution, restore `$env:APPDATA` afterward, preserve full stdout/stderr logs with exit codes and durations, and explicitly record any Godot `ERROR`/`WARNING` output even on exit `0`.
 
 ## Common commands
 ```bash
