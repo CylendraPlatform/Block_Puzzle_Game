@@ -1,42 +1,48 @@
 # Agent Engineering Guide — Block Puzzle Game
 
-This is the shared entry point for Claude Code, Cursor, Codex, and other agents. Read this before editing.
+This is the shared entry point for Claude Code, Cursor, Codex, Antigravity, and other agents. Read this before editing.
+
+## Governance & standards
+- **Engineering baseline:** Cylendra Engineering Standards R2 (`AADOS v1.5`, `AEGS v1.3`, `AATOS v1.2`, `Claude Code — Ali Mode v1.4`), `G1 Standard / P3 / T0`, per `PROJECT_MANIFEST.md`.
+- **Companion design standard:** `CDES v1.0 r1` (`REQUIRED REFERENCE / SOURCE PACKAGE PENDING` — do not claim final design compliance until the controlled package is available).
+- **Antigravity compatibility:** Agent-independent requirements in AADOS/AEGS/AATOS apply directly. For Ali Mode v1.4 execution levels, Antigravity maps read-only discovery to `read_file`/PowerShell inspection, `T0` single-session to one Antigravity session, read-only parallel audit to `research` subagents, worktrees to `git worktree` or `branch`/`share` subagents, and shell commands to Windows PowerShell 5.1.
 
 ## Project
 Original English-only Godot 4.7.2/GDScript Android sliding-block puzzle game. Colored polyomino pieces move on a grid and exit via matching-color gates. Color Block Jam is a gameplay-feel benchmark, not a source of code, art, names, audio, or levels.
 
 ## Session startup
-1. Read `AGENTS.md`, `docs/tasks/CURRENT_TASK.md`, relevant `docs/runbooks/` and documentation, and tool-specific rules.
+1. Read `AGENTS.md`, `PROJECT_MANIFEST.md`, `docs/commercial/06_IMPLEMENTATION_ROADMAP.md`, `docs/commercial/DECISIONS_REGISTER.md`, relevant `docs/runbooks/` and tool-specific rules.
 2. Inspect `git status --short`, branch, latest commits, environment, and implementation before making a change.
 3. Preserve uncommitted changes; never overwrite other agents' work.
 4. Work on one bounded task with acceptance criteria; do not expand scope silently.
 5. Record verification commands, exit codes, remaining issues, and task status.
 
 ## Canonical references
-- Active task: `docs/tasks/CURRENT_TASK.md`; backlog: `docs/tasks/BACKLOG.md`.
-- Product: `docs/GDD.md`, `docs/REFERENCE_SPEC.md`, `docs/LEVEL_SYSTEM.md`.
-- Engineering: `docs/TECHNICAL_DESIGN.md`, `docs/VISUAL_DESIGN_SYSTEM.md`.
-- Evidence: `docs/PRODUCTION_UPGRADE_REPORT.md`, `docs/LEVEL_QUALITY_REPORT.md`.
-- Build: `docs/BUILD.md`; quality: `docs/TEST_PLAN.md`.
+- Governance & manifest: `PROJECT_MANIFEST.md`, `docs/commercial/DECISIONS_REGISTER.md`, `docs/commercial/DOC_RECONCILIATION.md`.
+- Roadmap (authoritative R0–R11): `docs/commercial/06_IMPLEMENTATION_ROADMAP.md` (supersedes `docs/tasks/CURRENT_TASK.md` and `docs/tasks/BACKLOG.md`).
+- Product & economy: `docs/commercial/02_COMMERCIAL_GDD.md`, `docs/commercial/03_ADVANCED_MECHANICS_INTEGRATION_MATRIX.md`, `docs/commercial/04_GAME_ECONOMY_SPEC.md`, `docs/commercial/05_CHAPTER_BLUEPRINT_100_LEVELS.md`.
+- Engineering & architecture: `docs/architecture/SAVE_FOUNDATION_R1.md`, `docs/architecture/STATE_TRUE_RENDERING_R2.md`, `docs/v2/SCHEMA_V2.md`, `docs/decisions/`.
+- Build & quality: `docs/BUILD.md`, `docs/runbooks/testing.md`, `docs/commercial/07_QA_AND_ACCEPTANCE_GATES.md`, `.github/workflows/godot-ci.yml`.
 Documentation is not proof; verify code/runtime behavior and record discrepancies.
 
 ## Source map
-- Core puzzle rules, BFS solver: `scripts/core/rules.gd`
-- Level parsing and content: `scripts/core/level.gd`, `scripts/core/catalog.gd`, `levels/`
-- Input and rendering: `scripts/game/board_view.gd`; controller: `scripts/game/game.gd`
-- UI: `scripts/ui/`, `scenes/`, `themes/`
-- Service adapters: `scripts/services/` (ads, IAP, analytics are not live)
-- Verification: `test/`
+- Core legacy & shared: `scripts/core/rules.gd`, `level.gd`, `catalog.gd`, `classic_score.gd`, `settings.gd`, `atomic_file.gd`, `progress_store.gd`
+- Core v2 engine & solver: `scripts/core/puzzle_engine.gd`, `puzzle_state.gd`, `puzzle_action.gd`, `puzzle_event.gd`, `puzzle_session_v2.gd`, `conditions.gd`, `effects.gd`, `gate_rules.gd`, `campaign_rules.gd`, `level_validator.gd`, `level_loader.gd`, `v1_adapter.gd`, `solver_v2.gd`, `puzzle_metrics.gd`, `campaign_catalog.gd`
+- Gameplay & routing: `scripts/game/game_route.gd`, `game_launch.gd`, `game.gd`, `board_view.gd`, `game_screen.gd`, `board_view_v2.gd`
+- Presentation & design: `scripts/presentation/` (`board_geometry.gd`, `board_skin.gd`, `gate_look.gd`, `theme_registry.gd`, `theme_tokens.gd`), `themes/`, `assets/`, `design/`
+- UI & Editor: `scripts/ui/`, `scripts/editor/`, `scenes/`
+- Autoload services: `scripts/services/` (`progress_service.gd`, `analytics.gd`, `ads_service.gd`, `iap_service.gd` — ads/IAP/analytics not live), `scripts/audio/audio_manager.gd`
+- Levels & verification: `levels/` (100 Classic), `levels_v2/` (`pilot/`, `td36/`, `gate_proto/`, `chapter1/`, `benchmark*`), `test/`, `tools/`
 
 ## Required checks
-Run from repo root using the actual installed Godot binary:
+Run sequentially from repo root using the actual installed Godot binary (never concurrently, as processes share `user://`; on Windows, override `$env:APPDATA` to an isolated temp directory when isolating test saves from real player data):
 ```sh
 godot --headless --path . --script res://test/test_rules.gd
 godot --headless --path . --script res://test/validate_all.gd
 godot --headless --path . --script res://test/test_services.gd
 godot --headless --path . --script res://test/test_drag.gd
 ```
-The 100-level validator checks solver reachability, not fun or balance. Headless tests are not Android performance or visual QA.
+Full CI list: `.github/workflows/godot-ci.yml` (`headless` + `classic-compat` + `tools/release/check_release_metadata.sh`). The 100-level validator checks solver reachability, not fun or balance. Headless tests are not Android performance or visual QA.
 
 ## Safety and scope
 - Never force-push, reset others' work, merge to `main`, or change global agent settings without approval.

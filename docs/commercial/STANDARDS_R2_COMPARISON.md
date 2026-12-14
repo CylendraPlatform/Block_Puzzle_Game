@@ -1,6 +1,6 @@
 # Standards comparison: controlled v1.4 set vs R2 package (decision D1)
 
-Status: prepared for the owner's adoption decision. **No standard is replaced by this document.** The project continues provisionally on AADOS v1.4, AEGS v1.2, AATOS v1.1 and Claude Code Ali Mode v1.3 (D1).
+Status: **Adopted (2026-12-14, owner direction).** Historical comparison prepared on 2026-12-12 when the project operated provisionally on AADOS v1.4, AEGS v1.2, AATOS v1.1 and Claude Code Ali Mode v1.3 (D1). That historical record is preserved below.
 
 Method: the R2 zip was extracted into an isolated scratch folder (nothing executed). DOCX text was extracted for both sets and diffed with the same extractor. The controlled `.md` files match their DOCX twins textually (match ratio 0.997–1.000; differences are list numbering only), so the diffs below are the real md → R2 changes. Labels: VERIFIED = seen in the file; INFERRED = interpretation.
 
@@ -68,6 +68,7 @@ For this project (G1, offline game, no server, no payments at launch):
 - Recovery targets: wallet and progress stores already have atomic-write and backup rules (04 §6); RPO/RTO would be stated as "last committed write / next launch".
 - No new infrastructure required. Adoption cost: documentation only.
 
-## 6. Decision requested
+## 6. Decision outcome (updated 2026-12-14)
 
-Adopt R2 only after independent confirmation of the approval (§4). Until then this pack cites v1.4-set section numbers.
+- **2026-12-12 (historical):** Adoption deferred pending owner confirmation.
+- **2026-12-14 (owner direction):** Cylendra Engineering Standards R2 (`AADOS v1.5`, `AEGS v1.3`, `AATOS v1.2`, `Claude Code — Ali Mode v1.4`) adopted as the project engineering baseline, retaining `G1 Standard / P3 / T0`, `HIGH`-risk classifications, and `G2` escalation rules. `CDES v1.0 r1` remains `REQUIRED REFERENCE / SOURCE PACKAGE PENDING`.

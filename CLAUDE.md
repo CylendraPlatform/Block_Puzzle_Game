@@ -11,22 +11,23 @@ Block Puzzle Game — an original Android sliding-block puzzle built in **Godot 
 - Every shipped level must be **solver-verified** (`validate_all.gd` = 0 failures).
 
 ## Layout
-- `scripts/core/` — pure logic/data (no scene deps; unit-tested): `level`, `rules`
-  (slide + BFS solver), `catalog`, `settings`.
-- `scripts/game/` — `board_view` (render + touch input), `game` (controller).
-- `scripts/ui/` — menu, level select, settings screens.
+- `scripts/core/` — pure logic/data (no scene deps; unit-tested): legacy `level`, `rules`, `catalog`, `settings`; v2 `puzzle_engine`, `puzzle_state`, `puzzle_action`, `puzzle_event`, `puzzle_session_v2`, `conditions`, `effects`, `gate_rules`, `campaign_rules`, `level_validator`, `solver_v2`, `atomic_file`, `progress_store`, `campaign_catalog`.
+- `scripts/game/` — `game_route`, `game_launch`, legacy `board_view` + `game`, v2 `board_view_v2` + `game_screen`.
+- `scripts/presentation/` — `board_geometry`, `board_skin` (Carved Pearl), `gate_look`, `theme_registry`, `theme_tokens`.
+- `scripts/ui/` — menu, level select, chapter1 select, settings, safe area, `td35_theme`, `dev_access`.
 - `scripts/editor/` — level editor + canvas.
-- `scripts/services/` — `analytics`, `ads_service`, `iap_service` (autoloads).
-- `scripts/audio/` — `audio_manager` (autoload).
-- `scenes/` — thin `.tscn` wrappers; `levels/` — 100 JSON levels; `assets/audio/` — WAVs.
-- `test/` — headless tests + generator; `docs/` — design docs.
+- `scripts/services/` — `progress_service` (`Progress`), `analytics`, `ads_service`, `iap_service` (autoloads; ads/IAP/analytics off).
+- `scripts/audio/` — `audio_manager` (`Audio` autoload).
+- `scenes/`, `themes/`, `assets/`, `design/`, `levels/` (100 Classic JSONs), `levels_v2/` (`pilot/`, `td36/`, `gate_proto/`, `chapter1/`, `benchmark*`).
+- `test/`, `tools/`, `docs/` (authoritative commercial pack in `docs/commercial/`, `PROJECT_MANIFEST.md`).
 
-See `docs/TECHNICAL_DESIGN.md`, `docs/LEVEL_SYSTEM.md`, `docs/MONETIZATION.md`.
+See `PROJECT_MANIFEST.md`, `docs/commercial/06_IMPLEMENTATION_ROADMAP.md`, `docs/architecture/SAVE_FOUNDATION_R1.md`, `docs/architecture/STATE_TRUE_RENDERING_R2.md`.
 
 ## Tooling (verified machine paths)
-- Godot editor (console): `D:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe`
-- Android SDK: `D:\Android\Sdk` (platforms 35/36, NDK 27, build-tools 36). JDK 21.
+- Godot editor (console): `D:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe` (`4.7.2.stable`)
+- Android SDK: `D:\Android\Sdk` (platforms 35/36, NDK 27, build-tools 35–37). Validated baseline: **JDK 21** (host currently has **JDK 25.0.3** installed; do not assume JDK 25 compatibility without validation).
 - Export templates: installed under `%APPDATA%\Godot\export_templates\4.7.2.stable`.
+- Windows shell note: PowerShell 5.1 uses `;` instead of `&&` and `& "$GODOT" ...`; bash scripts under `tools/release/` run via Git Bash (`C:\Program Files\Git\bin\bash.exe`). Isolate `user://` in Windows tests by overriding `$env:APPDATA` to a temp directory.
 
 ## Common commands
 ```bash

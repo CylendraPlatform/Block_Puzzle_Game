@@ -25,7 +25,7 @@ The owner answered OI-1 to OI-11 in the PR #40 review. Each decision below is re
 
 | ID | Owner decision | Applied in | Still open |
 |---|---|---|---|
-| OI-1 | R2 adoption stays pending explicit owner confirmation. Continue with the previous versions (v1.4 set). | `STANDARDS_R2_COMPARISON.md` §6; `PROJECT_MANIFEST.md` | owner confirmation of R2 approval (against zip SHA-256 `914f9e0d…ef7ab`) |
+| OI-1 | R2 adoption stayed pending on 2026-12-12 (continued provisionally on v1.4 set). **Updated 2026-12-14:** Owner directed adoption of Cylendra Engineering Standards R2 (`AADOS v1.5`, `AEGS v1.3`, `AATOS v1.2`, `Claude Code — Ali Mode v1.4`) while retaining `G1 Standard / P3 / T0`, `HIGH`-risk classifications, and `G2` escalation rules. Companion `CDES v1.0 r1` remains `REQUIRED REFERENCE / SOURCE PACKAGE PENDING`. | `STANDARDS_R2_COMPARISON.md` §6; `PROJECT_MANIFEST.md` | `CDES v1.0 r1` controlled package pending |
 | OI-2 | Keep Classic-compatible Undo scoring (Undo does not refund a scoring move), explained clearly in the UI. | 02 §4.1; 06 R4; 07 QG-LEVEL | UI wording, checked in the slice playtest |
 | OI-3 | A hint caps the attempt at 2 stars; 3 stars means an unassisted solve. | 02 §4.4; 04 §4; 06 R4 | none |
 | OI-4 | The next chapter unlocks when all mandatory levels are completed; no stars required. | 02 §7; 06 R3 | none |
@@ -47,7 +47,7 @@ The owner answered OI-1 to OI-11 in the PR #40 review. Each decision below is re
 
 ## 3. Decisions still needing owner confirmation
 
-1. R2 standards adoption (OI-1).
+1. ~~R2 standards adoption (OI-1).~~ **Adopted 2026-12-14** (owner direction); `CDES v1.0 r1` controlled package remains pending.
 2. The OI-5 compatibility assessment result before any change to the blocker schema.
 3. The pre-release validation-round plan (OI-9).
 4. Final earn and spend values (OI-10), after playtest data.
