@@ -33,7 +33,9 @@ func _run() -> void:
 	_store_dir_failure_fails_closed()
 	_failed_write_does_not_mutate_unlocks()
 	_cold_reopen_after_every_fault_step()
+	_unresolved_tmp_cleanup_failure_and_corrupt_recovery()
 	_stale_store_conflict_fails_closed()
+	_same_seq_inconsistent_and_store_ownership()
 	_ambiguous_after_rename_resolved_from_disk()
 	_backup_recovery_and_read_only()
 	await _gamescreen_never_falls_back_to_classic()
@@ -167,10 +169,78 @@ func _stale_store_conflict_fails_closed() -> void:
 	_ok(str(stale_res.get("status", "")) == "stale_conflict", "stale: status == stale_conflict")
 	_ok(s1.read_only, "stale: s1 fails closed (read_only)")
 	var check := ProgressStore.open_configured(d, {
-		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false,
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false, "recover_tmp": false,
 		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
 	})
 	_ok(check.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 3 and check.stars(CampaignCatalog.COMMERCIAL, "ch1-03") == 0, "stale: s2 progress preserved, s1 write did not clobber")
+
+func _unresolved_tmp_cleanup_failure_and_corrupt_recovery() -> void:
+	var d := ROOT + "unresolved_tmp/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+	var s := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false, "recover_tmp": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	_ok(bool(s.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 2)["ok"]), "unresolved: ch1-01 committed")
+	s._crash_at = "progress_v2.save:after_tmp"
+	s._fail_tmp_cleanup = true
+	var r := s.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	s._crash_at = ""
+	s._fail_tmp_cleanup = false
+	_ok(not bool(r.get("ok", true)) and str(r.get("status", "")) == "unresolved", "unresolved: cleanup failure returns status='unresolved'")
+	_ok(s.read_only, "unresolved: store fails closed (read_only=true)")
+	_ok(FileAccess.file_exists(d + "progress_v2.save.tmp"), "unresolved: .tmp still exists on disk")
+
+	# Reopen with commercial policy (recover_tmp=false): .tmp must NOT be promoted!
+	var reopened := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false, "recover_tmp": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	_ok(reopened.stars(CampaignCatalog.COMMERCIAL, "ch1-01") == 2, "unresolved reopen: committed ch1-01 preserved")
+	_ok(reopened.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 0, "unresolved reopen: unconfirmed .tmp ch1-02 NOT authorized")
+
+	# Corrupt primary + valid .bak -> recovers .bak, ignores .tmp
+	reopened.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 2)
+	reopened.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-03", 2, 3)
+	var pf := FileAccess.open(d + "progress_v2.save", FileAccess.WRITE)
+	pf.store_string("{corrupt_primary")
+	pf.close()
+	var rec := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false, "recover_tmp": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	_ok(rec.load_source == "backup" and rec.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 2, "commercial corrupt primary recovers committed .bak")
+
+func _same_seq_inconsistent_and_store_ownership() -> void:
+	var d := ROOT + "same_seq_ownership/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+	var s1 := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false, "recover_tmp": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	s1.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 2)
+	var s2 := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false, "recover_tmp": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	# Mutate s1 in memory (not via s2) or overwrite s1's ch1-01 with different stars at same seq via fresh store?
+	# Simulate same seq on disk with different state by having s2 record ch1-02 at seq=2, while s1 manually has seq=2 with ch1-03
+	s2.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	s1.seq = s2.seq
+	var res := s1.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-03", 2, 3)
+	_ok(not bool(res.get("ok", true)) and str(res.get("status", "")) == "stale_conflict", "same-seq inconsistent disk state triggers stale_conflict")
+	_ok(s1.read_only, "same-seq conflict sets read_only=true")
+
+	# Store ownership via Progress autoload
+	var old_dir := GameLaunch.campaign_store_dir
+	GameLaunch.campaign_store_dir = ROOT + "owned_camp/"
+	var prog := get_root().get_node("Progress")
+	prog.reset_commercial_store()
+	var inst1 = prog.store_for(CampaignCatalog.COMMERCIAL)
+	var inst2 = prog.store_for(CampaignCatalog.COMMERCIAL)
+	_ok(inst1 != null and inst1 == inst2, "Progress.store_for(COMMERCIAL) returns single authoritative instance")
+	GameLaunch.campaign_store_dir = old_dir
+	prog.reset_commercial_store()
 
 func _ambiguous_after_rename_resolved_from_disk() -> void:
 	var d := ROOT + "after_rename/"
@@ -224,7 +294,10 @@ func _gamescreen_never_falls_back_to_classic() -> void:
 	f.store_string("block")
 	f.close()
 	var old_dir := GameLaunch.campaign_store_dir
+	var old_flag := bool(ProjectSettings.get_setting(GameRoute.COMMERCIAL_SETTING, false))
+	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, true)
 	GameLaunch.campaign_store_dir = blocker + "/sub/"
+	get_root().get_node("Progress").reset_commercial_store()
 	GameLaunch.commercial("ch1-01")
 	var gs: Node = load("res://scenes/GameScreen.tscn").instantiate()
 	get_root().add_child(gs)
@@ -236,4 +309,6 @@ func _gamescreen_never_falls_back_to_classic() -> void:
 	_ok(gs._title.text == "Campaign storage unavailable", "GameScreen shows storage unavailable title")
 	get_root().remove_child(gs)
 	gs.free()
+	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, old_flag)
 	GameLaunch.campaign_store_dir = old_dir
+	get_root().get_node("Progress").reset_commercial_store()

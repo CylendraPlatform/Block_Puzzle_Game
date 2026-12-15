@@ -105,9 +105,16 @@ func _rejects_invalid_catalogs() -> void:
 	])
 	_ok(not bool(r11.get("ok", true)), "rejects path traversal with .. in resource path")
 
-	# 12. R301-F03: par must be a positive whole number
+	# 12. R301-F03 & R301-RV1-F03: par must be a finite positive whole number in supported range
+	_ok(CampaignCatalog.is_positive_whole(1), "par=1 is valid positive whole")
 	_ok(CampaignCatalog.is_positive_whole(3), "par=3 is valid positive whole")
 	_ok(CampaignCatalog.is_positive_whole(3.0), "par=3.0 (JSON float whole) is valid positive whole")
+	_ok(CampaignCatalog.is_positive_whole(1000000), "par=1000000 upper bound valid")
+	_ok(not CampaignCatalog.is_positive_whole(1000001), "par=1000001 above bound rejected")
+	_ok(not CampaignCatalog.is_positive_whole(2.000001), "par=2.000001 (approx-equal trap) rejected")
+	_ok(not CampaignCatalog.is_positive_whole(2.999999), "par=2.999999 (approx-equal trap) rejected")
+	_ok(not CampaignCatalog.is_positive_whole(INF), "par=INF rejected")
+	_ok(not CampaignCatalog.is_positive_whole(NAN), "par=NAN rejected")
 	_ok(not CampaignCatalog.is_positive_whole(2.5), "par=2.5 (fractional) rejected")
 	_ok(not CampaignCatalog.is_positive_whole(0), "par=0 rejected")
 	_ok(not CampaignCatalog.is_positive_whole(-1), "par=-1 rejected")

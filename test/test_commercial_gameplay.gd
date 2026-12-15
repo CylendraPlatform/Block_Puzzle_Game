@@ -1,0 +1,184 @@
+extends SceneTree
+## R3-02 Commercial Gameplay Integration & Save-State Hardening tests.
+## Exercises real GameScreen.tscn lifecycle, feature-flag enforcement, stable-ID launch,
+## locked/unknown rejection, truthful save-state UI, Next navigation, and Classic isolation.
+##   godot --headless --path . --script res://test/test_commercial_gameplay.gd
+
+const ROOT := "user://r302_gameplay_test/"
+var _fails := 0
+var _progress: Node
+
+func _ok(cond: bool, msg: String) -> void:
+	if cond:
+		print("  PASS  ", msg)
+	else:
+		print("  FAIL  ", msg)
+		_fails += 1
+
+func _rm_tree(path: String) -> void:
+	var abs_p := ProjectSettings.globalize_path(path)
+	if not DirAccess.dir_exists_absolute(abs_p):
+		return
+	for d in DirAccess.get_directories_at(abs_p):
+		_rm_tree(path.path_join(d) + "/")
+	for f in DirAccess.get_files_at(abs_p):
+		DirAccess.remove_absolute(abs_p.path_join(f))
+	DirAccess.remove_absolute(abs_p)
+
+func _initialize() -> void:
+	print("== test_commercial_gameplay ==")
+	_progress = get_root().get_node("Progress")
+	_run()
+
+func _run() -> void:
+	_rm_tree(ROOT)
+	var old_dir := GameLaunch.campaign_store_dir
+	var old_flag := bool(ProjectSettings.get_setting(GameRoute.COMMERCIAL_SETTING, false))
+	GameLaunch.campaign_store_dir = ROOT + "campaign/"
+	_progress.reset_commercial_store()
+
+	await _flag_disabled_blocks_launch()
+	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, true)
+	await _rejects_invalid_and_locked_launches()
+	await _end_to_end_win_and_next_navigation()
+	await _save_state_ui_outcomes()
+
+	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, old_flag)
+	GameLaunch.campaign_store_dir = old_dir
+	_progress.reset_commercial_store()
+	_rm_tree(ROOT)
+	print("== done: %d failure(s) ==" % _fails)
+	quit(1 if _fails > 0 else 0)
+
+func _open_gs() -> Node:
+	var gs: Node = load("res://scenes/GameScreen.tscn").instantiate()
+	get_root().add_child(gs)
+	while not gs.is_node_ready():
+		await process_frame
+	return gs
+
+func _close_gs(gs: Node) -> void:
+	get_root().remove_child(gs)
+	gs.free()
+
+func _flag_disabled_blocks_launch() -> void:
+	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, false)
+	var ok_req: bool = GameLaunch.commercial("ch1-01")
+	_ok(not ok_req, "GameLaunch.commercial refuses when feature flag is false")
+	var req := GameLaunch.take_request()
+	_ok(str(req["campaign"]) == CampaignCatalog.CLASSIC, "refused commercial launch leaves context as CLASSIC")
+
+	# Even if context were forced, GameScreen consumes flag and fails closed
+	GameLaunch.campaign = CampaignCatalog.COMMERCIAL
+	GameLaunch.level_id = "ch1-01"
+	var gs := await _open_gs()
+	_ok(gs._session == null, "GameScreen fails closed when commercial_campaign flag is false")
+	await _close_gs(gs)
+
+func _rejects_invalid_and_locked_launches() -> void:
+	# Empty level_id
+	_ok(GameLaunch.commercial(""), "GameLaunch.commercial('') accepted at request creation when flag true")
+	var gs0 := await _open_gs()
+	_ok(gs0._session == null, "GameScreen rejects empty commercial level_id (no index clamping)")
+	await _close_gs(gs0)
+
+	# Unknown level_id
+	GameLaunch.commercial("ch1-999")
+	var gs1 := await _open_gs()
+	_ok(gs1._session == null, "GameScreen rejects unknown commercial level_id")
+	await _close_gs(gs1)
+
+	# Locked level ch1-02 on fresh store
+	GameLaunch.commercial("ch1-02")
+	var gs2 := await _open_gs()
+	_ok(gs2._session == null, "GameScreen rejects locked commercial level ch1-02")
+	await _close_gs(gs2)
+
+func _solve_current(gs: Node) -> void:
+	var solved := SolverV2.solve(gs._definition, gs._session.state, 50000)
+	_ok(str(solved["status"]) == PuzzleEngine.SOLVED, "solver finds solution for %s" % str(gs._entry["id"]))
+	var witness: Array = solved["witness"]
+	for i in witness.size():
+		gs._on_commit(witness[i])
+		gs._board.reconcile()
+		if i < witness.size() - 1:
+			gs._session.input_locked = false
+			gs._board.set_locked(false)
+	gs._process(0.016)
+
+func _end_to_end_win_and_next_navigation() -> void:
+	GameLaunch.commercial("ch1-01")
+	var gs := await _open_gs()
+	_ok(gs._session != null and str(gs._entry.get("id", "")) == "ch1-01", "GameScreen opens ch1-01")
+	_ok(int(gs._entry.get("par", 0)) == 2, "ch1-01 par is 2")
+	await _solve_current(gs)
+	_ok(gs._save_status == "saved", "ch1-01 win saved")
+	_ok(gs._win_layer.visible and "3 / 3 Stars" in gs._win_stars.text, "win card shows 3 / 3 Stars")
+	_ok(not gs._next.disabled, "Next enabled after ch1-01 saved")
+
+	# Next advances to ch1-02
+	gs._on_next()
+	_ok(gs._session != null and str(gs._entry.get("id", "")) == "ch1-02", "Next launches authorized ch1-02")
+	await _close_gs(gs)
+
+	# Replay completed ch1-01
+	GameLaunch.commercial("ch1-01")
+	var gs_rep := await _open_gs()
+	_ok(gs_rep._session != null and str(gs_rep._entry.get("id", "")) == "ch1-01", "completed ch1-01 remains replayable")
+	await _close_gs(gs_rep)
+
+	# Complete ch1-02..ch1-05 in store and test end-of-campaign Next on ch1-05
+	var st = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-03", 2, 3)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-04", 3, 3)
+	GameLaunch.commercial("ch1-05")
+	var gs_end := await _open_gs()
+	_ok(gs_end._session != null and str(gs_end._entry.get("id", "")) == "ch1-05", "GameScreen opens ch1-05")
+	await _solve_current(gs_end)
+	_ok(gs_end._save_status == "saved", "ch1-05 win saved")
+	gs_end._on_next()
+	_ok(not gs_end._win_layer.visible and "complete" in gs_end._title.text.to_lower(), "Next at end of campaign shows completion state without wrapping")
+	await _close_gs(gs_end)
+
+func _save_state_ui_outcomes() -> void:
+	# 1. Failed save + Retry Save
+	var st = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	GameLaunch.commercial("ch1-01")
+	var gs := await _open_gs()
+	st._crash_at = "progress_v2.save:open"
+	await _solve_current(gs)
+	st._crash_at = ""
+	_ok(gs._save_status == "failed", "failed write sets _save_status='failed'")
+	_ok(gs._retry.visible and gs._next.disabled and gs._save_note.visible, "failed: Retry visible, Next disabled, note visible")
+	gs._on_retry_save()
+	_ok(gs._save_status == "saved" and not gs._retry.visible and not gs._next.disabled, "Retry Save recovers to saved and enables Next")
+	await _close_gs(gs)
+
+	# 2. Unresolved save
+	GameLaunch.commercial("ch1-01")
+	var gs_un := await _open_gs()
+	st._crash_at = "progress_v2.save:after_tmp"
+	st._fail_tmp_cleanup = true
+	await _solve_current(gs_un)
+	st._crash_at = ""
+	st._fail_tmp_cleanup = false
+	_ok(gs_un._save_status == "unresolved", "cleanup failure sets _save_status='unresolved'")
+	_ok(gs_un._next.disabled and not gs_un._retry.visible and gs_un._save_note.visible, "unresolved: Next disabled, Retry hidden, note visible")
+	await _close_gs(gs_un)
+	_progress.reset_commercial_store()
+
+	# 3. Read-only newer save
+	var ro_dir := ROOT + "ro_camp/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ro_dir))
+	var nf := FileAccess.open(ro_dir + "progress_v2.save", FileAccess.WRITE)
+	nf.store_string('{"save_version": 99, "seq": 5, "campaigns": {"campaign": {"unlocked": 1, "stars": {"ch1-01": 3}}}}')
+	nf.close()
+	GameLaunch.campaign_store_dir = ro_dir
+	_progress.reset_commercial_store()
+	GameLaunch.commercial("ch1-01")
+	var gs_ro := await _open_gs()
+	await _solve_current(gs_ro)
+	_ok(gs_ro._save_status == "read_only", "newer save sets _save_status='read_only'")
+	_ok(gs_ro._next.disabled and not gs_ro._retry.visible and gs_ro._save_note.visible, "read_only: Next disabled, Retry hidden, note visible")
+	await _close_gs(gs_ro)
