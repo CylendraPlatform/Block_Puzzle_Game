@@ -36,12 +36,15 @@ static func build(campaign: String) -> Dictionary:
 		return {"levels": comm["levels"], "diagnostics": comm["diagnostics"]}
 	return {"levels": [], "diagnostics": PackedStringArray(["unknown campaign '%s'" % campaign])}
 
+const MAX_PAR := 1000000
+
 static func is_positive_whole(v: Variant) -> bool:
 	if typeof(v) == TYPE_INT:
-		return int(v) > 0
+		var iv := int(v)
+		return iv >= 1 and iv <= MAX_PAR
 	if typeof(v) == TYPE_FLOAT:
 		var fv := float(v)
-		return is_finite(fv) and fv > 0.0 and is_equal_approx(fv, floor(fv))
+		return is_finite(fv) and fv >= 1.0 and fv <= float(MAX_PAR) and fv == floor(fv)
 	return false
 
 ## Strict commercial campaign catalog (R3-IR-004, R301-F03). Any diagnostic sets ok=false and blocks launch.

@@ -64,6 +64,26 @@ static func resume_level_id(store: ProgressStore, campaign_id: String, chapters:
 				return lid
 	return last_mandatory
 
+## Returns the next authorized playable level ID after `current_level_id` (within the current
+## chapter or into the next unlocked chapter), or "" when at the end of available content.
+static func next_playable_level_id(store: ProgressStore, campaign_id: String, chapters: Array, current_level_id: String) -> String:
+	var loc := _locate_level(chapters, current_level_id)
+	if loc.is_empty():
+		return ""
+	var start_ch: int = loc["chapter_idx"]
+	var start_lv: int = loc["level_idx"]
+	for ch_idx in range(start_ch, chapters.size()):
+		var ch: Dictionary = chapters[ch_idx]
+		if not is_chapter_unlocked(store, campaign_id, chapters, str(ch.get("id", ""))):
+			break
+		var levels: Array = ch.get("levels", [])
+		var first_lv := (start_lv + 1) if ch_idx == start_ch else 0
+		for lv_idx in range(first_lv, levels.size()):
+			var lid := str((levels[lv_idx] as Dictionary).get("id", ""))
+			if is_level_playable(store, campaign_id, chapters, lid):
+				return lid
+	return ""
+
 static func all_mandatory_completed(store: ProgressStore, campaign_id: String, chapters: Array) -> bool:
 	if store == null or chapters.is_empty():
 		return false

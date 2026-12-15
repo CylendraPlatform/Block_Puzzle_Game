@@ -20,8 +20,12 @@ var classic_count := 100
 var dual_write_v1 := true
 ## Controls whether _load() reads/migrates legacy progress.save. Disabled for isolated commercial stores.
 var migrate_v1 := true
+## Controls whether _load() considers .tmp files. Disabled for commercial stores (R301-RV1-F01).
+var recover_tmp := true
 ## Campaign keys ensured on load. Empty = legacy defaults (CLASSIC + CHAPTER1).
 var _ensure_campaigns_list: Array = []
+## Test seam, never set in production: simulates failure to remove aborted .tmp file.
+var _fail_tmp_cleanup := false
 ## {campaign: {"unlocked": int, "stars": {level_id: int}}}
 var campaigns := {}
 var seq := 0
@@ -52,6 +56,7 @@ static func open_configured(base_dir := "user://", options: Dictionary = {}) -> 
 	store.classic_count = int(options.get("classic_count", 100))
 	store.dual_write_v1 = bool(options.get("dual_write_v1", true))
 	store.migrate_v1 = bool(options.get("migrate_v1", true))
+	store.recover_tmp = bool(options.get("recover_tmp", true))
 	var ensure: Variant = options.get("ensure_campaigns", [])
 	if ensure is Array:
 		store._ensure_campaigns_list = ensure.duplicate()
@@ -78,6 +83,10 @@ func record_confirmed_completion(campaign: String, level_id: String, order_index
 		read_only = true
 		warnings.append("stale store conflict: disk seq %d > memory seq %d" % [disk_seq, seq])
 		return {"ok": false, "status": "stale_conflict", "v2": ERR_ALREADY_EXISTS, "v1": -1}
+	if disk_seq == seq and FileAccess.file_exists(_path(V2_FILE)) and not _persisted_matches_current_campaigns():
+		read_only = true
+		warnings.append("stale store conflict: disk seq %d has inconsistent state" % disk_seq)
+		return {"ok": false, "status": "stale_conflict", "v2": ERR_ALREADY_EXISTS, "v1": -1}
 	var prev_all: Dictionary = campaigns.duplicate(true)
 	var c := _campaign(campaign)
 	var prev_unlocked := int(c["unlocked"])
@@ -99,11 +108,27 @@ func record_confirmed_completion(campaign: String, level_id: String, order_index
 	seq = prev_seq
 	var tmp_path := _path(V2_FILE + ".tmp")
 	if FileAccess.file_exists(tmp_path):
-		var rm_err := DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+		var rm_err: Error = FAILED if _fail_tmp_cleanup else DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
 		if rm_err != OK and FileAccess.file_exists(tmp_path):
 			read_only = true
 			return {"ok": false, "status": "unresolved", "v2": int(res.get("v2", FAILED)), "v1": int(res.get("v1", -1))}
 	return {"ok": false, "status": "failed", "v2": int(res.get("v2", FAILED)), "v1": int(res.get("v1", -1))}
+
+func _persisted_matches_current_campaigns() -> bool:
+	var p := _path(V2_FILE)
+	if not FileAccess.file_exists(p):
+		return true
+	var parsed := _parse_v2(FileAccess.get_file_as_string(p))
+	if parsed.is_empty() or parsed.has("newer"):
+		return false
+	var camps: Variant = parsed.get("campaigns", {})
+	if not (camps is Dictionary):
+		return false
+	var dc: Dictionary = camps
+	for k in campaigns.keys():
+		if not dc.has(k) or not _campaign_state_equals(dc[k], campaigns[k]):
+			return false
+	return true
 
 func _persisted_seq() -> int:
 	var p := _path(V2_FILE)
@@ -208,7 +233,8 @@ func prepare_for_downgrade() -> Dictionary:
 func _load() -> void:
 	var best := {}
 	var best_source := ""
-	for item in [["", "primary"], [".tmp", "tmp"], [".bak", "backup"]]:
+	var scan_items := [["", "primary"], [".tmp", "tmp"], [".bak", "backup"]] if recover_tmp else [["", "primary"], [".bak", "backup"]]
+	for item in scan_items:
 		var path := _path(V2_FILE + str(item[0]))
 		if not FileAccess.file_exists(path):
 			continue
@@ -228,6 +254,8 @@ func _load() -> void:
 		if best.is_empty() or int(parsed["seq"]) > int(best["seq"]):
 			best = parsed
 			best_source = str(item[1])
+	if not recover_tmp and FileAccess.file_exists(_path(V2_FILE + ".tmp")):
+		warnings.append("unconfirmed temporary save ignored; kept committed primary/backup")
 	var changed := false
 	if best.is_empty():
 		var v1 := _read_v1() if migrate_v1 else {}

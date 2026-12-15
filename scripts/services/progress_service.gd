@@ -4,6 +4,8 @@ extends Node
 ## gameplay route (legacy Catalog or v2 GameScreen) reads player progress.
 
 var store: ProgressStore = null
+var _commercial_store: ProgressStore = null
+var _commercial_dir := ""
 
 func _ready() -> void:
 	# Headless test scripts open their own isolated folder; they must never touch user://.
@@ -31,9 +33,18 @@ func get_store() -> ProgressStore:
 ##   campaign   -> user://campaign/   (GameLaunch.campaign_store_dir, isolated before load)
 ## Isolated stores are opened fresh on each call and read or write only files in their own
 ## folder. Unknown campaign or dir failure: null (fail closed), never a fallback to Classic.
+func reset_commercial_store() -> void:
+	_commercial_store = null
+	_commercial_dir = ""
+
 func store_for(campaign: String) -> ProgressStore:
 	if campaign == CampaignCatalog.CLASSIC:
 		return get_store()
+	if campaign == CampaignCatalog.COMMERCIAL:
+		if _commercial_store == null or _commercial_dir != GameLaunch.campaign_store_dir:
+			_commercial_store = GameLaunch.open_store(CampaignCatalog.COMMERCIAL)
+			_commercial_dir = GameLaunch.campaign_store_dir if _commercial_store != null else ""
+		return _commercial_store
 	if GameLaunch.is_isolated(campaign):
 		return GameLaunch.open_store(campaign)
 	push_error("Progress: unknown campaign '%s'" % campaign)
