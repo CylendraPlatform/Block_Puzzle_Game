@@ -1,0 +1,251 @@
+extends Control
+## Player-facing commercial campaign map (R3-03).
+## Displays validated chapters & stable-ID level nodes using the Carved Pearl visual system,
+## backed by Progress.store_for(CampaignCatalog.COMMERCIAL) and CampaignProgress.
+
+var _catalog_override: Variant = null
+var _store: ProgressStore = null
+var _chapters: Array = []
+var _resume_id := ""
+var _level_buttons: Dictionary = {}   # level_id -> Button
+var _resume_btn: Button
+var _status_card: PanelContainer
+var _status_label: Label
+var _reload_btn: Button
+var _scroll: ScrollContainer
+var _content_box: VBoxContainer
+
+func _ready() -> void:
+	_build_shell()
+	refresh()
+
+func refresh() -> void:
+	_level_buttons.clear()
+	for child in _content_box.get_children():
+		child.queue_free()
+	if not GameRoute.is_commercial_enabled():
+		_show_blocked("Campaign is currently unavailable.")
+		return
+	var comm := CampaignCatalog.build_commercial(_catalog_override)
+	if not bool(comm.get("ok", false)):
+		_show_blocked("Campaign catalog unavailable.")
+		return
+	_chapters = comm["chapters"]
+	var prog := get_tree().get_root().get_node_or_null("Progress")
+	if prog == null:
+		_show_blocked("Campaign storage unavailable.")
+		return
+	_store = prog.store_for(CampaignCatalog.COMMERCIAL)
+	if _store == null:
+		_show_blocked("Campaign storage unavailable.")
+		return
+	_update_storage_banner()
+	_resume_id = CampaignProgress.resume_level_id(_store, CampaignCatalog.COMMERCIAL, _chapters)
+	var all_done := CampaignProgress.all_mandatory_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
+	if _resume_btn != null:
+		_resume_btn.disabled = _resume_id == ""
+		_resume_btn.text = "Replay" if all_done else "Resume"
+	if all_done:
+		_add_completion_banner()
+	for ch_idx in _chapters.size():
+		_add_chapter_card(_chapters[ch_idx], ch_idx)
+
+func _build_shell() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(TD35Theme.make_bg())
+	var safe := SafeArea.new()
+	add_child(safe)
+	var root_col := UIKit.column(safe)
+	root_col.add_theme_constant_override("separation", 12)
+
+	# Header bar: Back | Campaign | Resume
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 8)
+	var back_btn := UIKit.button("Back", _on_back)
+	TD35Theme.style_compact(back_btn)
+	back_btn.custom_minimum_size = Vector2(72, 44)
+	bar.add_child(back_btn)
+	var title := UIKit.wrapping_label("Campaign", 18, TD35Theme.NAVY)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(title)
+	_resume_btn = UIKit.button("Resume", _on_resume)
+	TD35Theme.style_button(_resume_btn, true)
+	TD35Theme.style_compact(_resume_btn)
+	_resume_btn.custom_minimum_size = Vector2(80, 44)
+	bar.add_child(_resume_btn)
+	root_col.add_child(bar)
+
+	# Storage status / recovery banner (shown on read_only, warnings, or blocked store)
+	_status_card = PanelContainer.new()
+	_status_card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	_status_card.visible = false
+	var status_row := HBoxContainer.new()
+	status_row.add_theme_constant_override("separation", 8)
+	_status_label = UIKit.wrapping_label("", 14, TD35Theme.NAVY)
+	_status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	status_row.add_child(_status_label)
+	_reload_btn = UIKit.button("Reload", _on_reload_storage)
+	TD35Theme.style_compact(_reload_btn)
+	status_row.add_child(_reload_btn)
+	_status_card.add_child(status_row)
+	root_col.add_child(_status_card)
+
+	_scroll = ScrollContainer.new()
+	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_content_box = VBoxContainer.new()
+	_content_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content_box.add_theme_constant_override("separation", 14)
+	_scroll.add_child(_content_box)
+	root_col.add_child(_scroll)
+
+func _show_blocked(msg: String) -> void:
+	_chapters = []
+	_resume_id = ""
+	if _resume_btn != null:
+		_resume_btn.disabled = true
+	_status_label.text = msg
+	_reload_btn.visible = true
+	_status_card.visible = true
+
+func _update_storage_banner() -> void:
+	if _store == null:
+		return
+	if _store.read_only:
+		_status_label.text = "Progress is read-only (newer save version or storage lock). Reload to check storage."
+		_reload_btn.visible = true
+		_status_card.visible = true
+	elif not _store.warnings.is_empty():
+		_status_label.text = str(_store.warnings[_store.warnings.size() - 1])
+		_reload_btn.visible = true
+		_status_card.visible = true
+	else:
+		_status_card.visible = false
+
+func _add_completion_banner() -> void:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	box.add_child(UIKit.wrapping_label("All Available Levels Complete!", 18, TD35Theme.NAVY))
+	box.add_child(UIKit.wrapping_label("Replay any level below to improve your stars.", 14, TD35Theme.FRAME))
+	card.add_child(box)
+	_content_box.add_child(card)
+
+func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
+	var ch_id := str(ch.get("id", ""))
+	var ch_unlocked := CampaignProgress.is_chapter_unlocked(_store, CampaignCatalog.COMMERCIAL, _chapters, ch_id)
+	var levels: Array = ch.get("levels", [])
+	var mand_total := 0
+	var mand_done := 0
+	var stars_earned := 0
+	var stars_total := levels.size() * 3
+	for lv in levels:
+		var d: Dictionary = lv
+		var lid := str(d.get("id", ""))
+		var st := _store.stars(CampaignCatalog.COMMERCIAL, lid)
+		stars_earned += st
+		if bool(d.get("mandatory", true)):
+			mand_total += 1
+			if st >= 1:
+				mand_done += 1
+
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	var vbox := VBoxContainer.new()
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 8)
+
+	# Chapter header
+	var hdr := HBoxContainer.new()
+	hdr.add_theme_constant_override("separation", 8)
+	var ch_title := UIKit.wrapping_label("Chapter %d — %s" % [ch_idx + 1, str(ch.get("title", ch_id)).trim_prefix("Chapter %d" % (ch_idx + 1)).strip_edges()], 20, TD35Theme.NAVY)
+	if str(ch.get("title", "")).begins_with("Chapter "):
+		ch_title.text = str(ch.get("title", ch_id))
+	ch_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	ch_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(ch_title)
+	var badge_text := "%d/%d  ★ %d/%d" % [mand_done, mand_total, stars_earned, stars_total] if ch_unlocked else "Locked"
+	var badge := Label.new()
+	badge.text = badge_text
+	badge.add_theme_font_size_override("font_size", 14)
+	badge.add_theme_color_override("font_color", TD35Theme.FRAME)
+	hdr.add_child(badge)
+	vbox.add_child(hdr)
+
+	# Connected level path nodes
+	for i in levels.size():
+		var lv: Dictionary = levels[i]
+		var lid := str(lv.get("id", ""))
+		var playable := CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
+		var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
+		var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
+		var is_resume := (lid == _resume_id and not completed)
+		var is_opt := not bool(lv.get("mandatory", true))
+
+		if i > 0:
+			var connector := ColorRect.new()
+			connector.custom_minimum_size = Vector2(4, 10)
+			connector.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			connector.color = TD35Theme.FRAME if playable else Color(0.75, 0.78, 0.84, 0.7)
+			vbox.add_child(connector)
+
+		var raw_name := str(lv.get("title", lid))
+		if " — " in raw_name:
+			raw_name = raw_name.split(" — ", true, 1)[1]
+		var opt_tag := " (Optional)" if is_opt else ""
+		var label_text := "%02d. %s%s" % [i + 1, raw_name, opt_tag]
+		if completed:
+			label_text += "  —  %s (%d/3)" % [_star_glyphs(stars), stars]
+		elif is_resume:
+			label_text += "  —  Next"
+		elif not playable:
+			label_text += "  —  Locked"
+
+		var btn := UIKit.button(label_text, _on_level_pressed.bind(lid))
+		btn.custom_minimum_size = Vector2(0, 52)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		TD35Theme.style_button(btn, is_resume)
+		btn.add_theme_font_size_override("font_size", 15)
+		btn.disabled = not playable
+		_level_buttons[lid] = btn
+		vbox.add_child(btn)
+
+	card.add_child(vbox)
+	_content_box.add_child(card)
+
+static func _star_glyphs(n: int) -> String:
+	var s := ""
+	for i in 3:
+		s += "★" if i < n else "☆"
+	return s
+
+func _on_level_pressed(lid: String) -> void:
+	if not GameRoute.is_commercial_enabled() or _store == null:
+		return
+	if not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid):
+		return
+	if Settings:
+		Settings.custom_level = null
+	if not GameLaunch.commercial(lid):
+		return
+	var err := GameRoute.go(get_tree(), GameRoute.V2_SCENE)
+	if err != OK:
+		GameLaunch.clear()
+
+func _on_resume() -> void:
+	if _resume_id != "":
+		_on_level_pressed(_resume_id)
+
+func _on_reload_storage() -> void:
+	var prog := get_tree().get_root().get_node_or_null("Progress")
+	if prog != null:
+		prog.reload_commercial_store()
+	refresh()
+
+func _on_back() -> void:
+	GameLaunch.clear()
+	GameRoute.go(get_tree(), GameRoute.MENU_SCENE)
