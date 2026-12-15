@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220">
+  <defs>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF7F8"/>
+      <stop offset="100%" stop-color="#BEE6EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="220" rx="24" fill="url(#seaGrad)"/>
+  <path d="M0 155 Q120 135 240 155 T480 155 T720 155 V220 H0 Z" fill="#4B7A8C" opacity="0.25"/>
+  <polygon points="540,120 580,55 585,120" fill="#FF7A59" opacity="0.75"/>
+  <rect x="526" y="120" width="66" height="14" rx="7" fill="#C88A55"/>
+  <rect x="46" y="138" width="160" height="16" rx="6" fill="#9E734B"/>
+</svg>

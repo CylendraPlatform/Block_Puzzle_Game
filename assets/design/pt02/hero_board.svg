@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280">
+  <rect x="46" y="42" width="328" height="214" rx="32" fill="#1C2540" opacity="0.22"/>
+  <rect x="46" y="34" width="328" height="214" rx="32" fill="#C88A55"/>
+  <rect x="54" y="28" width="312" height="206" rx="28" fill="#F5EAD8"/>
+  <rect x="74" y="48" width="272" height="166" rx="18" fill="#263B62"/>
+  <!-- Grid cells -->
+  <g fill="#38517B">
+    <rect x="86" y="60" width="56" height="42" rx="8"/><rect x="150" y="60" width="56" height="42" rx="8"/><rect x="214" y="60" width="56" height="42" rx="8"/><rect x="278" y="60" width="56" height="42" rx="8"/>
+    <rect x="86" y="110" width="56" height="42" rx="8"/><rect x="150" y="110" width="56" height="42" rx="8"/><rect x="214" y="110" width="56" height="42" rx="8"/><rect x="278" y="110" width="56" height="42" rx="8"/>
+    <rect x="86" y="160" width="56" height="42" rx="8"/><rect x="150" y="160" width="56" height="42" rx="8"/><rect x="214" y="160" width="56" height="42" rx="8"/><rect x="278" y="160" width="56" height="42" rx="8"/>
+  </g>
+  <!-- Edge gates -->
+  <rect x="64" y="114" width="12" height="34" rx="5" fill="#FF6178"/>
+  <rect x="344" y="64" width="12" height="34" rx="5" fill="#24BBF2"/>
+  <rect x="154" y="212" width="52" height="12" rx="5" fill="#88D83A"/>
+  <!-- 2.5D Toy blocks with symbols -->
+  <rect x="88" y="114" width="116" height="38" rx="10" fill="#B83549"/><rect x="88" y="108" width="116" height="38" rx="10" fill="#FF6178"/><circle cx="146" cy="127" r="8" fill="#FFF9F1" opacity="0.85"/>
+  <rect x="216" y="64" width="116" height="38" rx="10" fill="#1480AD"/><rect x="216" y="58" width="116" height="38" rx="10" fill="#24BBF2"/><rect x="266" y="69" width="16" height="16" rx="3" fill="#FFF9F1" opacity="0.85"/>
+  <rect x="152" y="164" width="52" height="38" rx="10" fill="#5A9A20"/><rect x="152" y="158" width="52" height="38" rx="10" fill="#88D83A"/><polygon points="178,169 187,185 169,185" fill="#FFF9F1" opacity="0.85"/>
+  <rect x="280" y="114" width="52" height="88" rx="10" fill="#C4961B"/><rect x="280" y="108" width="52" height="88" rx="10" fill="#FFD143"/><circle cx="306" cy="152" r="7" fill="#FFF9F1" opacity="0.85"/>
+</svg>

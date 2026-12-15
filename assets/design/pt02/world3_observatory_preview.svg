@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220">
+  <defs>
+    <linearGradient id="nightGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#272952"/>
+      <stop offset="100%" stop-color="#484B84"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="220" rx="24" fill="url(#nightGrad)"/>
+  <circle cx="95" cy="48" r="4" fill="#F7D27A"/><circle cx="210" cy="36" r="3" fill="#FFF9F1"/><circle cx="380" cy="54" r="4" fill="#F7D27A"/><circle cx="620" cy="44" r="3" fill="#FFF9F1"/>
+  <path d="M490 165 A60 60 0 0 1 610 165 Z" fill="#5E629C"/>
+  <rect x="480" y="165" width="140" height="28" rx="8" fill="#393B6B"/>
+  <line x1="565" y1="115" x2="625" y2="78" stroke="#F7D27A" stroke-width="10" stroke-linecap="round"/>
+</svg>

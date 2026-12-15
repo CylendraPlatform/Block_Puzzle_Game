@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9F1"/>
+      <stop offset="100%" stop-color="#F6E4CC"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFF3E5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="420" rx="28" fill="url(#sky1)"/>
+  <polygon points="0,0 260,0 520,420 140,420" fill="url(#beam)"/>
+  <!-- Workshop shelf & greenery landmarks -->
+  <rect x="28" y="34" width="150" height="16" rx="6" fill="#C88A55"/>
+  <rect x="48" y="12" width="24" height="22" rx="4" fill="#FF6178"/><rect x="80" y="16" width="24" height="18" rx="4" fill="#24BBF2"/><rect x="114" y="10" width="24" height="24" rx="4" fill="#88D83A"/>
+  <circle cx="628" cy="72" r="36" fill="#88D83A" opacity="0.35"/><circle cx="628" cy="72" r="24" fill="#88D83A" opacity="0.55"/>
+  <rect x="614" y="92" width="28" height="26" rx="6" fill="#C88A55"/>
+  <!-- Floor planks -->
+  <line x1="0" y1="160" x2="720" y2="160" stroke="#E5CEB0" stroke-width="2"/>
+  <line x1="0" y1="260" x2="720" y2="260" stroke="#E5CEB0" stroke-width="2"/>
+  <line x1="0" y1="360" x2="720" y2="360" stroke="#E5CEB0" stroke-width="2"/>
+</svg>
