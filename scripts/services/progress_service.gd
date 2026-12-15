@@ -37,6 +37,12 @@ func reset_commercial_store() -> void:
 	_commercial_store = null
 	_commercial_dir = ""
 
+## Safely reloads the authoritative commercial store from disk (R302-F01).
+## Preserves committed primary/backup progress and never promotes unconfirmed .tmp.
+func reload_commercial_store() -> ProgressStore:
+	reset_commercial_store()
+	return store_for(CampaignCatalog.COMMERCIAL)
+
 func store_for(campaign: String) -> ProgressStore:
 	if campaign == CampaignCatalog.CLASSIC:
 		return get_store()

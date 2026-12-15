@@ -32,12 +32,19 @@ static func chapter1(index := -1) -> void:
 	level = index
 	level_id = ""
 
+static func clear() -> void:
+	campaign = CampaignCatalog.CLASSIC
+	level = -1
+	level_id = ""
+
 static func commercial(id := "") -> bool:
 	if not GameRoute.is_commercial_enabled():
 		push_error("GameLaunch: commercial campaign is disabled")
-		campaign = CampaignCatalog.CLASSIC
-		level = -1
-		level_id = ""
+		clear()
+		return false
+	if id == "":
+		push_error("GameLaunch: commercial launch requires a non-empty level_id")
+		clear()
 		return false
 	campaign = CampaignCatalog.COMMERCIAL
 	level = -1

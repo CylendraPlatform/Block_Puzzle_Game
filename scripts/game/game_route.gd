@@ -15,6 +15,8 @@ const LEVELS_SCENE := "res://scenes/LevelSelect.tscn"
 const EDITOR_SCENE := "res://scenes/Editor.tscn"
 ## Dev-only Chapter 1 level list (isolated store; never the Classic level select).
 const CHAPTER1_SCENE := "res://scenes/Chapter1Select.tscn"
+## Player-facing commercial campaign map (gated by gameplay/commercial_campaign).
+const CAMPAIGN_MAP_SCENE := "res://scenes/CampaignMap.tscn"
 
 static func is_commercial_enabled() -> bool:
 	return bool(ProjectSettings.get_setting(COMMERCIAL_SETTING, false))
@@ -33,8 +35,14 @@ static func uses_v2() -> bool:
 static func game_scene() -> String:
 	return V2_SCENE if uses_v2() else LEGACY_SCENE
 
-static func go(tree: SceneTree, path: String) -> void:
+static func go(tree: SceneTree, path: String) -> Error:
 	if navigate_hook.is_valid():
 		navigate_hook.call(path)
-		return
-	tree.change_scene_to_file(path)
+		return OK
+	if tree == null or path == "" or not ResourceLoader.exists(path):
+		GameLaunch.clear()
+		return ERR_CANT_OPEN
+	var err := tree.change_scene_to_file(path)
+	if err != OK:
+		GameLaunch.clear()
+	return err

@@ -22,6 +22,8 @@ var _undos := 0
 ## The completion of this attempt was taken (stars fixed, analytics sent). Saving is tracked
 ## separately in _save_status, so a failed write is never shown as saved.
 var _recorded := false
+var _was_completed_before := false
+var _abandoned_unsaved := false
 var _earned := 0
 ## "" (nothing to save) | saved | partial (one of the two save files written; the other is
 ## retried) | failed (neither written: not durable) | read_only (newer save found).
@@ -43,6 +45,7 @@ var _pause_layer: Control
 ## Asks before leaving a won attempt whose save failed (Menu, Levels, Restart).
 var _confirm_layer: Control
 var _confirm_note: Label
+var _confirm_retry: Button
 var _confirm_action := Callable()
 
 const UNSAVED_LEAVE_NOTE := "This win could not be saved. If you leave now it will be lost when the game closes, unless a later save succeeds."
@@ -242,7 +245,7 @@ func _build() -> void:
 	_confirm_note = UIKit.wrapping_label(UNSAVED_LEAVE_NOTE, 16, TD35Theme.NAVY)
 	cv.add_child(_confirm_note)
 	cv.move_child(_confirm_note, 1)
-	_modal_button(cv, "Retry Save", _on_confirm_retry, true)
+	_confirm_retry = _modal_button(cv, "Retry Save", _on_confirm_retry, true)
 	_modal_button(cv, "Leave Anyway", _on_confirm_leave, false)
 	_modal_button(cv, "Stay", _on_confirm_stay, false)
 
@@ -317,6 +320,8 @@ func _start(definition: Dictionary) -> void:
 	_score.on_restart()
 	_undos = 0
 	_recorded = false
+	_was_completed_before = false
+	_abandoned_unsaved = false
 	_save_status = ""
 	_show_save_status()
 	_board.reconcile()
@@ -382,6 +387,8 @@ func _persist_win() -> void:
 		_show_save_status()
 		return
 	if _campaign == CampaignCatalog.COMMERCIAL:
+		if not _was_completed_before:
+			_was_completed_before = store.stars(_campaign, str(_entry["id"])) >= 1
 		var result := store.record_confirmed_completion(_campaign, str(_entry["id"]), _index, _earned)
 		_save_status = str(result.get("status", "failed"))
 		if _save_status != "saved":
@@ -408,9 +415,10 @@ func _save_pending() -> bool:
 	return _recorded and not _custom and (_save_status == "failed" or _save_status == "partial")
 
 func _show_save_status() -> void:
+	var failed_msg := "This replay's result could not be saved. Your previous progress is preserved. Tap Retry Save." if (_campaign == CampaignCatalog.COMMERCIAL and _was_completed_before) else "Progress could not be saved. The next level stays locked until this win is saved. Tap Retry Save."
 	var notes := {
 		"partial": "Progress saved. A backup copy could not be written and will be retried.",
-		"failed": "Progress could not be saved. The next level stays locked until this win is saved. Tap Retry Save.",
+		"failed": failed_msg,
 		"unresolved": "Save state could not be confirmed. Progression is paused until storage is verified.",
 		"stale_conflict": "Newer progress was found on this device. Reload the campaign to continue.",
 		"read_only": "Progress is not being saved: this device has a save from a newer version of the game.",
@@ -435,24 +443,35 @@ func _retry_pending_save() -> void:
 ## Menu, Levels and Restart on a win whose save still fails after one more try: ask first.
 ## Returns true when the confirmation took over (the caller must not continue).
 func _confirm_if_unsaved(action: Callable) -> bool:
-	_retry_pending_save()
+	if _save_pending():
+		_retry_pending_save()
 	var unsaved := _save_status == "failed" or _save_status == "unresolved" or (_campaign == CampaignCatalog.COMMERCIAL and (_save_status == "read_only" or _save_status == "stale_conflict"))
 	if not unsaved:
 		return false
 	_confirm_action = action
-	_confirm_note.text = UNSAVED_LEAVE_NOTE
+	var leave_notes := {
+		"unresolved": "Save state could not be confirmed. Leaving will keep only previously confirmed progress.",
+		"stale_conflict": "Newer progress was found on this device. Leaving will preserve the newer data.",
+		"read_only": "Progress is not being saved because this device has a save from a newer version.",
+	}
+	_confirm_note.text = str(leave_notes.get(_save_status, UNSAVED_LEAVE_NOTE))
+	_confirm_retry.visible = _save_pending()
 	_confirm_layer.visible = true
 	return true
 
 func _on_confirm_retry() -> void:
+	if not _save_pending():
+		return
 	_persist_win()
-	if _save_status == "failed":
+	if _save_status != "saved" and not (_campaign == CampaignCatalog.CLASSIC and _save_status == "partial"):
 		_confirm_note.text = UNSAVED_RETRY_FAILED
+		_confirm_retry.visible = _save_pending()
 		return
 	_run_confirmed()
 
 func _on_confirm_leave() -> void:
 	push_warning("leaving with an unsaved win (level %d)" % _level_number())
+	_abandoned_unsaved = true
 	_run_confirmed()
 
 func _on_confirm_stay() -> void:
@@ -529,10 +548,12 @@ func _on_next() -> void:
 		_show_save_status()
 		return
 	if _campaign == CampaignCatalog.COMMERCIAL:
-		var next_id := CampaignProgress.next_playable_level_id(_store(), _campaign, _chapters, str(_entry.get("id", "")))
+		var cstate := CampaignProgress.completion_state(_store(), _campaign, _chapters, str(_entry.get("id", "")))
+		var next_id := str(cstate.get("next_level_id", ""))
 		if next_id == "":
 			_win_layer.visible = false
-			_title.text = "Campaign chapter complete!"
+			_title.text = "Campaign complete!" if bool(cstate.get("campaign_complete", false)) else "Chapter complete!"
+			GameRoute.go(get_tree(), GameRoute.CAMPAIGN_MAP_SCENE)
 			return
 		_open_commercial(next_id)
 		return
@@ -552,14 +573,19 @@ func _on_menu() -> void:
 ## Classic: the level select. Chapter 1: its own level list. The prototype has no list (it is not
 ## in the Classic list): Levels goes to the menu.
 func _on_levels() -> void:
-	var targets := {CampaignCatalog.CLASSIC: GameRoute.LEVELS_SCENE, CampaignCatalog.CHAPTER1: GameRoute.CHAPTER1_SCENE}
+	var targets := {
+		CampaignCatalog.CLASSIC: GameRoute.LEVELS_SCENE,
+		CampaignCatalog.CHAPTER1: GameRoute.CHAPTER1_SCENE,
+		CampaignCatalog.COMMERCIAL: GameRoute.CAMPAIGN_MAP_SCENE,
+	}
 	var target: String = targets.get(_campaign, GameRoute.MENU_SCENE)
 	if not _confirm_if_unsaved(_leave.bind(target)):
 		_leave(target)
 
 func _leave(path: String) -> void:
 	_board.reconcile()
-	_retry_pending_save()
+	if not _abandoned_unsaved:
+		_retry_pending_save()
 	if Settings:
 		Settings.custom_level = null
 	GameRoute.go(get_tree(), path)

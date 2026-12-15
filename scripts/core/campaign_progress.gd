@@ -84,6 +84,35 @@ static func next_playable_level_id(store: ProgressStore, campaign_id: String, ch
 				return lid
 	return ""
 
+## Truthful completion breakdown for GameScreen Next-level navigation (R302-F04).
+static func completion_state(store: ProgressStore, campaign_id: String, chapters: Array, current_level_id: String) -> Dictionary:
+	var next_id := next_playable_level_id(store, campaign_id, chapters, current_level_id)
+	var loc := _locate_level(chapters, current_level_id)
+	if loc.is_empty():
+		return {
+			"next_level_id": "",
+			"chapter_complete": false,
+			"campaign_complete": false,
+			"next_locked_by_catalog": false,
+			"chapter_title": "",
+		}
+	var ch_idx: int = loc["chapter_idx"]
+	var ch: Dictionary = chapters[ch_idx]
+	var ch_complete := true
+	for lv in ch.get("levels", []):
+		if bool((lv as Dictionary).get("mandatory", true)) and not is_level_completed(store, campaign_id, str((lv as Dictionary).get("id", ""))):
+			ch_complete = false
+			break
+	var all_done := all_mandatory_completed(store, campaign_id, chapters)
+	var next_locked := next_id == "" and ch_complete and (ch_idx + 1 < chapters.size()) and not is_chapter_unlocked(store, campaign_id, chapters, str((chapters[ch_idx + 1] as Dictionary).get("id", "")))
+	return {
+		"next_level_id": next_id,
+		"chapter_complete": ch_complete,
+		"campaign_complete": all_done,
+		"next_locked_by_catalog": next_locked,
+		"chapter_title": str(ch.get("title", "")),
+	}
+
 static func all_mandatory_completed(store: ProgressStore, campaign_id: String, chapters: Array) -> bool:
 	if store == null or chapters.is_empty():
 		return false
