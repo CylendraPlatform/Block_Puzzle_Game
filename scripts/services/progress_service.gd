@@ -51,6 +51,7 @@ func store_for(campaign: String) -> ProgressStore:
 		return get_store()
 	if campaign == CampaignCatalog.COMMERCIAL:
 		if _commercial_store == null or _commercial_dir != GameLaunch.campaign_store_dir:
+			reset_commercial_store()
 			_commercial_store = GameLaunch.open_store(CampaignCatalog.COMMERCIAL)
 			_commercial_dir = GameLaunch.campaign_store_dir if _commercial_store != null else ""
 		return _commercial_store

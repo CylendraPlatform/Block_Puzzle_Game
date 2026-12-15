@@ -271,3 +271,12 @@ func _r302_review_findings_red() -> void:
 	GameRoute.navigate_hook = Callable()
 	_ok(not ("chapter complete" in gs_locked._title.text.to_lower()) and not ("campaign complete" in gs_locked._title.text.to_lower()), "R303-F02: _on_next does not announce Chapter/Campaign complete when chapter_complete is false (got: %s)" % gs_locked._title.text)
 	await _close_gs(gs_locked)
+
+	# R304-F01: Changing campaign_store_dir and calling store_for() must invalidate the superseded store
+	var prev_cdir := GameLaunch.campaign_store_dir
+	var st_a = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	GameLaunch.campaign_store_dir = prev_cdir.trim_suffix("/") + "_alt/"
+	var st_b = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	_ok(st_a != st_b and st_a.read_only, "R304-F01: store_for() replacement invalidates superseded commercial store")
+	GameLaunch.campaign_store_dir = prev_cdir
+	_progress.reload_commercial_store()

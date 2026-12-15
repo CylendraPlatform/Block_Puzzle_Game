@@ -172,8 +172,11 @@ func _campaign_map_optional_wording() -> void:
 	_progress.reload_commercial_store()
 
 func _real_navigation_and_dev_hiding() -> void:
-	# R303-F04 + Sec 5: Real SceneTree navigation & dev-route hiding
+	# R303-F04 + Sec 5 + R304-F02: Real SceneTree navigation & un-bypassable dev-route hiding
 	ProjectSettings.set_setting("gameplay/hide_dev_routes", true)
+	DevAccess.force = 1
+	_ok(not DevAccess.enabled(), "R304-F02: DevAccess.force=1 cannot bypass gameplay/hide_dev_routes=true")
+	DevAccess.force = -1
 	_ok(not DevAccess.enabled(), "Sec 5: DevAccess.enabled() is false when gameplay/hide_dev_routes=true")
 	var menu := await _open_scene("res://scenes/MainMenu.tscn")
 	var btns := _find_buttons(menu)
