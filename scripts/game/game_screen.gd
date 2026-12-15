@@ -199,20 +199,17 @@ func _build() -> void:
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.add_theme_constant_override("separation", 2)
 	heading.add_child(_title)
-	var sub_row := HBoxContainer.new()
-	sub_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	sub_row.add_theme_constant_override("separation", 10)
 	_moves = Label.new()
 	_moves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_moves.add_theme_font_size_override("font_size", 14)
 	_moves.add_theme_color_override("font_color", TD35Theme.FRAME)
-	sub_row.add_child(_moves)
+	heading.add_child(_moves)
 	_timer_label = Label.new()
+	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_timer_label.visible = false
-	_timer_label.add_theme_font_size_override("font_size", 14)
+	_timer_label.add_theme_font_size_override("font_size", 13)
 	_timer_label.add_theme_color_override("font_color", TD35Theme.NAVY)
-	sub_row.add_child(_timer_label)
-	heading.add_child(sub_row)
+	heading.add_child(_timer_label)
 	bar.add_child(pause)
 	bar.add_child(restart_top)
 	bar.add_child(heading)
