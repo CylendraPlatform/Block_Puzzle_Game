@@ -42,6 +42,7 @@ func _run() -> void:
 	await _rejects_invalid_and_locked_launches()
 	await _end_to_end_win_and_next_navigation()
 	await _save_state_ui_outcomes()
+	await _r302_review_findings_red()
 
 	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, old_flag)
 	GameLaunch.campaign_store_dir = old_dir
@@ -76,8 +77,10 @@ func _flag_disabled_blocks_launch() -> void:
 	await _close_gs(gs)
 
 func _rejects_invalid_and_locked_launches() -> void:
-	# Empty level_id
-	_ok(GameLaunch.commercial(""), "GameLaunch.commercial('') accepted at request creation when flag true")
+	# Empty level_id rejected at launch creation (R302-F03)
+	_ok(not GameLaunch.commercial(""), "GameLaunch.commercial('') rejected at request creation")
+	GameLaunch.campaign = CampaignCatalog.COMMERCIAL
+	GameLaunch.level_id = ""
 	var gs0 := await _open_gs()
 	_ok(gs0._session == null, "GameScreen rejects empty commercial level_id (no index clamping)")
 	await _close_gs(gs0)
@@ -137,8 +140,12 @@ func _end_to_end_win_and_next_navigation() -> void:
 	_ok(gs_end._session != null and str(gs_end._entry.get("id", "")) == "ch1-05", "GameScreen opens ch1-05")
 	await _solve_current(gs_end)
 	_ok(gs_end._save_status == "saved", "ch1-05 win saved")
+	var nav_routes: Array = []
+	GameRoute.navigate_hook = func(p: String) -> void: nav_routes.append(p)
 	gs_end._on_next()
+	GameRoute.navigate_hook = Callable()
 	_ok(not gs_end._win_layer.visible and "complete" in gs_end._title.text.to_lower(), "Next at end of campaign shows completion state without wrapping")
+	_ok(nav_routes.size() == 1 and str(nav_routes[0]) == GameRoute.CAMPAIGN_MAP_SCENE, "Next at end of campaign returns to CampaignMap")
 	await _close_gs(gs_end)
 
 func _save_state_ui_outcomes() -> void:
@@ -182,3 +189,61 @@ func _save_state_ui_outcomes() -> void:
 	_ok(gs_ro._save_status == "read_only", "newer save sets _save_status='read_only'")
 	_ok(gs_ro._next.disabled and not gs_ro._retry.visible and gs_ro._save_note.visible, "read_only: Next disabled, Retry hidden, note visible")
 	await _close_gs(gs_ro)
+
+func _r302_review_findings_red() -> void:
+	# R302-F03: GameLaunch.commercial("") rejected, GameLaunch.clear() exists, GameRoute.go returns Error
+	_ok(not GameLaunch.commercial(""), "F03: GameLaunch.commercial('') rejected")
+	GameLaunch.commercial("ch1-01")
+	GameLaunch.clear()
+	_ok(str(GameLaunch.take_request()["campaign"]) == CampaignCatalog.CLASSIC, "F03: GameLaunch.clear() resets to CLASSIC")
+	var go_err: Error = GameRoute.go(self, "res://scenes/NonExistent_Scene_XYZ.tscn")
+	_ok(go_err != OK, "F03: GameRoute.go returns non-OK Error on missing scene")
+
+	# R302-F01: Progress.reload_commercial_store() recovers after unresolved
+	GameLaunch.campaign_store_dir = ROOT + "f01_reload/"
+	_progress.reset_commercial_store()
+	var st = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 2)
+	st._crash_at = "progress_v2.save:after_tmp"
+	st._fail_tmp_cleanup = true
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	st._crash_at = ""
+	st._fail_tmp_cleanup = false
+	_ok(st.read_only, "F01: cached store is read_only after unresolved")
+	var reloaded = _progress.reload_commercial_store()
+	_ok(reloaded != null and not reloaded.read_only and reloaded.stars(CampaignCatalog.COMMERCIAL, "ch1-01") == 2 and reloaded.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 0, "F01: reload_commercial_store recovers writable store without promoting .tmp")
+
+	# R302-F02: Confirmation modal Retry button hidden & non-executable on unresolved / read_only, and Leave Anyway skips hidden retry
+	GameLaunch.commercial("ch1-01")
+	var gs_u := await _open_gs()
+	var ust = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	ust._crash_at = "progress_v2.save:after_tmp"
+	ust._fail_tmp_cleanup = true
+	await _solve_current(gs_u)
+	ust._crash_at = ""
+	ust._fail_tmp_cleanup = false
+	gs_u._on_restart()
+	_ok(gs_u._confirm_layer.visible, "F02: confirm modal opens on Restart with unresolved save")
+	_ok(not gs_u._confirm_retry.visible, "F02: confirm Retry hidden on unresolved")
+	var nav_called := false
+	gs_u._confirm_action = func() -> void: nav_called = true
+	gs_u._on_confirm_retry()
+	_ok(not nav_called, "F02: _on_confirm_retry does not execute navigation when unresolved")
+	await _close_gs(gs_u)
+	_progress.reload_commercial_store()
+
+	# R302-F05: Replay save failure message does not claim unlocked level became locked
+	GameLaunch.commercial("ch1-01")
+	var gs_rep := await _open_gs()
+	var fst = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	fst._crash_at = "progress_v2.save:open"
+	await _solve_current(gs_rep)
+	fst._crash_at = ""
+	_ok("previous progress is preserved" in gs_rep._save_note.text.to_lower(), "F05: replay save failure keeps previous progress wording")
+	_ok(not ("stays locked" in gs_rep._save_note.text.to_lower()), "F05: replay save failure does not say stays locked")
+	await _close_gs(gs_rep)
+
+	# R302-F04: CampaignProgress.completion_state distinguishes chapter_complete vs campaign_complete
+	var chs: Array = CampaignCatalog.build_commercial()["chapters"]
+	var cs1 := CampaignProgress.completion_state(_progress.store_for(CampaignCatalog.COMMERCIAL), CampaignCatalog.COMMERCIAL, chs, "ch1-01")
+	_ok(str(cs1.get("next_level_id", "")) == "ch1-02" and not bool(cs1.get("campaign_complete", true)), "F04: completion_state after ch1-01 has next ch1-02")

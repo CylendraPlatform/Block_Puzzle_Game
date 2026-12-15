@@ -62,7 +62,7 @@ jobs:
             test_game_screen test_editor_input test_board_geometry test_board_geometry_core
             test_gp1_geometry test_gp1_isolation test_ch1_route test_appearance test_frame_geometry
             test_r2_state_rendering test_campaign_catalog test_campaign_progression
-            test_campaign_store_isolation test_commercial_gameplay"
+            test_campaign_store_isolation test_commercial_gameplay test_campaign_map"
           failed=""
           for t in $tests; do
             echo "::group::$t"
