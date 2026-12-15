@@ -52,8 +52,8 @@ func refresh() -> void:
 	for ch_idx in _chapters.size():
 		_add_chapter_card(_chapters[ch_idx], ch_idx)
 	if _catalog_override == null:
-		_add_world_preview_card("World 2 — Coastal Harbor", "res://assets/design/pt02/world2_harbor_preview.svg", "Coming in PT-04 — Locked Preview")
-		_add_world_preview_card("World 3 — Twilight Observatory", "res://assets/design/pt02/world3_observatory_preview.svg", "Coming in PT-04 — Locked Preview")
+		_add_world_preview_card("World 2 — Coastal Harbor", "res://assets/design/pt02/world2_harbor_preview.svg", "Locked World — Preview")
+		_add_world_preview_card("World 3 — Twilight Observatory", "res://assets/design/pt02/world3_observatory_preview.svg", "Locked World — Preview")
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

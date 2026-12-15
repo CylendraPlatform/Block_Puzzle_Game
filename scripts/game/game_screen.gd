@@ -50,6 +50,8 @@ var _next: Button
 var _pause_layer: Control
 var _challenge_fail_layer: Control
 var _challenge_fail_note: Label
+var _perf_samples_ms: PackedFloat32Array = PackedFloat32Array()
+var _perf_enabled := false
 ## Asks before leaving a won attempt whose save failed (Menu, Levels, Restart).
 var _confirm_layer: Control
 var _confirm_note: Label
@@ -62,7 +64,14 @@ const UNSAVED_RETRY_FAILED := "Saving failed again. If you leave now this win wi
 func _ready() -> void:
 	var request := GameLaunch.take_request()
 	_campaign = request["campaign"]
+	_perf_enabled = OS.has_feature("perf_probe") or bool(ProjectSettings.get_setting("debug/perf_probe", false))
 	_build()
+	if _campaign == CampaignCatalog.ADVANCED_QA and not DevAccess.enabled():
+		_session = null
+		_title.text = "QA route unavailable"
+		return
+	if request.get("challenge_override", {}) is Dictionary and not (request["challenge_override"] as Dictionary).is_empty() and DevAccess.enabled():
+		_challenge_cfg = (request["challenge_override"] as Dictionary).duplicate()
 	if _campaign != CampaignCatalog.CLASSIC:
 		if _campaign == CampaignCatalog.COMMERCIAL and not GameRoute.is_commercial_enabled():
 			_session = null
@@ -240,20 +249,6 @@ func _build() -> void:
 	_gate_note.minimum_size_changed.connect(_fit_gate_note)
 	get_viewport().size_changed.connect(_fit_gate_note)
 	_board.shown_changed.connect(_refresh_gate_note)
-	if _campaign == CampaignCatalog.COMMERCIAL:
-		var tray := HBoxContainer.new()
-		tray.alignment = BoxContainer.ALIGNMENT_CENTER
-		tray.add_theme_constant_override("separation", 6)
-		for b_name in ["Hint", "+Time", "Freeze"]:
-			var bb := UIKit.button(b_name, Callable())
-			TD35Theme.style_compact(bb)
-			bb.custom_minimum_size = Vector2(0, 44)
-			bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			bb.add_theme_font_size_override("font_size", 12)
-			bb.clip_text = true
-			bb.disabled = true
-			tray.add_child(bb)
-		column.add_child(tray)
 	var win := _modal(safe, "Level Complete!")
 	_win_layer = win["layer"]
 	_win_card = win["card"]
@@ -364,6 +359,19 @@ func _load_index(index: int) -> void:
 		return
 	_index = index
 	_entry = _entries[index]
+	if _entry.has("challenge"):
+		var val := CampaignCatalog.validate_challenge_cfg(_entry["challenge"])
+		if bool(val.get("ok", false)):
+			_challenge_cfg = val["config"]
+		else:
+			push_error("GameScreen: invalid challenge metadata on %s" % str(_entry.get("id", "")))
+			_challenge_cfg = {}
+	elif _challenge_cfg.is_empty():
+		_challenge_cfg = {}
+	else:
+		# One-shot diagnostic override only applies to the initially launched level.
+		if _index != 0 and _campaign != CampaignCatalog.COMMERCIAL:
+			_challenge_cfg = {}
 	var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string(str(_entry["path"])))
 	var loaded := LevelLoader.load_definition(raw if raw is Dictionary else {})
 	if not bool(loaded["ok"]):
@@ -421,6 +429,10 @@ func _level_number() -> int:
 func _on_commit(action: PuzzleAction) -> void:
 	if _session == null or _session.input_locked or _pause_layer.visible or _session.is_won() or _challenge.is_failed():
 		return
+	_challenge.tick()
+	if _challenge.is_failed():
+		_show_challenge_failed()
+		return
 	var previous := _session.state
 	var applied := _session.commit(action)
 	if not bool(applied["ok"]):
@@ -454,7 +466,8 @@ func _record_win() -> void:
 	if _recorded:
 		return
 	_recorded = true
-	_earned = _score.stars(int(_entry.get("par", 0)))
+	var base_stars := _score.stars(int(_entry.get("par", 0)))
+	_earned = _challenge.apply_star_rule(base_stars)
 	if not _custom:
 		_persist_win()
 	_analytics("level_complete", {"level": _level_number(), "moves": _score.moves, "stars": _earned, "undos": _undos})
@@ -568,12 +581,39 @@ func _run_confirmed() -> void:
 	if action.is_valid():
 		action.call()
 
+func _exit_tree() -> void:
+	if _perf_enabled and _perf_samples_ms.size() > 0:
+		var arr: Array[float] = []
+		var total_ms := 0.0
+		for v in _perf_samples_ms:
+			arr.append(v)
+			total_ms += v
+		arr.sort()
+		var n := arr.size()
+		var p50 := arr[mini(n - 1, int(floor(n * 0.50)))]
+		var p95 := arr[mini(n - 1, int(floor(n * 0.95)))]
+		var p99 := arr[mini(n - 1, int(floor(n * 0.99)))]
+		var avg_fps := (float(n) * 1000.0) / maxf(1.0, total_ms)
+		print("PERF_PROBE_SUMMARY | samples=%d | p50=%.2fms | p95=%.2fms | p99=%.2fms | avg_fps=%.1f" % [n, p50, p95, p99, avg_fps])
+
 func _show_challenge_failed() -> void:
 	_board.set_locked(true)
 	_challenge_fail_note.text = "Time ran out on this optional challenge." if _challenge.state == ChallengeSession.State.FAILED_TIME else "Move budget exceeded on this optional challenge."
 	_challenge_fail_layer.visible = true
 
-func _process(_delta: float) -> void:
+func _update_victory_labels(stored_best: int) -> void:
+	_win_star_row.earned = _earned
+	_win_stars.text = "%d / 3 Stars" % _earned
+	var outcome_note := _challenge.challenge_outcome_text()
+	if _custom or _save_status == "saved":
+		var best_stars := maxi(stored_best, _earned)
+		_win_best.text = ("Best Performance: %d / 3 Stars — %s" % [best_stars, outcome_note]) if outcome_note != "" else ("Best Performance: %d / 3 Stars" % best_stars)
+	else:
+		_win_best.text = "Confirmed Best: %d / 3 Stars (Current attempt not saved)" % stored_best
+
+func _process(delta: float) -> void:
+	if _perf_enabled and delta > 0.0:
+		_perf_samples_ms.append(delta * 1000.0)
 	if _session == null:
 		return
 	if _challenge.state == ChallengeSession.State.RUNNING and _challenge.time_limit_ms > 0 and not _session.is_won():
@@ -591,13 +631,11 @@ func _process(_delta: float) -> void:
 	# The win card waits for the winning move's transitions so they stay visible.
 	if _session.is_won() and not _challenge.is_failed() and not _win_layer.visible:
 		_win_name.text = _title.text
-		_win_star_row.earned = _earned
-		_win_stars.text = "%d / 3 Stars" % _earned
-		var best_stars := _earned
+		var stored_best := 0
 		var st := _store()
 		if st != null and _entry.has("id"):
-			best_stars = maxi(best_stars, st.stars(_campaign, str(_entry["id"])))
-		_win_best.text = "Best Performance: %d / 3 Stars" % best_stars
+			stored_best = st.stars(_campaign, str(_entry["id"]))
+		_update_victory_labels(stored_best)
 		_win_layer.visible = true
 		if not OS.has_feature("headless") and not DisplayServer.get_name().to_lower().contains("headless") and _win_card != null:
 			_win_card.scale = Vector2(0.92, 0.92)
@@ -668,6 +706,7 @@ func _on_next() -> void:
 				_title.text = "Level complete!"
 			GameRoute.go(get_tree(), GameRoute.CAMPAIGN_MAP_SCENE)
 			return
+		_challenge_cfg = {}
 		_open_commercial(next_id)
 		return
 	if _index + 1 < _entries.size():

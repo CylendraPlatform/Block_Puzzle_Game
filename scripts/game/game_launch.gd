@@ -17,6 +17,7 @@ static var campaign := CampaignCatalog.CLASSIC
 ## the isolated campaigns use it; GameScreen still never opens a level past the unlocked one.
 static var level := -1
 static var level_id := ""
+static var challenge_override: Dictionary = {}
 ## Where the isolated stores live. Tests point them at test-only folders so they never touch
 ## the real user://gate_proto/, user://chapter1/, or user://campaign/.
 static var proto_store_dir := PROTO_STORE_DIR
@@ -47,6 +48,23 @@ static func clear() -> void:
 	campaign = CampaignCatalog.CLASSIC
 	level = -1
 	level_id = ""
+	challenge_override = {}
+
+static func challenge_qa(id := "ch1-01", cfg := {}) -> bool:
+	if not DevAccess.enabled():
+		push_error("GameLaunch: challenge_qa requires DevAccess")
+		clear()
+		return false
+	var val := CampaignCatalog.validate_challenge_cfg(cfg)
+	if not bool(val.get("ok", false)):
+		push_error("GameLaunch: invalid challenge_qa config: %s" % str(val.get("diagnostics", [])))
+		clear()
+		return false
+	campaign = CampaignCatalog.COMMERCIAL if GameRoute.is_commercial_enabled() else CampaignCatalog.CHAPTER1
+	level = 0
+	level_id = id if campaign == CampaignCatalog.COMMERCIAL else ""
+	challenge_override = val["config"]
+	return true
 
 static func commercial(id := "") -> bool:
 	if not GameRoute.is_commercial_enabled():
@@ -68,10 +86,8 @@ static func take() -> String:
 
 ## {campaign, level, level_id}, then resets the context to Classic.
 static func take_request() -> Dictionary:
-	var request := {"campaign": campaign, "level": level, "level_id": level_id}
-	campaign = CampaignCatalog.CLASSIC
-	level = -1
-	level_id = ""
+	var request := {"campaign": campaign, "level": level, "level_id": level_id, "challenge_override": challenge_override.duplicate()}
+	clear()
 	return request
 
 static func is_isolated(name: String) -> bool:

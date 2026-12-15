@@ -56,12 +56,6 @@ func _build() -> void:
 		var campaign_btn := UIKit.button("Campaign", _on_campaign)
 		TD35Theme.style_button(campaign_btn, true)
 		column.add_child(campaign_btn)
-		var shop_btn := UIKit.button("Local Shop (Coming in PT-03)", Callable())
-		TD35Theme.style_button(shop_btn, false)
-		shop_btn.add_theme_font_size_override("font_size", 15)
-		shop_btn.custom_minimum_size = Vector2(0, 44)
-		shop_btn.disabled = true
-		column.add_child(shop_btn)
 	else:
 		column.add_child(UIKit.wrapping_label("Classic Level %d" % lvl, 18, TD35Theme.NAVY))
 	var play := UIKit.button("Play", _on_play)

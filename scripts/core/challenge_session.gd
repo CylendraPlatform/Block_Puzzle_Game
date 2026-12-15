@@ -64,10 +64,10 @@ func on_undo() -> void:
 func tick() -> void:
 	if state != State.RUNNING or time_limit_ms <= 0:
 		return
-	var rem := remaining_ms()
-	if rem <= 0:
-		_elapsed_ms = time_limit_ms
+	var el := elapsed_ms()
+	if el >= time_limit_ms:
 		if hard_fail_enabled:
+			_elapsed_ms = el
 			state = State.FAILED_TIME
 		else:
 			bonus_time_missed = true
@@ -76,6 +76,13 @@ func on_commit(moves: int, won_now: bool = false) -> void:
 	if state == State.IDLE:
 		on_first_input()
 	if won_now:
+		# PT02-F04 exact-boundary policy:
+		# elapsed_ms() <= time_limit_ms on the winning move -> WIN;
+		# elapsed_ms() > time_limit_ms with hard_fail_enabled -> FAILED_TIME.
+		if time_limit_ms > 0 and hard_fail_enabled and elapsed_ms() > time_limit_ms:
+			_elapsed_ms = elapsed_ms()
+			state = State.FAILED_TIME
+			return
 		on_win(moves)
 		return
 	tick()
@@ -86,6 +93,18 @@ func on_commit(moves: int, won_now: bool = false) -> void:
 			state = State.FAILED_MOVES
 		else:
 			bonus_moves_missed = true
+
+func apply_star_rule(base_stars: int) -> int:
+	if (time_limit_ms > 0 or move_budget > 0) and not hard_fail_enabled and (bonus_time_missed or bonus_moves_missed):
+		return maxi(1, mini(base_stars, 2))
+	return base_stars
+
+func challenge_outcome_text() -> String:
+	if time_limit_ms <= 0 and move_budget <= 0:
+		return ""
+	if bonus_time_missed or bonus_moves_missed:
+		return "Optional challenge target missed"
+	return "Challenge goal met!"
 
 func on_win(moves: int) -> void:
 	if is_failed():

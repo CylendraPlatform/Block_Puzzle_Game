@@ -53,6 +53,53 @@ static func is_positive_whole(v: Variant) -> bool:
 		return is_finite(fv) and fv >= 1.0 and fv <= float(MAX_PAR) and fv == floor(fv)
 	return false
 
+static func _is_nonneg_whole(v: Variant, cap: int) -> bool:
+	if typeof(v) == TYPE_INT:
+		var iv := int(v)
+		return iv >= 0 and iv <= cap
+	if typeof(v) == TYPE_FLOAT:
+		var fv := float(v)
+		return is_finite(fv) and fv >= 0.0 and fv <= float(cap) and fv == floor(fv)
+	return false
+
+## Validated challenge metadata contract (PT02-F01, FD-02).
+static func validate_challenge_cfg(raw: Variant) -> Dictionary:
+	var diags := PackedStringArray()
+	if raw == null:
+		return {"ok": true, "config": {}, "diagnostics": diags}
+	if not (raw is Dictionary):
+		diags.append("challenge must be a Dictionary")
+		return {"ok": false, "config": {}, "diagnostics": diags}
+	var d: Dictionary = raw
+	if d.is_empty():
+		return {"ok": true, "config": {}, "diagnostics": diags}
+	var t_val: Variant = d.get("time_limit_sec", 0)
+	if not _is_nonneg_whole(t_val, 3600):
+		diags.append("challenge.time_limit_sec must be an integer 0..3600")
+	var m_val: Variant = d.get("move_budget", 0)
+	if not _is_nonneg_whole(m_val, 10000):
+		diags.append("challenge.move_budget must be an integer 0..10000")
+	var hf_val: Variant = d.get("hard_fail", false)
+	if typeof(hf_val) != TYPE_BOOL:
+		diags.append("challenge.hard_fail must be a bool")
+	var mand_val: Variant = d.get("mandatory", true)
+	if typeof(mand_val) != TYPE_BOOL:
+		diags.append("challenge.mandatory must be a bool")
+	if bool(hf_val) and bool(mand_val):
+		diags.append("FD-02: mandatory level cannot set challenge.hard_fail=true")
+	if not diags.is_empty():
+		return {"ok": false, "config": {}, "diagnostics": diags}
+	return {
+		"ok": true,
+		"config": {
+			"time_limit_sec": int(t_val),
+			"move_budget": int(m_val),
+			"hard_fail": bool(hf_val),
+			"mandatory": bool(mand_val),
+		},
+		"diagnostics": diags,
+	}
+
 ## Strict commercial campaign catalog (R3-IR-004, R301-F03). Any diagnostic sets ok=false and blocks launch.
 static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 	var diags := PackedStringArray()
