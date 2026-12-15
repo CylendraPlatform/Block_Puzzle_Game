@@ -104,14 +104,27 @@ static func completion_state(store: ProgressStore, campaign_id: String, chapters
 			ch_complete = false
 			break
 	var all_done := all_mandatory_completed(store, campaign_id, chapters)
+	var all_levels_done := all_levels_completed(store, campaign_id, chapters)
 	var next_locked := next_id == "" and ch_complete and (ch_idx + 1 < chapters.size()) and not is_chapter_unlocked(store, campaign_id, chapters, str((chapters[ch_idx + 1] as Dictionary).get("id", "")))
 	return {
 		"next_level_id": next_id,
 		"chapter_complete": ch_complete,
 		"campaign_complete": all_done,
+		"all_levels_complete": all_levels_done,
 		"next_locked_by_catalog": next_locked,
 		"chapter_title": str(ch.get("title", "")),
 	}
+
+static func all_levels_completed(store: ProgressStore, campaign_id: String, chapters: Array) -> bool:
+	if store == null or chapters.is_empty():
+		return false
+	var found := false
+	for ch in chapters:
+		for lv in ch.get("levels", []):
+			found = true
+			if not is_level_completed(store, campaign_id, str(lv.get("id", ""))):
+				return false
+	return found
 
 static func all_mandatory_completed(store: ProgressStore, campaign_id: String, chapters: Array) -> bool:
 	if store == null or chapters.is_empty():

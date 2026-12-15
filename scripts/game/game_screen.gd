@@ -552,7 +552,12 @@ func _on_next() -> void:
 		var next_id := str(cstate.get("next_level_id", ""))
 		if next_id == "":
 			_win_layer.visible = false
-			_title.text = "Campaign complete!" if bool(cstate.get("campaign_complete", false)) else "Chapter complete!"
+			if bool(cstate.get("campaign_complete", false)):
+				_title.text = "All available levels complete!" if bool(cstate.get("all_levels_complete", false)) else "Mandatory campaign complete!"
+			elif bool(cstate.get("chapter_complete", false)):
+				_title.text = "Chapter complete!"
+			else:
+				_title.text = "Level complete!"
 			GameRoute.go(get_tree(), GameRoute.CAMPAIGN_MAP_SCENE)
 			return
 		_open_commercial(next_id)

@@ -12,6 +12,8 @@ static func enabled() -> bool:
 		return false
 	if force == 1:
 		return true
+	if bool(ProjectSettings.get_setting("gameplay/hide_dev_routes", false)) or OS.has_feature("player_diag"):
+		return false
 	if OS.has_feature("editor") or OS.is_debug_build():
 		return true
 	for arg in OS.get_cmdline_user_args():

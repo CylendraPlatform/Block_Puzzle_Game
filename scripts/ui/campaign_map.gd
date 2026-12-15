@@ -22,6 +22,7 @@ func _ready() -> void:
 func refresh() -> void:
 	_level_buttons.clear()
 	for child in _content_box.get_children():
+		_content_box.remove_child(child)
 		child.queue_free()
 	if not GameRoute.is_commercial_enabled():
 		_show_blocked("Campaign is currently unavailable.")
@@ -41,12 +42,13 @@ func refresh() -> void:
 		return
 	_update_storage_banner()
 	_resume_id = CampaignProgress.resume_level_id(_store, CampaignCatalog.COMMERCIAL, _chapters)
-	var all_done := CampaignProgress.all_mandatory_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
+	var mand_done := CampaignProgress.all_mandatory_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
+	var all_levels_done := CampaignProgress.all_levels_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
 	if _resume_btn != null:
 		_resume_btn.disabled = _resume_id == ""
-		_resume_btn.text = "Replay" if all_done else "Resume"
-	if all_done:
-		_add_completion_banner()
+		_resume_btn.text = "Replay" if all_levels_done else "Resume"
+	if mand_done:
+		_add_completion_banner(all_levels_done)
 	for ch_idx in _chapters.size():
 		_add_chapter_card(_chapters[ch_idx], ch_idx)
 
@@ -123,13 +125,17 @@ func _update_storage_banner() -> void:
 	else:
 		_status_card.visible = false
 
-func _add_completion_banner() -> void:
+func _add_completion_banner(all_levels_done: bool) -> void:
 	var card := PanelContainer.new()
 	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 4)
-	box.add_child(UIKit.wrapping_label("All Available Levels Complete!", 18, TD35Theme.NAVY))
-	box.add_child(UIKit.wrapping_label("Replay any level below to improve your stars.", 14, TD35Theme.FRAME))
+	if all_levels_done:
+		box.add_child(UIKit.wrapping_label("All Available Levels Complete!", 18, TD35Theme.NAVY))
+		box.add_child(UIKit.wrapping_label("Replay any level below to improve your stars.", 14, TD35Theme.FRAME))
+	else:
+		box.add_child(UIKit.wrapping_label("Mandatory Campaign Complete!", 18, TD35Theme.NAVY))
+		box.add_child(UIKit.wrapping_label("Optional levels remain available below.", 14, TD35Theme.FRAME))
 	card.add_child(box)
 	_content_box.add_child(card)
 

@@ -247,3 +247,27 @@ func _r302_review_findings_red() -> void:
 	var chs: Array = CampaignCatalog.build_commercial()["chapters"]
 	var cs1 := CampaignProgress.completion_state(_progress.store_for(CampaignCatalog.COMMERCIAL), CampaignCatalog.COMMERCIAL, chs, "ch1-01")
 	_ok(str(cs1.get("next_level_id", "")) == "ch1-02" and not bool(cs1.get("campaign_complete", true)), "F04: completion_state after ch1-01 has next ch1-02")
+
+	# R303-F01: Obsolete store reference retained across reload_commercial_store() cannot write
+	var old_store = _progress.store_for(CampaignCatalog.COMMERCIAL)
+	var new_store = _progress.reload_commercial_store()
+	_ok(old_store != new_store, "R303-F01: reload returns fresh store instance")
+	var old_res: Dictionary = old_store.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	_ok(str(old_res.get("status", "")) != "saved" and old_store.read_only, "R303-F01: obsolete store retained across reload cannot overwrite confirmed data")
+
+	# R303-F02: GameScreen._on_next() does not announce 'Chapter complete!' when chapter_complete == false (e.g., replay in now-locked chapter)
+	var locked_ch_synth := [
+		{"id": "ch0", "title": "Pre", "levels": [{"id": "ch0-01", "title": "Pre 1", "file": "res://levels_v2/chapter1/ch1_01_intro.json", "mandatory": true, "par": 3}]},
+		{"id": "ch1", "title": "Chapter 1", "levels": [{"id": "ch1-01", "title": "Intro", "file": "res://levels_v2/chapter1/ch1_01_intro.json", "mandatory": true, "par": 3}, {"id": "ch1-02", "title": "L2", "file": "res://levels_v2/chapter1/ch1_02_pair.json", "mandatory": true, "par": 4}]},
+	]
+	GameLaunch.commercial("ch1-01")
+	var gs_locked := await _open_gs()
+	gs_locked._chapters = locked_ch_synth
+	gs_locked._recorded = true
+	gs_locked._save_status = "saved"
+	var routes_f02: Array = []
+	GameRoute.navigate_hook = func(p: String) -> void: routes_f02.append(p)
+	gs_locked._on_next()
+	GameRoute.navigate_hook = Callable()
+	_ok(not ("chapter complete" in gs_locked._title.text.to_lower()) and not ("campaign complete" in gs_locked._title.text.to_lower()), "R303-F02: _on_next does not announce Chapter/Campaign complete when chapter_complete is false (got: %s)" % gs_locked._title.text)
+	await _close_gs(gs_locked)

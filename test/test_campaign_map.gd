@@ -142,3 +142,71 @@ func _campaign_map_invalid_catalog_and_reload() -> void:
 	map._on_reload_storage()
 	_ok(not _progress.store_for(CampaignCatalog.COMMERCIAL).read_only, "Reload button restores writable authoritative store")
 	await _close_scene(map)
+
+	await _campaign_map_optional_wording()
+	await _real_navigation_and_dev_hiding()
+
+func _campaign_map_optional_wording() -> void:
+	# R303-F03: Optional unfinished levels must NOT show "All Available Levels Complete!"
+	var prev_dir := GameLaunch.campaign_store_dir
+	GameLaunch.campaign_store_dir = "user://campaign_opt_test_%d/" % Time.get_ticks_usec()
+	var st = _progress.reload_commercial_store()
+	var base_ch: Dictionary = CampaignCatalog.build_commercial()["chapters"][0].duplicate(true)
+	var base_levels: Array = (base_ch["levels"] as Array).slice(0, 2)
+	base_levels[1] = (base_levels[1] as Dictionary).duplicate(true)
+	base_levels[1]["mandatory"] = false
+	base_ch["levels"] = base_levels
+	var opt_chapters := [base_ch]
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 3)
+	var map := await _open_scene("res://scenes/CampaignMap.tscn")
+	map._catalog_override = opt_chapters
+	map.refresh()
+	var all_labels := _collect_label_texts(map)
+	_ok("Mandatory Campaign Complete!" in all_labels and not ("All Available Levels Complete!" in all_labels), "R303-F03: does not claim All Available Levels Complete when optional level is unfinished")
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	map.refresh()
+	all_labels = _collect_label_texts(map)
+	_ok("All Available Levels Complete!" in all_labels, "R303-F03: shows All Available Levels Complete when mandatory and optional levels are all finished")
+	await _close_scene(map)
+	GameLaunch.campaign_store_dir = prev_dir
+	_progress.reload_commercial_store()
+
+func _real_navigation_and_dev_hiding() -> void:
+	# R303-F04 + Sec 5: Real SceneTree navigation & dev-route hiding
+	ProjectSettings.set_setting("gameplay/hide_dev_routes", true)
+	_ok(not DevAccess.enabled(), "Sec 5: DevAccess.enabled() is false when gameplay/hide_dev_routes=true")
+	var menu := await _open_scene("res://scenes/MainMenu.tscn")
+	var btns := _find_buttons(menu)
+	_ok(btns.has("Campaign") and not btns.has("Editor") and not btns.has("Gate Prototype"), "Sec 5: MainMenu hides dev buttons when hide_dev_routes=true")
+	# Real SceneTree transition: MainMenu -> CampaignMap
+	btns["Campaign"].pressed.emit()
+	await process_frame
+	await process_frame
+	_ok(current_scene != null and current_scene.scene_file_path == GameRoute.CAMPAIGN_MAP_SCENE, "R303-F04: real transition MainMenu -> CampaignMap")
+	if current_scene != null and current_scene.scene_file_path == GameRoute.CAMPAIGN_MAP_SCENE:
+		var map_node = current_scene
+		if map_node._level_buttons.has("ch1-01"):
+			map_node._level_buttons["ch1-01"].pressed.emit()
+			await process_frame
+			await process_frame
+			_ok(current_scene != null and current_scene.scene_file_path == GameRoute.V2_SCENE, "R303-F04: real transition CampaignMap -> GameScreen (ch1-01)")
+	ProjectSettings.set_setting("gameplay/hide_dev_routes", false)
+	if current_scene != null:
+		current_scene.queue_free()
+		await process_frame
+
+func _collect_label_texts(node: Node) -> Array:
+	var out: Array = []
+	if node is Label:
+		out.append((node as Label).text)
+	for c in node.get_children():
+		out.append_array(_collect_label_texts(c))
+	return out
+
+func _find_buttons(node: Node) -> Dictionary:
+	var out: Dictionary = {}
+	if node is Button:
+		out[(node as Button).text] = node
+	for c in node.get_children():
+		out.merge(_find_buttons(c))
+	return out

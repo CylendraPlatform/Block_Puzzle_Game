@@ -34,6 +34,9 @@ func get_store() -> ProgressStore:
 ## Isolated stores are opened fresh on each call and read or write only files in their own
 ## folder. Unknown campaign or dir failure: null (fail closed), never a fallback to Classic.
 func reset_commercial_store() -> void:
+	if _commercial_store != null:
+		_commercial_store.read_only = true
+		_commercial_store.warnings.append("Superseded by commercial store reload")
 	_commercial_store = null
 	_commercial_dir = ""
 
