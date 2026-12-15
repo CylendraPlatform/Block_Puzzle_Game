@@ -3,9 +3,9 @@
 This is the shared entry point for Claude Code, Cursor, Codex, Antigravity, and other agents. Read this before editing.
 
 ## Governance & standards
-- **Engineering baseline:** Cylendra Engineering Standards R2 (`AADOS v1.5`, `AEGS v1.3`, `AATOS v1.2`, `Claude Code — Ali Mode v1.4`), `G1 Standard / P3 / T0`, per `PROJECT_MANIFEST.md`.
-- **Companion design standard:** `CDES v1.0 r1` (`REQUIRED REFERENCE / SOURCE PACKAGE PENDING` — do not claim final design compliance until the controlled package is available).
-- **Antigravity compatibility:** Agent-independent requirements in AADOS/AEGS/AATOS apply directly. For Ali Mode v1.4 execution levels, Antigravity maps read-only discovery to `read_file`/PowerShell inspection, `T0` single-session to one Antigravity session, read-only parallel audit to `research` subagents, worktrees to `git worktree` or `branch`/`share` subagents, and shell commands to Windows PowerShell 5.1.
+- **Primary Engineering Constitution:** **CGES v1.0.0** (`GCON`, `GAS`, `GDS`, `GTS`, `GAG`, `GPS`, `GCP`, `SKILL_REGISTRY` — release `3d6d7ab`, `CGES_v1.0.0_Release.zip`), **`CL-1 Light`** per `PROJECT_MANIFEST.md` (adopted 2026-12-15 via `BPG-CGES-P01`; independent of CES R2 per `GCON` §7).
+- **Companion design reference:** `CDES v1.0 r1` (`REQUIRED REFERENCE / SOURCE PACKAGE PENDING` — do not claim final design compliance until the controlled package is available; `GDS-041`).
+- **Antigravity operational mapping:** Read-only discovery via `read_file`/PowerShell inspection; single-session execution (`GAG-001`/`010`); isolated test data (`GTS-006`) via unique `$env:APPDATA`; shell commands on Windows PowerShell 5.1. External skills require `APPROVED` status in `SKILL_REGISTRY.md` (`GAG-025`).
 
 ## Project
 Original English-only Godot 4.7.2/GDScript Android sliding-block puzzle game. Colored polyomino pieces move on a grid and exit via matching-color gates. Color Block Jam is a gameplay-feel benchmark, not a source of code, art, names, audio, or levels.

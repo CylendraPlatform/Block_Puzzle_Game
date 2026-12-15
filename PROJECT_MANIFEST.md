@@ -1,19 +1,41 @@
 # PROJECT_MANIFEST — Block Puzzle Game
 
-Required by AADOS v1.5 §3A ("At bootstrap, record profile, stage, risk, rationale, protected assets and approval authority in PROJECT_MANIFEST.md. Reassess at every phase or scope change.") and listed in the §5 project-root bootstrap set. Standards adopted: **Cylendra Engineering Standards R2** — AADOS v1.5, AEGS v1.3, AATOS v1.2, Claude Code — Ali Mode v1.4 (owner direction, 2026-12-14; previously provisional v1.4/v1.2/v1.1/v1.3 per D1, 2026-12-12). Companion design standard: **CDES v1.0 r1** (`REQUIRED REFERENCE / SOURCE PACKAGE PENDING` — controlled package unavailable; final design compliance deferred until supplied).
+**Primary Engineering Constitution:** **Cylendra Game Engineering Standards (CGES) v1.0.0** (adopted 2026-12-15 via `BPG-CGES-P01`; release commit `3d6d7ab90cd1d24c45bf38c2da78cd91b92a777c`, `CGES_v1.0.0_Release.zip` SHA-256 `bfe73c101d11823690b61aa48d8898d3a5f5f00d85bca205cadae56d7ab91f90`; `GCON-029`). Per `GCON` §7, CGES is independent of CES R2 (historical CES R2 references remain for prior R0–R3 audit provenance). Companion design reference: **CDES v1.0 r1** (`REQUIRED REFERENCE / SOURCE PACKAGE PENDING` — final design compliance deferred until supplied; `GDS-041`).
 
-Last reassessed: 2026-12-14 (R0-d engineering housekeeping & R2 governance alignment).
+Last reassessed: 2026-12-15 (`BPG-CGES-P01` — practical CGES v1.0.0 adoption during `PT-02-RV1`).
 
-## Profile, stage, risk
+## CGES Risk Modifiers & Control Class (`GCON-011`, `GCON-012`)
+
+| Modifier | Value | Basis / Reclassification Trigger |
+|---|---|---|
+| `RM-ONLINE` | `false` | `permissions/internet=false`; offline-first single-player |
+| `RM-PII` | `false` | No PII, device IDs, or remote analytics (`analytics.gd` local/no-op); triggers `CL-2` if enabled |
+| `RM-MONET` | `false` | Stub `iap_service.gd` (`test_only` debug-only, fails closed in release); `ads_service.gd` no-op; triggers `CL-2` before live ads/IAP |
+| `RM-ACCOUNT` | `false` | No sign-in or external account |
+| `RM-MULTI` | `false` | Single-player only |
+| `RM-UGC` | `false` | No player-to-player content |
+| `RM-CHILD` | `false` | General puzzle audience (`GCP-018` formal written audience decision pending Vertical Slice gate) |
+| `RM-VALUE` | `false` | Planned local coins (`PT-03`) are earned soft currency, not sold/tradeable |
+| **Control Class** | **`CL-1 Light`** | All 8 `RM-*` modifiers `false` (`GCON` §3.2) |
+
+## CGES Five Verdicts (`GCON-004`, `GCON-014`, `GTS` §8)
+
+| Verdict | Current Status (`PT-02-RV1`) | Notes |
+|---|---|---|
+| `V-TECH` | `NOT ASSESSED` *(pending independent review)* | 48-step headless CI + `test_classic_equivalence` passed; M31 preview APK verified; in-engine Vulkan FPS & `perf_probe` runtime trace pending |
+| `V-MECH` | `NOT ASSESSED` *(pending independent review)* | `ChallengeSession`, `PuzzleEngine`, `BoardSkin` QA verified; `adv_001..003` on-device `BoardSkin` trace pending |
+| `V-VIS` | `NOT ASSESSED` | Maker screenshots & M31 captures exist; requires non-maker human visual review (`GCON` §4) & `CDES v1.0 r1` |
+| `V-EXP` | `NOT ASSESSED` | External human playtesting (`GTS-019`, min `5` players for `CL-1` Vertical Slice) not yet executed |
+| `V-COM` | `NOT ASSESSED` | Blocked until all four other verdicts `PASS` + `GCP` §9 checklist + Founder approval |
+
+## Profile, stage, risk (Historical R2 / CGES Mapping)
 
 | Field | Value | Source |
 |---|---|---|
-| Governance profile | **G1 Standard** | owner decision D2 (retained 2026-12-14); AADOS v1.5 §3A: "ordinary application … persistent non-sensitive data or routine integrations" |
-| Stage | **P3 Pre-launch / New Product** | owner decision D2; AATOS v1.2 §3.1: "No real user data or production dependency; architecture still evolving" |
-| Default task risk | LOW / MEDIUM for docs, content, UI | AADOS v1.5 §17C |
-| HIGH-risk task classes | economy and wallet, IAP and entitlement security, save migrations and save-format changes, release signing | owner decision D2; AADOS v1.5 §17C ("payments, … migrations, shared contracts, production data, or irreversible operations") |
-| Mandatory escalation | **G2 before** any real billing, real ads or remote analytics | owner decision D2 |
-| Team mode | T0 single executor; T1 read-only parallel audit allowed; exclusive write ownership per change | AATOS v1.2 |
+| CGES Stage | **Prototype → Vertical Slice prep** (`PT-02-RV1`) | `GPS-001` (maps `PT-02-RV1` → parallel art → `PT-03` economy/hints → `PT-04` 14-level Vertical Slice → `PT-05` 30-level Alpha; founder-reserved gates preserved, no delegated Lead grant) |
+| Default task risk | LOW / MEDIUM for UI, art, docs | `GCON-013` |
+| HIGH-risk task classes | economy & wallet, IAP/entitlements, save migrations, release signing, shared shipped content/rules | `GCON` §3.4 |
+| Mandatory escalation | **`CL-2 Standard`** (and Founder approval) before any real billing, ads, or remote analytics | `GCON-012`, `GCON` §5.1 |
 
 Rationale: offline single-player Android game; all data local under `user://`; no accounts, no server, no payments or ads active; release builds fail closed for simulated purchases (SEC-IAP-001, merged in 8b62f3f).
 
