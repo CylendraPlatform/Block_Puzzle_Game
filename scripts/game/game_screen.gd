@@ -169,23 +169,29 @@ func _build() -> void:
 	var column := UIKit.column(safe)
 	column.add_theme_constant_override("separation", 8)
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 6)
+	bar.add_theme_constant_override("separation", 4)
 	var pause := UIKit.button("Pause", _on_pause)
 	TD35Theme.style_compact(pause)
+	pause.custom_minimum_size = Vector2(46, 44)
+	pause.add_theme_font_size_override("font_size", 12)
 	pause.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var restart_top := UIKit.button("Restart", _on_restart)
+	var restart_top := UIKit.button("Reset", _on_restart)
 	TD35Theme.style_compact(restart_top)
+	restart_top.custom_minimum_size = Vector2(46, 44)
+	restart_top.add_theme_font_size_override("font_size", 12)
 	restart_top.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_title = Label.new()
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 17)
+	_title.add_theme_font_size_override("font_size", 15)
 	_title.add_theme_color_override("font_color", TD35Theme.NAVY)
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var undo := UIKit.button("Undo", _on_undo)
 	TD35Theme.style_compact(undo)
+	undo.custom_minimum_size = Vector2(46, 44)
+	undo.add_theme_font_size_override("font_size", 12)
 	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# Title with the move count & optional timer under it.
 	var heading := VBoxContainer.new()
@@ -240,12 +246,14 @@ func _build() -> void:
 	if _campaign == CampaignCatalog.COMMERCIAL:
 		var tray := HBoxContainer.new()
 		tray.alignment = BoxContainer.ALIGNMENT_CENTER
-		tray.add_theme_constant_override("separation", 8)
-		for b_name in ["Hint (PT-03)", "Extra Time (PT-03)", "Freeze (PT-03)"]:
+		tray.add_theme_constant_override("separation", 6)
+		for b_name in ["Hint", "+Time", "Freeze"]:
 			var bb := UIKit.button(b_name, Callable())
 			TD35Theme.style_compact(bb)
+			bb.custom_minimum_size = Vector2(0, 44)
 			bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bb.add_theme_font_size_override("font_size", 12)
+			bb.clip_text = true
 			bb.disabled = true
 			tray.add_child(bb)
 		column.add_child(tray)

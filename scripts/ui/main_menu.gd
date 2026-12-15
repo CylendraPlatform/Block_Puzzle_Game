@@ -27,7 +27,28 @@ func _build() -> void:
 	center.resized.connect(func() -> void:
 		column.custom_minimum_size.x = minf(420.0, maxf(0.0, center.size.x)))
 
-	column.add_child(TD35Theme.make_svg("res://assets/design/pt02/wordmark.svg", Vector2(0, 62 if dev_on else 78)))
+	var wm_card := PanelContainer.new()
+	wm_card.add_theme_stylebox_override("panel", TD35Theme.round_box(TD35Theme.CANVAS_HIGH, 22))
+	var wm_row := HBoxContainer.new()
+	wm_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	wm_row.add_theme_constant_override("separation", 2)
+	var wm_colors := [
+		TD35Theme.PIECE["red"], TD35Theme.PIECE["blue"], TD35Theme.PIECE["green"],
+		TD35Theme.PIECE["yellow"], TD35Theme.PIECE["orange"], TD35Theme.PIECE["purple"],
+		TD35Theme.PIECE["red"], TD35Theme.PIECE["blue"], TD35Theme.PIECE["green"],
+		TD35Theme.PIECE["yellow"], TD35Theme.PIECE["orange"],
+	]
+	var wm_word := "BLOCKSCAPES"
+	for ci in wm_word.length():
+		var ch := Label.new()
+		ch.text = wm_word[ci]
+		ch.add_theme_font_size_override("font_size", 26 if dev_on else 30)
+		ch.add_theme_color_override("font_color", wm_colors[ci % wm_colors.size()])
+		ch.add_theme_color_override("font_outline_color", TD35Theme.NAVY)
+		ch.add_theme_constant_override("outline_size", 5)
+		wm_row.add_child(ch)
+	wm_card.add_child(wm_row)
+	column.add_child(wm_card)
 	if not dev_on:
 		column.add_child(TD35Theme.make_svg("res://assets/design/pt02/hero_board.svg", Vector2(0, 150)))
 	var lvl: int = clampi(_unlocked() + 1, 1, 100)
