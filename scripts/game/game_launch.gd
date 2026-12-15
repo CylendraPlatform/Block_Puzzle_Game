@@ -32,10 +32,17 @@ static func chapter1(index := -1) -> void:
 	level = index
 	level_id = ""
 
-static func commercial(id := "") -> void:
+static func commercial(id := "") -> bool:
+	if not GameRoute.is_commercial_enabled():
+		push_error("GameLaunch: commercial campaign is disabled")
+		campaign = CampaignCatalog.CLASSIC
+		level = -1
+		level_id = ""
+		return false
 	campaign = CampaignCatalog.COMMERCIAL
 	level = -1
 	level_id = id
+	return true
 
 ## Returns the requested campaign and resets the context to Classic.
 static func take() -> String:
@@ -73,6 +80,7 @@ static func open_store(name: String) -> ProgressStore:
 			"classic_count": 0,
 			"dual_write_v1": false,
 			"migrate_v1": false,
+			"recover_tmp": false,
 			"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
 		})
 	return ProgressStore.open_configured(dir, {

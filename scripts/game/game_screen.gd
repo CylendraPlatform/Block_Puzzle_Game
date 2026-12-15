@@ -10,6 +10,7 @@ extends Control
 ## and no analytics or ads.
 var _campaign := CampaignCatalog.CLASSIC
 var _proto_store: ProgressStore = null
+var _chapters: Array = []
 var _entries: Array = []
 var _index := -1
 var _entry: Dictionary = {}
@@ -52,6 +53,10 @@ func _ready() -> void:
 	_campaign = request["campaign"]
 	_build()
 	if _campaign != CampaignCatalog.CLASSIC:
+		if _campaign == CampaignCatalog.COMMERCIAL and not GameRoute.is_commercial_enabled():
+			_session = null
+			_title.text = "Campaign unavailable"
+			return
 		_open_isolated()
 		if _proto_store == null:
 			_session = null
@@ -61,6 +66,9 @@ func _ready() -> void:
 		_custom = true
 		_next.text = "Back to Editor"
 		_open_custom()
+		return
+	if _campaign == CampaignCatalog.COMMERCIAL:
+		_open_commercial(str(request.get("level_id", "")))
 		return
 	_entries = CampaignCatalog.levels(_campaign)
 	if _entries.is_empty():
@@ -77,14 +85,37 @@ func _ready() -> void:
 		start = Settings.selected_level
 	elif _campaign == CampaignCatalog.CHAPTER1 and int(request["level"]) >= 0:
 		start = int(request["level"])   # replay from the Chapter 1 list
-	elif _campaign == CampaignCatalog.COMMERCIAL and str(request.get("level_id", "")) != "":
-		var req_id := str(request["level_id"])
-		for idx in _entries.size():
-			if str(_entries[idx].get("id", "")) == req_id:
-				start = idx
-				break
 	# Gating: never open a level past the player's progress, whatever the caller asked for.
 	_load_index(clampi(mini(start, unlocked), 0, _entries.size() - 1))
+
+func _open_commercial(req_id: String) -> void:
+	var comm := CampaignCatalog.build_commercial()
+	if not bool(comm.get("ok", false)):
+		push_error("GameScreen: commercial catalog invalid: %s" % str(comm.get("diagnostics", [])))
+		_session = null
+		_title.text = "Campaign catalog unavailable"
+		return
+	_chapters = comm["chapters"]
+	_entries = comm["levels"]
+	if req_id == "":
+		_session = null
+		_title.text = "Level unavailable"
+		return
+	var target_idx := -1
+	for i in _entries.size():
+		if str((_entries[i] as Dictionary).get("id", "")) == req_id:
+			target_idx = i
+			break
+	if target_idx < 0:
+		_session = null
+		_title.text = "Level unavailable"
+		return
+	var store := _store()
+	if store == null or not CampaignProgress.is_level_playable(store, _campaign, _chapters, req_id):
+		_session = null
+		_title.text = "Level is locked"
+		return
+	_load_index(target_idx)
 
 func _store() -> ProgressStore:
 	if _campaign != CampaignCatalog.CLASSIC:
@@ -350,7 +381,14 @@ func _persist_win() -> void:
 		_save_status = "failed"
 		_show_save_status()
 		return
-	var result := store.record_confirmed_completion(_campaign, str(_entry["id"]), _index, _earned) if _campaign == CampaignCatalog.COMMERCIAL else store.record_completion(_campaign, str(_entry["id"]), _index, _earned)
+	if _campaign == CampaignCatalog.COMMERCIAL:
+		var result := store.record_confirmed_completion(_campaign, str(_entry["id"]), _index, _earned)
+		_save_status = str(result.get("status", "failed"))
+		if _save_status != "saved":
+			push_warning("commercial progress save %s: %s" % [_save_status, str(result)])
+		_show_save_status()
+		return
+	var result := store.record_completion(_campaign, str(_entry["id"]), _index, _earned)
 	var v2_ok := int(result.get("v2", FAILED)) == OK
 	var v1 := int(result.get("v1", -1))
 	var v1_ok := v1 == OK
@@ -373,13 +411,16 @@ func _show_save_status() -> void:
 	var notes := {
 		"partial": "Progress saved. A backup copy could not be written and will be retried.",
 		"failed": "Progress could not be saved. The next level stays locked until this win is saved. Tap Retry Save.",
+		"unresolved": "Save state could not be confirmed. Progression is paused until storage is verified.",
+		"stale_conflict": "Newer progress was found on this device. Reload the campaign to continue.",
 		"read_only": "Progress is not being saved: this device has a save from a newer version of the game.",
 	}
 	_save_note.text = str(notes.get(_save_status, ""))
 	_save_note.visible = notes.has(_save_status)
 	_retry.visible = _save_pending()
-	# Advancing on an unsaved win would stack more progress that exists only in memory.
-	_next.disabled = _save_status == "failed"
+	# Advancing on an unconfirmed/blocked win is forbidden.
+	var blocked := _save_status in ["failed", "unresolved", "stale_conflict"] or (_campaign == CampaignCatalog.COMMERCIAL and _save_status == "read_only")
+	_next.disabled = blocked
 
 func _on_retry_save() -> void:
 	if _save_pending():
@@ -395,7 +436,8 @@ func _retry_pending_save() -> void:
 ## Returns true when the confirmation took over (the caller must not continue).
 func _confirm_if_unsaved(action: Callable) -> bool:
 	_retry_pending_save()
-	if _save_status != "failed":
+	var unsaved := _save_status == "failed" or _save_status == "unresolved" or (_campaign == CampaignCatalog.COMMERCIAL and (_save_status == "read_only" or _save_status == "stale_conflict"))
+	if not unsaved:
 		return false
 	_confirm_action = action
 	_confirm_note.text = UNSAVED_LEAVE_NOTE
@@ -483,8 +525,16 @@ func _on_next() -> void:
 		GameRoute.go(get_tree(), GameRoute.EDITOR_SCENE)
 		return
 	_retry_pending_save()
-	if _save_status == "failed":
+	if _save_status in ["failed", "unresolved", "stale_conflict"] or (_campaign == CampaignCatalog.COMMERCIAL and _save_status != "saved"):
 		_show_save_status()
+		return
+	if _campaign == CampaignCatalog.COMMERCIAL:
+		var next_id := CampaignProgress.next_playable_level_id(_store(), _campaign, _chapters, str(_entry.get("id", "")))
+		if next_id == "":
+			_win_layer.visible = false
+			_title.text = "Campaign chapter complete!"
+			return
+		_open_commercial(next_id)
 		return
 	if _index + 1 < _entries.size():
 		# Interstitial opportunity between levels (no-op unless a provider is set).
