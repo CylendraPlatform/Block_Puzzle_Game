@@ -28,14 +28,15 @@ static func is_level_playable(store: ProgressStore, campaign_id: String, chapter
 	var loc := _locate_level(chapters, level_id)
 	if loc.is_empty():
 		return false
+	# R301-F04: previously completed valid levels remain replayable even if later catalog edits
+	# insert new mandatory levels or reorder chapters; replay never unlocks other locked levels.
+	if is_level_completed(store, campaign_id, level_id):
+		return true
 	var ch_idx: int = loc["chapter_idx"]
 	var lv_idx: int = loc["level_idx"]
 	var ch: Dictionary = chapters[ch_idx]
 	if not is_chapter_unlocked(store, campaign_id, chapters, str(ch.get("id", ""))):
 		return false
-	# Already-completed valid levels remain replayable even if optional content is inserted earlier.
-	if is_level_completed(store, campaign_id, level_id):
-		return true
 	if lv_idx == 0:
 		return true
 	var levels: Array = ch.get("levels", [])

@@ -32,6 +32,8 @@ func _run() -> void:
 	_pre_load_isolation_and_no_classic_migration()
 	_store_dir_failure_fails_closed()
 	_failed_write_does_not_mutate_unlocks()
+	_cold_reopen_after_every_fault_step()
+	_stale_store_conflict_fails_closed()
 	_ambiguous_after_rename_resolved_from_disk()
 	_backup_recovery_and_read_only()
 	await _gamescreen_never_falls_back_to_classic()
@@ -104,6 +106,71 @@ func _failed_write_does_not_mutate_unlocks() -> void:
 	# Retry succeeds after clearing fault
 	var retry := s.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
 	_ok(bool(retry.get("ok", false)) and s.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 3, "retry succeeds cleanly")
+
+func _cold_reopen_after_every_fault_step() -> void:
+	var chs := [
+		{
+			"id": "ch-01", "order": 0, "title": "Chapter 1",
+			"levels": [
+				{"id": "ch1-01", "mandatory": true},
+				{"id": "ch1-02", "mandatory": true},
+				{"id": "ch1-03", "mandatory": true},
+			]
+		}
+	]
+	for step in ["open", "mid_tmp", "after_tmp", "mid_backup", "after_backup", "after_rename"]:
+		var d: String = ROOT + "cold_" + str(step) + "/"
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+		var s := ProgressStore.open_configured(d, {
+			"classic_count": 0, "dual_write_v1": false, "migrate_v1": false,
+			"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+		})
+		_ok(bool(s.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 2)["ok"]), "cold[%s]: initial ch1-01 committed" % step)
+		var init_seq := s.seq
+		s._crash_at = "progress_v2.save:" + step
+		var r := s.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+		s._crash_at = ""
+
+		var reopened := ProgressStore.open_configured(d, {
+			"classic_count": 0, "dual_write_v1": false, "migrate_v1": false,
+			"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+		})
+		if step == "after_rename":
+			_ok(bool(r.get("ok", false)) and str(r.get("status", "")) == "saved", "cold[after_rename]: confirmed saved")
+			_ok(reopened.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 3, "cold[after_rename]: reopened has ch1-02")
+			_ok(reopened.seq == init_seq + 1, "cold[after_rename]: reopened seq incremented")
+			_ok(CampaignProgress.is_level_playable(reopened, CampaignCatalog.COMMERCIAL, chs, "ch1-03"), "cold[after_rename]: ch1-03 playable")
+		else:
+			_ok(not bool(r.get("ok", true)) and str(r.get("status", "")) == "failed", "cold[%s]: transaction reported failed" % step)
+			_ok(s.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 0 and s.seq == init_seq, "cold[%s]: in-memory rolled back" % step)
+			_ok(not FileAccess.file_exists(d + "progress_v2.save.tmp") or step == "mid_tmp", "cold[%s]: no valid aborted .tmp left to hijack reopen" % step)
+			_ok(reopened.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 0, "cold[%s]: reopened store does NOT unlock ch1-02" % step)
+			_ok(reopened.seq == init_seq, "cold[%s]: reopened seq == init_seq (%d)" % [step, init_seq])
+			_ok(not CampaignProgress.is_level_playable(reopened, CampaignCatalog.COMMERCIAL, chs, "ch1-03"), "cold[%s]: ch1-03 remains locked on reopen" % step)
+
+func _stale_store_conflict_fails_closed() -> void:
+	var d := ROOT + "stale_conflict/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
+	var s1 := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	_ok(bool(s1.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 2)["ok"]), "stale: s1 commits ch1-01")
+	var s2 := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	_ok(bool(s2.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)["ok"]), "stale: s2 commits ch1-02")
+	# s1 is now stale (seq=1 vs disk seq=2)
+	var stale_res := s1.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-03", 2, 3)
+	_ok(not bool(stale_res.get("ok", true)), "stale: s1 write rejected")
+	_ok(str(stale_res.get("status", "")) == "stale_conflict", "stale: status == stale_conflict")
+	_ok(s1.read_only, "stale: s1 fails closed (read_only)")
+	var check := ProgressStore.open_configured(d, {
+		"classic_count": 0, "dual_write_v1": false, "migrate_v1": false,
+		"ensure_campaigns": [CampaignCatalog.COMMERCIAL],
+	})
+	_ok(check.stars(CampaignCatalog.COMMERCIAL, "ch1-02") == 3 and check.stars(CampaignCatalog.COMMERCIAL, "ch1-03") == 0, "stale: s2 progress preserved, s1 write did not clobber")
 
 func _ambiguous_after_rename_resolved_from_disk() -> void:
 	var d := ROOT + "after_rename/"

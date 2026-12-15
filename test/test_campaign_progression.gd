@@ -116,3 +116,29 @@ func _progression_cases() -> void:
 	s.record_confirmed_completion(cid, "c2-m2", 4, 3)
 	_ok(CampaignProgress.all_mandatory_completed(s, cid, chs), "all mandatory levels completed")
 	_ok(CampaignProgress.resume_level_id(s, cid, chs) == "c2-m2", "resume when all complete points to last mandatory level")
+
+	# 9. R301-F04: Stable-ID replay when new mandatory level locks chapter 2
+	var s2 := _open_store()
+	s2.record_confirmed_completion(cid, "c1-m1", 0, 2)
+	s2.record_confirmed_completion(cid, "c1-m2", 2, 2)
+	s2.record_confirmed_completion(cid, "c2-m1", 3, 2)
+	var inserted_mandatory := [
+		{
+			"id": "ch-01", "order": 0, "title": "Chapter 1",
+			"levels": [
+				{"id": "c1-m1", "mandatory": true},
+				{"id": "c1-new-req", "mandatory": true},
+				{"id": "c1-m2", "mandatory": true},
+			]
+		},
+		chs[1],
+	]
+	_ok(not CampaignProgress.is_chapter_unlocked(s2, cid, inserted_mandatory, "ch-02"), "F04: ch-02 locked after new mandatory level inserted in ch-01")
+	_ok(CampaignProgress.is_level_playable(s2, cid, inserted_mandatory, "c2-m1"), "F04: previously completed c2-m1 remains replayable even when ch-02 is locked")
+	_ok(not CampaignProgress.is_level_playable(s2, cid, inserted_mandatory, "c2-m2"), "F04: uncompleted c2-m2 remains locked")
+	_ok(CampaignProgress.resume_level_id(s2, cid, inserted_mandatory) == "c1-new-req", "F04: resume points to newly inserted mandatory c1-new-req")
+
+	# 10. R301-F04: Chapter reordering preserves completed replay, removed ID returns false
+	var reordered_ch := [chs[1], chs[0]]
+	_ok(CampaignProgress.is_level_playable(s2, cid, reordered_ch, "c1-m1"), "F04: completed c1-m1 replayable after chapter reorder")
+	_ok(not CampaignProgress.is_level_playable(s2, cid, reordered_ch, "removed-id"), "F04: removed/unknown level ID returns false")

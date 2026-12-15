@@ -93,6 +93,27 @@ func _rejects_invalid_catalogs() -> void:
 	])
 	_ok(not bool(r9.get("ok", true)), "rejects invalid field types")
 
+	# 10. R301-F03: non-null chapters_override of wrong type must fail (never fall back to default)
+	for bad_override in ["not_an_array", 42, {"id": "ch-01"}]:
+		var r10 := CampaignCatalog.build_commercial(bad_override)
+		_ok(not bool(r10.get("ok", true)), "rejects non-Array chapters_override (%s)" % str(typeof(bad_override)))
+		_ok((r10.get("chapters", []) as Array).is_empty() and (r10.get("levels", []) as Array).is_empty(), "wrong-type chapters_override returns empty chapters/levels")
+
+	# 11. R301-F03: path traversal rejected
+	var r11 := CampaignCatalog.build_commercial([
+		{"id": "ch-01", "order": 0, "title": "A", "levels": [{"id": "proto-a", "path": "res://levels_v2/chapter1/../gate_proto/proto_a.json", "mandatory": true}]},
+	])
+	_ok(not bool(r11.get("ok", true)), "rejects path traversal with .. in resource path")
+
+	# 12. R301-F03: par must be a positive whole number
+	_ok(CampaignCatalog.is_positive_whole(3), "par=3 is valid positive whole")
+	_ok(CampaignCatalog.is_positive_whole(3.0), "par=3.0 (JSON float whole) is valid positive whole")
+	_ok(not CampaignCatalog.is_positive_whole(2.5), "par=2.5 (fractional) rejected")
+	_ok(not CampaignCatalog.is_positive_whole(0), "par=0 rejected")
+	_ok(not CampaignCatalog.is_positive_whole(-1), "par=-1 rejected")
+	_ok(not CampaignCatalog.is_positive_whole("3"), "par='3' (string) rejected")
+	_ok(not CampaignCatalog.is_positive_whole(true), "par=true (bool) rejected")
+
 func _preserves_existing_catalogs() -> void:
 	var c := CampaignCatalog.build(CampaignCatalog.CLASSIC)
 	_ok(c["levels"].size() == 100 and (c["diagnostics"] as PackedStringArray).is_empty(), "Classic catalog unchanged (100 levels, 0 diagnostics)")

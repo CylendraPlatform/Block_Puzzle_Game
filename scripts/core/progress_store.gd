@@ -67,11 +67,18 @@ func unlocked(campaign: String) -> int:
 func stars(campaign: String, level_id: String) -> int:
 	return int(_campaign(campaign)["stars"].get(level_id, 0))
 
-## Records a completed level with durable confirmation (R3-IR-003).
-## Rolls back in-memory mutations if the write fails and persisted disk state does not confirm it.
+## Records a completed level with durable confirmation (R3-IR-003, R301-F01, R301-F02).
+## Rejects stale stores, reconciles persisted seq + checksum + exact state, and cleans up
+## aborted .tmp files on known failed writes so cold reopen never unlocks failed progress.
 func record_confirmed_completion(campaign: String, level_id: String, order_index: int, earned: int) -> Dictionary:
 	if read_only:
 		return {"ok": false, "status": "read_only", "v2": ERR_UNAUTHORIZED, "v1": ERR_UNAUTHORIZED}
+	var disk_seq := _persisted_seq()
+	if disk_seq > seq:
+		read_only = true
+		warnings.append("stale store conflict: disk seq %d > memory seq %d" % [disk_seq, seq])
+		return {"ok": false, "status": "stale_conflict", "v2": ERR_ALREADY_EXISTS, "v1": -1}
+	var prev_all: Dictionary = campaigns.duplicate(true)
 	var c := _campaign(campaign)
 	var prev_unlocked := int(c["unlocked"])
 	var prev_stars: Dictionary = (c["stars"] as Dictionary).duplicate(true)
@@ -79,32 +86,76 @@ func record_confirmed_completion(campaign: String, level_id: String, order_index
 	var s := clampi(earned, 1, MAX_STARS)
 	var target_stars := maxi(s, int(c["stars"].get(level_id, 0)))
 	var target_unlocked := maxi(prev_unlocked, order_index + 1)
+	var expected_seq := prev_seq + 1
 	c["stars"][level_id] = target_stars
 	c["unlocked"] = target_unlocked
+	var expected_campaign: Dictionary = c.duplicate(true)
 	var res := save()
-	if int(res.get("v2", FAILED)) == OK:
+	if _reconcile_persisted_commit(campaign, expected_seq, expected_campaign, prev_all):
 		return {"ok": true, "status": "saved", "v2": OK, "v1": int(res.get("v1", -1))}
-	# Ambiguous write (e.g. crash/error after rename): resolve against persisted primary on disk.
-	if _persisted_has_completion(campaign, level_id, target_stars, target_unlocked):
-		return {"ok": true, "status": "saved", "v2": OK, "v1": int(res.get("v1", -1))}
+	# Roll back in-memory mutations when persisted state does not confirm this transaction.
 	c["unlocked"] = prev_unlocked
 	c["stars"] = prev_stars
 	seq = prev_seq
+	var tmp_path := _path(V2_FILE + ".tmp")
+	if FileAccess.file_exists(tmp_path):
+		var rm_err := DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+		if rm_err != OK and FileAccess.file_exists(tmp_path):
+			read_only = true
+			return {"ok": false, "status": "unresolved", "v2": int(res.get("v2", FAILED)), "v1": int(res.get("v1", -1))}
 	return {"ok": false, "status": "failed", "v2": int(res.get("v2", FAILED)), "v1": int(res.get("v1", -1))}
 
-func _persisted_has_completion(campaign: String, level_id: String, min_stars: int, min_unlocked: int) -> bool:
+func _persisted_seq() -> int:
+	var p := _path(V2_FILE)
+	if not FileAccess.file_exists(p):
+		return -1
+	var parsed := _parse_v2(FileAccess.get_file_as_string(p))
+	if parsed.is_empty():
+		return -1
+	if parsed.has("newer"):
+		return 2147483647
+	return int(parsed.get("seq", -1))
+
+func _reconcile_persisted_commit(campaign: String, expected_seq: int, expected_campaign: Dictionary, prev_all: Dictionary) -> bool:
 	var p := _path(V2_FILE)
 	if not FileAccess.file_exists(p):
 		return false
 	var parsed := _parse_v2(FileAccess.get_file_as_string(p))
 	if parsed.is_empty() or parsed.has("newer"):
 		return false
+	if int(parsed.get("seq", -1)) != expected_seq:
+		return false
 	var camps: Dictionary = parsed.get("campaigns", {})
 	if not camps.has(campaign) or not (camps[campaign] is Dictionary):
 		return false
-	var c: Dictionary = camps[campaign]
-	var stars_dict: Dictionary = c.get("stars", {}) if c.get("stars", {}) is Dictionary else {}
-	return int(stars_dict.get(level_id, 0)) >= min_stars and int(c.get("unlocked", 0)) >= min_unlocked
+	if not _campaign_state_equals(camps[campaign], expected_campaign):
+		return false
+	for k in prev_all.keys():
+		if str(k) == campaign:
+			continue
+		if not camps.has(k) or not _campaign_state_equals(camps[k], prev_all[k]):
+			return false
+	return true
+
+static func _campaign_state_equals(a: Variant, b: Variant) -> bool:
+	if not (a is Dictionary) or not (b is Dictionary):
+		return false
+	var da: Dictionary = a
+	var db: Dictionary = b
+	if int(da.get("unlocked", -1)) != int(db.get("unlocked", -1)):
+		return false
+	var sa: Variant = da.get("stars", {})
+	var sb: Variant = db.get("stars", {})
+	if not (sa is Dictionary) or not (sb is Dictionary):
+		return false
+	var dsa: Dictionary = sa
+	var dsb: Dictionary = sb
+	if dsa.size() != dsb.size():
+		return false
+	for k in dsa.keys():
+		if not dsb.has(k) or int(dsa[k]) != int(dsb[k]):
+			return false
+	return true
 
 ## Records a completed level: stars only ever improve; `unlocked` becomes at least
 ## order_index + 1 (order_index is the level's 0-based position in its campaign).

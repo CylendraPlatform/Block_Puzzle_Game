@@ -36,10 +36,21 @@ static func build(campaign: String) -> Dictionary:
 		return {"levels": comm["levels"], "diagnostics": comm["diagnostics"]}
 	return {"levels": [], "diagnostics": PackedStringArray(["unknown campaign '%s'" % campaign])}
 
-## Strict commercial campaign catalog (R3-IR-004). Any diagnostic sets ok=false and blocks launch.
+static func is_positive_whole(v: Variant) -> bool:
+	if typeof(v) == TYPE_INT:
+		return int(v) > 0
+	if typeof(v) == TYPE_FLOAT:
+		var fv := float(v)
+		return is_finite(fv) and fv > 0.0 and is_equal_approx(fv, floor(fv))
+	return false
+
+## Strict commercial campaign catalog (R3-IR-004, R301-F03). Any diagnostic sets ok=false and blocks launch.
 static func build_commercial(chapters_override: Variant = null) -> Dictionary:
-	var chapters_spec: Array = chapters_override if chapters_override is Array else _default_commercial_chapters()
 	var diags := PackedStringArray()
+	if chapters_override != null and not (chapters_override is Array):
+		diags.append("chapters_override must be an Array")
+		return {"ok": false, "chapters": [], "levels": [], "diagnostics": diags}
+	var chapters_spec: Array = chapters_override if chapters_override is Array else _default_commercial_chapters()
 	if chapters_spec.is_empty():
 		diags.append("commercial catalog has no chapters")
 		return {"ok": false, "chapters": [], "levels": [], "diagnostics": diags}
@@ -85,10 +96,13 @@ static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 				diags.append("duplicate level id '%s'" % lid)
 				continue
 			seen_levels[lid] = true
-			if typeof(lv.get("path", null)) != TYPE_STRING or not str(lv["path"]).begins_with("res://levels_v2/"):
-				diags.append("level '%s': disallowed or invalid path '%s'" % [lid, str(lv.get("path", ""))])
+			if typeof(lv.get("path", null)) != TYPE_STRING:
+				diags.append("level '%s': path must be a String" % lid)
 				continue
 			var lpath := str(lv["path"])
+			if lpath.contains("..") or lpath.simplify_path() != lpath or not lpath.begins_with("res://levels_v2/"):
+				diags.append("level '%s': disallowed or unnormalized path '%s'" % [lid, lpath])
+				continue
 			if not FileAccess.file_exists(lpath):
 				diags.append("level '%s': file not found '%s'" % [lid, lpath])
 				continue
@@ -104,10 +118,11 @@ static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 			if not vdiags.is_empty():
 				diags.append("level '%s': failed v2 validation (%s)" % [lid, vdiags[0]])
 				continue
-			var par := int(def.get("authored_metrics", {}).get("par", 0))
-			if par <= 0:
-				diags.append("level '%s': authored_metrics.par must be > 0" % lid)
+			var raw_par: Variant = def.get("authored_metrics", {}).get("par", null)
+			if not is_positive_whole(raw_par):
+				diags.append("level '%s': authored_metrics.par must be a positive whole number" % lid)
 				continue
+			var par := int(raw_par)
 			var mandatory := true
 			if lv.has("mandatory"):
 				if typeof(lv["mandatory"]) != TYPE_BOOL:
