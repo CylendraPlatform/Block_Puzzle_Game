@@ -31,17 +31,25 @@ var _save_status := ""
 var _board: BoardViewV2
 var _title: Label
 var _moves: Label
+var _timer_label: Label
+var _challenge := ChallengeSession.new()
+var _challenge_cfg: Dictionary = {}
 var _gate_note: Label
 var _gate_note_box: ScrollContainer
 ## Largest share of the screen height the gate note may take before it scrolls.
 const NOTE_MAX_SHARE := 0.22
 var _win_layer: Control
+var _win_card: PanelContainer
 var _win_name: Label
+var _win_star_row: StarRow
 var _win_stars: Label
+var _win_best: Label
 var _save_note: Label
 var _retry: Button
 var _next: Button
 var _pause_layer: Control
+var _challenge_fail_layer: Control
+var _challenge_fail_note: Label
 ## Asks before leaving a won attempt whose save failed (Menu, Levels, Restart).
 var _confirm_layer: Control
 var _confirm_note: Label
@@ -88,6 +96,9 @@ func _ready() -> void:
 		start = Settings.selected_level
 	elif _campaign == CampaignCatalog.CHAPTER1 and int(request["level"]) >= 0:
 		start = int(request["level"])   # replay from the Chapter 1 list
+	elif _campaign == CampaignCatalog.ADVANCED_QA and DevAccess.enabled():
+		unlocked = _entries.size() - 1
+		start = clampi(int(request["level"]), 0, unlocked)
 	# Gating: never open a level past the player's progress, whatever the caller asked for.
 	_load_index(clampi(mini(start, unlocked), 0, _entries.size() - 1))
 
@@ -158,33 +169,46 @@ func _build() -> void:
 	var column := UIKit.column(safe)
 	column.add_theme_constant_override("separation", 8)
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 8)
+	bar.add_theme_constant_override("separation", 6)
 	var pause := UIKit.button("Pause", _on_pause)
 	TD35Theme.style_compact(pause)
 	pause.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var restart_top := UIKit.button("Restart", _on_restart)
+	TD35Theme.style_compact(restart_top)
+	restart_top.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_title = Label.new()
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 18)
+	_title.add_theme_font_size_override("font_size", 17)
 	_title.add_theme_color_override("font_color", TD35Theme.NAVY)
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var undo := UIKit.button("Undo", _on_undo)
 	TD35Theme.style_compact(undo)
 	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	# Title with the move count under it, between Pause and Undo.
+	# Title with the move count & optional timer under it.
 	var heading := VBoxContainer.new()
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.alignment = BoxContainer.ALIGNMENT_CENTER
 	heading.add_theme_constant_override("separation", 2)
 	heading.add_child(_title)
+	var sub_row := HBoxContainer.new()
+	sub_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	sub_row.add_theme_constant_override("separation", 10)
 	_moves = Label.new()
 	_moves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_moves.add_theme_font_size_override("font_size", 15)
+	_moves.add_theme_font_size_override("font_size", 14)
 	_moves.add_theme_color_override("font_color", TD35Theme.FRAME)
-	heading.add_child(_moves)
+	sub_row.add_child(_moves)
+	_timer_label = Label.new()
+	_timer_label.visible = false
+	_timer_label.add_theme_font_size_override("font_size", 14)
+	_timer_label.add_theme_color_override("font_color", TD35Theme.NAVY)
+	sub_row.add_child(_timer_label)
+	heading.add_child(sub_row)
 	bar.add_child(pause)
+	bar.add_child(restart_top)
 	bar.add_child(heading)
 	bar.add_child(undo)
 	column.add_child(bar)
@@ -213,23 +237,53 @@ func _build() -> void:
 	_gate_note.minimum_size_changed.connect(_fit_gate_note)
 	get_viewport().size_changed.connect(_fit_gate_note)
 	_board.shown_changed.connect(_refresh_gate_note)
+	if _campaign == CampaignCatalog.COMMERCIAL:
+		var tray := HBoxContainer.new()
+		tray.alignment = BoxContainer.ALIGNMENT_CENTER
+		tray.add_theme_constant_override("separation", 8)
+		for b_name in ["Hint (PT-03)", "Extra Time (PT-03)", "Freeze (PT-03)"]:
+			var bb := UIKit.button(b_name, Callable())
+			TD35Theme.style_compact(bb)
+			bb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			bb.add_theme_font_size_override("font_size", 12)
+			bb.disabled = true
+			tray.add_child(bb)
+		column.add_child(tray)
 	var win := _modal(safe, "Level Complete!")
 	_win_layer = win["layer"]
+	_win_card = win["card"]
 	var wv: VBoxContainer = win["box"]
 	_win_name = UIKit.wrapping_label("", 20, TD35Theme.NAVY)
 	wv.add_child(_win_name)
 	wv.move_child(_win_name, 1)
-	_win_stars = UIKit.wrapping_label("", 32, TD35Theme.NAVY)
+	_win_star_row = StarRow.new()
+	_win_star_row.custom_minimum_size = Vector2(220, 52)
+	_win_star_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	wv.add_child(_win_star_row)
+	wv.move_child(_win_star_row, 2)
+	_win_stars = UIKit.wrapping_label("", 26, TD35Theme.NAVY)
 	wv.add_child(_win_stars)
-	wv.move_child(_win_stars, 2)
+	wv.move_child(_win_stars, 3)
+	_win_best = UIKit.wrapping_label("", 15, TD35Theme.FRAME)
+	wv.add_child(_win_best)
+	wv.move_child(_win_best, 4)
 	_save_note = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
 	_save_note.visible = false
 	wv.add_child(_save_note)
-	wv.move_child(_save_note, 3)
+	wv.move_child(_save_note, 5)
 	_retry = _modal_button(wv, "Retry Save", _on_retry_save, false)
 	_retry.visible = false
 	_next = _modal_button(wv, "Next", _on_next, true)
-	_modal_button(wv, "Menu", _on_menu, false)
+	_modal_button(wv, "Replay", _on_restart, false)
+	_modal_button(wv, "Map" if _campaign == CampaignCatalog.COMMERCIAL else "Menu", _on_levels if _campaign == CampaignCatalog.COMMERCIAL else _on_menu, false)
+	var cfail := _modal(safe, "Challenge Failed")
+	_challenge_fail_layer = cfail["layer"]
+	var cfv: VBoxContainer = cfail["box"]
+	_challenge_fail_note = UIKit.wrapping_label("Time or move budget ran out on this optional challenge.", 16, TD35Theme.NAVY)
+	cfv.add_child(_challenge_fail_note)
+	cfv.move_child(_challenge_fail_note, 1)
+	_modal_button(cfv, "Retry Level", _restart_now, true)
+	_modal_button(cfv, "Map" if _campaign == CampaignCatalog.COMMERCIAL else "Menu", _on_levels if _campaign == CampaignCatalog.COMMERCIAL else _on_menu, false)
 	var paused := _modal(safe, "Paused")
 	_pause_layer = paused["layer"]
 	var pv: VBoxContainer = paused["box"]
@@ -266,6 +320,15 @@ func _modal_button(box: VBoxContainer, text: String, callback: Callable, primary
 
 func _set_pause(on: bool) -> void:
 	_pause_layer.visible = on
+	if on:
+		_challenge.pause()
+	else:
+		_challenge.resume()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if _session != null and _challenge.state == ChallengeSession.State.RUNNING and not _win_layer.visible and not _challenge_fail_layer.visible:
+			_set_pause(true)
 
 ## The board's readable notes for the state on screen (follows the presentation, never ahead).
 func _refresh_gate_note() -> void:
@@ -280,7 +343,13 @@ func _fit_gate_note() -> void:
 	_gate_note_box.custom_minimum_size.y = minf(_gate_note.get_combined_minimum_size().y, cap)
 
 func _refresh() -> void:
-	_moves.text = "Moves %d" % _score.moves
+	_moves.text = _challenge.objective_text(_score.moves)
+	if _challenge.time_limit_ms > 0:
+		_timer_label.visible = true
+		_timer_label.text = _challenge.format_time()
+		_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY)
+	else:
+		_timer_label.visible = false
 	_refresh_gate_note()
 
 # --- Level flow ----------------------------------------------------------------------------
@@ -319,6 +388,11 @@ func _start(definition: Dictionary) -> void:
 	_session = PuzzleSessionV2.open(definition)
 	_score.on_restart()
 	_undos = 0
+	var cfg: Dictionary = _challenge_cfg if not _challenge_cfg.is_empty() else {}
+	if _entry.has("mandatory"):
+		cfg = cfg.duplicate()
+		cfg["mandatory"] = bool(_entry["mandatory"])
+	_challenge.start(cfg)
 	_recorded = false
 	_was_completed_before = false
 	_abandoned_unsaved = false
@@ -328,6 +402,7 @@ func _start(definition: Dictionary) -> void:
 	_board.set_locked(false)
 	_board.show_state(_definition, _session.state)
 	_win_layer.visible = false
+	_challenge_fail_layer.visible = false
 	_confirm_layer.visible = false
 	_confirm_action = Callable()
 	_set_pause(false)
@@ -339,7 +414,7 @@ func _level_number() -> int:
 # --- Input ---------------------------------------------------------------------------------
 
 func _on_commit(action: PuzzleAction) -> void:
-	if _session == null or _session.input_locked or _pause_layer.visible or _session.is_won():
+	if _session == null or _session.input_locked or _pause_layer.visible or _session.is_won() or _challenge.is_failed():
 		return
 	var previous := _session.state
 	var applied := _session.commit(action)
@@ -348,6 +423,7 @@ func _on_commit(action: PuzzleAction) -> void:
 			Audio.sfx("bump")
 		return
 	_score.on_commit()
+	_challenge.on_commit(_score.moves, _session.is_won())
 	# Lock at once; it lifts only when the board's presentation queue drains (M1.2 R2).
 	_session.input_locked = true
 	_board.set_locked(true)
@@ -360,8 +436,10 @@ func _on_commit(action: PuzzleAction) -> void:
 		Audio.sfx("exit" if leaving else "slide")
 		Audio.haptic(18 if leaving else 8)
 	_refresh()
-	if _session.is_won():
+	if _session.is_won() and not _challenge.is_failed():
 		_record_win()
+	elif _challenge.is_failed():
+		_show_challenge_failed()
 
 ## Saves the result as soon as the winning move is accepted, so leaving during the final
 ## animation cannot lose it. Custom (editor) levels are never recorded (par 0 = 3 stars,
@@ -485,16 +563,41 @@ func _run_confirmed() -> void:
 	if action.is_valid():
 		action.call()
 
+func _show_challenge_failed() -> void:
+	_board.set_locked(true)
+	_challenge_fail_note.text = "Time ran out on this optional challenge." if _challenge.state == ChallengeSession.State.FAILED_TIME else "Move budget exceeded on this optional challenge."
+	_challenge_fail_layer.visible = true
+
 func _process(_delta: float) -> void:
-	if _session == null or not _session.input_locked or _board.transition_active():
+	if _session == null:
+		return
+	if _challenge.state == ChallengeSession.State.RUNNING and _challenge.time_limit_ms > 0 and not _session.is_won():
+		_challenge.tick()
+		if _timer_label.visible:
+			_timer_label.text = _challenge.format_time()
+			_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY)
+		if _challenge.is_failed() and not _challenge_fail_layer.visible:
+			_show_challenge_failed()
+			return
+	if not _session.input_locked or _board.transition_active():
 		return
 	_session.input_locked = false
 	_board.set_locked(false)
 	# The win card waits for the winning move's transitions so they stay visible.
-	if _session.is_won() and not _win_layer.visible:
+	if _session.is_won() and not _challenge.is_failed() and not _win_layer.visible:
 		_win_name.text = _title.text
+		_win_star_row.earned = _earned
 		_win_stars.text = "%d / 3 Stars" % _earned
+		var best_stars := _earned
+		var st := _store()
+		if st != null and _entry.has("id"):
+			best_stars = maxi(best_stars, st.stars(_campaign, str(_entry["id"])))
+		_win_best.text = "Best Performance: %d / 3 Stars" % best_stars
 		_win_layer.visible = true
+		if not OS.has_feature("headless") and not DisplayServer.get_name().to_lower().contains("headless") and _win_card != null:
+			_win_card.scale = Vector2(0.92, 0.92)
+			var tw := create_tween()
+			tw.tween_property(_win_card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		if Audio:
 			Audio.sfx("win")
 

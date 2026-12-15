@@ -20,20 +20,29 @@ func _build() -> void:
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
 	# Dev builds add three rows (paired QA routes, Gate Prototype); a tighter gap keeps them inside
 	# the bottom safe inset on 360x800. The player-facing menu keeps its 16px spacing.
-	column.add_theme_constant_override("separation", 12 if DevAccess.enabled() else 16)
+	var dev_on := DevAccess.enabled()
+	column.add_theme_constant_override("separation", 10 if dev_on else 12)
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(column)
 	center.resized.connect(func() -> void:
 		column.custom_minimum_size.x = minf(420.0, maxf(0.0, center.size.x)))
 
-	column.add_child(UIKit.wrapping_label("Block Puzzle", 40, TD35Theme.NAVY))
-	column.add_child(UIKit.wrapping_label("Slide & Exit", 18, TD35Theme.FRAME))
+	column.add_child(TD35Theme.make_svg("res://assets/design/pt02/wordmark.svg", Vector2(0, 62 if dev_on else 78)))
+	if not dev_on:
+		column.add_child(TD35Theme.make_svg("res://assets/design/pt02/hero_board.svg", Vector2(0, 150)))
 	var lvl: int = clampi(_unlocked() + 1, 1, 100)
-	column.add_child(UIKit.wrapping_label("Level %d" % lvl, 20, TD35Theme.NAVY))
 	if GameRoute.is_commercial_enabled():
 		var campaign_btn := UIKit.button("Campaign", _on_campaign)
 		TD35Theme.style_button(campaign_btn, true)
 		column.add_child(campaign_btn)
+		var shop_btn := UIKit.button("Local Shop (Coming in PT-03)", Callable())
+		TD35Theme.style_button(shop_btn, false)
+		shop_btn.add_theme_font_size_override("font_size", 15)
+		shop_btn.custom_minimum_size = Vector2(0, 44)
+		shop_btn.disabled = true
+		column.add_child(shop_btn)
+	else:
+		column.add_child(UIKit.wrapping_label("Classic Level %d" % lvl, 18, TD35Theme.NAVY))
 	var play := UIKit.button("Play", _on_play)
 	TD35Theme.style_button(play, not GameRoute.is_commercial_enabled())
 	column.add_child(play)
@@ -93,7 +102,10 @@ func _on_td36() -> void:
 	get_tree().change_scene_to_file("res://scenes/Td36Qa.tscn")
 
 func _on_advanced() -> void:
-	get_tree().change_scene_to_file("res://scenes/AdvancedQa.tscn")
+	if Settings:
+		Settings.custom_level = null
+	if GameLaunch.advanced_qa(0):
+		GameRoute.go(get_tree(), GameRoute.V2_SCENE)
 
 ## GP-1 prototype levels A, B and C on the shared GameScreen, with their own progress store.
 ## Independent of the engine flag; Classic keeps opening the way the flag says.

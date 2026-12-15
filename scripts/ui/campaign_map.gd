@@ -51,6 +51,9 @@ func refresh() -> void:
 		_add_completion_banner(all_levels_done)
 	for ch_idx in _chapters.size():
 		_add_chapter_card(_chapters[ch_idx], ch_idx)
+	if _catalog_override == null:
+		_add_world_preview_card("World 2 — Coastal Harbor", "res://assets/design/pt02/world2_harbor_preview.svg", "Coming in PT-04 — Locked Preview")
+		_add_world_preview_card("World 3 — Twilight Observatory", "res://assets/design/pt02/world3_observatory_preview.svg", "Coming in PT-04 — Locked Preview")
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -160,16 +163,20 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	var world_stack := Control.new()
+	world_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var bg_tex := TD35Theme.make_svg("res://assets/design/pt02/world1_workshop.svg", Vector2(0, 0))
+	bg_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg_tex.modulate = Color(1, 1, 1, 0.85)
 	var vbox := VBoxContainer.new()
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox.add_theme_constant_override("separation", 8)
+	vbox.add_theme_constant_override("separation", 6)
 
 	# Chapter header
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 8)
-	var ch_title := UIKit.wrapping_label("Chapter %d — %s" % [ch_idx + 1, str(ch.get("title", ch_id)).trim_prefix("Chapter %d" % (ch_idx + 1)).strip_edges()], 20, TD35Theme.NAVY)
-	if str(ch.get("title", "")).begins_with("Chapter "):
-		ch_title.text = str(ch.get("title", ch_id))
+	var ch_title := UIKit.wrapping_label("World 1 — Sunlit Workshop" if ch_idx == 0 else str(ch.get("title", ch_id)), 19, TD35Theme.NAVY)
 	ch_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	ch_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(ch_title)
@@ -177,11 +184,12 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 	var badge := Label.new()
 	badge.text = badge_text
 	badge.add_theme_font_size_override("font_size", 14)
-	badge.add_theme_color_override("font_color", TD35Theme.FRAME)
+	badge.add_theme_color_override("font_color", TD35Theme.NAVY)
 	hdr.add_child(badge)
 	vbox.add_child(hdr)
 
-	# Connected level path nodes
+	# Winding progression path nodes (staggered left / center / right)
+	var slots := [0, 1, 2, 1, 0]
 	for i in levels.size():
 		var lv: Dictionary = levels[i]
 		var lid := str(lv.get("id", ""))
@@ -192,11 +200,13 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 		var is_opt := not bool(lv.get("mandatory", true))
 
 		if i > 0:
+			var conn_row := HBoxContainer.new()
+			conn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 			var connector := ColorRect.new()
-			connector.custom_minimum_size = Vector2(4, 10)
-			connector.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			connector.color = TD35Theme.FRAME if playable else Color(0.75, 0.78, 0.84, 0.7)
-			vbox.add_child(connector)
+			connector.custom_minimum_size = Vector2(6, 14)
+			connector.color = TD35Theme.CONFIRM if playable else Color(0.65, 0.62, 0.56, 0.7)
+			conn_row.add_child(connector)
+			vbox.add_child(conn_row)
 
 		var raw_name := str(lv.get("title", lid))
 		if " — " in raw_name:
@@ -210,17 +220,79 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 		elif not playable:
 			label_text += "  —  Locked"
 
+		var row := HBoxContainer.new()
+		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var slot: int = slots[i % slots.size()]
+		if slot > 0:
+			var sp_l := Control.new()
+			sp_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			sp_l.size_flags_stretch_ratio = 0.25 if slot == 1 else 0.45
+			row.add_child(sp_l)
+
+		var node_box := HBoxContainer.new()
+		node_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		node_box.size_flags_stretch_ratio = 2.4
+		node_box.add_theme_constant_override("separation", 6)
+
+		var icon_path := "res://assets/design/pt02/star_lit.svg" if completed else ("res://assets/design/pt02/lock_badge.svg" if not playable else "res://assets/design/pt02/star_unlit.svg")
+		node_box.add_child(TD35Theme.make_svg(icon_path, Vector2(28, 28)))
+
 		var btn := UIKit.button(label_text, _on_level_pressed.bind(lid))
 		btn.custom_minimum_size = Vector2(0, 52)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		TD35Theme.style_button(btn, is_resume)
-		btn.add_theme_font_size_override("font_size", 15)
+		btn.add_theme_font_size_override("font_size", 14)
 		btn.disabled = not playable
 		_level_buttons[lid] = btn
-		vbox.add_child(btn)
+		node_box.add_child(btn)
+		row.add_child(node_box)
 
-	card.add_child(vbox)
+		if slot < 2:
+			var sp_r := Control.new()
+			sp_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			sp_r.size_flags_stretch_ratio = 0.25 if slot == 1 else 0.45
+			row.add_child(sp_r)
+
+		vbox.add_child(row)
+
+	var inner_margin := MarginContainer.new()
+	inner_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inner_margin.add_theme_constant_override("margin_left", 6)
+	inner_margin.add_theme_constant_override("margin_right", 6)
+	inner_margin.add_theme_constant_override("margin_top", 6)
+	inner_margin.add_theme_constant_override("margin_bottom", 6)
+	inner_margin.add_child(vbox)
+
+	var bg_wrap := MarginContainer.new()
+	bg_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bg_wrap.add_child(bg_tex)
+	bg_wrap.add_child(inner_margin)
+	card.add_child(bg_wrap)
+	_content_box.add_child(card)
+
+func _add_world_preview_card(title_text: String, art_path: String, subtitle_text: String) -> void:
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	var wrap := MarginContainer.new()
+	wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var bg := TD35Theme.make_svg(art_path, Vector2(0, 110))
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.modulate = Color(1, 1, 1, 0.55)
+	wrap.add_child(bg)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 4)
+	var hdr := HBoxContainer.new()
+	hdr.add_child(TD35Theme.make_svg("res://assets/design/pt02/lock_badge.svg", Vector2(24, 24)))
+	var t := UIKit.wrapping_label(title_text, 16, TD35Theme.NAVY)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hdr.add_child(t)
+	box.add_child(hdr)
+	box.add_child(UIKit.wrapping_label(subtitle_text, 13, TD35Theme.FRAME))
+	wrap.add_child(box)
+	card.add_child(wrap)
 	_content_box.add_child(card)
 
 static func _star_glyphs(n: int) -> String:

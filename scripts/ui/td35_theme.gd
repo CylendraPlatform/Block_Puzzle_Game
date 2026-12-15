@@ -50,10 +50,10 @@ static func style_button(button: Button, primary: bool) -> void:
 	button.add_theme_color_override("font_hover_color", Color.WHITE if primary else CANVAS_HIGH)
 	button.add_theme_font_size_override("font_size", 22)
 	button.custom_minimum_size = Vector2(0, UIKit.touch_size(56))
-	button.add_theme_stylebox_override("normal", _box(fill, 16))
-	button.add_theme_stylebox_override("hover", _box(fill.lightened(0.06), 16))
-	button.add_theme_stylebox_override("pressed", _box(down, 16))
-	button.add_theme_stylebox_override("disabled", _box(fill.darkened(0.3), 16))
+	button.add_theme_stylebox_override("normal", _toy_box(fill, 18, 4))
+	button.add_theme_stylebox_override("hover", _toy_box(fill.lightened(0.06), 18, 4))
+	button.add_theme_stylebox_override("pressed", _toy_box(down, 18, 1))
+	button.add_theme_stylebox_override("disabled", _toy_box(fill.darkened(0.3), 18, 2))
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 static func style_compact(button: Button) -> void:
@@ -62,10 +62,38 @@ static func style_compact(button: Button) -> void:
 	button.add_theme_font_size_override("font_size", 15)
 	var s := UIKit.touch_size(48)
 	button.custom_minimum_size = Vector2(s, s)
-	button.add_theme_stylebox_override("normal", _box(FRAME, 14))
-	button.add_theme_stylebox_override("hover", _box(FRAME.lightened(0.08), 14))
-	button.add_theme_stylebox_override("pressed", _box(NAVY, 14))
+	button.add_theme_stylebox_override("normal", _toy_box(FRAME, 14, 3))
+	button.add_theme_stylebox_override("hover", _toy_box(FRAME.lightened(0.08), 14, 3))
+	button.add_theme_stylebox_override("pressed", _toy_box(NAVY, 14, 1))
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+static func _toy_box(color: Color, radius: int, lip_px: int = 4) -> StyleBoxFlat:
+	var key := "toy|%s|%d|%d" % [color.to_html(true), radius, lip_px]
+	if _boxes.has(key):
+		return _boxes[key]
+	var box := StyleBoxFlat.new()
+	box.bg_color = color
+	box.set_corner_radius_all(radius)
+	box.border_width_bottom = lip_px
+	box.border_color = color.darkened(0.24)
+	box.shadow_color = Color(0.11, 0.145, 0.25, 0.18)
+	box.shadow_size = 4
+	box.shadow_offset = Vector2(0, 2)
+	box.content_margin_left = 14
+	box.content_margin_right = 14
+	box.content_margin_top = 8
+	box.content_margin_bottom = 8 + lip_px
+	_boxes[key] = box
+	return box
+
+static func make_svg(path: String, min_size: Vector2) -> TextureRect:
+	var tex := TextureRect.new()
+	tex.texture = load(path)
+	tex.custom_minimum_size = min_size
+	tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tex
 
 static func card_box() -> StyleBoxFlat:
 	return _box(CANVAS_HIGH, 22)

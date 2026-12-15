@@ -10,6 +10,7 @@ extends RefCounted
 const PROTO_STORE_DIR := "user://gate_proto/"
 const CHAPTER1_STORE_DIR := "user://chapter1/"
 const CAMPAIGN_STORE_DIR := "user://campaign/"
+const ADVANCED_QA_STORE_DIR := "user://advanced_qa/"
 
 static var campaign := CampaignCatalog.CLASSIC
 ## The level index the next GameScreen should open (-1: resume at the player's progress). Only
@@ -31,6 +32,16 @@ static func chapter1(index := -1) -> void:
 	campaign = CampaignCatalog.CHAPTER1
 	level = index
 	level_id = ""
+
+static func advanced_qa(index := 0) -> bool:
+	if not DevAccess.enabled():
+		push_error("GameLaunch: advanced_qa requires DevAccess")
+		clear()
+		return false
+	campaign = CampaignCatalog.ADVANCED_QA
+	level = index
+	level_id = ""
+	return true
 
 static func clear() -> void:
 	campaign = CampaignCatalog.CLASSIC
@@ -64,19 +75,21 @@ static func take_request() -> Dictionary:
 	return request
 
 static func is_isolated(name: String) -> bool:
-	return name == CampaignCatalog.GATE_PROTO or name == CampaignCatalog.CHAPTER1 or name == CampaignCatalog.COMMERCIAL
+	return name == CampaignCatalog.GATE_PROTO or name == CampaignCatalog.CHAPTER1 or name == CampaignCatalog.COMMERCIAL or name == CampaignCatalog.ADVANCED_QA
 
 ## The isolated store for the prototype campaign. Only files under proto_store_dir are written.
 static func open_proto_store() -> ProgressStore:
 	return open_store(CampaignCatalog.GATE_PROTO)
 
-## The isolated store of `name` (GATE_PROTO, CHAPTER1, or COMMERCIAL). Returns null on directory error.
+## The isolated store of `name` (GATE_PROTO, CHAPTER1, COMMERCIAL, or ADVANCED_QA). Returns null on directory error.
 static func open_store(name: String) -> ProgressStore:
 	var dir := proto_store_dir
 	if name == CampaignCatalog.CHAPTER1:
 		dir = chapter1_store_dir
 	elif name == CampaignCatalog.COMMERCIAL:
 		dir = campaign_store_dir
+	elif name == CampaignCatalog.ADVANCED_QA:
+		dir = ADVANCED_QA_STORE_DIR
 	var abs_dir := ProjectSettings.globalize_path(dir)
 	var err := DirAccess.make_dir_recursive_absolute(abs_dir)
 	if err != OK and not DirAccess.dir_exists_absolute(abs_dir):

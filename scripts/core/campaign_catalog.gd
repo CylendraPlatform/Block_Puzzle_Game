@@ -11,6 +11,7 @@ extends RefCounted
 const CLASSIC := "classic"
 const COMMERCIAL := "campaign"
 const CHAPTER1 := "chapter1"
+const ADVANCED_QA := "advanced_qa"
 ## GP-1 prototype levels A, B and C (dev route only; isolated progress store). Never part of
 ## Classic, Chapter 1 or the level select.
 const GATE_PROTO := "gate_proto"
@@ -18,6 +19,8 @@ const GATE_PROTO_DIR := "res://levels_v2/gate_proto/"
 const GATE_PROTO_FILES := ["proto_a.json", "proto_b.json", "proto_c.json"]
 const CHAPTER1_DIR := "res://levels_v2/chapter1/"
 const CHAPTER1_FILES := ["ch1_01.json", "ch1_02.json", "ch1_03.json", "ch1_04.json", "ch1_05.json"]
+const ADVANCED_QA_DIR := "res://levels_v2/benchmark_advanced/"
+const ADVANCED_QA_FILES := ["adv_001.json", "adv_002.json", "adv_003.json"]
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -31,6 +34,9 @@ static func build(campaign: String) -> Dictionary:
 	if campaign == GATE_PROTO:
 		return _build_v2_list(GATE_PROTO, GATE_PROTO_DIR, GATE_PROTO_FILES, func(order: int, name: String) -> String:
 			return "Prototype %s — %s" % [String.chr(65 + order), name])
+	if campaign == ADVANCED_QA:
+		return _build_v2_list(ADVANCED_QA, ADVANCED_QA_DIR, ADVANCED_QA_FILES, func(order: int, name: String) -> String:
+			return "Advanced QA %02d — %s" % [order + 1, name])
 	if campaign == COMMERCIAL:
 		var comm := build_commercial()
 		return {"levels": comm["levels"], "diagnostics": comm["diagnostics"]}
