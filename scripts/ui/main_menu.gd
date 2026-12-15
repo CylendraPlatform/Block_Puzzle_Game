@@ -30,8 +30,12 @@ func _build() -> void:
 	column.add_child(UIKit.wrapping_label("Slide & Exit", 18, TD35Theme.FRAME))
 	var lvl: int = clampi(_unlocked() + 1, 1, 100)
 	column.add_child(UIKit.wrapping_label("Level %d" % lvl, 20, TD35Theme.NAVY))
+	if GameRoute.is_commercial_enabled():
+		var campaign_btn := UIKit.button("Campaign", _on_campaign)
+		TD35Theme.style_button(campaign_btn, true)
+		column.add_child(campaign_btn)
 	var play := UIKit.button("Play", _on_play)
-	TD35Theme.style_button(play, true)
+	TD35Theme.style_button(play, not GameRoute.is_commercial_enabled())
 	column.add_child(play)
 	var levels := UIKit.button("Levels", _on_levels)
 	TD35Theme.style_button(levels, false)
@@ -60,6 +64,14 @@ static func _unlocked() -> int:
 	if GameRoute.uses_v2():
 		return Progress.get_store().unlocked(CampaignCatalog.CLASSIC)
 	return Catalog.load_unlocked()
+
+func _on_campaign() -> void:
+	if not GameRoute.is_commercial_enabled():
+		return
+	GameLaunch.clear()
+	if Settings:
+		Settings.custom_level = null
+	GameRoute.go(get_tree(), GameRoute.CAMPAIGN_MAP_SCENE)
 
 func _on_play() -> void:
 	Settings.selected_level = -1   # resume at saved progress
