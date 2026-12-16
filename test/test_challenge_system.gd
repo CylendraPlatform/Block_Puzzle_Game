@@ -46,7 +46,10 @@ func _initialize() -> void:
 	_ok(cs.state == ChallengeSession.State.RUNNING, "undo preserves RUNNING timer state")
 	_fake_ms += 15000
 	cs.tick()
-	_ok(cs.state == ChallengeSession.State.FAILED_TIME and cs.is_failed(), "optional timed challenge fails at expiry")
+	_ok(cs.state == ChallengeSession.State.RUNNING, "optional timed challenge does not fail at exact boundary (<= deadline)")
+	_fake_ms += 1
+	cs.tick()
+	_ok(cs.state == ChallengeSession.State.FAILED_TIME and cs.is_failed(), "optional timed challenge fails strictly after expiry (> deadline)")
 
 	# 3. Simultaneous completion and expiration on winning move -> WIN wins
 	cs.start({"time_limit_sec": 10, "hard_fail": true, "mandatory": false})
@@ -144,7 +147,7 @@ func _initialize() -> void:
 	_ok(gs_qa._session == null, "PT02-F06: GameScreen rejects ADVANCED_QA when DevAccess is disabled at consumption")
 	gs_qa.queue_free()
 	await process_frame
-	# PT02-F01: Real challenge_qa launch route sets timer & clears on Next
+	# PT02-F01 + RV1-F02: Real challenge_qa launch route uses isolated CHALLENGE_QA store, never COMMERCIAL
 	DevAccess.force = 1
 	ProjectSettings.set_setting("gameplay/commercial_campaign", true)
 	_ok(GameLaunch.challenge_qa("ch1-01", {"time_limit_sec": 45, "hard_fail": false, "mandatory": true}), "PT02-F01: GameLaunch.challenge_qa accepts valid challenge config")
@@ -152,23 +155,105 @@ func _initialize() -> void:
 	root.add_child(gs_cqa)
 	await process_frame
 	await process_frame
+	_ok(gs_cqa._campaign == CampaignCatalog.CHALLENGE_QA, "RV1-F02: challenge_qa routes to isolated CHALLENGE_QA, not COMMERCIAL")
 	_ok(gs_cqa._timer_label.visible and gs_cqa._timer_label.text == "00:45", "PT02-F01: real route shows player-facing timer 00:45")
 	gs_cqa.queue_free()
 	await process_frame
 
-	# PT02-F06: Actual mechanic transitions for adv_001, adv_002, adv_003 on GameScreen + BoardSkin
-	for adv_idx in [0, 1, 2]:
-		GameLaunch.advanced_qa(adv_idx)
-		var gsa: Control = load(GameRoute.V2_SCENE).instantiate()
-		root.add_child(gsa)
-		await process_frame
-		await process_frame
-		var pid := str(gsa._definition["pieces"][0]["id"])
-		var m_before: int = gsa._score.moves
-		gsa._on_commit(PuzzleAction.move(pid, "left" if adv_idx == 0 else "right", Vector2i(-1, 0) if adv_idx == 0 else Vector2i(1, 0)))
-		_ok(gsa._score.moves >= m_before and gsa._board != null, "PT02-F06: adv_%03d exercises GameScreen + BoardSkin commit" % (adv_idx + 1))
-		gsa.queue_free()
-		await process_frame
+	# RV1-F02: challenge_qa rejected when DevAccess disabled at consumption
+	GameLaunch.challenge_qa("ch1-01", {"time_limit_sec": 45, "hard_fail": false, "mandatory": true})
+	DevAccess.force = 0
+	var gs_cqa_deny: Control = load(GameRoute.V2_SCENE).instantiate()
+	root.add_child(gs_cqa_deny)
+	await process_frame
+	await process_frame
+	_ok(gs_cqa_deny._session == null, "RV1-F02: GameScreen rejects CHALLENGE_QA when DevAccess is disabled at consumption")
+	gs_cqa_deny.queue_free()
+	await process_frame
+	DevAccess.force = 1
+
+	# RV1-F01: Exact-boundary tie policy on GameScreen._on_commit (before, exactly at, after expiry)
+	# adv-003 has red at [2, 0] next to right gate at x=3..4; one exit right wins immediately.
+	_fake_ms = 80000
+	ChallengeSession._clock = func() -> int: return _fake_ms
+	# Case A: exactly at deadline (5000ms) -> WIN
+	GameLaunch.advanced_qa(2)
+	var gs_tie_at: Control = load(GameRoute.V2_SCENE).instantiate()
+	root.add_child(gs_tie_at)
+	await process_frame
+	await process_frame
+	gs_tie_at._challenge.start({"time_limit_sec": 5, "hard_fail": true, "mandatory": false})
+	gs_tie_at._challenge.on_first_input()
+	_fake_ms += 5000
+	gs_tie_at._on_commit(PuzzleAction.exit_through("red", "g"))
+	_ok(not gs_tie_at._challenge.is_failed() and gs_tie_at._score.moves == 1, "RV1-F01: winning-boundary commit at elapsed == deadline is accepted")
+	gs_tie_at.queue_free()
+	await process_frame
+
+	# Case B: 1ms after deadline (5001ms) -> FAILED_TIME
+	GameLaunch.advanced_qa(2)
+	var gs_tie_after: Control = load(GameRoute.V2_SCENE).instantiate()
+	root.add_child(gs_tie_after)
+	await process_frame
+	await process_frame
+	gs_tie_after._challenge.start({"time_limit_sec": 5, "hard_fail": true, "mandatory": false})
+	gs_tie_after._challenge.on_first_input()
+	_fake_ms += 5001
+	gs_tie_after._on_commit(PuzzleAction.exit_through("red", "g"))
+	_ok(gs_tie_after._challenge.is_failed() and gs_tie_after._score.moves == 0, "RV1-F01: commit at elapsed > deadline fails with FAILED_TIME")
+	gs_tie_after.queue_free()
+	await process_frame
+	ChallengeSession._clock = Callable()
+
+	# RV1-F03: Actual mechanic state transitions for adv_001, adv_002, adv_003 on GameScreen + BoardSkin
+	# adv-001: counter gate decrements 2 -> 1 -> 0 and unlocks blue_bottom
+	GameLaunch.advanced_qa(0)
+	var gsa1: Control = load(GameRoute.V2_SCENE).instantiate()
+	root.add_child(gsa1)
+	await process_frame
+	await process_frame
+	var c0 := int(gsa1._session.state.gates["blue_bottom"].get("counter_remaining", -1))
+	gsa1._on_commit(PuzzleAction.exit_through("r1", "red_left"))
+	var c1 := int(gsa1._session.state.gates["blue_bottom"].get("counter_remaining", -1))
+	gsa1._board.set_locked(false)
+	gsa1._session.input_locked = false
+	gsa1._on_commit(PuzzleAction.exit_through("r2", "red_left"))
+	var c2 := int(gsa1._session.state.gates["blue_bottom"].get("counter_remaining", -1))
+	var g_state := str(gsa1._session.state.gates["blue_bottom"].get("mode", ""))
+	_ok(c0 == 2 and c1 == 1 and c2 == 0 and g_state == "OPEN" and gsa1._score.moves == 2, "RV1-F03: adv_001 counter decrements 2->1->0 and unlocks blue_bottom")
+	gsa1.queue_free()
+	await process_frame
+
+	# adv-002: blue exit reveals hidden green piece; red exit removes blocker b1
+	GameLaunch.advanced_qa(1)
+	var gsa2: Control = load(GameRoute.V2_SCENE).instantiate()
+	root.add_child(gsa2)
+	await process_frame
+	await process_frame
+	var hidden_before := bool(gsa2._session.state.pieces["green"].get("revealed", true))
+	var blocker_before := bool(gsa2._session.state.blockers["b1"].get("active", false))
+	gsa2._on_commit(PuzzleAction.exit_through("blue", "blue_left"))
+	var revealed_after := bool(gsa2._session.state.pieces["green"].get("revealed", false))
+	gsa2._board.set_locked(false)
+	gsa2._session.input_locked = false
+	gsa2._on_commit(PuzzleAction.exit_through("red", "red_left"))
+	var blocker_after := bool(gsa2._session.state.blockers["b1"].get("active", true))
+	_ok((not hidden_before) and revealed_after and blocker_before and (not blocker_after), "RV1-F03: adv_002 reveals hidden green and removes blocker b1")
+	gsa2.queue_free()
+	await process_frame
+
+	# adv-003: dynamic color-switch gate phase advances 0 -> 1 on red exit
+	GameLaunch.advanced_qa(2)
+	var gsa3: Control = load(GameRoute.V2_SCENE).instantiate()
+	root.add_child(gsa3)
+	await process_frame
+	await process_frame
+	var phase0 := int(gsa3._session.state.gates["g"].get("phase", -1))
+	gsa3._on_commit(PuzzleAction.exit_through("red", "g"))
+	var phase1 := int(gsa3._session.state.gates["g"].get("phase", -1))
+	_ok(phase0 == 0 and phase1 == 1 and gsa3._board.gate_notes().size() > 0, "RV1-F03: adv_003 advances dynamic gate phase 0->1 with BoardSkin gate_notes")
+	gsa3.queue_free()
+	await process_frame
 	ProjectSettings.set_setting("gameplay/commercial_campaign", false)
 	DevAccess.force = -1
 	ChallengeSession._clock = Callable()

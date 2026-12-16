@@ -6,6 +6,8 @@ extends Node
 var store: ProgressStore = null
 var _commercial_store: ProgressStore = null
 var _commercial_dir := ""
+var _economy_store: EconomyStore = null
+var _economy_dir := ""
 
 func _ready() -> void:
 	# Headless test scripts open their own isolated folder; they must never touch user://.
@@ -40,11 +42,34 @@ func reset_commercial_store() -> void:
 	_commercial_store = null
 	_commercial_dir = ""
 
+func reset_economy_store() -> void:
+	if _economy_store != null:
+		_economy_store.read_only = true
+	_economy_store = null
+	_economy_dir = ""
+
 ## Safely reloads the authoritative commercial store from disk (R302-F01).
 ## Preserves committed primary/backup progress and never promotes unconfirmed .tmp.
 func reload_commercial_store() -> ProgressStore:
 	reset_commercial_store()
 	return store_for(CampaignCatalog.COMMERCIAL)
+
+func economy() -> EconomyStore:
+	if _economy_store == null or _economy_dir != GameLaunch.campaign_store_dir:
+		reset_economy_store()
+		_economy_store = EconomyStore.open(GameLaunch.campaign_store_dir)
+		_economy_dir = GameLaunch.campaign_store_dir
+		if _economy_store != null and not _economy_store.read_only:
+			_economy_store.release_all_pending()
+			var pstore := store_for(CampaignCatalog.COMMERCIAL)
+			var comm := CampaignCatalog.build_commercial()
+			if pstore != null and bool(comm.get("ok", false)):
+				_economy_store.reconcile_from_progress(pstore, comm.get("chapters", []))
+	return _economy_store
+
+func reload_economy_store() -> EconomyStore:
+	reset_economy_store()
+	return economy()
 
 func store_for(campaign: String) -> ProgressStore:
 	if campaign == CampaignCatalog.CLASSIC:

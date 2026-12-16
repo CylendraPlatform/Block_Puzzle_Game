@@ -18,6 +18,7 @@ var bonus_moves_missed := false
 
 var _elapsed_ms := 0
 var _run_started_ms := 0
+var _freeze_remaining_ms := 0
 
 static func now_ms() -> int:
 	return int(_clock.call()) if _clock.is_valid() else Time.get_ticks_msec()
@@ -42,6 +43,43 @@ func start(cfg: Dictionary = {}) -> void:
 	bonus_moves_missed = false
 	_elapsed_ms = 0
 	_run_started_ms = 0
+	_freeze_remaining_ms = 0
+
+func _consume_run_span() -> void:
+	if state != State.RUNNING:
+		return
+	var now := now_ms()
+	var span := maxi(0, now - _run_started_ms)
+	if _freeze_remaining_ms > 0:
+		var used := mini(span, _freeze_remaining_ms)
+		_freeze_remaining_ms -= used
+		span -= used
+	_elapsed_ms += span
+	_run_started_ms = now
+
+func add_extra_time(sec: int) -> bool:
+	if sec <= 0 or time_limit_ms <= 0 or is_failed() or state == State.WON:
+		return false
+	_consume_run_span()
+	time_limit_ms += sec * 1000
+	if _elapsed_ms <= time_limit_ms:
+		bonus_time_missed = false
+	return true
+
+func freeze_timer(sec: int) -> bool:
+	if sec <= 0 or time_limit_ms <= 0 or is_failed() or state == State.WON:
+		return false
+	_consume_run_span()
+	_freeze_remaining_ms += sec * 1000
+	return true
+
+func freeze_remaining_ms() -> int:
+	if state == State.RUNNING:
+		return maxi(0, _freeze_remaining_ms - maxi(0, now_ms() - _run_started_ms))
+	return _freeze_remaining_ms
+
+func is_frozen() -> bool:
+	return freeze_remaining_ms() > 0
 
 func on_first_input() -> void:
 	if state == State.IDLE:
@@ -50,7 +88,7 @@ func on_first_input() -> void:
 
 func pause() -> void:
 	if state == State.RUNNING:
-		_elapsed_ms += maxi(0, now_ms() - _run_started_ms)
+		_consume_run_span()
 		state = State.PAUSED
 
 func resume() -> void:
@@ -65,7 +103,7 @@ func tick() -> void:
 	if state != State.RUNNING or time_limit_ms <= 0:
 		return
 	var el := elapsed_ms()
-	if el >= time_limit_ms:
+	if el > time_limit_ms:
 		if hard_fail_enabled:
 			_elapsed_ms = el
 			state = State.FAILED_TIME
@@ -94,10 +132,13 @@ func on_commit(moves: int, won_now: bool = false) -> void:
 		else:
 			bonus_moves_missed = true
 
-func apply_star_rule(base_stars: int) -> int:
+func apply_star_rule(base_stars: int, hint_used: bool = false) -> int:
+	var out := base_stars
 	if (time_limit_ms > 0 or move_budget > 0) and not hard_fail_enabled and (bonus_time_missed or bonus_moves_missed):
-		return maxi(1, mini(base_stars, 2))
-	return base_stars
+		out = maxi(1, mini(out, 2))
+	if hint_used:
+		out = maxi(1, mini(out, 2))
+	return out
 
 func challenge_outcome_text() -> String:
 	if time_limit_ms <= 0 and move_budget <= 0:
@@ -110,7 +151,7 @@ func on_win(moves: int) -> void:
 	if is_failed():
 		return
 	if state == State.RUNNING:
-		_elapsed_ms += maxi(0, now_ms() - _run_started_ms)
+		_consume_run_span()
 	if time_limit_ms > 0 and _elapsed_ms > time_limit_ms:
 		bonus_time_missed = true
 	if move_budget > 0 and moves > move_budget:
@@ -122,7 +163,8 @@ func is_failed() -> bool:
 
 func elapsed_ms() -> int:
 	if state == State.RUNNING:
-		return _elapsed_ms + maxi(0, now_ms() - _run_started_ms)
+		var span := maxi(0, now_ms() - _run_started_ms)
+		return _elapsed_ms + maxi(0, span - _freeze_remaining_ms)
 	return _elapsed_ms
 
 func remaining_ms() -> int:

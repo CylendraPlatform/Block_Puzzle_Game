@@ -12,6 +12,7 @@ const CLASSIC := "classic"
 const COMMERCIAL := "campaign"
 const CHAPTER1 := "chapter1"
 const ADVANCED_QA := "advanced_qa"
+const CHALLENGE_QA := "challenge_qa"
 ## GP-1 prototype levels A, B and C (dev route only; isolated progress store). Never part of
 ## Classic, Chapter 1 or the level select.
 const GATE_PROTO := "gate_proto"
@@ -37,6 +38,9 @@ static func build(campaign: String) -> Dictionary:
 	if campaign == ADVANCED_QA:
 		return _build_v2_list(ADVANCED_QA, ADVANCED_QA_DIR, ADVANCED_QA_FILES, func(order: int, name: String) -> String:
 			return "Advanced QA %02d — %s" % [order + 1, name])
+	if campaign == CHALLENGE_QA:
+		return _build_v2_list(CHALLENGE_QA, CHAPTER1_DIR, CHAPTER1_FILES, func(order: int, name: String) -> String:
+			return "Challenge QA %02d — %s" % [order + 1, name])
 	if campaign == COMMERCIAL:
 		var comm := build_commercial()
 		return {"levels": comm["levels"], "diagnostics": comm["diagnostics"]}

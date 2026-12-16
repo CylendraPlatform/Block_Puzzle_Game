@@ -52,6 +52,18 @@ var _challenge_fail_layer: Control
 var _challenge_fail_note: Label
 var _perf_samples_ms: PackedFloat32Array = PackedFloat32Array()
 var _perf_enabled := false
+var _hint_table: Dictionary = {}
+var _hint_used_in_attempt := false
+var _active_hint: Dictionary = {}
+var _reserved_boosters: Array[String] = []
+var _earned_coins := 0
+var _assist_bar: HBoxContainer
+var _coin_lbl: Label
+var _hint_btn: Button
+var _extra_time_btn: Button
+var _freeze_btn: Button
+var _assist_note: Label
+var _win_coins: Label
 ## Asks before leaving a won attempt whose save failed (Menu, Levels, Restart).
 var _confirm_layer: Control
 var _confirm_note: Label
@@ -66,7 +78,7 @@ func _ready() -> void:
 	_campaign = request["campaign"]
 	_perf_enabled = OS.has_feature("perf_probe") or bool(ProjectSettings.get_setting("debug/perf_probe", false))
 	_build()
-	if _campaign == CampaignCatalog.ADVANCED_QA and not DevAccess.enabled():
+	if (_campaign == CampaignCatalog.ADVANCED_QA or _campaign == CampaignCatalog.CHALLENGE_QA) and not DevAccess.enabled():
 		_session = null
 		_title.text = "QA route unavailable"
 		return
@@ -108,6 +120,15 @@ func _ready() -> void:
 	elif _campaign == CampaignCatalog.ADVANCED_QA and DevAccess.enabled():
 		unlocked = _entries.size() - 1
 		start = clampi(int(request["level"]), 0, unlocked)
+	elif _campaign == CampaignCatalog.CHALLENGE_QA and DevAccess.enabled():
+		unlocked = _entries.size() - 1
+		start = 0
+		var req_id := str(request.get("level_id", ""))
+		if req_id != "":
+			for i in range(_entries.size()):
+				if str(_entries[i].get("id", "")) == req_id:
+					start = i
+					break
 	# Gating: never open a level past the player's progress, whatever the caller asked for.
 	_load_index(clampi(mini(start, unlocked), 0, _entries.size() - 1))
 
@@ -235,6 +256,29 @@ func _build() -> void:
 			Audio.sfx("bump")
 			Audio.haptic(12))
 	column.add_child(_board)
+	_assist_bar = HBoxContainer.new()
+	_assist_bar.add_theme_constant_override("separation", 6)
+	_assist_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	_assist_bar.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
+	_coin_lbl = UIKit.wrapping_label("", 13, TD35Theme.NAVY)
+	_assist_bar.add_child(_coin_lbl)
+	_hint_btn = UIKit.button("Hint 30c", _on_hint)
+	TD35Theme.style_compact(_hint_btn)
+	_hint_btn.custom_minimum_size = Vector2(78, 40)
+	_assist_bar.add_child(_hint_btn)
+	_extra_time_btn = UIKit.button("+15s", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_EXTRA_TIME))
+	TD35Theme.style_compact(_extra_time_btn)
+	_extra_time_btn.custom_minimum_size = Vector2(72, 40)
+	_assist_bar.add_child(_extra_time_btn)
+	_freeze_btn = UIKit.button("Freeze", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_FREEZE_TIMER))
+	TD35Theme.style_compact(_freeze_btn)
+	_freeze_btn.custom_minimum_size = Vector2(78, 40)
+	_assist_bar.add_child(_freeze_btn)
+	column.add_child(_assist_bar)
+	_assist_note = UIKit.wrapping_label("", 14, TD35Theme.NAVY)
+	_assist_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_assist_note.visible = false
+	column.add_child(_assist_note)
 	# Readable gate and hidden-block notes (R2 M-04): what opens each locked door, a switching
 	# door's current and next colour. Hidden when the level has nothing to explain (Classic).
 	# The note area is capped at NOTE_MAX_SHARE of the screen height and scrolls past that, so a
@@ -267,10 +311,14 @@ func _build() -> void:
 	_win_best = UIKit.wrapping_label("", 15, TD35Theme.FRAME)
 	wv.add_child(_win_best)
 	wv.move_child(_win_best, 4)
+	_win_coins = UIKit.wrapping_label("", 16, TD35Theme.NAVY)
+	_win_coins.visible = false
+	wv.add_child(_win_coins)
+	wv.move_child(_win_coins, 5)
 	_save_note = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
 	_save_note.visible = false
 	wv.add_child(_save_note)
-	wv.move_child(_save_note, 5)
+	wv.move_child(_save_note, 6)
 	_retry = _modal_button(wv, "Retry Save", _on_retry_save, false)
 	_retry.visible = false
 	_next = _modal_button(wv, "Next", _on_next, true)
@@ -346,11 +394,128 @@ func _refresh() -> void:
 	_moves.text = _challenge.objective_text(_score.moves)
 	if _challenge.time_limit_ms > 0:
 		_timer_label.visible = true
-		_timer_label.text = _challenge.format_time()
-		_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY)
+		_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
+		_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY))
 	else:
 		_timer_label.visible = false
+	_refresh_assist_bar()
 	_refresh_gate_note()
+
+func _economy() -> EconomyStore:
+	if _campaign != CampaignCatalog.COMMERCIAL or _custom:
+		return null
+	var prog := get_tree().get_root().get_node_or_null("Progress")
+	return prog.economy() if prog != null else null
+
+func _refresh_assist_bar() -> void:
+	if _assist_bar == null:
+		return
+	var show_assist := _campaign == CampaignCatalog.COMMERCIAL and not _custom
+	_assist_bar.visible = show_assist
+	if not show_assist:
+		return
+	var econ := _economy()
+	var timed := _challenge.time_limit_ms > 0 and not _challenge.is_failed() and (_session == null or not _session.is_won())
+	if econ == null:
+		_coin_lbl.text = "--"
+		_hint_btn.disabled = true
+		_extra_time_btn.disabled = true
+		_freeze_btn.disabled = true
+		return
+	_coin_lbl.text = "%dc" % econ.balance
+	var valid_active := _session != null and HintService.is_hint_still_valid(_active_hint, _session.state, str(_entry.get("id", "")))
+	_hint_btn.disabled = econ.read_only or ((not valid_active) and econ.balance < EconomyConfig.HINT_COST) or (_session != null and _session.is_won())
+	var et_cnt := econ.booster_count(EconomyConfig.BOOSTER_EXTRA_TIME)
+	var fr_cnt := econ.booster_count(EconomyConfig.BOOSTER_FREEZE_TIMER)
+	_extra_time_btn.text = "+15s (%d)" % et_cnt
+	_freeze_btn.text = "Freeze (%d)" % fr_cnt
+	_extra_time_btn.disabled = econ.read_only or (not timed) or et_cnt <= 0
+	_freeze_btn.disabled = econ.read_only or (not timed) or fr_cnt <= 0
+
+func _release_reserved_boosters() -> void:
+	if _reserved_boosters.is_empty():
+		return
+	var econ := _economy()
+	if econ != null:
+		for tx_id in _reserved_boosters:
+			econ.release_booster(tx_id)
+	_reserved_boosters.clear()
+
+func _settle_reserved_boosters() -> void:
+	if _reserved_boosters.is_empty():
+		return
+	var econ := _economy()
+	if econ != null:
+		for tx_id in _reserved_boosters:
+			econ.settle_booster(tx_id)
+	_reserved_boosters.clear()
+
+func _format_hint_action(act: PuzzleAction) -> String:
+	if act.kind == PuzzleAction.EXIT:
+		return "Hint: Exit '%s' via gate '%s' (2-star cap)" % [act.piece_id, act.gate_id]
+	return "Hint: Move '%s' %s (2-star cap)" % [act.piece_id, act.direction]
+
+func _on_hint() -> void:
+	if _session == null or _session.is_won() or _pause_layer.visible or _challenge.is_failed():
+		return
+	var econ := _economy()
+	if econ == null:
+		return
+	var lid := str(_entry.get("id", ""))
+	if HintService.is_hint_still_valid(_active_hint, _session.state, lid):
+		_assist_note.text = _format_hint_action(_active_hint["action"])
+		_assist_note.visible = true
+		return
+	if _hint_table.is_empty():
+		_hint_table = HintService.load_table()
+	var res := HintService.request_hint(_hint_table, lid, _definition, _session.state, false)
+	if str(res.get("status", "")) != "READY":
+		_assist_note.text = "No verified hint available for this board state (0 coins charged)."
+		_assist_note.visible = true
+		return
+	var spend := econ.spend_hint(lid, {"steps_to_win": int(res.get("steps_to_win", 0))})
+	if spend["status"] != "ok":
+		_assist_note.text = "Need %d coins for a hint." % EconomyConfig.HINT_COST
+		_assist_note.visible = true
+		_refresh_assist_bar()
+		return
+	_hint_used_in_attempt = true
+	_active_hint = res
+	_assist_note.text = _format_hint_action(res["action"])
+	_assist_note.visible = true
+	_refresh_assist_bar()
+
+func _on_use_booster(item: String) -> void:
+	if _session == null or _session.is_won() or _pause_layer.visible or _challenge.is_failed():
+		return
+	if _challenge.time_limit_ms <= 0:
+		_assist_note.text = "Boosters apply to timed levels only."
+		_assist_note.visible = true
+		return
+	var econ := _economy()
+	if econ == null:
+		return
+	var lid := str(_entry.get("id", ""))
+	var tx_id := "b_%s_%d_%d" % [item, Time.get_ticks_msec(), _reserved_boosters.size()]
+	var r := econ.reserve_booster(item, lid, tx_id)
+	if r["status"] != "ok":
+		_assist_note.text = "Booster unavailable (%s)." % str(r["status"])
+		_assist_note.visible = true
+		_refresh_assist_bar()
+		return
+	var applied := false
+	if item == EconomyConfig.BOOSTER_EXTRA_TIME:
+		applied = _challenge.add_extra_time(EconomyConfig.EXTRA_TIME_SECONDS)
+	elif item == EconomyConfig.BOOSTER_FREEZE_TIMER:
+		applied = _challenge.freeze_timer(EconomyConfig.FREEZE_TIMER_SECONDS)
+	if not applied:
+		econ.release_booster(tx_id)
+		_refresh_assist_bar()
+		return
+	_reserved_boosters.append(tx_id)
+	_assist_note.text = "Activated %s!" % EconomyConfig.booster_label(item)
+	_assist_note.visible = true
+	_refresh()
 
 # --- Level flow ----------------------------------------------------------------------------
 
@@ -397,6 +562,14 @@ func _open_custom() -> void:
 	_title.text = "Custom Level"
 
 func _start(definition: Dictionary) -> void:
+	_release_reserved_boosters()
+	_hint_used_in_attempt = false
+	_active_hint = {}
+	_earned_coins = 0
+	if _assist_note != null:
+		_assist_note.visible = false
+	if _win_coins != null:
+		_win_coins.visible = false
 	_definition = definition
 	_session = PuzzleSessionV2.open(definition)
 	_score.on_restart()
@@ -440,6 +613,10 @@ func _on_commit(action: PuzzleAction) -> void:
 			Audio.sfx("bump")
 		return
 	_score.on_commit()
+	_active_hint = {}
+	if _assist_note != null:
+		_assist_note.visible = false
+	_settle_reserved_boosters()
 	_challenge.on_commit(_score.moves, _session.is_won())
 	# Lock at once; it lifts only when the board's presentation queue drains (M1.2 R2).
 	_session.input_locked = true
@@ -467,7 +644,7 @@ func _record_win() -> void:
 		return
 	_recorded = true
 	var base_stars := _score.stars(int(_entry.get("par", 0)))
-	_earned = _challenge.apply_star_rule(base_stars)
+	_earned = _challenge.apply_star_rule(base_stars, _hint_used_in_attempt)
 	if not _custom:
 		_persist_win()
 	_analytics("level_complete", {"level": _level_number(), "moves": _score.moves, "stars": _earned, "undos": _undos})
@@ -487,6 +664,15 @@ func _persist_win() -> void:
 			_was_completed_before = store.stars(_campaign, str(_entry["id"])) >= 1
 		var result := store.record_confirmed_completion(_campaign, str(_entry["id"]), _index, _earned)
 		_save_status = str(result.get("status", "failed"))
+		if _save_status == "saved":
+			var econ := _economy()
+			if econ != null:
+				var cr := econ.credit_level_reward(str(_entry["id"]), _earned)
+				_earned_coins += int(cr.get("delta", 0))
+				var cstate := CampaignProgress.completion_state(store, _campaign, _chapters, str(_entry["id"]))
+				if bool(cstate.get("chapter_complete", false)):
+					var chr := econ.credit_chapter_reward(str(_entry.get("chapter_id", "")))
+					_earned_coins += int(chr.get("delta", 0))
 		if _save_status != "saved":
 			push_warning("commercial progress save %s: %s" % [_save_status, str(result)])
 		_show_save_status()
@@ -582,6 +768,7 @@ func _run_confirmed() -> void:
 		action.call()
 
 func _exit_tree() -> void:
+	_release_reserved_boosters()
 	if _perf_enabled and _perf_samples_ms.size() > 0:
 		var arr: Array[float] = []
 		var total_ms := 0.0
@@ -608,8 +795,14 @@ func _update_victory_labels(stored_best: int) -> void:
 	if _custom or _save_status == "saved":
 		var best_stars := maxi(stored_best, _earned)
 		_win_best.text = ("Best Performance: %d / 3 Stars — %s" % [best_stars, outcome_note]) if outcome_note != "" else ("Best Performance: %d / 3 Stars" % best_stars)
+		if _win_coins != null and _campaign == CampaignCatalog.COMMERCIAL and not _custom:
+			_win_coins.text = "+%d Coins" % _earned_coins if _earned_coins > 0 else "0 Coins (Replay)"
+			_win_coins.visible = true
 	else:
 		_win_best.text = "Confirmed Best: %d / 3 Stars (Current attempt not saved)" % stored_best
+		if _win_coins != null and _campaign == CampaignCatalog.COMMERCIAL and not _custom:
+			_win_coins.text = "Coins pending confirmed save"
+			_win_coins.visible = true
 
 func _process(delta: float) -> void:
 	if _perf_enabled and delta > 0.0:
@@ -619,8 +812,8 @@ func _process(delta: float) -> void:
 	if _challenge.state == ChallengeSession.State.RUNNING and _challenge.time_limit_ms > 0 and not _session.is_won():
 		_challenge.tick()
 		if _timer_label.visible:
-			_timer_label.text = _challenge.format_time()
-			_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY)
+			_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
+			_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY))
 		if _challenge.is_failed() and not _challenge_fail_layer.visible:
 			_show_challenge_failed()
 			return
@@ -657,6 +850,9 @@ func _on_undo() -> void:
 	if not _session.undo():
 		return
 	_score.on_undo()
+	_active_hint = {}
+	if _assist_note != null:
+		_assist_note.visible = false
 	_undos += 1
 	_win_layer.visible = false
 	_board.show_state(_definition, _session.state)

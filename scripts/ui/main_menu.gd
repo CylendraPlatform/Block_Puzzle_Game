@@ -52,10 +52,22 @@ func _build() -> void:
 	if not dev_on:
 		column.add_child(TD35Theme.make_svg("res://assets/design/pt02/hero_board.svg", Vector2(0, 150)))
 	var lvl: int = clampi(_unlocked() + 1, 1, 100)
+	var coin_badge: Label = null
 	if GameRoute.is_commercial_enabled():
+		var econ := Progress.economy() if Progress != null else null
+		coin_badge = UIKit.wrapping_label("Coins: %d" % (econ.balance if econ != null else 0), 16, TD35Theme.NAVY)
+		coin_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		column.add_child(coin_badge)
 		var campaign_btn := UIKit.button("Campaign", _on_campaign)
 		TD35Theme.style_button(campaign_btn, true)
 		column.add_child(campaign_btn)
+		var shop_btn := UIKit.button("Shop", func() -> void:
+			LocalShopModal.open(self, func() -> void:
+				var e := Progress.economy() if Progress != null else null
+				if coin_badge != null and e != null:
+					coin_badge.text = "Coins: %d" % e.balance))
+		TD35Theme.style_button(shop_btn, false)
+		column.add_child(shop_btn)
 	else:
 		column.add_child(UIKit.wrapping_label("Classic Level %d" % lvl, 18, TD35Theme.NAVY))
 	var play := UIKit.button("Play", _on_play)

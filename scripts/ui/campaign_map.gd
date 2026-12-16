@@ -9,6 +9,8 @@ var _chapters: Array = []
 var _resume_id := ""
 var _level_buttons: Dictionary = {}   # level_id -> Button
 var _resume_btn: Button
+var _coin_lbl: Label
+var _shop_btn: Button
 var _status_card: PanelContainer
 var _status_label: Label
 var _reload_btn: Button
@@ -41,6 +43,9 @@ func refresh() -> void:
 		_show_blocked("Campaign storage unavailable.")
 		return
 	_update_storage_banner()
+	var econ: EconomyStore = prog.economy()
+	if _coin_lbl != null:
+		_coin_lbl.text = "%dc" % econ.balance if econ != null else "--"
 	_resume_id = CampaignProgress.resume_level_id(_store, CampaignCatalog.COMMERCIAL, _chapters)
 	var mand_done := CampaignProgress.all_mandatory_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
 	var all_levels_done := CampaignProgress.all_levels_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
@@ -73,6 +78,17 @@ func _build_shell() -> void:
 	var title := UIKit.wrapping_label("Campaign", 18, TD35Theme.NAVY)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(title)
+	_coin_lbl = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
+	bar.add_child(_coin_lbl)
+	_shop_btn = UIKit.button("Shop", func() -> void:
+		LocalShopModal.open(self, func() -> void:
+			var prog := get_tree().get_root().get_node_or_null("Progress")
+			var econ: EconomyStore = prog.economy() if prog != null else null
+			if _coin_lbl != null and econ != null:
+				_coin_lbl.text = "%dc" % econ.balance))
+	TD35Theme.style_compact(_shop_btn)
+	_shop_btn.custom_minimum_size = Vector2(64, 44)
+	bar.add_child(_shop_btn)
 	_resume_btn = UIKit.button("Resume", _on_resume)
 	TD35Theme.style_button(_resume_btn, true)
 	TD35Theme.style_compact(_resume_btn)

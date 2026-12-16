@@ -2,7 +2,7 @@
 
 **Primary Engineering Constitution:** **Cylendra Game Engineering Standards (CGES) v1.0.0** (adopted 2026-12-15 via `BPG-CGES-P01`; release commit `3d6d7ab90cd1d24c45bf38c2da78cd91b92a777c`, `CGES_v1.0.0_Release.zip` SHA-256 `bfe73c101d11823690b61aa48d8898d3a5f5f00d85bca205cadae56d7ab91f90`; `GCON-029`). Per `GCON` §7, CGES is independent of CES R2 (historical CES R2 references remain for prior R0–R3 audit provenance). Companion design reference: **CDES v1.0 r1** (`REQUIRED REFERENCE / SOURCE PACKAGE PENDING` — final design compliance deferred until supplied; `GDS-041`).
 
-Last reassessed: 2026-12-15 (`BPG-CGES-P01` — practical CGES v1.0.0 adoption during `PT-02-RV1`).
+Last reassessed: 2026-12-15 (`PT-03` entry gate — CGES v1.0.0 `CL-1 Light`).
 
 ## CGES Risk Modifiers & Control Class (`GCON-011`, `GCON-012`)
 
@@ -46,7 +46,7 @@ Rationale: offline single-player Android game; all data local under `user://`; n
 | Classic levels (100) | `levels/` | unchanged content and order; `validate_all` must report 0 failures |
 | Player progress | `user://progress_v2.save`, `user://progress.save`, legacy Catalog save, `user://chapter1/` and future per-campaign stores | never erased or reset by code changes; migrations are HIGH risk with rollback |
 | Entitlements | `user://entitlements.save` (format 2, provenance) | only verified purchases unlock in release; no user-controlled flag grants entitlements |
-| Wallet and ledger (planned) | `user://wallet/` | append-only, provenance-tagged, separate from entitlements (D7) |
+| Wallet and ledger (`PT-03`) | `user://campaign/economy_journal.json` | single-journal atomic/recoverable, append-only ledger, separate from `user://entitlements.save` (D7) |
 | Release signing | export presets, keystores (outside repo) | no change without explicit owner authorization |
 | Engine setting | `project.godot` `gameplay/engine="legacy"` | Classic stays legacy until a separately approved activation plan |
 | Shared physical device (Galaxy M31) | owner's device | no install, data reset or access without explicit authorization |
@@ -57,22 +57,20 @@ Rationale: offline single-player Android game; all data local under `user://`; n
 |---|---|
 | Merge or close any PR | project owner, explicitly, per PR |
 | HIGH-risk tasks (economy, IAP, migrations, signing) | project owner, before implementation and before merge |
-| Escalation to G2, enabling billing/ads/remote analytics | project owner |
+| Escalation to `CL-2` (`GCON-012`), enabling billing/ads/remote analytics | project owner |
 | Production release, signing changes, feature activation (v2 for Classic, monetization) | project owner |
 | Physical-device testing | project owner, per session |
 
-## Storage, events, and resilience record (AADOS v1.5 §§13A–13C)
+## Local Persistence & Resilience Summary (`CGES` `GAS` / `GTS`)
 
-- **CYL-ARCH-001 (Storage & Media):**
-  - Asset classes: level JSON (bundled, read-only), local saves (JSON under `user://`), audio (bundled WAV).
-  - Storage/egress/request costs: none; no remote storage.
-  - Security and residency: on-device only; no personal data collected.
-  - Retention, backup, recovery: atomic write with `.bak` for progress (`ProgressStore`), Catalog, Settings, and IAP entitlements (`AtomicFile`, merged in R1 `a3490fe`); same pattern required for future wallet/ledger (R6).
-  - Expected scale: one player per install; files under 1 MB.
-  - Provider exit path: not applicable (no provider).
-- **CYL-ARCH-002 (Event-Driven & Async, G1 proportionality):** Offline single-player application with no remote event broker, queue, or outbox required (`N/A` for remote infra). Local puzzle transitions use deterministic `PuzzleEngine` state and presentation queues; non-essential analytics stay local-only/off.
-- **CYL-ARCH-003 (Failure-First Resilience, G1 proportionality):** Atomic writes and deterministic state do not by themselves establish full `CYL-ARCH-002`/`003` compliance; `HIGH`-risk tasks (R1, R6, R10) require explicit failure-scenario and recovery evidence per AEGS v1.3 §16C.
+- **Asset & storage classes:** level JSON (bundled, read-only), local saves (JSON under `user://`), audio (bundled WAV). No remote storage, no PII, no personal data collected.
+- **Recovery & isolation:** Atomic `.tmp`/`.bak` writes (`AtomicFile`) for progress (`ProgressStore`), Catalog, Settings, and IAP entitlements (`user://entitlements.save`, stub-only in `CL-1`); commercial campaign progress and `PT-03` economy journal are isolated under `user://campaign/` with confirmed-progress and single-journal recovery.
+- **Deterministic transitions:** Local puzzle transitions use deterministic `PuzzleEngine` state and presentation queues; `HIGH`-risk tasks (economy, wallet, save migrations, signing) require explicit failure-scenario and recovery evidence.
 
-## Current phase
+## Current phase & Rollback Baseline
 
-R0-d housekeeping & R2 governance alignment (following merged R0, R1 `a3490fe`, and R2 `2ab25ab`). Next development milestone: **R3** (Commercial Campaign Route + Chapter Map) per `docs/commercial/06_IMPLEMENTATION_ROADMAP.md`.
+- **Current phase:** `PT-03` — Economy, Rewards, Hints & Boosters (`feat/pt-03-economy-assistance`, CGES v1.0.0 `CL-1 Light`, HIGH-risk persistence/economy).
+- **Preceding baselines:**
+  - `PT-02-RV1` executable code baseline: `dd88690c32790f05505e469fabcacd5ed2af1cc3` (source of `PT-02-RV1` preview APK).
+  - `BPG-CGES-P01` governance docs baseline: `1c1f6741bb3c1834a6f898e6c5363b11f8178588` (docs-only commit on `dd88690`).
+  - Rollback target if reverting `PT-03`: reset/branch from `1c1f6741bb3c1834a6f898e6c5363b11f8178588` (or `dd88690c32790f05505e469fabcacd5ed2af1cc3` for pre-CGES-docs executable state).
