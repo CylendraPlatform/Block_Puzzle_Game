@@ -22,6 +22,11 @@ const FREEZE_TIMER_SECONDS := 10
 
 const VALID_BOOSTERS := [BOOSTER_EXTRA_TIME, BOOSTER_FREEZE_TIMER]
 
+const REWARD_NEWLY_CREDITED := "newly_credited"
+const REWARD_ALREADY_COLLECTED := "already_collected"
+const REWARD_PENDING_SETTLEMENT := "pending_settlement"
+const REWARD_UNAVAILABLE := "unavailable"
+
 static func stars_cumulative_reward(stars: int) -> int:
 	if stars <= 0:
 		return 0

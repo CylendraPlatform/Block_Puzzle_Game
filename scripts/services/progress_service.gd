@@ -44,7 +44,7 @@ func reset_commercial_store() -> void:
 
 func reset_economy_store() -> void:
 	if _economy_store != null:
-		_economy_store.read_only = true
+		_economy_store.invalidate()
 	_economy_store = null
 	_economy_dir = ""
 
@@ -60,7 +60,7 @@ func economy() -> EconomyStore:
 		_economy_store = EconomyStore.open(GameLaunch.campaign_store_dir)
 		_economy_dir = GameLaunch.campaign_store_dir
 		if _economy_store != null and not _economy_store.read_only:
-			_economy_store.release_all_pending()
+			_economy_store.reconcile_pending_reservations()
 			var pstore := store_for(CampaignCatalog.COMMERCIAL)
 			var comm := CampaignCatalog.build_commercial()
 			if pstore != null and bool(comm.get("ok", false)):

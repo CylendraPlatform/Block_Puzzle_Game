@@ -15,8 +15,9 @@ Independent atomic writes across separate wallet, ledger, and reward files canno
 - `rewarded_stars`: `{level_id: int}` tracking highest rewarded star tier (`0..3`) per level
 - `chapter_rewarded`: `{chapter_id: bool}` tracking one-time chapter completion bonuses (`+50`)
 - `inventory`: `{"extra_time": int, "freeze_timer": int}`
-- `pending_reservations`: `{tx_id: {"item": str, "amount": int, "level_id": str}}` for in-flight booster activation before commit/release
-- `ledger`: append-only array of `{seq, tx_id, kind, delta, balance_after, meta}`
+- `pending_reservations`: `{tx_id: {"item": str, "amount": int, "level_id": str, "effect_delivered": bool}}` for in-flight booster activation before settlement/release
+- `delivered_hints`: `{request_id: {"level_id": str, "state_key": str, "action": dict, "steps_to_win": int, "delivered": bool}}` for idempotent hint delivery
+- `ledger`: **bounded rolling audit log** retaining up to the latest `2,000` entries (`MAX_LEDGER_ENTRIES = 2000`) of `{seq, tx_id, kind, delta, balance_after, meta}`. Authoritative idempotency state (`rewarded_stars`, `chapter_rewarded`, `delivered_hints`, `balance`, `inventory`) is stored independently of the ledger so compaction never loses idempotency.
 
 ## 2. Recovery & Crash Semantics
 

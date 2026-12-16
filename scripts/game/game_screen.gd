@@ -57,6 +57,8 @@ var _hint_used_in_attempt := false
 var _active_hint: Dictionary = {}
 var _reserved_boosters: Array[String] = []
 var _earned_coins := 0
+var _reward_status := ""
+var _attempt_id := ""
 var _assist_bar: HBoxContainer
 var _coin_lbl: Label
 var _hint_btn: Button
@@ -436,19 +438,27 @@ func _release_reserved_boosters() -> void:
 	if _reserved_boosters.is_empty():
 		return
 	var econ := _economy()
-	if econ != null:
-		for tx_id in _reserved_boosters:
-			econ.release_booster(tx_id)
-	_reserved_boosters.clear()
+	if econ == null:
+		return
+	var remaining: Array[String] = []
+	for tx_id in _reserved_boosters:
+		var r := econ.release_booster(tx_id)
+		if r["status"] != "ok" and r["status"] != "noop":
+			remaining.append(tx_id)
+	_reserved_boosters = remaining
 
 func _settle_reserved_boosters() -> void:
 	if _reserved_boosters.is_empty():
 		return
 	var econ := _economy()
-	if econ != null:
-		for tx_id in _reserved_boosters:
-			econ.settle_booster(tx_id)
-	_reserved_boosters.clear()
+	if econ == null:
+		return
+	var remaining: Array[String] = []
+	for tx_id in _reserved_boosters:
+		var r := econ.settle_booster(tx_id)
+		if r["status"] != "ok" and r["status"] != "noop":
+			remaining.append(tx_id)
+	_reserved_boosters = remaining
 
 func _format_hint_action(act: PuzzleAction) -> String:
 	if act.kind == PuzzleAction.EXIT:
@@ -473,9 +483,11 @@ func _on_hint() -> void:
 		_assist_note.text = "No verified hint available for this board state (0 coins charged)."
 		_assist_note.visible = true
 		return
-	var spend := econ.spend_hint(lid, {"steps_to_win": int(res.get("steps_to_win", 0))})
-	if spend["status"] != "ok":
-		_assist_note.text = "Need %d coins for a hint." % EconomyConfig.HINT_COST
+	var sk := str(res.get("state_key", ""))
+	var req_id := "hint_%s_%s_%s" % [_attempt_id, lid, sk.substr(0, 12)]
+	var spend := econ.spend_hint_for_request(req_id, lid, sk, HintService.serialize_action(res["action"]), int(res.get("steps_to_win", 0)))
+	if spend["status"] != "ok" and spend["status"] != "already_paid":
+		_assist_note.text = "Need %d coins for a hint." % EconomyConfig.HINT_COST if spend["status"] == "insufficient_funds" else "Hint unavailable (%s)." % str(spend["status"])
 		_assist_note.visible = true
 		_refresh_assist_bar()
 		return
@@ -483,6 +495,7 @@ func _on_hint() -> void:
 	_active_hint = res
 	_assist_note.text = _format_hint_action(res["action"])
 	_assist_note.visible = true
+	econ.mark_hint_delivered(req_id)
 	_refresh_assist_bar()
 
 func _on_use_booster(item: String) -> void:
@@ -509,9 +522,12 @@ func _on_use_booster(item: String) -> void:
 	elif item == EconomyConfig.BOOSTER_FREEZE_TIMER:
 		applied = _challenge.freeze_timer(EconomyConfig.FREEZE_TIMER_SECONDS)
 	if not applied:
-		econ.release_booster(tx_id)
+		var rel := econ.release_booster(tx_id)
+		if rel["status"] != "ok" and rel["status"] != "noop":
+			_reserved_boosters.append(tx_id)
 		_refresh_assist_bar()
 		return
+	econ.mark_booster_delivered(tx_id)
 	_reserved_boosters.append(tx_id)
 	_assist_note.text = "Activated %s!" % EconomyConfig.booster_label(item)
 	_assist_note.visible = true
@@ -566,6 +582,8 @@ func _start(definition: Dictionary) -> void:
 	_hint_used_in_attempt = false
 	_active_hint = {}
 	_earned_coins = 0
+	_reward_status = ""
+	_attempt_id = "att_%d_%d" % [Time.get_ticks_usec(), randi() % 100000]
 	if _assist_note != null:
 		_assist_note.visible = false
 	if _win_coins != null:
@@ -666,13 +684,28 @@ func _persist_win() -> void:
 		_save_status = str(result.get("status", "failed"))
 		if _save_status == "saved":
 			var econ := _economy()
-			if econ != null:
+			if econ == null or econ.read_only:
+				_reward_status = EconomyConfig.REWARD_UNAVAILABLE
+			else:
 				var cr := econ.credit_level_reward(str(_entry["id"]), _earned)
-				_earned_coins += int(cr.get("delta", 0))
-				var cstate := CampaignProgress.completion_state(store, _campaign, _chapters, str(_entry["id"]))
-				if bool(cstate.get("chapter_complete", false)):
-					var chr := econ.credit_chapter_reward(str(_entry.get("chapter_id", "")))
-					_earned_coins += int(chr.get("delta", 0))
+				var ch_ok := true
+				if cr["status"] == "ok" or cr["status"] == "noop":
+					_earned_coins += int(cr.get("delta", 0))
+					var cstate := CampaignProgress.completion_state(store, _campaign, _chapters, str(_entry["id"]))
+					if bool(cstate.get("chapter_complete", false)):
+						var chr := econ.credit_chapter_reward(str(_entry.get("chapter_id", "")))
+						if chr["status"] == "ok" or chr["status"] == "noop":
+							_earned_coins += int(chr.get("delta", 0))
+						else:
+							ch_ok = false
+					if not ch_ok:
+						_reward_status = EconomyConfig.REWARD_PENDING_SETTLEMENT
+					elif _earned_coins > 0:
+						_reward_status = EconomyConfig.REWARD_NEWLY_CREDITED
+					else:
+						_reward_status = EconomyConfig.REWARD_ALREADY_COLLECTED
+				else:
+					_reward_status = EconomyConfig.REWARD_PENDING_SETTLEMENT
 		if _save_status != "saved":
 			push_warning("commercial progress save %s: %s" % [_save_status, str(result)])
 		_show_save_status()
@@ -796,7 +829,14 @@ func _update_victory_labels(stored_best: int) -> void:
 		var best_stars := maxi(stored_best, _earned)
 		_win_best.text = ("Best Performance: %d / 3 Stars — %s" % [best_stars, outcome_note]) if outcome_note != "" else ("Best Performance: %d / 3 Stars" % best_stars)
 		if _win_coins != null and _campaign == CampaignCatalog.COMMERCIAL and not _custom:
-			_win_coins.text = "+%d Coins" % _earned_coins if _earned_coins > 0 else "0 Coins (Replay)"
+			if _reward_status == EconomyConfig.REWARD_NEWLY_CREDITED:
+				_win_coins.text = "+%d Coins" % _earned_coins
+			elif _reward_status == EconomyConfig.REWARD_ALREADY_COLLECTED:
+				_win_coins.text = "0 Coins (Already Collected)"
+			elif _reward_status == EconomyConfig.REWARD_PENDING_SETTLEMENT:
+				_win_coins.text = "Coins Pending Settlement"
+			else:
+				_win_coins.text = "Coins Unavailable"
 			_win_coins.visible = true
 	else:
 		_win_best.text = "Confirmed Best: %d / 3 Stars (Current attempt not saved)" % stored_best
