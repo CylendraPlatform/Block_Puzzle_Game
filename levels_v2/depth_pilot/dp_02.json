@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "id": "dp-02",
+  "name": "Depth Pilot B — Lockkeeper Pier",
+  "board": {"cols": 7, "rows": 7, "walls": [[3, 2], [3, 4]]},
+  "pieces": [
+    {"id": "red_1", "color": "red", "cells": [[0, 0], [1, 0]], "pos": [0, 0], "required": true, "reveal": "visible"},
+    {"id": "red_2", "color": "red", "cells": [[0, 0]], "pos": [2, 1], "required": true, "reveal": "visible"},
+    {"id": "blue_v", "color": "blue", "cells": [[0, 0], [0, 1]], "pos": [0, 2], "required": true, "reveal": "visible"},
+    {"id": "green_h", "color": "green", "cells": [[0, 0], [1, 0]], "pos": [1, 3], "required": true, "reveal": "visible"},
+    {"id": "yellow_l", "color": "yellow", "cells": [[0, 0], [1, 0], [0, 1]], "pos": [4, 0], "required": true, "reveal": "visible"},
+    {"id": "blue_sq", "color": "blue", "cells": [[0, 0], [1, 0], [0, 1], [1, 1]], "pos": [5, 2], "required": true, "reveal": "visible"},
+    {"id": "green_v", "color": "green", "cells": [[0, 0], [0, 1]], "pos": [4, 4], "required": true, "reveal": "visible"},
+    {"id": "yellow_dot", "color": "yellow", "cells": [[0, 0]], "pos": [0, 5], "required": true, "reveal": "visible"},
+    {"id": "red_h2", "color": "red", "cells": [[0, 0], [1, 0]], "pos": [1, 6], "required": true, "reveal": "visible"},
+    {"id": "purple_core", "color": "purple", "cells": [[0, 0]], "pos": [6, 6], "required": true, "reveal": "hidden"}
+  ],
+  "gates": [
+    {"id": "red_left", "side": "left", "lo": 4, "hi": 5, "accept": ["red"], "initial_state": "open"},
+    {"id": "blue_top", "side": "top", "lo": 0, "hi": 1, "accept": ["blue"], "initial_state": "locked", "counter": {"remaining": 2}},
+    {"id": "green_right", "side": "right", "lo": 0, "hi": 1, "accept": ["green"], "initial_state": "open"},
+    {"id": "yellow_bottom", "side": "bottom", "lo": 4, "hi": 5, "accept": ["yellow"], "initial_state": "open"},
+    {"id": "purple_bottom", "side": "bottom", "lo": 6, "hi": 6, "accept": ["purple"], "initial_state": "locked", "unlock_when": {"type": "piece_exited", "piece_id": "yellow_l"}}
+  ],
+  "blockers": [
+    {"id": "b_pier", "cell": [5, 6]}
+  ],
+  "triggers": [
+    {"id": "t_r1", "when": {"event": "piece_exited", "piece_id": "red_1"}, "effect": {"type": "decrement_counter", "gate_id": "blue_top"}},
+    {"id": "t_r2", "when": {"event": "piece_exited", "piece_id": "red_2"}, "effect": {"type": "decrement_counter", "gate_id": "blue_top"}},
+    {"id": "t_rev", "when": {"event": "piece_exited", "piece_id": "blue_sq"}, "effect": {"type": "reveal_piece", "piece_id": "purple_core"}},
+    {"id": "t_unb", "when": {"event": "piece_exited", "piece_id": "green_v"}, "effect": {"type": "remove_blocker", "blocker_id": "b_pier"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 29,
+    "prompt": "Clear the red keys to open the pier, reveal the hidden core, and unseal its lane.",
+    "intent": "Depth Pilot B (Advanced, 7x7, 10 pieces): counter gate + unlock_when + hidden piece + removable blocker with interacting lanes."
+  }
+}

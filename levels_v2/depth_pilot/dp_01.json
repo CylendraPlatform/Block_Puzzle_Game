@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "id": "dp-01",
+  "name": "Depth Pilot A — Clockwork Yard",
+  "board": {"cols": 6, "rows": 6, "walls": [[2, 2], [3, 3]]},
+  "pieces": [
+    {"id": "red_l", "color": "red", "cells": [[0, 0], [1, 0], [0, 1]], "pos": [0, 0], "required": true, "reveal": "visible"},
+    {"id": "blue_v", "color": "blue", "cells": [[0, 0], [0, 1]], "pos": [2, 0], "required": true, "reveal": "visible"},
+    {"id": "green_h", "color": "green", "cells": [[0, 0], [1, 0]], "pos": [3, 0], "required": true, "reveal": "visible"},
+    {"id": "red_sq", "color": "red", "cells": [[0, 0], [1, 0], [0, 1], [1, 1]], "pos": [4, 1], "required": true, "reveal": "visible"},
+    {"id": "blue_dot", "color": "blue", "cells": [[0, 0]], "pos": [1, 2], "required": true, "reveal": "visible"},
+    {"id": "green_l", "color": "green", "cells": [[0, 0], [0, 1], [1, 1]], "pos": [0, 4], "required": true, "reveal": "visible"},
+    {"id": "red_bar", "color": "red", "cells": [[0, 0], [1, 0]], "pos": [3, 5], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "red_right", "side": "right", "lo": 3, "hi": 4, "accept": ["red"], "initial_state": "open"},
+    {"id": "blue_bottom", "side": "bottom", "lo": 0, "hi": 1, "accept": ["blue"], "initial_state": "open"},
+    {"id": "green_top", "side": "top", "lo": 4, "hi": 5, "accept": ["green"], "initial_state": "open"}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 18,
+    "prompt": "Untangle the yard: every block's exit lane is occupied by another piece.",
+    "intent": "Depth Pilot A (Intermediate, 6x6, 7 pieces): requires multi-step interlocking repositioning around two offset pillars."
+  }
+}

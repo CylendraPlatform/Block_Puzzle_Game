@@ -76,6 +76,12 @@ func _build() -> void:
 	var levels := UIKit.button("Levels", _on_levels)
 	TD35Theme.style_button(levels, false)
 	column.add_child(levels)
+	if bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false)):
+		column.add_child(_dev_row([
+			["Depth A (6x6)", func() -> void: _launch_depth(0)],
+			["Depth B (7x7)", func() -> void: _launch_depth(1)],
+			["Depth C (7x7)", func() -> void: _launch_depth(2)],
+		]))
 	if DevAccess.enabled():
 		# Dev tools two to a row so the stack stays inside the safe area on 360x800.
 		column.add_child(_dev_row([["Editor", _on_editor], ["v2 Pilot", _on_pilot]]))
@@ -110,6 +116,12 @@ func _on_campaign() -> void:
 	if Settings:
 		Settings.custom_level = null
 	GameRoute.go(get_tree(), GameRoute.CAMPAIGN_MAP_SCENE)
+
+func _launch_depth(idx: int) -> void:
+	if Settings:
+		Settings.custom_level = null
+	if GameLaunch.depth_pilot(idx):
+		GameRoute.go(get_tree(), GameRoute.V2_SCENE)
 
 func _on_play() -> void:
 	Settings.selected_level = -1   # resume at saved progress

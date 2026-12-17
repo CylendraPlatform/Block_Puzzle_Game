@@ -12,6 +12,7 @@ const CHAPTER1_STORE_DIR := "user://chapter1/"
 const CAMPAIGN_STORE_DIR := "user://campaign/"
 const ADVANCED_QA_STORE_DIR := "user://advanced_qa/"
 const CHALLENGE_QA_STORE_DIR := "user://challenge_qa/"
+const DEPTH_PILOT_STORE_DIR := "user://depth_pilot/"
 
 static var campaign := CampaignCatalog.CLASSIC
 ## The level index the next GameScreen should open (-1: resume at the player's progress). Only
@@ -50,6 +51,16 @@ static func clear() -> void:
 	level = -1
 	level_id = ""
 	challenge_override = {}
+
+static func depth_pilot(idx := 0) -> bool:
+	if not (DevAccess.enabled() or bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false))):
+		push_error("GameLaunch: depth_pilot requires DevAccess or depth_pilot_enabled")
+		clear()
+		return false
+	campaign = CampaignCatalog.DEPTH_PILOT
+	level = maxi(0, idx)
+	level_id = ""
+	return true
 
 static func challenge_qa(id := "ch1-01", cfg := {}) -> bool:
 	if not DevAccess.enabled():
@@ -92,7 +103,7 @@ static func take_request() -> Dictionary:
 	return request
 
 static func is_isolated(name: String) -> bool:
-	return name == CampaignCatalog.GATE_PROTO or name == CampaignCatalog.CHAPTER1 or name == CampaignCatalog.COMMERCIAL or name == CampaignCatalog.ADVANCED_QA or name == CampaignCatalog.CHALLENGE_QA
+	return name == CampaignCatalog.GATE_PROTO or name == CampaignCatalog.CHAPTER1 or name == CampaignCatalog.COMMERCIAL or name == CampaignCatalog.ADVANCED_QA or name == CampaignCatalog.CHALLENGE_QA or name == CampaignCatalog.DEPTH_PILOT
 
 ## The isolated store for the prototype campaign. Only files under proto_store_dir are written.
 static func open_proto_store() -> ProgressStore:
@@ -109,6 +120,8 @@ static func open_store(name: String) -> ProgressStore:
 		dir = ADVANCED_QA_STORE_DIR
 	elif name == CampaignCatalog.CHALLENGE_QA:
 		dir = CHALLENGE_QA_STORE_DIR
+	elif name == CampaignCatalog.DEPTH_PILOT:
+		dir = DEPTH_PILOT_STORE_DIR
 	var abs_dir := ProjectSettings.globalize_path(dir)
 	var err := DirAccess.make_dir_recursive_absolute(abs_dir)
 	if err != OK and not DirAccess.dir_exists_absolute(abs_dir):

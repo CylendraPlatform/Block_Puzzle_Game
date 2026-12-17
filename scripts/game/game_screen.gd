@@ -84,6 +84,10 @@ func _ready() -> void:
 		_session = null
 		_title.text = "QA route unavailable"
 		return
+	if _campaign == CampaignCatalog.DEPTH_PILOT and not (DevAccess.enabled() or bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false))):
+		_session = null
+		_title.text = "Depth Pilot unavailable"
+		return
 	if request.get("challenge_override", {}) is Dictionary and not (request["challenge_override"] as Dictionary).is_empty() and DevAccess.enabled():
 		_challenge_cfg = (request["challenge_override"] as Dictionary).duplicate()
 	if _campaign != CampaignCatalog.CLASSIC:
@@ -120,6 +124,9 @@ func _ready() -> void:
 	elif _campaign == CampaignCatalog.CHAPTER1 and int(request["level"]) >= 0:
 		start = int(request["level"])   # replay from the Chapter 1 list
 	elif _campaign == CampaignCatalog.ADVANCED_QA and DevAccess.enabled():
+		unlocked = _entries.size() - 1
+		start = clampi(int(request["level"]), 0, unlocked)
+	elif _campaign == CampaignCatalog.DEPTH_PILOT and (DevAccess.enabled() or bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false))):
 		unlocked = _entries.size() - 1
 		start = clampi(int(request["level"]), 0, unlocked)
 	elif _campaign == CampaignCatalog.CHALLENGE_QA and DevAccess.enabled():
@@ -204,15 +211,15 @@ func _build() -> void:
 	bar.add_theme_constant_override("separation", 4)
 	var pause := UIKit.button("Pause", _on_pause)
 	TD35Theme.style_compact(pause)
-	pause.custom_minimum_size = Vector2(44, 44)
+	pause.custom_minimum_size = Vector2(46, 44)
 	pause.clip_text = true
-	pause.add_theme_font_size_override("font_size", 12)
+	pause.add_theme_font_size_override("font_size", 11)
 	pause.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var restart_top := UIKit.button("Reset", _on_restart)
 	TD35Theme.style_compact(restart_top)
-	restart_top.custom_minimum_size = Vector2(44, 44)
+	restart_top.custom_minimum_size = Vector2(46, 44)
 	restart_top.clip_text = true
-	restart_top.add_theme_font_size_override("font_size", 12)
+	restart_top.add_theme_font_size_override("font_size", 11)
 	restart_top.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_title = Label.new()
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -224,9 +231,9 @@ func _build() -> void:
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var undo := UIKit.button("Undo", _on_undo)
 	TD35Theme.style_compact(undo)
-	undo.custom_minimum_size = Vector2(44, 44)
+	undo.custom_minimum_size = Vector2(46, 44)
 	undo.clip_text = true
-	undo.add_theme_font_size_override("font_size", 12)
+	undo.add_theme_font_size_override("font_size", 11)
 	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# Title with the move count & optional timer under it.
 	var heading := VBoxContainer.new()
