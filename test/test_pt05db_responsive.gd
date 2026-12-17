@@ -83,7 +83,7 @@ func _run() -> void:
 		gs.queue_free()
 		await process_frame
 
-		# 4. RV5 Locked Gate & Instruction Card Check (a11 has locked gate)
+		# 4. RV5-R1 Locked Gate, Cue Typography & Concise Instruction Card Check (a11 + a27)
 		GameLaunch.commercial("a11")
 		var gs_lock: Control = load(GameRoute.V2_SCENE).instantiate()
 		root.add_child(gs_lock)
@@ -94,7 +94,37 @@ func _run() -> void:
 				"%dx%d Locked gate renders structured _gate_rows (%d)" % [sz.x, sz.y, gs_lock._gate_rows.get_child_count()])
 			_ok(gs_lock._gate_card.global_position.y >= gs_lock._board.global_position.y + gs_lock._board.frame_rect().end.y - 2.0,
 				"%dx%d Instruction card stays below board frame" % [sz.x, sz.y])
+		_ok(gs_lock._board.CUE_MIN_RADIUS >= 11.0 and gs_lock._board.CUE_MAX_RADIUS >= 24.0,
+			"%dx%d Cue max radius >= 24.0 for mobile readability" % [sz.x, sz.y])
+		var sample_cnt: String = gs_lock._format_instruction_line("Top door locked until its count reaches 0 (2 left); it counts down once when red block 4 leaves; once when red block 5 leaves.")
+		_ok(sample_cnt == "Top door: 2 left — -1 when red block 4 leaves, red block 5 leaves.", "%dx%d Concise counter formatting" % [sz.x, sz.y])
 		gs_lock.queue_free()
+		await process_frame
+
+	# Unlock a01..a26 in the isolated test store so Level 27 (a27) loads genuinely.
+	var comm_store: ProgressStore = prog.store_for(CampaignCatalog.COMMERCIAL)
+	var comm_entries: Array = CampaignCatalog.levels(CampaignCatalog.COMMERCIAL)
+	for i in comm_entries.size():
+		var eid := str(comm_entries[i].get("id", ""))
+		if eid == "a27":
+			break
+		comm_store.record_confirmed_completion(CampaignCatalog.COMMERCIAL, eid, i, 3)
+
+	for sz in SIZES:
+		root.size = sz
+		DisplayServer.window_set_size(sz)
+		for _i in 10:
+			await process_frame
+			if root.get_visible_rect().size == Vector2(sz):
+				break
+		GameLaunch.commercial("a27")
+		var gs_long: Control = load(GameRoute.V2_SCENE).instantiate()
+		root.add_child(gs_long)
+		for _f in 6:
+			await process_frame
+		_ok(gs_long._gate_rows.get_child_count() >= 2 and gs_long._gate_note_box.size.y <= sz.y * gs_long.NOTE_MAX_SHARE + 2.0,
+			"%dx%d Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=%d box_y=%.1f cap=%.1f)" % [sz.x, sz.y, gs_long._gate_rows.get_child_count(), gs_long._gate_note_box.size.y, sz.y * gs_long.NOTE_MAX_SHARE])
+		gs_long.queue_free()
 		await process_frame
 
 	GameLaunch.campaign_store_dir = prev_dir

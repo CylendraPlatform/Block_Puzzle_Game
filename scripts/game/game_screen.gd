@@ -30,6 +30,7 @@ var _earned := 0
 var _save_status := ""
 var _board: BoardViewV2
 var _gate_rows: VBoxContainer
+var _last_gate_notes_sig := ""
 var _title: Label
 var _title_sub: Label
 var _moves: Label
@@ -398,7 +399,11 @@ func _notification(what: int) -> void:
 ## The board's readable notes for the state on screen (follows the presentation, never ahead).
 func _refresh_gate_note() -> void:
 	var notes := _board.gate_notes()
-	_gate_note.text = "\n".join(notes)
+	var joined := "\n".join(notes)
+	if joined == _last_gate_notes_sig and _gate_rows != null and _gate_rows.get_child_count() == notes.size():
+		return
+	_last_gate_notes_sig = joined
+	_gate_note.text = joined
 	if _gate_rows != null:
 		for c in _gate_rows.get_children():
 			c.queue_free()
@@ -409,6 +414,14 @@ func _refresh_gate_note() -> void:
 	if _gate_card != null:
 		_gate_card.visible = not notes.is_empty()
 	_fit_gate_note()
+
+static func _format_instruction_line(line: String) -> String:
+	var out := line
+	out = out.replace(" locked until its count reaches 0 (", ": ")
+	out = out.replace("); it counts down once when ", " — -1 when ")
+	out = out.replace("; once when ", ", ")
+	out = out.replace(" locked until ", ": ")
+	return out
 
 func _make_instruction_row(line: String, s: float) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -433,7 +446,8 @@ func _make_instruction_row(line: String, s: float) -> HBoxContainer:
 		BSDesign.apply_label(g_lbl, BSDesign.px(12.0, s), 800, BSDesign.TEXT_ON_DARK, true)
 		pill.add_child(g_lbl)
 		row.add_child(pill)
-	var lbl := UIKit.wrapping_label(line, BSDesign.px(16.0, s), BSDesign.TEXT_ON_LIGHT)
+	var display_line := _format_instruction_line(line)
+	var lbl := UIKit.wrapping_label(display_line, BSDesign.px(16.0, s), BSDesign.TEXT_ON_LIGHT)
 	BSDesign.apply_label(lbl, BSDesign.px(16.0, s), 600, BSDesign.TEXT_ON_LIGHT, false)
 	lbl.add_theme_constant_override("line_spacing", BSDesign.px(3.0, s))
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

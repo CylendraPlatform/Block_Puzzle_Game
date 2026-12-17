@@ -968,7 +968,7 @@ func cue_radius() -> float:
 	return clampf(geometry.frame_band() * 0.5 - CUE_BAND_MARGIN, CUE_MIN_RADIUS, CUE_MAX_RADIUS)
 
 const CUE_MIN_RADIUS := 11.0
-const CUE_MAX_RADIUS := 20.0
+const CUE_MAX_RADIUS := 24.0
 const CUE_BAND_MARGIN := 1.0
 ## Half a chip's length along its row, in cue radii, before and after its centre. Joins and
 ## brackets are smaller; the "next" chip's arrow sticks out before it.
@@ -1110,7 +1110,7 @@ func _reach(chip: Dictionary, horizontal: bool) -> Vector2:
 
 ## Width of a requirement chip's label at the size it is drawn.
 func req_label_width(label: String) -> float:
-	return ThemeDB.fallback_font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, req_font_size()).x
+	return BSDesign.font(900).get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, req_font_size()).x
 
 func req_font_size() -> int:
 	return maxi(CUE_MIN_FONT, int(cue_radius() * 0.8))
@@ -1190,7 +1190,7 @@ func _reveal_sources(shown: PuzzleState) -> Array:
 ## Draws cue_plan() on `canvas` (the cues layer, over the lip and the pieces).
 func _draw_cues(canvas: CanvasItem) -> void:
 	var r := cue_radius()
-	var font := ThemeDB.fallback_font
+	var font := BSDesign.font(900)
 	for item in cue_plan():
 		var pos: Vector2 = item["pos"]
 		match str(item["kind"]):
@@ -1246,10 +1246,10 @@ func _draw_cues(canvas: CanvasItem) -> void:
 					# A tick, so "done" is shown by shape as well as by the paler fill.
 					canvas.draw_polyline(PackedVector2Array([pos + Vector2(-r * 0.55, 0), pos + Vector2(-r * 0.1, r * 0.45), pos + Vector2(r * 0.6, -r * 0.5)]), CUE_INK, maxf(2.0, r * 0.22))
 			"marker":
-				var mr := clampf(_cell * 0.16, 9.0, 14.0)
+				var mr := clampf(_cell * 0.20, 11.0, 18.0)
 				canvas.draw_circle(pos, mr, Color.WHITE)
-				canvas.draw_arc(pos, mr, 0.0, TAU, 20, CUE_INK, maxf(1.5, mr * 0.18))
-				var fs := maxi(CUE_MIN_FONT, int(mr * 1.3))
+				canvas.draw_arc(pos, mr, 0.0, TAU, 20, CUE_INK, maxf(1.8, mr * 0.18))
+				var fs := maxi(CUE_MIN_FONT, int(mr * 1.35))
 				var num := str(item["number"])
 				var w := font.get_string_size(num, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 				canvas.draw_string(font, pos + Vector2(-w * 0.5, fs * 0.36), num, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, CUE_INK)
@@ -1313,10 +1313,10 @@ func _badge(center: Vector2, text: String) -> void:
 	_badge_on(self, center, text, clampf(_cell * 0.2, 9.0, 18.0))
 
 func _badge_on(canvas: CanvasItem, center: Vector2, text: String, r: float) -> void:
-	canvas.draw_circle(center, r, Color(0.1, 0.12, 0.2, 0.95))
-	canvas.draw_arc(center, r, 0.0, TAU, 20, Color.WHITE, maxf(1.5, r * 0.14))
-	var font := ThemeDB.fallback_font
-	var fs := int(r * 1.2)
+	canvas.draw_circle(center, r, Color(0.06, 0.08, 0.16, 0.96))
+	canvas.draw_arc(center, r, 0.0, TAU, 24, Color(0.96, 0.72, 0.18, 1.0), maxf(2.0, r * 0.16))
+	var font := BSDesign.font(900)
+	var fs := maxi(CUE_MIN_FONT, int(r * 1.35))
 	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
 	canvas.draw_string(font, center + Vector2(-w * 0.5, fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
 
