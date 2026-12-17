@@ -3,12 +3,16 @@
   "id": "a06",
   "name": "Twin Doors",
   "board": {
-    "cols": 5,
-    "rows": 5,
+    "cols": 6,
+    "rows": 6,
     "walls": [
       [
         2,
-        0
+        2
+      ],
+      [
+        3,
+        3
       ]
     ]
   },
@@ -24,11 +28,19 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
         0,
-        2
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -48,7 +60,7 @@
       ],
       "pos": [
         2,
-        1
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -60,10 +72,14 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
-        0,
+        3,
         0
       ],
       "required": true,
@@ -76,10 +92,38 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
         4,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p1",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        0,
         4
       ],
       "required": true,
@@ -90,8 +134,8 @@
     {
       "id": "gr",
       "side": "right",
-      "lo": 2,
-      "hi": 2,
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "red"
       ],
@@ -100,8 +144,8 @@
     {
       "id": "gb",
       "side": "bottom",
-      "lo": 2,
-      "hi": 2,
+      "lo": 0,
+      "hi": 1,
       "accept": [
         "blue"
       ],
@@ -109,9 +153,9 @@
     },
     {
       "id": "gg",
-      "side": "bottom",
+      "side": "left",
       "lo": 0,
-      "hi": 0,
+      "hi": 1,
       "accept": [
         "green"
       ],
@@ -120,10 +164,20 @@
     {
       "id": "gy",
       "side": "top",
-      "lo": 4,
-      "hi": 4,
+      "lo": 0,
+      "hi": 1,
       "accept": [
         "yellow"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gp",
+      "side": "right",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "purple"
       ],
       "initial_state": "open"
     }
@@ -132,7 +186,7 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 6,
-    "prompt": "A quick breather: line up the twin doors."
+    "par": 12,
+    "prompt": "Clear the twin-pillar yard so the square can cross."
   }
 }

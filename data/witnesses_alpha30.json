@@ -17,7 +17,7 @@
     "non_exit_moves": 2,
     "optimality_status": "PROVEN_OPTIMAL",
     "explored": 399,
-    "ms": 41,
+    "ms": 24,
     "witness": [
       [
         "move",
@@ -63,7 +63,7 @@
     "non_exit_moves": 2,
     "optimality_status": "PROVEN_OPTIMAL",
     "explored": 4559,
-    "ms": 359,
+    "ms": 353,
     "witness": [
       [
         "move",
@@ -114,7 +114,7 @@
     "non_exit_moves": 6,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 395,
-    "ms": 32,
+    "ms": 33,
     "witness": [
       [
         "move",
@@ -198,7 +198,7 @@
     "non_exit_moves": 8,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 1414,
-    "ms": 111,
+    "ms": 118,
     "witness": [
       [
         "move",
@@ -296,7 +296,7 @@
     "non_exit_moves": 6,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 173,
-    "ms": 21,
+    "ms": 34,
     "witness": [
       [
         "move",
@@ -371,26 +371,49 @@
     "id": "a06",
     "name": "Twin Doors",
     "path": "res://levels_v2/alpha30/a06.json",
-    "board": "5x5",
-    "playable_cells": 24,
-    "walls": 1,
-    "pieces": 4,
-    "shape_diversity": 3,
-    "occupancy": 0.25,
-    "gates": 4,
-    "init_exits": 2,
+    "board": "6x6",
+    "playable_cells": 34,
+    "walls": 2,
+    "pieces": 5,
+    "shape_diversity": 4,
+    "occupancy": 0.38,
+    "gates": 5,
+    "init_exits": 0,
     "mechanics": [],
     "status": "SOLVED",
-    "verified_solution_steps": 4,
-    "non_exit_moves": 0,
-    "optimality_status": "PROVEN_OPTIMAL",
-    "explored": 3418,
-    "ms": 399,
+    "verified_solution_steps": 13,
+    "non_exit_moves": 8,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 969,
+    "ms": 137,
     "witness": [
       [
-        "exit",
-        "b1",
-        "gb"
+        "move",
+        "y1",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        4,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        4
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        4,
+        3
       ],
       [
         "exit",
@@ -398,14 +421,52 @@
         "gr"
       ],
       [
+        "move",
+        "b1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
         "exit",
         "g1",
         "gg"
       ],
       [
+        "move",
+        "y1",
+        "up",
+        4,
+        0
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        0,
+        0
+      ],
+      [
         "exit",
         "y1",
         "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        4,
+        1
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
       ]
     ]
   },
@@ -427,7 +488,7 @@
     "non_exit_moves": 8,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 197,
-    "ms": 23,
+    "ms": 47,
     "witness": [
       [
         "move",
@@ -535,7 +596,7 @@
     "non_exit_moves": 9,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 306,
-    "ms": 69,
+    "ms": 88,
     "witness": [
       [
         "move",
@@ -650,7 +711,7 @@
     "non_exit_moves": 10,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 723,
-    "ms": 94,
+    "ms": 97,
     "witness": [
       [
         "exit",
@@ -777,7 +838,7 @@
     "non_exit_moves": 9,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 587,
-    "ms": 60,
+    "ms": 59,
     "witness": [
       [
         "move",
@@ -887,51 +948,45 @@
     "playable_cells": 35,
     "walls": 1,
     "pieces": 6,
-    "shape_diversity": 3,
-    "occupancy": 0.26,
+    "shape_diversity": 4,
+    "occupancy": 0.31,
     "gates": 5,
-    "init_exits": 1,
+    "init_exits": 0,
     "mechanics": [
       "unlock_when"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 8,
-    "non_exit_moves": 2,
+    "verified_solution_steps": 16,
+    "non_exit_moves": 10,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 17,
-    "ms": 2,
+    "explored": 809,
+    "ms": 163,
     "witness": [
+      [
+        "move",
+        "r1",
+        "right",
+        3,
+        0
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        3,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        0,
+        4
+      ],
       [
         "exit",
         "r1",
         "gr"
-      ],
-      [
-        "exit",
-        "b1",
-        "gb"
-      ],
-      [
-        "exit",
-        "g1",
-        "gg"
-      ],
-      [
-        "exit",
-        "y1",
-        "gy"
-      ],
-      [
-        "move",
-        "p1",
-        "right",
-        3,
-        5
-      ],
-      [
-        "exit",
-        "p1",
-        "gp"
       ],
       [
         "move",
@@ -943,6 +998,68 @@
       [
         "exit",
         "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        5,
+        0
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        3,
+        0
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        1,
+        0
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        3,
+        0
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        3,
+        2
+      ],
+      [
+        "exit",
+        "b1",
         "gb"
       ]
     ]
@@ -967,7 +1084,7 @@
     "non_exit_moves": 10,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 8900,
-    "ms": 952,
+    "ms": 912,
     "witness": [
       [
         "move",
@@ -1081,27 +1198,48 @@
     "name": "Tide Counter",
     "path": "res://levels_v2/alpha30/a13.json",
     "board": "6x6",
-    "playable_cells": 35,
-    "walls": 1,
+    "playable_cells": 34,
+    "walls": 2,
     "pieces": 7,
-    "shape_diversity": 3,
-    "occupancy": 0.29,
+    "shape_diversity": 5,
+    "occupancy": 0.44,
     "gates": 5,
-    "init_exits": 4,
+    "init_exits": 0,
     "mechanics": [
       "counter"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 8,
-    "non_exit_moves": 1,
+    "verified_solution_steps": 17,
+    "non_exit_moves": 10,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 17,
-    "ms": 2,
+    "explored": 235,
+    "ms": 30,
     "witness": [
+      [
+        "move",
+        "b1",
+        "down",
+        3,
+        3
+      ],
+      [
+        "move",
+        "p1",
+        "down",
+        0,
+        4
+      ],
       [
         "exit",
         "b1",
         "gb"
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        4,
+        3
       ],
       [
         "exit",
@@ -1109,9 +1247,18 @@
         "gb"
       ],
       [
-        "exit",
+        "move",
         "g1",
-        "gg"
+        "down",
+        0,
+        2
+      ],
+      [
+        "move",
+        "r1",
+        "left",
+        1,
+        0
       ],
       [
         "exit",
@@ -1124,21 +1271,54 @@
         "gy"
       ],
       [
-        "exit",
+        "move",
+        "g1",
+        "up",
+        0,
+        0
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        4,
+        0
+      ],
+      [
+        "move",
         "r2",
-        "gr"
+        "left",
+        2,
+        5
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
       ],
       [
         "move",
         "p1",
-        "down",
-        5,
-        4
+        "up",
+        0,
+        0
       ],
       [
         "exit",
         "p1",
         "gp"
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        0,
+        5
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
       ]
     ]
   },
@@ -1163,7 +1343,7 @@
     "non_exit_moves": 8,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 209,
-    "ms": 49,
+    "ms": 59,
     "witness": [
       [
         "exit",
@@ -1363,7 +1543,7 @@
     "non_exit_moves": 10,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 10995,
-    "ms": 1238,
+    "ms": 1237,
     "witness": [
       [
         "exit",
@@ -1667,42 +1847,29 @@
     "name": "Calm Mooring",
     "path": "res://levels_v2/alpha30/a19.json",
     "board": "6x6",
-    "playable_cells": 35,
-    "walls": 1,
+    "playable_cells": 34,
+    "walls": 2,
     "pieces": 6,
     "shape_diversity": 3,
     "occupancy": 0.26,
     "gates": 5,
-    "init_exits": 4,
+    "init_exits": 0,
     "mechanics": [
       "unlock_when"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 7,
-    "non_exit_moves": 1,
+    "verified_solution_steps": 14,
+    "non_exit_moves": 8,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 14,
-    "ms": 2,
+    "explored": 6604,
+    "ms": 1093,
     "witness": [
       [
-        "exit",
+        "move",
         "r1",
-        "gr"
-      ],
-      [
-        "exit",
-        "b1",
-        "gb"
-      ],
-      [
-        "exit",
-        "g1",
-        "gg"
-      ],
-      [
-        "exit",
-        "y1",
-        "gy"
+        "down",
+        2,
+        1
       ],
       [
         "exit",
@@ -1711,14 +1878,76 @@
       ],
       [
         "move",
+        "g1",
+        "down",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        2,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "left",
+        0,
+        4
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        5
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
         "b2",
         "up",
-        1,
+        2,
         1
       ],
       [
         "exit",
         "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        2
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "b1",
         "gb"
       ]
     ]
@@ -1746,7 +1975,7 @@
     "non_exit_moves": 16,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 2359,
-    "ms": 497,
+    "ms": 531,
     "witness": [
       [
         "move",
@@ -1933,7 +2162,7 @@
     "non_exit_moves": 12,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 3086,
-    "ms": 357,
+    "ms": 377,
     "witness": [
       [
         "move",
@@ -2093,7 +2322,7 @@
     "non_exit_moves": 10,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 237,
-    "ms": 52,
+    "ms": 49,
     "witness": [
       [
         "exit",
@@ -2238,7 +2467,7 @@
     "non_exit_moves": 20,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 6009,
-    "ms": 2171,
+    "ms": 2357,
     "witness": [
       [
         "move",
@@ -2458,7 +2687,7 @@
     "non_exit_moves": 16,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 3333,
-    "ms": 893,
+    "ms": 918,
     "witness": [
       [
         "move",
@@ -2633,44 +2862,42 @@
     "id": "a25",
     "name": "Zenith Terrace",
     "path": "res://levels_v2/alpha30/a25.json",
-    "board": "6x6",
-    "playable_cells": 34,
+    "board": "7x7",
+    "playable_cells": 47,
     "walls": 2,
-    "pieces": 7,
-    "shape_diversity": 3,
-    "occupancy": 0.29,
-    "gates": 5,
-    "init_exits": 3,
+    "pieces": 8,
+    "shape_diversity": 5,
+    "occupancy": 0.34,
+    "gates": 4,
+    "init_exits": 0,
     "mechanics": [
+      "color_schedule",
       "hidden",
       "unlock_when"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 7,
-    "non_exit_moves": 0,
+    "verified_solution_steps": 16,
+    "non_exit_moves": 8,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 8,
-    "ms": 2,
+    "explored": 1128,
+    "ms": 182,
     "witness": [
       [
-        "exit",
+        "move",
         "r1",
-        "gr"
+        "right",
+        1,
+        0
       ],
       [
         "exit",
         "b1",
-        "gb"
+        "grb"
       ],
       [
         "exit",
-        "g1",
-        "gg"
-      ],
-      [
-        "exit",
-        "y1",
-        "gy"
+        "r1",
+        "grb"
       ],
       [
         "exit",
@@ -2678,14 +2905,78 @@
         "gp"
       ],
       [
+        "move",
+        "g1",
+        "up",
+        5,
+        0
+      ],
+      [
         "exit",
-        "b2",
-        "gb"
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        5,
+        1
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        1,
+        3
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        6,
+        1
       ],
       [
         "exit",
         "r2",
-        "gr"
+        "grb"
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        5,
+        5
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        5,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "grb"
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
       ]
     ]
   },
@@ -2711,7 +3002,7 @@
     "non_exit_moves": 16,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 1928,
-    "ms": 257,
+    "ms": 274,
     "witness": [
       [
         "exit",
@@ -2904,7 +3195,7 @@
     "non_exit_moves": 22,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 1895,
-    "ms": 614,
+    "ms": 612,
     "witness": [
       [
         "move",
@@ -3129,36 +3420,109 @@
     "board": "7x7",
     "playable_cells": 46,
     "walls": 3,
-    "pieces": 8,
-    "shape_diversity": 4,
-    "occupancy": 0.33,
-    "gates": 5,
-    "init_exits": 5,
+    "pieces": 10,
+    "shape_diversity": 5,
+    "occupancy": 0.41,
+    "gates": 4,
+    "init_exits": 0,
     "mechanics": [
       "blocker",
-      "hidden"
+      "color_schedule",
+      "hidden",
+      "unlock_when"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 11,
-    "non_exit_moves": 3,
+    "verified_solution_steps": 24,
+    "non_exit_moves": 14,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 55,
-    "ms": 6,
+    "explored": 1214,
+    "ms": 203,
     "witness": [
+      [
+        "move",
+        "g1",
+        "right",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "y1",
+        "ggy"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        0,
+        0
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "g1",
+        "ggy"
+      ],
       [
         "exit",
         "r1",
         "gr"
       ],
       [
-        "exit",
-        "b1",
-        "gb"
+        "move",
+        "b2",
+        "up",
+        4,
+        5
       ],
       [
         "exit",
-        "y1",
-        "gy"
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "p2",
+        "left",
+        3,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "gp"
+      ],
+      [
+        "move",
+        "p1",
+        "left",
+        2,
+        3
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "g2",
+        "ggy"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        0,
+        5
       ],
       [
         "exit",
@@ -3166,14 +3530,30 @@
         "gp"
       ],
       [
-        "exit",
-        "g2",
-        "gg"
+        "move",
+        "b1",
+        "right",
+        4,
+        3
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        4,
+        4
       ],
       [
         "exit",
-        "g1",
-        "gg"
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "y2",
+        "right",
+        1,
+        5
       ],
       [
         "move",
@@ -3189,22 +3569,22 @@
       ],
       [
         "move",
-        "b2",
-        "left",
-        0,
-        6
+        "y2",
+        "up",
+        1,
+        4
       ],
       [
         "move",
-        "b2",
-        "up",
-        0,
-        0
+        "y2",
+        "right",
+        2,
+        4
       ],
       [
         "exit",
-        "b2",
-        "gb"
+        "y2",
+        "ggy"
       ]
     ]
   },
@@ -3231,7 +3611,7 @@
     "non_exit_moves": 19,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 6860,
-    "ms": 2232,
+    "ms": 2327,
     "witness": [
       [
         "move",
@@ -3451,7 +3831,7 @@
     "non_exit_moves": 20,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "explored": 5550,
-    "ms": 1803,
+    "ms": 2049,
     "witness": [
       [
         "move",

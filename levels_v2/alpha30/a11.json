@@ -8,7 +8,7 @@
     "walls": [
       [
         2,
-        1
+        2
       ]
     ]
   },
@@ -27,8 +27,8 @@
         ]
       ],
       "pos": [
-        0,
-        3
+        2,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -47,8 +47,8 @@
         ]
       ],
       "pos": [
-        3,
-        2
+        1,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -60,11 +60,19 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
         0,
-        0
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -83,8 +91,8 @@
         ]
       ],
       "pos": [
-        4,
-        0
+        3,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -99,8 +107,8 @@
         ]
       ],
       "pos": [
-        2,
-        5
+        0,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -127,7 +135,7 @@
       "id": "gr",
       "side": "left",
       "lo": 3,
-      "hi": 3,
+      "hi": 4,
       "accept": [
         "red"
       ],
@@ -149,9 +157,9 @@
     },
     {
       "id": "gg",
-      "side": "bottom",
+      "side": "top",
       "lo": 0,
-      "hi": 1,
+      "hi": 2,
       "accept": [
         "green"
       ],
@@ -169,9 +177,9 @@
     },
     {
       "id": "gp",
-      "side": "top",
-      "lo": 2,
-      "hi": 3,
+      "side": "bottom",
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "purple"
       ],
@@ -183,6 +191,6 @@
   },
   "authored_metrics": {
     "par": 12,
-    "prompt": "Send the red barge out to unlatch the blue gate."
+    "prompt": "Route the red barge down to unlatch the blue harbor gate."
   }
 }

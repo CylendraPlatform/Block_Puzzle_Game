@@ -7,12 +7,12 @@
     "rows": 7,
     "walls": [
       [
-        2,
-        1
+        1,
+        2
       ],
       [
-        4,
-        1
+        5,
+        2
       ],
       [
         3,
@@ -22,8 +22,8 @@
   },
   "pieces": [
     {
-      "id": "r1",
-      "color": "red",
+      "id": "g1",
+      "color": "green",
       "cells": [
         [
           0,
@@ -42,8 +42,8 @@
       "reveal": "visible"
     },
     {
-      "id": "b1",
-      "color": "blue",
+      "id": "y1",
+      "color": "yellow",
       "cells": [
         [
           0,
@@ -55,15 +55,67 @@
         ]
       ],
       "pos": [
-        6,
+        3,
         0
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "g1",
-      "color": "green",
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        5,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p1",
+      "color": "purple",
       "cells": [
         [
           0,
@@ -78,7 +130,23 @@
       "reveal": "hidden"
     },
     {
-      "id": "y1",
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        6,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y2",
       "color": "yellow",
       "cells": [
         [
@@ -88,39 +156,11 @@
         [
           1,
           0
-        ],
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
         ]
       ],
       "pos": [
         1,
-        3
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        4,
-        3
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -162,8 +202,8 @@
       "reveal": "visible"
     },
     {
-      "id": "g2",
-      "color": "green",
+      "id": "p2",
+      "color": "purple",
       "cells": [
         [
           0,
@@ -171,14 +211,29 @@
         ]
       ],
       "pos": [
-        3,
-        0
+        6,
+        6
       ],
       "required": true,
       "reveal": "visible"
     }
   ],
   "gates": [
+    {
+      "id": "ggy",
+      "side": "top",
+      "lo": 2,
+      "hi": 4,
+      "accept": [
+        "green",
+        "yellow"
+      ],
+      "initial_state": "open",
+      "color_schedule": [
+        "green",
+        "yellow"
+      ]
+    },
     {
       "id": "gr",
       "side": "left",
@@ -192,38 +247,22 @@
     {
       "id": "gb",
       "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "blue"
       ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gg",
-      "side": "top",
-      "lo": 3,
-      "hi": 3,
-      "accept": [
-        "green"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gy",
-      "side": "bottom",
-      "lo": 1,
-      "hi": 2,
-      "accept": [
-        "yellow"
-      ],
-      "initial_state": "open"
+      "initial_state": "locked",
+      "unlock_when": {
+        "type": "piece_exited",
+        "piece_id": "r1"
+      }
     },
     {
       "id": "gp",
-      "side": "right",
-      "lo": 3,
-      "hi": 4,
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "purple"
       ],
@@ -234,15 +273,15 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 17,
-    "prompt": "A quiet dome breather before the final two."
+    "par": 24,
+    "prompt": "Master the color-switching dome, blocker, and hidden core."
   },
   "blockers": [
     {
       "id": "blk1",
       "cell": [
         3,
-        2
+        4
       ]
     }
   ],
@@ -251,7 +290,7 @@
       "id": "tb1",
       "when": {
         "event": "piece_exited",
-        "piece_id": "r1"
+        "piece_id": "g1"
       },
       "effect": {
         "type": "remove_blocker",
@@ -262,11 +301,11 @@
       "id": "trv",
       "when": {
         "event": "piece_exited",
-        "piece_id": "b1"
+        "piece_id": "y1"
       },
       "effect": {
         "type": "reveal_piece",
-        "piece_id": "g1"
+        "piece_id": "p1"
       }
     }
   ]

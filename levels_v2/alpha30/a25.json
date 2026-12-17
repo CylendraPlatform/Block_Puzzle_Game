@@ -3,16 +3,16 @@
   "id": "a25",
   "name": "Zenith Terrace",
   "board": {
-    "cols": 6,
-    "rows": 6,
+    "cols": 7,
+    "rows": 7,
     "walls": [
       [
-        1,
-        1
+        2,
+        2
       ],
       [
         4,
-        4
+        2
       ]
     ]
   },
@@ -31,7 +31,7 @@
         ]
       ],
       "pos": [
-        2,
+        0,
         0
       ],
       "required": true,
@@ -51,8 +51,8 @@
         ]
       ],
       "pos": [
-        0,
-        2
+        3,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -64,14 +64,22 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        3,
-        3
+        5,
+        2
       ],
       "required": true,
-      "reveal": "hidden"
+      "reveal": "visible"
     },
     {
       "id": "y1",
@@ -84,11 +92,19 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
-        4,
-        1
+        0,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -103,7 +119,23 @@
         ]
       ],
       "pos": [
-        1,
+        3,
+        3
+      ],
+      "required": true,
+      "reveal": "hidden"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        6,
         4
       ],
       "required": true,
@@ -116,18 +148,22 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
-        5,
-        3
+        1,
+        5
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "r2",
-      "color": "red",
+      "id": "g2",
+      "color": "green",
       "cells": [
         [
           0,
@@ -135,8 +171,8 @@
         ]
       ],
       "pos": [
-        2,
-        5
+        5,
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -144,34 +180,25 @@
   ],
   "gates": [
     {
-      "id": "gr",
-      "side": "top",
-      "lo": 2,
-      "hi": 3,
+      "id": "grb",
+      "side": "right",
+      "lo": 0,
+      "hi": 1,
       "accept": [
-        "red"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gb",
-      "side": "left",
-      "lo": 2,
-      "hi": 3,
-      "accept": [
+        "red",
         "blue"
       ],
-      "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "r1"
-      }
+      "initial_state": "open",
+      "color_schedule": [
+        "red",
+        "blue"
+      ]
     },
     {
       "id": "gg",
-      "side": "bottom",
-      "lo": 3,
-      "hi": 3,
+      "side": "left",
+      "lo": 0,
+      "hi": 2,
       "accept": [
         "green"
       ],
@@ -180,18 +207,22 @@
     {
       "id": "gy",
       "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "yellow"
       ],
-      "initial_state": "open"
+      "initial_state": "locked",
+      "unlock_when": {
+        "type": "piece_exited",
+        "piece_id": "r1"
+      }
     },
     {
       "id": "gp",
-      "side": "left",
-      "lo": 4,
-      "hi": 5,
+      "side": "bottom",
+      "lo": 3,
+      "hi": 3,
       "accept": [
         "purple"
       ],
@@ -202,8 +233,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 13,
-    "prompt": "A terrace breather before the final climb."
+    "par": 18,
+    "prompt": "Time your exits with the red/blue color-switching gate."
   },
   "triggers": [
     {
@@ -214,7 +245,7 @@
       },
       "effect": {
         "type": "reveal_piece",
-        "piece_id": "g1"
+        "piece_id": "p1"
       }
     }
   ]

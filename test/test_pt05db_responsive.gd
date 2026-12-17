@@ -28,7 +28,12 @@ func _run() -> void:
 	var prev_eng: Variant = ProjectSettings.get_setting(GameRoute.ENGINE_SETTING, GameRoute.LEGACY)
 	var prev_hide := bool(ProjectSettings.get_setting("gameplay/hide_dev_routes", false))
 
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(ROOT))
+	var abs_root := ProjectSettings.globalize_path(ROOT)
+	DirAccess.make_dir_recursive_absolute(abs_root)
+	var d := DirAccess.open(abs_root)
+	if d != null:
+		for fn in d.get_files():
+			d.remove(fn)
 	GameLaunch.campaign_store_dir = ROOT
 	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, true)
 	ProjectSettings.set_setting(GameRoute.ENGINE_SETTING, GameRoute.V2)

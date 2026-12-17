@@ -4,6 +4,7 @@ Repo-relative paths only (PT04D-F01); accurate optimality_status labels (PT04D-F
 """
 from __future__ import annotations
 import argparse, heapq, json, time
+from math import lcm
 from pathlib import Path
 from typing import Dict, List, Set, Tuple
 
@@ -17,6 +18,11 @@ def solve_bounded(defn: dict, weight: float = 3.0, max_states: int = 200000) -> 
     triggers = defn.get("triggers", [])
     g_ids = [g["id"] for g in defn["gates"]]
     b_cells = {b["id"]: tuple(b["cell"]) for b in defn.get("blockers", [])}
+    schedules = [len(g["color_schedule"]) for g in defn["gates"] if g.get("color_schedule")]
+    phase_mod = 1
+    for sl in schedules:
+        phase_mod = lcm(phase_mod, sl)
+    has_cycle = len(schedules) > 0
 
     init_p = tuple((p["id"], p["pos"][0], p["pos"][1], True, p.get("reveal", "visible") != "hidden") for p in defn["pieces"])
     init_g = []
@@ -26,7 +32,7 @@ def solve_bounded(defn: dict, weight: float = 3.0, max_states: int = 200000) -> 
         if g.get("initial_state", "open") == "locked":
             mode = "OPEN" if ("counter" in g and rem == 0) else "LOCKED"
         init_g.append((g["id"], mode, rem))
-    start = (init_p, tuple(init_g), tuple((b["id"], True) for b in defn.get("blockers", [])))
+    start = (init_p, tuple(init_g), tuple((b["id"], True) for b in defn.get("blockers", [])), 0)
 
     def is_won(st):
         return all((not active) or (not pieces_meta[pid].get("required", True)) for pid, _, _, active, _ in st[0])
@@ -53,7 +59,13 @@ def solve_bounded(defn: dict, weight: float = 3.0, max_states: int = 200000) -> 
             col = pieces_meta[pid]["color"]
             for gid in g_ids:
                 gm = gates_meta[gid]
-                if g_map[gid][1] != "OPEN" or col not in gm["accept"]:
+                if g_map[gid][1] != "OPEN":
+                    continue
+                if gm.get("color_schedule"):
+                    sched = gm["color_schedule"]
+                    if col != sched[st[3] % len(sched)]:
+                        continue
+                elif col not in gm["accept"]:
                     continue
                 side, lo, hi = gm["side"], gm["lo"], gm["hi"]
                 abs_cells = [(x + cx, y + cy) for cx, cy in cells]
@@ -111,7 +123,8 @@ def solve_bounded(defn: dict, weight: float = 3.0, max_states: int = 200000) -> 
                 uw = gates_meta[g[0]].get("unlock_when")
                 if uw and uw.get("type") == "piece_exited" and uw.get("piece_id") == pid:
                     g[1] = "OPEN"
-        return (tuple(tuple(x) for x in p_list), tuple(tuple(x) for x in g_list), tuple(tuple(x) for x in b_list))
+        next_phase = (st[3] + 1) % phase_mod if has_cycle else 0
+        return (tuple(tuple(x) for x in p_list), tuple(tuple(x) for x in g_list), tuple(tuple(x) for x in b_list), next_phase)
 
     def heuristic(st):
         rem = sum(1 for _, _, _, a, _ in st[0] if a)
@@ -165,6 +178,8 @@ def level_fingerprint(defn: dict) -> Set[str]:
             tokens.add("mech:counter")
         if "unlock_when" in g:
             tokens.add("mech:unlock_when")
+        if "color_schedule" in g:
+            tokens.add("mech:color_schedule")
     if defn.get("blockers"):
         tokens.add("mech:blocker")
     for p in defn["pieces"]:
