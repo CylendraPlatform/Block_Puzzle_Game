@@ -303,7 +303,7 @@ func _device_ui() -> void:
 	var screen: Control = await _open_screen(0)
 	for _i in 3:
 		await process_frame
-	_ok(screen._moves.global_position.y >= screen._title.global_position.y, "Moves sits under the title in the HUD")
+	_ok(screen._moves.global_position.y > screen._title.global_position.y and screen._moves.global_position.y < screen._board.global_position.y, "Moves sits below title and above board in the HUD")
 	_ok(screen._board.center_vertically, "GameScreen centres the board vertically")
 	screen._on_pause()
 	var dim: ColorRect = null

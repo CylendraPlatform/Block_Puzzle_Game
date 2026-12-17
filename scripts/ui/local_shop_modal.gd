@@ -61,11 +61,18 @@ static func open(parent: Control, on_changed := Callable()) -> Control:
 	feedback_lbl.visible = false
 	root_col.add_child(feedback_lbl)
 
+	var list_center := CenterContainer.new()
+	list_center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	root_col.add_child(list_center)
+
 	var list_scroll := ScrollContainer.new()
 	list_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	list_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list_scroll.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	list_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	root_col.add_child(list_scroll)
+	list_center.add_child(list_scroll)
+	list_center.resized.connect(func() -> void:
+		list_scroll.custom_minimum_size = Vector2(minf(312.0, maxf(200.0, list_center.size.x - 16.0)), maxf(260.0, list_center.size.y)))
 
 	var list_box := VBoxContainer.new()
 	list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL

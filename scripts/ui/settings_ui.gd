@@ -39,7 +39,7 @@ func _build() -> void:
 	var hdr := BSDesign.make_title_panel("Settings", "Saved on this device", false)
 	var hdr_p: PanelContainer = hdr["panel"]
 	hdr_p.z_index = 2
-	hdr_p.custom_minimum_size = Vector2(220, 52)
+	hdr_p.custom_minimum_size = Vector2(180, 52)
 	stack.add_child(hdr_p)
 
 	var outer := PanelContainer.new()
@@ -135,9 +135,11 @@ func _refresh_shop_button() -> void:
 	_shop_button.text = "Not saved: retry" if unsaved else ("Test-owned" if owned else "Simulate")
 	_shop_button.disabled = owned and not unsaved
 
-func _toggle(label: String, value: bool, cb: Callable, icon_name := "") -> HBoxContainer:
+func _toggle(label: String, value: bool, cb: Callable, icon_name := "") -> PanelContainer:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", BSDesign.box(Color(0.99, 0.96, 0.89, 1.0), 12, Color("#D8C39A"), 1, 0, 12, 8))
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 10)
 	if icon_name != "":
 		row.add_child(TD35Theme.make_icon(icon_name, Vector2(28, 28)))
 	var l := Label.new()
@@ -145,18 +147,19 @@ func _toggle(label: String, value: bool, cb: Callable, icon_name := "") -> HBoxC
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.custom_minimum_size = Vector2(0, UIKit.touch_size(UIKit.TOUCH_H))
-	l.add_theme_font_size_override("font_size", 22)
-	l.add_theme_color_override("font_color", TD35Theme.INK_DARK)
+	l.custom_minimum_size = Vector2(0, UIKit.touch_size(48))
+	BSDesign.apply_label(l, 16, 700, BSDesign.TEXT_ON_LIGHT, false)
 	row.add_child(l)
 	var cb_btn := CheckButton.new()
-	cb_btn.custom_minimum_size = Vector2(UIKit.touch_size(UIKit.TOUCH_H), UIKit.touch_size(UIKit.TOUCH_H))
+	cb_btn.custom_minimum_size = Vector2(UIKit.touch_size(48), UIKit.touch_size(48))
 	cb_btn.button_pressed = value
 	cb_btn.toggled.connect(func(on):
-		if Audio: Audio.sfx("tap")
+		if Audio:
+			Audio.sfx("tap")
 		cb.call(on))
 	row.add_child(cb_btn)
-	return row
+	card.add_child(row)
+	return card
 
 func _on_back() -> void:
 	if Audio: Audio.sfx("tap")

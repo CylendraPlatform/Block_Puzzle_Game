@@ -640,7 +640,7 @@ func _load_index(index: int) -> void:
 		return
 	_start(loaded["definition"])
 	if _campaign == CampaignCatalog.COMMERCIAL:
-		_title.text = "Level %d — %s" % [_index + 1, str((raw as Dictionary).get("name", ""))]
+		_title.text = "Level %d" % (_index + 1)
 		if _title_sub != null:
 			var w_parts := str(_entry.get("title", "")).split(" — ")
 			var w_name := w_parts[1] if w_parts.size() >= 2 else ""

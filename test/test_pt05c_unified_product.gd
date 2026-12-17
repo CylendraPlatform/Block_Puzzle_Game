@@ -106,18 +106,24 @@ func _run() -> void:
 	_ok(gs._save_status == "saved" and gs._earned == 3, "4-5. a01 completion saved with 3 stars")
 	_ok(_progress.economy().balance == 125, "6. Confirmed coin reward credited (100 -> 125)")
 	_ok(gs._win_layer.visible and not gs._next.disabled, "7. Victory modal visible with Next enabled")
+	_ok(gs._win_star_row.earned == 3 and gs._win_coins.text == "+25 Coins", "Victory shows 3 earned stars and +25 Coins reward")
 	gs._on_next()
 	_ok(str(gs._entry.get("id", "")) == "a02", "8. Next opens a02")
 	gs.queue_free()
 	await process_frame
 
-	# CampaignMap reflects a01 completed, a02 unlocked, 125c wallet
+	# CampaignMap reflects a01 completed, a02 unlocked, 125c wallet, and World 1->2->3 navigation
 	var map: Control = load(GameRoute.CAMPAIGN_MAP_SCENE).instantiate()
 	root.add_child(map)
 	await process_frame
 	_ok(map._level_buttons.size() == 30, "9. CampaignMap shows all 30 unified Alpha levels")
 	_ok(not (map._level_buttons["a01"] as Button).disabled and not (map._level_buttons["a02"] as Button).disabled and (map._level_buttons["a03"] as Button).disabled, "CampaignMap shows a01/a02 playable and a03 locked")
 	_ok(map._resume_id == "a02", "CampaignMap resume target is a02")
+	_ok(map._world_title_lbl.text == "Sunlit Workshop" and map._prev_world_btn.disabled and not map._next_world_btn.disabled, "World 1 shows Sunlit Workshop with prev disabled")
+	map._switch_world(1)
+	_ok(map._world_title_lbl.text == "Coastal Harbor" and map._locked_banner.visible and not map._prev_world_btn.disabled, "World 2 shows Coastal Harbor with locked banner")
+	map._switch_world(1)
+	_ok(map._world_title_lbl.text == "Twilight Observatory" and map._locked_banner.visible and map._next_world_btn.disabled, "World 3 shows Twilight Observatory with next disabled")
 
 	# Shop displays 125c and purchases Extra Time (-50c -> 75c)
 	var shop_overlay := LocalShopModal.open(map)
