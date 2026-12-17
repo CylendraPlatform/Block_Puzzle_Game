@@ -1,0 +1,365 @@
+{
+  "schema_version": 2,
+  "id": "a26",
+  "name": "Astrolabe Ring",
+  "board": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+      [
+        1,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        4
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        6,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r3",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        1,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p1",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        5
+      ],
+      "required": true,
+      "reveal": "hidden"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        6,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y2",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        6
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p2",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        6
+      ],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "gr",
+      "side": "top",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gb",
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gg",
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gy",
+      "side": "bottom",
+      "lo": 2,
+      "hi": 4,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "locked",
+      "counter": {
+        "remaining": 3
+      }
+    },
+    {
+      "id": "gp",
+      "side": "bottom",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "purple"
+      ],
+      "initial_state": "open"
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  },
+  "authored_metrics": {
+    "par": 27,
+    "prompt": "Three red keys open the astrolabe ring."
+  },
+  "blockers": [
+    {
+      "id": "blk1",
+      "cell": [
+        3,
+        4
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tc1",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "r1"
+      },
+      "effect": {
+        "type": "decrement_counter",
+        "gate_id": "gy"
+      }
+    },
+    {
+      "id": "tc2",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "r2"
+      },
+      "effect": {
+        "type": "decrement_counter",
+        "gate_id": "gy"
+      }
+    },
+    {
+      "id": "tc3",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "r3"
+      },
+      "effect": {
+        "type": "decrement_counter",
+        "gate_id": "gy"
+      }
+    },
+    {
+      "id": "tb1",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "b1"
+      },
+      "effect": {
+        "type": "remove_blocker",
+        "blocker_id": "blk1"
+      }
+    },
+    {
+      "id": "trv",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "g1"
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "p1"
+      }
+    }
+  ]
+}

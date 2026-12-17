@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "id": "a09",
+  "name": "Tight Corner",
+  "board": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        4
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        5,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p1",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "gr",
+      "side": "bottom",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gb",
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gg",
+      "side": "left",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gy",
+      "side": "top",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gp",
+      "side": "right",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "purple"
+      ],
+      "initial_state": "open"
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  },
+  "authored_metrics": {
+    "par": 15,
+    "prompt": "Rotate pieces around the tight corner pillars."
+  }
+}

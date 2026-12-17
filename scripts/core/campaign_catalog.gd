@@ -14,6 +14,7 @@ const CHAPTER1 := "chapter1"
 const ADVANCED_QA := "advanced_qa"
 const CHALLENGE_QA := "challenge_qa"
 const DEPTH_PILOT := "depth_pilot"
+const ALPHA30_PREVIEW := "alpha30_preview"
 ## GP-1 prototype levels A, B and C (dev route only; isolated progress store). Never part of
 ## Classic, Chapter 1 or the level select.
 const GATE_PROTO := "gate_proto"
@@ -25,6 +26,7 @@ const ADVANCED_QA_DIR := "res://levels_v2/benchmark_advanced/"
 const ADVANCED_QA_FILES := ["adv_001.json", "adv_002.json", "adv_003.json"]
 const DEPTH_PILOT_DIR := "res://levels_v2/depth_pilot/"
 const DEPTH_PILOT_FILES := ["dp_01.json", "dp_02.json", "dp_03.json"]
+const ALPHA30_DIR := "res://levels_v2/alpha30/"
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -47,6 +49,12 @@ static func build(campaign: String) -> Dictionary:
 	if campaign == DEPTH_PILOT:
 		return _build_v2_list(DEPTH_PILOT, DEPTH_PILOT_DIR, DEPTH_PILOT_FILES, func(_order: int, name: String) -> String:
 			return name)
+	if campaign == ALPHA30_PREVIEW:
+		var afiles: Array = []
+		for i in range(1, 31):
+			afiles.append("a%02d.json" % i)
+		return _build_v2_list(ALPHA30_PREVIEW, ALPHA30_DIR, afiles, func(order: int, name: String) -> String:
+			return "Alpha %02d — %s" % [order + 1, name])
 	if campaign == COMMERCIAL:
 		var comm := build_commercial()
 		return {"levels": comm["levels"], "diagnostics": comm["diagnostics"]}

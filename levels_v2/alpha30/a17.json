@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "id": "a17",
+  "name": "Foggy Hold",
+  "board": {
+    "cols": 6,
+    "rows": 6,
+    "walls": [
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        3
+      ],
+      "required": true,
+      "reveal": "hidden"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        5,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p1",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "gb",
+      "side": "top",
+      "lo": 0,
+      "hi": 0,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gr",
+      "side": "right",
+      "lo": 0,
+      "hi": 1,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gg",
+      "side": "bottom",
+      "lo": 3,
+      "hi": 3,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gy",
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gp",
+      "side": "right",
+      "lo": 4,
+      "hi": 5,
+      "accept": [
+        "purple"
+      ],
+      "initial_state": "open"
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  },
+  "authored_metrics": {
+    "par": 15,
+    "prompt": "Reveal the hidden crate in the fog and clear its lane."
+  },
+  "blockers": [
+    {
+      "id": "blk1",
+      "cell": [
+        3,
+        4
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tr1",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "b1"
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "g1"
+      }
+    },
+    {
+      "id": "tb1",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "r1"
+      },
+      "effect": {
+        "type": "remove_blocker",
+        "blocker_id": "blk1"
+      }
+    }
+  ]
+}

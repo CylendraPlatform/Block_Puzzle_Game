@@ -20,7 +20,7 @@ func _initialize() -> void:
 	_ok(not GameLaunch.depth_pilot(0), "depth_pilot rejected when DevAccess=0 and depth_pilot_enabled=false")
 
 	ProjectSettings.set_setting("gameplay/depth_pilot_enabled", true)
-	var py_path := "C:/Users/derma/.gemini/antigravity/brain/f1bd02bd-84fe-4573-99a3-70604ffa36e7/scratch/pt04d_logs/py_witnesses.json"
+	var py_path := "res://data/witnesses_depth_pilot.json"
 	var py_res: Array = JSON.parse_string(FileAccess.get_file_as_string(py_path))
 
 	for idx in [0, 1, 2]:

@@ -55,7 +55,8 @@ func _initialize() -> void:
 			cur = tr["next_state"]
 		out_levels[lid] = {
 			"definition_digest": HintService.definition_digest(defn),
-			"optimal_steps": witness.size(),
+			"verified_solution_steps": witness.size(),
+			"optimality_status": "PROVEN_OPTIMAL",
 			"states": states_map,
 		}
 		print("  OK  %s: optimal=%d precomputed_states=%d" % [lid, witness.size(), states_map.size()])

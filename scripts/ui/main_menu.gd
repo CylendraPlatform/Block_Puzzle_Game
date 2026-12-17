@@ -76,6 +76,15 @@ func _build() -> void:
 	var levels := UIKit.button("Levels", _on_levels)
 	TD35Theme.style_button(levels, false)
 	column.add_child(levels)
+	if bool(ProjectSettings.get_setting("gameplay/alpha30_preview_enabled", false)):
+		column.add_child(_dev_row([
+			["A: Teach (a03)", func() -> void: _launch_alpha30(2)],
+			["B: Interm (a14)", func() -> void: _launch_alpha30(13)],
+		]))
+		column.add_child(_dev_row([
+			["C: Adv (a22)", func() -> void: _launch_alpha30(21)],
+			["Finale (a30)", func() -> void: _launch_alpha30(29)],
+		]))
 	if bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false)):
 		column.add_child(_dev_row([
 			["Depth A (6x6)", func() -> void: _launch_depth(0)],
@@ -116,6 +125,12 @@ func _on_campaign() -> void:
 	if Settings:
 		Settings.custom_level = null
 	GameRoute.go(get_tree(), GameRoute.CAMPAIGN_MAP_SCENE)
+
+func _launch_alpha30(idx: int) -> void:
+	if Settings:
+		Settings.custom_level = null
+	if GameLaunch.alpha30_preview(idx):
+		GameRoute.go(get_tree(), GameRoute.V2_SCENE)
 
 func _launch_depth(idx: int) -> void:
 	if Settings:

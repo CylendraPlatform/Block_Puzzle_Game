@@ -1,0 +1,138 @@
+{
+  "schema_version": 2,
+  "id": "a06",
+  "name": "Twin Doors",
+  "board": {
+    "cols": 5,
+    "rows": 5,
+    "walls": [
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "gr",
+      "side": "right",
+      "lo": 2,
+      "hi": 2,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gb",
+      "side": "bottom",
+      "lo": 2,
+      "hi": 2,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gg",
+      "side": "bottom",
+      "lo": 0,
+      "hi": 0,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gy",
+      "side": "top",
+      "lo": 4,
+      "hi": 4,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "open"
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  },
+  "authored_metrics": {
+    "par": 6,
+    "prompt": "A quick breather: line up the twin doors."
+  }
+}

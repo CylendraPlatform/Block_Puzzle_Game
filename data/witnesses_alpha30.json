@@ -1,0 +1,3663 @@
+[
+  {
+    "id": "a01",
+    "name": "First Slide",
+    "path": "res://levels_v2/alpha30/a01.json",
+    "board": "5x5",
+    "playable_cells": 25,
+    "walls": 0,
+    "pieces": 2,
+    "shape_diversity": 2,
+    "occupancy": 0.16,
+    "gates": 2,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 4,
+    "non_exit_moves": 2,
+    "optimality_status": "PROVEN_OPTIMAL",
+    "explored": 399,
+    "ms": 41,
+    "witness": [
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        3
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ]
+    ]
+  },
+  {
+    "id": "a02",
+    "name": "Two-Way Lane",
+    "path": "res://levels_v2/alpha30/a02.json",
+    "board": "5x5",
+    "playable_cells": 25,
+    "walls": 0,
+    "pieces": 3,
+    "shape_diversity": 3,
+    "occupancy": 0.24,
+    "gates": 3,
+    "init_exits": 1,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 5,
+    "non_exit_moves": 2,
+    "optimality_status": "PROVEN_OPTIMAL",
+    "explored": 4559,
+    "ms": 359,
+    "witness": [
+      [
+        "move",
+        "b1",
+        "down",
+        2,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ]
+    ]
+  },
+  {
+    "id": "a03",
+    "name": "Pillar Bend",
+    "path": "res://levels_v2/alpha30/a03.json",
+    "board": "5x5",
+    "playable_cells": 24,
+    "walls": 1,
+    "pieces": 4,
+    "shape_diversity": 4,
+    "occupancy": 0.33,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 10,
+    "non_exit_moves": 6,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 395,
+    "ms": 32,
+    "witness": [
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        3,
+        3
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a04",
+    "name": "Corner Swap",
+    "path": "res://levels_v2/alpha30/a04.json",
+    "board": "5x5",
+    "playable_cells": 23,
+    "walls": 2,
+    "pieces": 4,
+    "shape_diversity": 3,
+    "occupancy": 0.3,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 12,
+    "non_exit_moves": 8,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 1414,
+    "ms": 111,
+    "witness": [
+      [
+        "move",
+        "y1",
+        "right",
+        1,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        2,
+        3
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "r1",
+        "up",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ]
+    ]
+  },
+  {
+    "id": "a05",
+    "name": "Boxed In",
+    "path": "res://levels_v2/alpha30/a05.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 5,
+    "shape_diversity": 5,
+    "occupancy": 0.34,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 11,
+    "non_exit_moves": 6,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 173,
+    "ms": 21,
+    "witness": [
+      [
+        "move",
+        "p1",
+        "right",
+        3,
+        4
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a06",
+    "name": "Twin Doors",
+    "path": "res://levels_v2/alpha30/a06.json",
+    "board": "5x5",
+    "playable_cells": 24,
+    "walls": 1,
+    "pieces": 4,
+    "shape_diversity": 3,
+    "occupancy": 0.25,
+    "gates": 4,
+    "init_exits": 2,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 4,
+    "non_exit_moves": 0,
+    "optimality_status": "PROVEN_OPTIMAL",
+    "explored": 3418,
+    "ms": 399,
+    "witness": [
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a07",
+    "name": "Zigzag Bench",
+    "path": "res://levels_v2/alpha30/a07.json",
+    "board": "6x6",
+    "playable_cells": 34,
+    "walls": 2,
+    "pieces": 6,
+    "shape_diversity": 4,
+    "occupancy": 0.32,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 14,
+    "non_exit_moves": 8,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 197,
+    "ms": 23,
+    "witness": [
+      [
+        "move",
+        "y1",
+        "right",
+        4,
+        2
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        2,
+        3
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        0,
+        3
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        2,
+        0
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r1",
+        "up",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ]
+    ]
+  },
+  {
+    "id": "a08",
+    "name": "Cross-Traffic",
+    "path": "res://levels_v2/alpha30/a08.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 6,
+    "shape_diversity": 5,
+    "occupancy": 0.37,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 15,
+    "non_exit_moves": 9,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 306,
+    "ms": 69,
+    "witness": [
+      [
+        "move",
+        "g1",
+        "down",
+        0,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "p1",
+        "down",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g1",
+        "up",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        1,
+        1
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ]
+    ]
+  },
+  {
+    "id": "a09",
+    "name": "Tight Corner",
+    "path": "res://levels_v2/alpha30/a09.json",
+    "board": "6x6",
+    "playable_cells": 34,
+    "walls": 2,
+    "pieces": 7,
+    "shape_diversity": 5,
+    "occupancy": 0.44,
+    "gates": 5,
+    "init_exits": 1,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 17,
+    "non_exit_moves": 10,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 723,
+    "ms": 94,
+    "witness": [
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        3,
+        1
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "r1",
+        "up",
+        3,
+        0
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        5,
+        0
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        3,
+        2
+      ],
+      [
+        "move",
+        "r1",
+        "left",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        5,
+        2
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a10",
+    "name": "Workshop Master",
+    "path": "res://levels_v2/alpha30/a10.json",
+    "board": "6x6",
+    "playable_cells": 34,
+    "walls": 2,
+    "pieces": 7,
+    "shape_diversity": 6,
+    "occupancy": 0.5,
+    "gates": 3,
+    "init_exits": 0,
+    "mechanics": [],
+    "status": "SOLVED",
+    "verified_solution_steps": 16,
+    "non_exit_moves": 9,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 587,
+    "ms": 60,
+    "witness": [
+      [
+        "move",
+        "g1",
+        "right",
+        4,
+        0
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        3,
+        4
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "g2",
+        "right",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g2",
+        "right",
+        4,
+        4
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        4,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "up",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a11",
+    "name": "Harbor Latch",
+    "path": "res://levels_v2/alpha30/a11.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 6,
+    "shape_diversity": 3,
+    "occupancy": 0.26,
+    "gates": 5,
+    "init_exits": 1,
+    "mechanics": [
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 8,
+    "non_exit_moves": 2,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 17,
+    "ms": 2,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        3,
+        5
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        5,
+        3
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a12",
+    "name": "Double Latch",
+    "path": "res://levels_v2/alpha30/a12.json",
+    "board": "6x6",
+    "playable_cells": 34,
+    "walls": 2,
+    "pieces": 7,
+    "shape_diversity": 4,
+    "occupancy": 0.35,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 17,
+    "non_exit_moves": 10,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 8900,
+    "ms": 952,
+    "witness": [
+      [
+        "move",
+        "p1",
+        "right",
+        1,
+        5
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        0,
+        0
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        3,
+        3
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        3,
+        5
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        2,
+        5
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        2,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "up",
+        2,
+        1
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ]
+    ]
+  },
+  {
+    "id": "a13",
+    "name": "Tide Counter",
+    "path": "res://levels_v2/alpha30/a13.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 7,
+    "shape_diversity": 3,
+    "occupancy": 0.29,
+    "gates": 5,
+    "init_exits": 4,
+    "mechanics": [
+      "counter"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 8,
+    "non_exit_moves": 1,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 17,
+    "ms": 2,
+    "witness": [
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "p1",
+        "down",
+        5,
+        4
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ]
+    ]
+  },
+  {
+    "id": "a14",
+    "name": "Breakwater",
+    "path": "res://levels_v2/alpha30/a14.json",
+    "board": "7x7",
+    "playable_cells": 47,
+    "walls": 2,
+    "pieces": 8,
+    "shape_diversity": 5,
+    "occupancy": 0.34,
+    "gates": 5,
+    "init_exits": 1,
+    "mechanics": [
+      "counter",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 16,
+    "non_exit_moves": 8,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 209,
+    "ms": 49,
+    "witness": [
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        4,
+        4
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        1,
+        0
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        4,
+        3
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        3
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        4,
+        1
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ]
+    ]
+  },
+  {
+    "id": "a15",
+    "name": "Driftwood Pier",
+    "path": "res://levels_v2/alpha30/a15.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 7,
+    "shape_diversity": 4,
+    "occupancy": 0.34,
+    "gates": 5,
+    "init_exits": 3,
+    "mechanics": [
+      "blocker"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 10,
+    "non_exit_moves": 3,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 50,
+    "ms": 5,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        4,
+        2
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a16",
+    "name": "Twin Reefs",
+    "path": "res://levels_v2/alpha30/a16.json",
+    "board": "7x7",
+    "playable_cells": 47,
+    "walls": 2,
+    "pieces": 9,
+    "shape_diversity": 4,
+    "occupancy": 0.34,
+    "gates": 5,
+    "init_exits": 3,
+    "mechanics": [
+      "blocker"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 19,
+    "non_exit_moves": 10,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 10995,
+    "ms": 1238,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        5,
+        1
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "g2",
+        "right",
+        3,
+        6
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        2,
+        3
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        5
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        0,
+        6
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "p1",
+        "down",
+        2,
+        5
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        5,
+        5
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        5,
+        4
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ]
+    ]
+  },
+  {
+    "id": "a17",
+    "name": "Foggy Hold",
+    "path": "res://levels_v2/alpha30/a17.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 7,
+    "shape_diversity": 3,
+    "occupancy": 0.29,
+    "gates": 5,
+    "init_exits": 2,
+    "mechanics": [
+      "blocker",
+      "hidden"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 11,
+    "non_exit_moves": 4,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 44,
+    "ms": 7,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        0,
+        5
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a18",
+    "name": "Cargo Vault",
+    "path": "res://levels_v2/alpha30/a18.json",
+    "board": "7x7",
+    "playable_cells": 47,
+    "walls": 2,
+    "pieces": 9,
+    "shape_diversity": 4,
+    "occupancy": 0.3,
+    "gates": 5,
+    "init_exits": 3,
+    "mechanics": [
+      "counter",
+      "hidden",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 12,
+    "non_exit_moves": 3,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 32,
+    "ms": 6,
+    "witness": [
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        5,
+        1
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ]
+    ]
+  },
+  {
+    "id": "a19",
+    "name": "Calm Mooring",
+    "path": "res://levels_v2/alpha30/a19.json",
+    "board": "6x6",
+    "playable_cells": 35,
+    "walls": 1,
+    "pieces": 6,
+    "shape_diversity": 3,
+    "occupancy": 0.26,
+    "gates": 5,
+    "init_exits": 4,
+    "mechanics": [
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 7,
+    "non_exit_moves": 1,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 14,
+    "ms": 2,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a20",
+    "name": "Lockkeeper Pier",
+    "path": "res://levels_v2/alpha30/a20.json",
+    "board": "7x7",
+    "playable_cells": 47,
+    "walls": 2,
+    "pieces": 10,
+    "shape_diversity": 5,
+    "occupancy": 0.43,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "blocker",
+      "counter",
+      "hidden",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 26,
+    "non_exit_moves": 16,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 2359,
+    "ms": 497,
+    "witness": [
+      [
+        "move",
+        "red_h2",
+        "up",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "red_h2",
+        "red_left"
+      ],
+      [
+        "move",
+        "green_h",
+        "right",
+        3,
+        3
+      ],
+      [
+        "move",
+        "red_2",
+        "down",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "red_2",
+        "red_left"
+      ],
+      [
+        "move",
+        "red_1",
+        "right",
+        1,
+        0
+      ],
+      [
+        "move",
+        "red_1",
+        "down",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "red_1",
+        "red_left"
+      ],
+      [
+        "exit",
+        "blue_v",
+        "blue_top"
+      ],
+      [
+        "move",
+        "green_h",
+        "left",
+        2,
+        3
+      ],
+      [
+        "move",
+        "yellow_l",
+        "left",
+        2,
+        0
+      ],
+      [
+        "move",
+        "green_v",
+        "up",
+        4,
+        0
+      ],
+      [
+        "exit",
+        "green_v",
+        "green_right"
+      ],
+      [
+        "move",
+        "yellow_dot",
+        "right",
+        4,
+        5
+      ],
+      [
+        "exit",
+        "yellow_dot",
+        "yellow_bottom"
+      ],
+      [
+        "move",
+        "yellow_l",
+        "left",
+        0,
+        0
+      ],
+      [
+        "move",
+        "yellow_l",
+        "down",
+        0,
+        5
+      ],
+      [
+        "move",
+        "yellow_l",
+        "right",
+        4,
+        5
+      ],
+      [
+        "exit",
+        "yellow_l",
+        "yellow_bottom"
+      ],
+      [
+        "move",
+        "blue_sq",
+        "up",
+        5,
+        0
+      ],
+      [
+        "move",
+        "blue_sq",
+        "left",
+        0,
+        0
+      ],
+      [
+        "exit",
+        "blue_sq",
+        "blue_top"
+      ],
+      [
+        "exit",
+        "purple_core",
+        "purple_bottom"
+      ],
+      [
+        "move",
+        "green_h",
+        "left",
+        1,
+        3
+      ],
+      [
+        "move",
+        "green_h",
+        "up",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "green_h",
+        "green_right"
+      ]
+    ]
+  },
+  {
+    "id": "a21",
+    "name": "Meridian Gate",
+    "path": "res://levels_v2/alpha30/a21.json",
+    "board": "7x7",
+    "playable_cells": 46,
+    "walls": 3,
+    "pieces": 10,
+    "shape_diversity": 4,
+    "occupancy": 0.37,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "blocker",
+      "counter"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 22,
+    "non_exit_moves": 12,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 3086,
+    "ms": 357,
+    "witness": [
+      [
+        "move",
+        "p1",
+        "down",
+        6,
+        4
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        4,
+        2
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        3,
+        5
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        3,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "y2",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        0,
+        2
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        3
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        3
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        2,
+        5
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        2,
+        3
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ]
+    ]
+  },
+  {
+    "id": "a22",
+    "name": "Starlight Vault",
+    "path": "res://levels_v2/alpha30/a22.json",
+    "board": "7x7",
+    "playable_cells": 47,
+    "walls": 2,
+    "pieces": 10,
+    "shape_diversity": 5,
+    "occupancy": 0.4,
+    "gates": 5,
+    "init_exits": 2,
+    "mechanics": [
+      "blocker",
+      "hidden",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 20,
+    "non_exit_moves": 10,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 237,
+    "ms": 52,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "p2",
+        "right",
+        2,
+        6
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "p2",
+        "right",
+        3,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "gp"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        5
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        0,
+        6
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        6,
+        3
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        3
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a23",
+    "name": "Relay Tower",
+    "path": "res://levels_v2/alpha30/a23.json",
+    "board": "7x7",
+    "playable_cells": 46,
+    "walls": 3,
+    "pieces": 11,
+    "shape_diversity": 3,
+    "occupancy": 0.39,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "counter",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 31,
+    "non_exit_moves": 20,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 6009,
+    "ms": 2171,
+    "witness": [
+      [
+        "move",
+        "r2",
+        "right",
+        6,
+        0
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        6,
+        1
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        5
+      ],
+      [
+        "move",
+        "p2",
+        "right",
+        3,
+        6
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        4,
+        0
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        5,
+        2
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        4,
+        1
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        3,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        4,
+        1
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        5,
+        0
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        2,
+        0
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        5,
+        3
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "p2",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "gp"
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        2,
+        6
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        1,
+        4
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        1
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a24",
+    "name": "Eclipse Corridor",
+    "path": "res://levels_v2/alpha30/a24.json",
+    "board": "7x7",
+    "playable_cells": 45,
+    "walls": 4,
+    "pieces": 11,
+    "shape_diversity": 3,
+    "occupancy": 0.4,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "blocker",
+      "counter"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 27,
+    "non_exit_moves": 16,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 3333,
+    "ms": 893,
+    "witness": [
+      [
+        "move",
+        "p1",
+        "up",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        0,
+        3
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "p2",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "gp"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        4,
+        0
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        6,
+        1
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        3
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        1,
+        0
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        5,
+        0
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        3
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        3
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ]
+    ]
+  },
+  {
+    "id": "a25",
+    "name": "Zenith Terrace",
+    "path": "res://levels_v2/alpha30/a25.json",
+    "board": "6x6",
+    "playable_cells": 34,
+    "walls": 2,
+    "pieces": 7,
+    "shape_diversity": 3,
+    "occupancy": 0.29,
+    "gates": 5,
+    "init_exits": 3,
+    "mechanics": [
+      "hidden",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 7,
+    "non_exit_moves": 0,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 8,
+    "ms": 2,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ]
+    ]
+  },
+  {
+    "id": "a26",
+    "name": "Astrolabe Ring",
+    "path": "res://levels_v2/alpha30/a26.json",
+    "board": "7x7",
+    "playable_cells": 45,
+    "walls": 4,
+    "pieces": 11,
+    "shape_diversity": 4,
+    "occupancy": 0.42,
+    "gates": 5,
+    "init_exits": 3,
+    "mechanics": [
+      "blocker",
+      "counter",
+      "hidden"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 27,
+    "non_exit_moves": 16,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 1928,
+    "ms": 257,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "exit",
+        "p2",
+        "gp"
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "p1",
+        "left",
+        1,
+        5
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        6,
+        1
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        6,
+        5
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        0,
+        5
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        1,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        4,
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        2,
+        0
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        3,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        2,
+        0
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        3,
+        0
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a27",
+    "name": "Nebula Lock",
+    "path": "res://levels_v2/alpha30/a27.json",
+    "board": "7x7",
+    "playable_cells": 44,
+    "walls": 5,
+    "pieces": 12,
+    "shape_diversity": 4,
+    "occupancy": 0.45,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "blocker",
+      "counter",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 34,
+    "non_exit_moves": 22,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 1895,
+    "ms": 614,
+    "witness": [
+      [
+        "move",
+        "p2",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "gp"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        4,
+        2
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        5,
+        0
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        3,
+        0
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        1,
+        1
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        3,
+        2
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        3,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        0,
+        1
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        4,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        2,
+        0
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        3,
+        4
+      ],
+      [
+        "move",
+        "g3",
+        "up",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "g3",
+        "gg"
+      ],
+      [
+        "move",
+        "p1",
+        "up",
+        1,
+        2
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        0,
+        3
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        0,
+        2
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a28",
+    "name": "Quiet Dome",
+    "path": "res://levels_v2/alpha30/a28.json",
+    "board": "7x7",
+    "playable_cells": 46,
+    "walls": 3,
+    "pieces": 8,
+    "shape_diversity": 4,
+    "occupancy": 0.33,
+    "gates": 5,
+    "init_exits": 5,
+    "mechanics": [
+      "blocker",
+      "hidden"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 11,
+    "non_exit_moves": 3,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 55,
+    "ms": 6,
+    "witness": [
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "exit",
+        "p1",
+        "gp"
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        0,
+        6
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        0,
+        0
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ]
+    ]
+  },
+  {
+    "id": "a29",
+    "name": "Grand Bastion",
+    "path": "res://levels_v2/alpha30/a29.json",
+    "board": "7x7",
+    "playable_cells": 44,
+    "walls": 5,
+    "pieces": 12,
+    "shape_diversity": 3,
+    "occupancy": 0.43,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "blocker",
+      "counter",
+      "hidden",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 31,
+    "non_exit_moves": 19,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 6860,
+    "ms": 2232,
+    "witness": [
+      [
+        "move",
+        "p2",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "purple_bottom"
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        4
+      ],
+      [
+        "move",
+        "p1",
+        "down",
+        1,
+        6
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p1",
+        "purple_bottom"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "green_left"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        4,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "green_left"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "r2",
+        "red_right"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        1,
+        2
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        5,
+        0
+      ],
+      [
+        "exit",
+        "r1",
+        "red_right"
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        0,
+        2
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "blue_top"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "y1",
+        "yellow_bottom"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "r3",
+        "red_right"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        2
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "b2",
+        "blue_top"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "y2",
+        "yellow_bottom"
+      ],
+      [
+        "move",
+        "g_hid",
+        "up",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "g_hid",
+        "green_left"
+      ]
+    ]
+  },
+  {
+    "id": "a30",
+    "name": "Observatory Zenith",
+    "path": "res://levels_v2/alpha30/a30.json",
+    "board": "7x7",
+    "playable_cells": 44,
+    "walls": 5,
+    "pieces": 13,
+    "shape_diversity": 3,
+    "occupancy": 0.45,
+    "gates": 5,
+    "init_exits": 0,
+    "mechanics": [
+      "blocker",
+      "counter",
+      "hidden",
+      "unlock_when"
+    ],
+    "status": "SOLVED",
+    "verified_solution_steps": 33,
+    "non_exit_moves": 20,
+    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "explored": 5550,
+    "ms": 1803,
+    "witness": [
+      [
+        "move",
+        "p2",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p2",
+        "purple_bottom"
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        4
+      ],
+      [
+        "move",
+        "p1",
+        "down",
+        1,
+        6
+      ],
+      [
+        "move",
+        "p1",
+        "right",
+        4,
+        6
+      ],
+      [
+        "exit",
+        "p1",
+        "purple_bottom"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        0,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "green_left"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        4,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "green_left"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "r2",
+        "red_right"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        1,
+        2
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        5,
+        0
+      ],
+      [
+        "exit",
+        "r1",
+        "red_right"
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        1,
+        5
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "r3",
+        "red_right"
+      ],
+      [
+        "exit",
+        "b3",
+        "blue_top"
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        0,
+        2
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "blue_top"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "y1",
+        "yellow_bottom"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        1,
+        2
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "b2",
+        "blue_top"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "y2",
+        "yellow_bottom"
+      ],
+      [
+        "move",
+        "g_hid",
+        "up",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "g_hid",
+        "green_left"
+      ]
+    ]
+  }
+]

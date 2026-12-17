@@ -5,7 +5,10 @@ extends SceneTree
 
 func _initialize() -> void:
 	print("== verify_depth_pilot ==")
-	var py_path := "C:/Users/derma/.gemini/antigravity/brain/f1bd02bd-84fe-4573-99a3-70604ffa36e7/scratch/pt04d_logs/py_witnesses.json"
+	var py_path := "res://data/witnesses_depth_pilot.json"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--witnesses="):
+			py_path = arg.substr("--witnesses=".length())
 	var py_res: Array = JSON.parse_string(FileAccess.get_file_as_string(py_path))
 	var files := [
 		"res://levels_v2/depth_pilot/dp_01.json",
@@ -66,7 +69,8 @@ func _initialize() -> void:
 			return
 		out_levels[str(defn["id"])] = {
 			"definition_digest": HintService.definition_digest(defn),
-			"optimal_steps": witness_raw.size(),
+			"verified_solution_steps": witness_raw.size(),
+			"optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
 			"states": states_map,
 		}
 		print("%s | %dx%d (playable=%d, occ=%.2f) | pieces=%d (shapes=%d) | gates=%d | init_exits=%d | witness_len=%d (non_exit=%d) | PuzzleEngine_VERIFIED=true | hints=%d" % [
