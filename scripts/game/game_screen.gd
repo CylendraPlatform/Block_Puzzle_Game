@@ -217,46 +217,47 @@ func _analytics(event: String, params: Dictionary) -> void:
 # --- UI ------------------------------------------------------------------------------------
 
 func _build() -> void:
+	var s := BSDesign.ui_scale(self)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	TD35Theme.make_workshop_bg(self)
 	var safe := SafeArea.new()
 	add_child(safe)
 	var column := UIKit.column(safe)
-	column.add_theme_constant_override("separation", 6)
+	column.add_theme_constant_override("separation", BSDesign.px(6.0, s))
 
 	# Top HUD: circular Pause + Reset (left), Wallet pill (right)
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 8)
-	var pause := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/pause.png", "Pause", _on_pause, "Pause")
-	var restart_top := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/reset.png", "Reset", _on_restart, "Reset")
+	bar.add_theme_constant_override("separation", BSDesign.px(8.0, s))
+	var pause := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/pause.png", "Pause", _on_pause, "Pause", s)
+	var restart_top := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/reset.png", "Reset", _on_restart, "Reset", s)
 	bar.add_child(pause)
 	bar.add_child(restart_top)
 	var top_sp := Control.new()
 	top_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(top_sp)
-	var wallet := BSDesign.make_wallet_pill()
+	var wallet := BSDesign.make_wallet_pill(Callable(), s)
 	wallet["panel"].visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
 	_coin_lbl = wallet["label"]
 	bar.add_child(wallet["panel"])
 	column.add_child(bar)
 
 	# Title panel + Stats row (Moves + optional Timer)
-	var title_info := BSDesign.make_title_panel("Level", "", false)
+	var title_info := BSDesign.make_title_panel("Level", "", false, s)
 	_title = title_info["title"]
 	_title_sub = title_info["subtitle"]
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var title_panel: PanelContainer = title_info["panel"]
-	title_panel.custom_minimum_size = Vector2(220, 52)
+	title_panel.custom_minimum_size = Vector2(220.0 * s, 52.0 * s)
 	column.add_child(title_panel)
 
 	var stats_row := HBoxContainer.new()
 	stats_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	stats_row.add_theme_constant_override("separation", 10)
-	var moves_pill := BSDesign.make_hud_pill("Moves 0")
+	stats_row.add_theme_constant_override("separation", BSDesign.px(10.0, s))
+	var moves_pill := BSDesign.make_hud_pill("Moves 0", "", false, s)
 	_moves = moves_pill["label"]
 	stats_row.add_child(moves_pill["panel"])
-	var timer_pill := BSDesign.make_hud_pill("00:00", "res://assets/art08/timer/timer_normal.png")
+	var timer_pill := BSDesign.make_hud_pill("00:00", "res://assets/art08/timer/timer_normal.png", false, s)
 	_timer_panel = timer_pill["panel"]
 	_timer_label = timer_pill["label"]
 	_timer_icon = timer_pill["icon"]
@@ -352,19 +353,21 @@ func _modal(safe: Node, heading: String) -> Dictionary:
 	return {"layer": m["layer"], "card": m["card"], "box": m["body"]}
 
 func _modal_button(box: BoxContainer, text: String, callback: Callable, primary: bool) -> Button:
+	var s := BSDesign.ui_scale(self)
 	var b := UIKit.button(text, callback)
 	if primary:
-		BSDesign.style_primary_btn(b, 18)
+		BSDesign.style_primary_btn(b, 18, s)
 	else:
-		BSDesign.style_secondary_btn(b, 15)
-	b.custom_minimum_size = Vector2(0, UIKit.touch_size(48))
+		BSDesign.style_secondary_btn(b, 15, s)
+	b.custom_minimum_size = Vector2(0, UIKit.touch_size(BSDesign.px(48.0, s)))
 	box.add_child(b)
 	return b
 
 func _make_booster_btn(label_txt: String, normal_tex: String, disabled_tex: String, cb: Callable) -> Button:
+	var s := BSDesign.ui_scale(self)
 	var b := UIKit.button(label_txt, cb)
-	BSDesign.style_secondary_btn(b, 12)
-	b.custom_minimum_size = Vector2(60, 56)
+	BSDesign.style_secondary_btn(b, 12, s)
+	b.custom_minimum_size = Vector2(60.0 * s, 56.0 * s)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	b.tooltip_text = label_txt
 	if ResourceLoader.exists(normal_tex):
@@ -899,6 +902,7 @@ func _exit_tree() -> void:
 		print("PERF_PROBE_SUMMARY | samples=%d | p50=%.2fms | p95=%.2fms | p99=%.2fms | avg_fps=%.1f" % [n, p50, p95, p99, avg_fps])
 
 func _build_victory_overlay(parent: Control) -> void:
+	var s := BSDesign.ui_scale(self)
 	_win_layer = ColorRect.new()
 	_win_layer.color = Color(0.06, 0.09, 0.16, 0.94)
 	_win_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -909,14 +913,14 @@ func _build_victory_overlay(parent: Control) -> void:
 	_win_layer.add_child(vsafe)
 
 	var root_vb := UIKit.column(vsafe)
-	root_vb.add_theme_constant_override("separation", 8)
+	root_vb.add_theme_constant_override("separation", BSDesign.px(8.0, s))
 
 	# Top bar: right-aligned wallet pill
 	var top_bar := HBoxContainer.new()
 	var top_sp := Control.new()
 	top_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_bar.add_child(top_sp)
-	var wallet_pill := BSDesign.make_wallet_pill()
+	var wallet_pill := BSDesign.make_wallet_pill(Callable(), s)
 	_win_wallet_lbl = wallet_pill["label"]
 	var wallet_panel: PanelContainer = wallet_pill["panel"]
 	wallet_panel.visible = (_campaign == CampaignCatalog.COMMERCIAL and not _custom)
@@ -930,31 +934,31 @@ func _build_victory_overlay(parent: Control) -> void:
 
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 6)
+	col.add_theme_constant_override("separation", BSDesign.px(6.0, s))
 	col.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	center.add_child(col)
 	_win_card = col
 	center.resized.connect(func() -> void:
-		col.custom_minimum_size.x = minf(320.0, maxf(180.0, center.size.x))
-		var compact := center.size.y < 630.0
+		col.custom_minimum_size.x = minf(320.0 * s, maxf(180.0, center.size.x))
+		var compact := center.size.y < 630.0 * s
 		var hero := col.get_node_or_null("VictoryHero") as Control
 		if hero != null:
-			hero.custom_minimum_size.y = 108.0 if compact else 140.0)
+			hero.custom_minimum_size.y = (108.0 if compact else 148.0) * s)
 
 	# Header Banner: Level Complete! + Level X · World Name
 	var hdr := PanelContainer.new()
-	hdr.add_theme_stylebox_override("panel", BSDesign.box(BSDesign.NAVY_900, 14, BSDesign.GOLD_500, 3, 2, 14, 7))
+	hdr.add_theme_stylebox_override("panel", BSDesign.box(BSDesign.NAVY_900, BSDesign.px(14.0, s), BSDesign.GOLD_500, BSDesign.px(3.0, s), BSDesign.px(2.0, s), BSDesign.px(14.0, s), BSDesign.px(7.0, s)))
 	var hdr_vb := VBoxContainer.new()
 	hdr_vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	hdr_vb.add_theme_constant_override("separation", 1)
 	var hdr_title := Label.new()
 	hdr_title.text = "Level Complete!"
 	hdr_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	BSDesign.apply_label(hdr_title, 22, 900, BSDesign.TEXT_ON_DARK, true)
+	BSDesign.apply_label(hdr_title, BSDesign.px(22.0, s), 900, BSDesign.TEXT_ON_DARK, true)
 	hdr_vb.add_child(hdr_title)
 	_win_name = Label.new()
 	_win_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	BSDesign.apply_label(_win_name, 12, 700, Color(0.84, 0.88, 0.96), false)
+	BSDesign.apply_label(_win_name, BSDesign.px(13.0, s), 700, Color(0.84, 0.88, 0.96), false)
 	hdr_vb.add_child(_win_name)
 	hdr.add_child(hdr_vb)
 	col.add_child(hdr)
@@ -962,38 +966,40 @@ func _build_victory_overlay(parent: Control) -> void:
 	# Elevated 3-Star Row
 	_win_star_row = StarRow.new()
 	_win_star_row.elevate_center = true
-	_win_star_row.custom_minimum_size = Vector2(200, 52)
+	_win_star_row.custom_minimum_size = Vector2(210.0 * s, 54.0 * s)
 	_win_star_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	col.add_child(_win_star_row)
 
 	# Compact score/best line (kept for clarity + test compatibility)
 	_win_stars = Label.new()
 	_win_stars.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	BSDesign.apply_label(_win_stars, 14, 800, BSDesign.GOLD_300, true)
+	BSDesign.apply_label(_win_stars, BSDesign.px(15.0, s), 800, BSDesign.GOLD_300, true)
 	col.add_child(_win_stars)
 
-	_win_best = UIKit.wrapping_label("", 12, Color(0.76, 0.82, 0.92))
+	_win_best = UIKit.wrapping_label("", BSDesign.px(13.0, s), Color(0.76, 0.82, 0.92))
 	col.add_child(_win_best)
 
 	# Prominent BLOKI Celebration Hero
 	var hero_wrap := Control.new()
 	hero_wrap.name = "VictoryHero"
-	hero_wrap.custom_minimum_size = Vector2(0, 140)
+	hero_wrap.custom_minimum_size = Vector2(0, 148.0 * s)
 	hero_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var glow := TD35Theme.make_art_rect("res://assets/art08/vfx/soft_glow.png", Vector2(180, 180))
+	var glow_sz := 188.0 * s
+	var glow := TD35Theme.make_art_rect("res://assets/art08/vfx/soft_glow.png", Vector2(glow_sz, glow_sz))
 	glow.set_anchors_preset(Control.PRESET_CENTER)
-	glow.offset_left = -90
-	glow.offset_right = 90
-	glow.offset_top = -90
-	glow.offset_bottom = 90
+	glow.offset_left = -glow_sz * 0.5
+	glow.offset_right = glow_sz * 0.5
+	glow.offset_top = -glow_sz * 0.5
+	glow.offset_bottom = glow_sz * 0.5
 	glow.modulate = Color(1.0, 0.88, 0.55, 0.55)
 	hero_wrap.add_child(glow)
-	var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_victory.png", Vector2(132, 132))
+	var bloki_sz := 140.0 * s
+	var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_victory.png", Vector2(bloki_sz, bloki_sz))
 	bloki.set_anchors_preset(Control.PRESET_CENTER)
-	bloki.offset_left = -66
-	bloki.offset_right = 66
-	bloki.offset_top = -66
-	bloki.offset_bottom = 66
+	bloki.offset_left = -bloki_sz * 0.5
+	bloki.offset_right = bloki_sz * 0.5
+	bloki.offset_top = -bloki_sz * 0.5
+	bloki.offset_bottom = bloki_sz * 0.5
 	hero_wrap.add_child(bloki)
 	col.add_child(hero_wrap)
 
@@ -1002,44 +1008,45 @@ func _build_victory_overlay(parent: Control) -> void:
 	_win_reward_card.visible = false
 	var rew_hb := HBoxContainer.new()
 	rew_hb.alignment = BoxContainer.ALIGNMENT_CENTER
-	rew_hb.add_theme_constant_override("separation", 10)
-	rew_hb.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_stack.png", Vector2(36, 36)))
+	rew_hb.add_theme_constant_override("separation", BSDesign.px(10.0, s))
+	rew_hb.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_stack.png", Vector2(36.0 * s, 36.0 * s)))
 	var rew_text_vb := VBoxContainer.new()
 	rew_text_vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	rew_text_vb.add_theme_constant_override("separation", 1)
 	_win_coins = Label.new()
 	_win_coins.visible = false
-	BSDesign.apply_label(_win_coins, 17, 800, BSDesign.TEXT_ON_LIGHT, false)
+	BSDesign.apply_label(_win_coins, BSDesign.px(18.0, s), 800, BSDesign.TEXT_ON_LIGHT, false)
 	rew_text_vb.add_child(_win_coins)
 	_win_reward_sub = Label.new()
-	BSDesign.apply_label(_win_reward_sub, 12, 600, Color(0.28, 0.22, 0.12), false)
+	BSDesign.apply_label(_win_reward_sub, BSDesign.px(13.0, s), 600, Color(0.28, 0.22, 0.12), false)
 	rew_text_vb.add_child(_win_reward_sub)
 	rew_hb.add_child(rew_text_vb)
-	_win_reward_badge = TD35Theme.make_art_rect("res://assets/art08/ui/icons/check.png", Vector2(24, 24))
+	_win_reward_badge = TD35Theme.make_art_rect("res://assets/art08/ui/icons/check.png", Vector2(24.0 * s, 24.0 * s))
 	rew_hb.add_child(_win_reward_badge)
 	_win_reward_card.add_child(rew_hb)
 	col.add_child(_win_reward_card)
 
-	_save_note = UIKit.wrapping_label("", 12, Color(1.0, 0.85, 0.55))
+	_save_note = UIKit.wrapping_label("", BSDesign.px(13.0, s), Color(1.0, 0.85, 0.55))
 	_save_note.visible = false
 	col.add_child(_save_note)
 
 	_retry = _modal_button(col, "Retry Save", _on_retry_save, false)
 	_retry.visible = false
+	_retry.custom_minimum_size.y = 48.0 * s
 
 	# Primary Next button
 	_next = _modal_button(col, "Next", _on_next, true)
-	_next.custom_minimum_size.y = 48
+	_next.custom_minimum_size.y = 50.0 * s
 
 	# Secondary Row: Retry + Campaign / Map
 	var sec_row := HBoxContainer.new()
-	sec_row.add_theme_constant_override("separation", 8)
+	sec_row.add_theme_constant_override("separation", BSDesign.px(8.0, s))
 	var replay_btn := _modal_button(sec_row, "Retry", _on_restart, false)
 	replay_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	replay_btn.custom_minimum_size.y = 42
+	replay_btn.custom_minimum_size.y = 46.0 * s
 	var map_btn := _modal_button(sec_row, "Campaign" if _campaign == CampaignCatalog.COMMERCIAL else "Menu", _on_levels if _campaign == CampaignCatalog.COMMERCIAL else _on_menu, false)
 	map_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	map_btn.custom_minimum_size.y = 42
+	map_btn.custom_minimum_size.y = 46.0 * s
 	col.add_child(sec_row)
 
 func _show_challenge_failed() -> void:
@@ -1088,8 +1095,9 @@ func _update_victory_labels(stored_best: int) -> void:
 			_win_coins.visible = true
 
 func _apply_reward_card_style(bg: Color, border: Color, title_col: Color, sub_col: Color, icon_path: String) -> void:
+	var s := BSDesign.ui_scale(self)
 	if _win_reward_card != null:
-		_win_reward_card.add_theme_stylebox_override("panel", BSDesign.box(bg, 16, border, 2, 2, 14, 10))
+		_win_reward_card.add_theme_stylebox_override("panel", BSDesign.box(bg, BSDesign.px(16.0, s), border, BSDesign.px(2.0, s), BSDesign.px(2.0, s), BSDesign.px(14.0, s), BSDesign.px(10.0, s)))
 	if _win_coins != null:
 		_win_coins.add_theme_color_override("font_color", title_col)
 	if _win_reward_sub != null:

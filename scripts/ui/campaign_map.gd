@@ -43,6 +43,7 @@ var _world_pages: Array[Control] = []
 class TrailCanvas extends Control:
 	var points: PackedVector2Array = PackedVector2Array()
 	var completed_edges := 0
+	var dot_scale := 1.0
 	func _draw() -> void:
 		if points.size() < 2:
 			return
@@ -50,14 +51,15 @@ class TrailCanvas extends Control:
 			var a := points[i]
 			var b := points[i + 1]
 			var dist := a.distance_to(b)
-			var steps := maxi(2, int(dist / 12.0))
+			var steps := maxi(2, int(dist / (12.0 * dot_scale)))
 			var col := BSDesign.GOLD_300 if i < completed_edges else Color(0.82, 0.85, 0.94, 0.72)
 			for s in range(1, steps):
 				var p := a.lerp(b, float(s) / float(steps))
-				draw_circle(p, 4.5, Color(0.04, 0.06, 0.14, 0.65))
-				draw_circle(p, 2.8, col)
+				draw_circle(p, 4.5 * dot_scale, Color(0.04, 0.06, 0.14, 0.65))
+				draw_circle(p, 2.8 * dot_scale, col)
 
 var _trail_draw: TrailCanvas
+var _ui_scale := 1.0
 
 func _ready() -> void:
 	_build_shell()
@@ -125,7 +127,7 @@ func refresh() -> void:
 			var is_resume := (lid == _resume_id and not completed)
 			var state := "completed" if completed else ("current" if is_resume else ("available" if playable else "locked"))
 			var node := HexLevelNode.new()
-			node.configure(global_offset + i + 1, state, stars)
+			node.configure(global_offset + i + 1, state, stars, _ui_scale)
 			node.pressed.connect(_on_level_pressed.bind(lid))
 			_level_buttons[lid] = node
 			page.add_child(node)
@@ -135,6 +137,8 @@ func refresh() -> void:
 	_apply_world_view()
 
 func _build_shell() -> void:
+	_ui_scale = BSDesign.ui_scale(self)
+	var s := _ui_scale
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var bg_fill := ColorRect.new()
 	bg_fill.color = BSDesign.NAVY_900
@@ -175,6 +179,7 @@ func _build_shell() -> void:
 	_trail_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_trail_layer)
 	_trail_draw = TrailCanvas.new()
+	_trail_draw.dot_scale = _ui_scale
 	UIKit.fill(_trail_draw)
 	_trail_draw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_trail_layer.add_child(_trail_draw)
@@ -189,12 +194,12 @@ func _build_shell() -> void:
 	add_child(safe)
 	var root_col := UIKit.column(safe)
 	root_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root_col.add_theme_constant_override("separation", 8)
+	root_col.add_theme_constant_override("separation", BSDesign.px(8.0, s))
 
 	# Top HUD: circular Back + Wallet
 	var top_bar := HBoxContainer.new()
 	top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var back_btn := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/back.png", "Back", _on_back, "Back")
+	var back_btn := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/back.png", "Back", _on_back, "Back", s)
 	top_bar.add_child(back_btn)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -205,15 +210,15 @@ func _build_shell() -> void:
 			var prog := get_tree().get_root().get_node_or_null("Progress")
 			var econ: EconomyStore = prog.economy() if prog != null else null
 			if _coin_lbl != null and econ != null:
-				_coin_lbl.text = "%d" % econ.balance))
+				_coin_lbl.text = "%d" % econ.balance), s)
 	_coin_lbl = wallet["label"]
 	top_bar.add_child(wallet["panel"])
 	root_col.add_child(top_bar)
 
 	# World title panel
-	var title_info := BSDesign.make_title_panel("Sunlit Workshop", "★ 0/30 · 0/10 levels", true)
+	var title_info := BSDesign.make_title_panel("Sunlit Workshop", "★ 0/30 · 0/10 levels", true, s)
 	var title_panel: PanelContainer = title_info["panel"]
-	title_panel.custom_minimum_size = Vector2(260, 60)
+	title_panel.custom_minimum_size = Vector2(260.0 * s, 60.0 * s)
 	_world_title_lbl = title_info["title"]
 	_world_sub_lbl = title_info["subtitle"]
 	root_col.add_child(title_panel)
@@ -222,13 +227,13 @@ func _build_shell() -> void:
 	_locked_banner = PanelContainer.new()
 	_locked_banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_locked_banner.visible = false
-	_locked_banner.add_theme_stylebox_override("panel", BSDesign.box(Color("#1A2342"), 12, BSDesign.GOLD_500, 1, 1, 12, 6))
+	_locked_banner.add_theme_stylebox_override("panel", BSDesign.box(Color("#1A2342"), BSDesign.px(12.0, s), BSDesign.GOLD_500, BSDesign.px(1.0, s), BSDesign.px(1.0, s), BSDesign.px(12.0, s), BSDesign.px(6.0, s)))
 	var lb_row := HBoxContainer.new()
 	lb_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	lb_row.add_theme_constant_override("separation", 6)
-	lb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/icons/lock.png", Vector2(18, 18)))
+	lb_row.add_theme_constant_override("separation", BSDesign.px(6.0, s))
+	lb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/icons/lock.png", Vector2(18.0 * s, 18.0 * s)))
 	_locked_banner_lbl = Label.new()
-	BSDesign.apply_label(_locked_banner_lbl, 13, 700, BSDesign.TEXT_ON_DARK, false)
+	BSDesign.apply_label(_locked_banner_lbl, BSDesign.px(13.0, s), 700, BSDesign.TEXT_ON_DARK, false)
 	lb_row.add_child(_locked_banner_lbl)
 	_locked_banner.add_child(lb_row)
 	root_col.add_child(_locked_banner)
@@ -257,17 +262,17 @@ func _build_shell() -> void:
 	# Bottom world switcher: [<]  [World X / 3]  [>]
 	var nav := HBoxContainer.new()
 	nav.alignment = BoxContainer.ALIGNMENT_CENTER
-	nav.add_theme_constant_override("separation", 14)
-	_prev_world_btn = BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/back.png", "Previous World", func() -> void: _switch_world(-1), "<")
+	nav.add_theme_constant_override("separation", BSDesign.px(14.0, s))
+	_prev_world_btn = BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/back.png", "Previous World", func() -> void: _switch_world(-1), "<", s)
 	nav.add_child(_prev_world_btn)
 
 	_resume_btn = UIKit.button("World 1 / 3", _on_resume)
-	BSDesign.style_primary_btn(_resume_btn, 16)
-	_resume_btn.custom_minimum_size = Vector2(136, 44)
+	BSDesign.style_primary_btn(_resume_btn, 16, s)
+	_resume_btn.custom_minimum_size = Vector2(148.0 * s, 48.0 * s)
 	_resume_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	nav.add_child(_resume_btn)
 
-	_next_world_btn = BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/forward.png", "Next World", func() -> void: _switch_world(1), ">")
+	_next_world_btn = BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/forward.png", "Next World", func() -> void: _switch_world(1), ">", s)
 	nav.add_child(_next_world_btn)
 	root_col.add_child(nav)
 
@@ -328,9 +333,9 @@ func _layout_nodes() -> void:
 		if node == null:
 			continue
 		var ref: Vector2 = NODE_POS_REF[mini(idx, NODE_POS_REF.size() - 1)]
-		var px := Vector2(ref.x * sx - 5.0, ref.y * sy - 5.0)
+		var px := Vector2(ref.x * sx - 5.0 * _ui_scale, ref.y * sy - 5.0 * _ui_scale)
 		node.position = px
-		pts.append(px + Vector2(32.0, 31.0))
+		pts.append(px + Vector2(31.0, 30.0) * _ui_scale)
 		if node.node_state == "completed":
 			completed_edges = idx + 1
 	_trail_draw.points = pts

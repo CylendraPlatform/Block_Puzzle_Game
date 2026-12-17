@@ -6,18 +6,22 @@ extends Button
 var level_num := 1
 var node_state := "locked" # locked | available | current | completed
 var earned_stars := 0
+var _ui_scale := 1.0
 
 const TEX_LOCK := preload("res://assets/art08/ui/icons/lock.png")
 const TEX_STAR_ON := preload("res://assets/art08/ui/stars/star_earned.png")
 const TEX_STAR_OFF := preload("res://assets/art08/ui/stars/star_unearned.png")
 
-func configure(num: int, state: String, stars: int) -> void:
+func configure(num: int, state: String, stars: int, scale: float = 1.0) -> void:
 	level_num = num
 	node_state = state
 	earned_stars = clampi(stars, 0, 3)
+	_ui_scale = maxf(0.5, scale)
 	disabled = (state == "locked")
-	custom_minimum_size = Vector2(64, 78)
-	size = Vector2(64, 78)
+	var w := roundf(62.0 * _ui_scale)
+	var h := roundf(76.0 * _ui_scale)
+	custom_minimum_size = Vector2(w, h)
+	size = Vector2(w, h)
 	text = ""
 	flat = true
 	for sb_name in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -25,9 +29,10 @@ func configure(num: int, state: String, stars: int) -> void:
 	queue_redraw()
 
 func _draw() -> void:
+	var s := _ui_scale
 	var cx := size.x * 0.5
-	var cy := 31.0
-	var r := 29.0
+	var cy := 30.0 * s
+	var r := 28.0 * s
 	var pts := PackedVector2Array()
 	for i in 6:
 		var ang := deg_to_rad(60.0 * i - 30.0)
@@ -72,22 +77,22 @@ func _draw() -> void:
 
 	# Level number
 	var fnt := BSDesign.font(900)
-	var fsize := 22
-	var s := str(level_num)
-	var sz := fnt.get_string_size(s, HORIZONTAL_ALIGNMENT_CENTER, -1, fsize)
+	var fsize := maxi(14, int(round(21.0 * s)))
+	var st_txt := str(level_num)
+	var sz := fnt.get_string_size(st_txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fsize)
 	var baseline := Vector2(cx - sz.x * 0.5, cy + fsize * 0.34)
 	if node_state != "completed":
-		draw_string(fnt, baseline + Vector2(0, 1.8), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, Color(0, 0, 0, 0.55))
-	draw_string(fnt, baseline, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, num_col)
+		draw_string(fnt, baseline + Vector2(0, 1.8 * s), st_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, Color(0, 0, 0, 0.55))
+	draw_string(fnt, baseline, st_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize, num_col)
 
 	# Lower badges: 3 stars for completed, lock badge for locked
 	if node_state == "completed":
-		var star_w := 16.0
-		var gap := 2.0
+		var star_w := 16.0 * s
+		var gap := 2.0 * s
 		var start_x := cx - (star_w * 3.0 + gap * 2.0) * 0.5
 		for i in 3:
 			var tex := TEX_STAR_ON if i < earned_stars else TEX_STAR_OFF
-			var sy := 61.0 if i != 1 else 63.0
+			var sy := (59.0 if i != 1 else 61.0) * s
 			draw_texture_rect(tex, Rect2(start_x + i * (star_w + gap), sy, star_w, star_w), false)
 	elif node_state == "locked":
-		draw_texture_rect(TEX_LOCK, Rect2(cx + 10.0, 42.0, 20.0, 20.0), false)
+		draw_texture_rect(TEX_LOCK, Rect2(cx + 9.0 * s, 40.0 * s, 20.0 * s, 20.0 * s), false)
