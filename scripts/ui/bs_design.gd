@@ -48,15 +48,17 @@ static func px(val: float, scale: float) -> int:
 	return maxi(1, int(round(val * scale)))
 
 static func font(weight: int = 700) -> Font:
-	if _fonts.has(weight):
-		return _fonts[weight]
+	var w := clampi(weight, 200, 1000)
+	if _fonts.has(w):
+		return _fonts[w]
 	if _base_font == null and ResourceLoader.exists(FONT_PATH):
 		_base_font = load(FONT_PATH)
 	if _base_font != null:
 		var fv := FontVariation.new()
 		fv.base_font = _base_font
-		fv.variation_opentype = {"wght": weight}
-		_fonts[weight] = fv
+		# OpenType 'wght' tag as 32-bit int (2003265652); string key is ignored by Godot 4.
+		fv.variation_opentype = {2003265652: float(w)}
+		_fonts[w] = fv
 		return fv
 	return ThemeDB.fallback_font
 
@@ -65,9 +67,11 @@ static func apply_label(lbl: Label, size: int, weight: int = 700, color: Color =
 	lbl.add_theme_font_size_override("font_size", size)
 	lbl.add_theme_color_override("font_color", color)
 	if shadow:
-		lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
+		lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.58))
 		lbl.add_theme_constant_override("shadow_offset_x", 0)
 		lbl.add_theme_constant_override("shadow_offset_y", 2)
+		lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.36))
+		lbl.add_theme_constant_override("outline_size", 2)
 
 static func box(bg: Color, radius: int, border_col: Color, border_w: int = 2, bottom_lip: int = 4, pad_h: int = 14, pad_v: int = 8) -> StyleBoxFlat:
 	var key := "%s|%d|%s|%d|%d|%d|%d" % [bg.to_html(true), radius, border_col.to_html(true), border_w, bottom_lip, pad_h, pad_v]
@@ -102,7 +106,9 @@ static func style_primary_btn(btn: Button, font_size: int = 22, scale: float = 1
 	btn.add_theme_color_override("font_color", TEXT_ON_DARK)
 	btn.add_theme_color_override("font_hover_color", TEXT_ON_DARK)
 	btn.add_theme_color_override("font_pressed_color", TEXT_ON_DARK)
-	btn.add_theme_color_override("font_disabled_color", Color(0.88, 0.90, 0.94, 0.75))
+	btn.add_theme_color_override("font_disabled_color", Color(0.84, 0.87, 0.94, 0.88))
+	btn.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.42))
+	btn.add_theme_constant_override("outline_size", px(2.0, scale))
 	btn.add_theme_stylebox_override("normal", box(Color("#3DBE29"), rad, GOLD_500, bw, lip, ph, pv))
 	btn.add_theme_stylebox_override("hover", box(Color("#4AD134"), rad, GOLD_300, bw, lip, ph, pv))
 	btn.add_theme_stylebox_override("pressed", box(Color("#1F8A17"), rad, GOLD_500, bw, maxi(1, px(1.0, scale)), ph, pv + px(2.0, scale)))
@@ -121,7 +127,9 @@ static func style_secondary_btn(btn: Button, font_size: int = 16, scale: float =
 	btn.add_theme_color_override("font_color", TEXT_ON_DARK)
 	btn.add_theme_color_override("font_hover_color", TEXT_ON_DARK)
 	btn.add_theme_color_override("font_pressed_color", TEXT_ON_DARK)
-	btn.add_theme_color_override("font_disabled_color", Color(0.80, 0.82, 0.88, 0.65))
+	btn.add_theme_color_override("font_disabled_color", Color(0.84, 0.87, 0.94, 0.88))
+	btn.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.36))
+	btn.add_theme_constant_override("outline_size", px(1.5, scale))
 	btn.add_theme_stylebox_override("normal", box(Color("#24418F"), rad, GOLD_500, bw, lip, ph, pv))
 	btn.add_theme_stylebox_override("hover", box(Color("#2E52B0"), rad, GOLD_300, bw, lip, ph, pv))
 	btn.add_theme_stylebox_override("pressed", box(NAVY_900, rad, GOLD_500, bw, maxi(1, px(1.0, scale)), ph, pv + px(2.0, scale)))
