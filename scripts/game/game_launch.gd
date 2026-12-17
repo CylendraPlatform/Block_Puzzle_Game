@@ -27,15 +27,25 @@ static var proto_store_dir := PROTO_STORE_DIR
 static var chapter1_store_dir := CHAPTER1_STORE_DIR
 static var campaign_store_dir := CAMPAIGN_STORE_DIR
 
-static func gate_proto() -> void:
+static func gate_proto() -> bool:
+	if not DevAccess.enabled():
+		push_error("GameLaunch: gate_proto requires DevAccess")
+		clear()
+		return false
 	campaign = CampaignCatalog.GATE_PROTO
 	level = -1
 	level_id = ""
+	return true
 
-static func chapter1(index := -1) -> void:
+static func chapter1(index := -1) -> bool:
+	if not DevAccess.enabled():
+		push_error("GameLaunch: chapter1 requires DevAccess")
+		clear()
+		return false
 	campaign = CampaignCatalog.CHAPTER1
 	level = index
 	level_id = ""
+	return true
 
 static func advanced_qa(index := 0) -> bool:
 	if not DevAccess.enabled():
@@ -54,7 +64,8 @@ static func clear() -> void:
 	challenge_override = {}
 
 static func alpha30_preview(idx := 0) -> bool:
-	if not (DevAccess.enabled() or bool(ProjectSettings.get_setting("gameplay/alpha30_preview_enabled", false))):
+	var flag_ok := not bool(ProjectSettings.get_setting("gameplay/hide_dev_routes", false)) and bool(ProjectSettings.get_setting("gameplay/alpha30_preview_enabled", false))
+	if not (DevAccess.enabled() or flag_ok):
 		push_error("GameLaunch: alpha30_preview requires DevAccess or alpha30_preview_enabled")
 		clear()
 		return false
@@ -64,7 +75,8 @@ static func alpha30_preview(idx := 0) -> bool:
 	return true
 
 static func depth_pilot(idx := 0) -> bool:
-	if not (DevAccess.enabled() or bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false))):
+	var flag_ok := not bool(ProjectSettings.get_setting("gameplay/hide_dev_routes", false)) and bool(ProjectSettings.get_setting("gameplay/depth_pilot_enabled", false))
+	if not (DevAccess.enabled() or flag_ok):
 		push_error("GameLaunch: depth_pilot requires DevAccess or depth_pilot_enabled")
 		clear()
 		return false

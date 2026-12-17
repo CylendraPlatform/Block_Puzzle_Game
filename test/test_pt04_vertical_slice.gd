@@ -34,17 +34,17 @@ func _initialize() -> void:
 	_ok(bool(comm.get("ok", false)), "commercial catalog valid: %s" % str(comm.get("diagnostics", [])))
 	var chs: Array = comm["chapters"]
 	var lvs: Array = comm["levels"]
-	_ok(chs.size() == 3 and lvs.size() == 14, "14-level slice across 3 chapters (got %d chapters, %d levels)" % [chs.size(), lvs.size()])
-	_ok((chs[0]["levels"] as Array).size() == 6 and (chs[1]["levels"] as Array).size() == 4 and (chs[2]["levels"] as Array).size() == 4, "6 + 4 + 4 chapter distribution")
+	_ok(chs.size() == 3 and lvs.size() == 30, "30-level Alpha campaign across 3 chapters (got %d chapters, %d levels)" % [chs.size(), lvs.size()])
+	_ok((chs[0]["levels"] as Array).size() == 10 and (chs[1]["levels"] as Array).size() == 10 and (chs[2]["levels"] as Array).size() == 10, "10 + 10 + 10 chapter distribution")
 
-	# Verify all 14 levels have precomputed hints that solve via PuzzleEngine
+	# Verify all 30 levels have precomputed hints that solve via PuzzleEngine
 	var tbl := HintService.load_table()
 	for entry in lvs:
 		var lid := str(entry["id"])
 		var defn: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(entry["path"])))
 		var s := PuzzleState.from_definition(defn)
 		var steps := 0
-		while not PuzzleEngine.is_won(defn, s) and steps < 30:
+		while not PuzzleEngine.is_won(defn, s) and steps < 50:
 			var h := HintService.lookup_precomputed(tbl, lid, defn, s)
 			if h["status"] != "READY":
 				break
@@ -67,12 +67,12 @@ func _initialize() -> void:
 	var cm: Control = load(GameRoute.CAMPAIGN_MAP_SCENE).instantiate()
 	root.add_child(cm)
 	await process_frame
-	_ok(cm._level_buttons.size() == 14, "CampaignMap renders all 14 level nodes")
+	_ok(cm._level_buttons.size() == 30, "CampaignMap renders all 30 level nodes")
 	_ok(not CampaignProgress.is_chapter_unlocked(ps, CampaignCatalog.COMMERCIAL, chs, "ch-02"), "ch-02 initially locked")
 
 	# Clear ch-01 -> unlocks ch-02 and awards +50 chapter bonus
-	for i in range(6):
-		var lid := "ch1-%02d" % (i + 1)
+	for i in range(10):
+		var lid := "a%02d" % (i + 1)
 		ps.record_confirmed_completion(CampaignCatalog.COMMERCIAL, lid, i, 2)
 		econ.credit_level_reward(lid, 2)
 	_ok(CampaignProgress.is_chapter_unlocked(ps, CampaignCatalog.COMMERCIAL, chs, "ch-02"), "ch-02 unlocks after ch-01 mandatory clear")
@@ -80,13 +80,13 @@ func _initialize() -> void:
 	_ok(c1_bonus["status"] == "ok" and int(c1_bonus["delta"]) == 50, "ch-01 chapter completion awards +50")
 	_ok(econ.credit_chapter_reward("ch-01")["status"] == "noop", "ch-01 chapter bonus cannot be double-claimed")
 
-	# Verify ch1-06 authored challenge timer loads on GameScreen
-	_ok(GameLaunch.commercial("ch1-06"), "GameLaunch.commercial('ch1-06') succeeds")
+	# Verify a10 authored challenge timer loads on GameScreen
+	_ok(GameLaunch.commercial("a10"), "GameLaunch.commercial('a10') succeeds")
 	var gs6: Control = load(GameRoute.V2_SCENE).instantiate()
 	root.add_child(gs6)
 	await process_frame
 	await process_frame
-	_ok(gs6._timer_label.visible and gs6._timer_label.text == "00:45", "ch1-06 authored 45s timer visible on GameScreen")
+	_ok(gs6._timer_label.visible and gs6._timer_label.text == "01:30", "a10 authored 90s timer visible on GameScreen")
 	gs6.queue_free()
 	await process_frame
 

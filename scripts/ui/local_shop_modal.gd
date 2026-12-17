@@ -53,9 +53,14 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 	var refresh_ref := Callable()
 	for item in [EconomyConfig.BOOSTER_EXTRA_TIME, EconomyConfig.BOOSTER_FREEZE_TIMER]:
 		var item_id: String = item
+		var item_card := PanelContainer.new()
+		item_card.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.95, 0.90, 0.80, 1.0), 14))
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		row.add_theme_constant_override("separation", 10)
+		var vfx_icon := "res://assets/art08/vfx/sparkle.png" if item_id == EconomyConfig.BOOSTER_EXTRA_TIME else "res://assets/art08/vfx/freeze_flake.png"
+		row.add_child(TD35Theme.make_art_rect(vfx_icon, Vector2(36, 36)))
 		var info := UIKit.wrapping_label("", 15, TD35Theme.INK_DARK)
+		info.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var buy_btn := UIKit.button("Buy %dc" % EconomyConfig.BOOSTER_COST, func() -> void:
 			var prog := parent.get_tree().get_root().get_node_or_null("Progress")
@@ -82,12 +87,18 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 		buy_btn.add_theme_font_size_override("font_size", 14)
 		row.add_child(info)
 		row.add_child(buy_btn)
-		box.add_child(row)
+		item_card.add_child(row)
+		box.add_child(item_card)
 		rows[item] = {"info": info, "btn": buy_btn}
 
+	var hint_card := HBoxContainer.new()
+	hint_card.alignment = BoxContainer.ALIGNMENT_CENTER
+	hint_card.add_theme_constant_override("separation", 6)
+	hint_card.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/hud/hint_bubble.png", Vector2(28, 22)))
 	var hint_row := UIKit.wrapping_label("In-Level Hint: %d Coins (used inside a puzzle)" % EconomyConfig.HINT_COST, 13, TD35Theme.INK_MUTED)
 	hint_row.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(hint_row)
+	hint_card.add_child(hint_row)
+	box.add_child(hint_card)
 
 	var close_btn := UIKit.button("Close", func() -> void:
 		overlay.queue_free()

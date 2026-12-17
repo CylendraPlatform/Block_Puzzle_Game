@@ -5,7 +5,8 @@ extends RefCounted
 ## Never debits coins on UNKNOWN, cancelled, or stale outcomes.
 
 const RULES_VERSION := "v2-r5a-1"
-const TABLE_PATH := "res://data/hints_ch1.json"
+const TABLE_PATH := "res://data/hints_alpha30.json"
+const LEGACY_CH1_TABLE_PATH := "res://data/hints_ch1.json"
 
 static func definition_digest(definition: Dictionary) -> String:
 	var norm: Variant = EconomyStore._norm_json(definition)
@@ -43,7 +44,22 @@ static func deserialize_action(d: Dictionary) -> PuzzleAction:
 		return PuzzleAction.exit_through(str(d.get("piece_id", "")), str(d.get("gate_id", "")))
 	return null
 
-static func load_table(path := TABLE_PATH) -> Dictionary:
+static func load_table(path := "") -> Dictionary:
+	if path != "":
+		return _read_table(path)
+	var primary := _read_table(TABLE_PATH)
+	var legacy := _read_table(LEGACY_CH1_TABLE_PATH)
+	if primary.is_empty():
+		return legacy
+	if not legacy.is_empty():
+		var merged_levels: Dictionary = (primary.get("levels", {}) as Dictionary).duplicate()
+		for k in (legacy.get("levels", {}) as Dictionary).keys():
+			if not merged_levels.has(k):
+				merged_levels[k] = (legacy["levels"] as Dictionary)[k]
+		primary["levels"] = merged_levels
+	return primary
+
+static func _read_table(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {}
 	var j := JSON.new()

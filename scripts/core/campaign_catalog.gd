@@ -245,57 +245,36 @@ static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 	}
 
 static func _default_commercial_chapters() -> Array:
-	var ch1_files := CHAPTER1_FILES + ["ch1_06.json"]
-	var ch1_levels: Array = []
-	for i in ch1_files.size():
-		var lv := {
-			"id": "ch1-%02d" % (i + 1),
-			"path": CHAPTER1_DIR + ch1_files[i],
-			"mandatory": true,
-		}
-		if i == 5:
-			lv["challenge"] = {"time_limit_sec": 45, "hard_fail": false, "mandatory": true}
-		ch1_levels.append(lv)
-	var ch2_levels: Array = []
-	for i in range(1, 5):
-		var lv := {
-			"id": "ch2-%02d" % i,
-			"path": "res://levels_v2/chapter2/ch2_%02d.json" % i,
-			"mandatory": true,
-		}
-		if i == 4:
-			lv["challenge"] = {"move_budget": 6, "hard_fail": false, "mandatory": true}
-		ch2_levels.append(lv)
-	var ch3_levels: Array = []
-	for i in range(1, 5):
-		var lv := {
-			"id": "ch3-%02d" % i,
-			"path": "res://levels_v2/chapter3/ch3_%02d.json" % i,
-			"mandatory": true,
-		}
-		if i == 4:
-			lv["challenge"] = {"time_limit_sec": 60, "move_budget": 10, "hard_fail": false, "mandatory": true}
-		ch3_levels.append(lv)
-	return [
-		{
-			"id": "ch-01",
-			"order": 0,
-			"title": "World 1 — Sunlit Workshop",
-			"levels": ch1_levels,
-		},
-		{
-			"id": "ch-02",
-			"order": 1,
-			"title": "World 2 — Coastal Harbor",
-			"levels": ch2_levels,
-		},
-		{
-			"id": "ch-03",
-			"order": 2,
-			"title": "World 3 — Twilight Observatory",
-			"levels": ch3_levels,
-		},
+	var challenge_by_num := {
+		10: {"time_limit_sec": 90, "hard_fail": false, "mandatory": true},
+		19: {"move_budget": 14, "hard_fail": false, "mandatory": true},
+		20: {"time_limit_sec": 120, "hard_fail": false, "mandatory": true},
+		30: {"time_limit_sec": 150, "move_budget": 42, "hard_fail": false, "mandatory": true},
+	}
+	var worlds := [
+		{"id": "ch-01", "order": 0, "title": "World 1 — Sunlit Workshop", "start": 1, "end": 10},
+		{"id": "ch-02", "order": 1, "title": "World 2 — Coastal Harbor", "start": 11, "end": 20},
+		{"id": "ch-03", "order": 2, "title": "World 3 — Twilight Observatory", "start": 21, "end": 30},
 	]
+	var out: Array = []
+	for w in worlds:
+		var lvls: Array = []
+		for n in range(int(w["start"]), int(w["end"]) + 1):
+			var lv := {
+				"id": "a%02d" % n,
+				"path": ALPHA30_DIR + ("a%02d.json" % n),
+				"mandatory": true,
+			}
+			if challenge_by_num.has(n):
+				lv["challenge"] = challenge_by_num[n]
+			lvls.append(lv)
+		out.append({
+			"id": str(w["id"]),
+			"order": int(w["order"]),
+			"title": str(w["title"]),
+			"levels": lvls,
+		})
+	return out
 
 static func levels(campaign: String) -> Array:
 	return build(campaign)["levels"]

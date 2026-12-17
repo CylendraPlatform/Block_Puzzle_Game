@@ -40,12 +40,14 @@ func _build() -> void:
 	box.add_theme_constant_override("separation", 16)
 	scroll.add_child(box)
 
-	box.add_child(_toggle("Sound Effects", Settings.sfx, func(v): Settings.set_sfx(v)))
-	box.add_child(_toggle("Music", Settings.music, func(v): Settings.set_music(v)))
-	box.add_child(_toggle("Haptics", Settings.haptics, func(v): Settings.set_haptics(v)))
-	box.add_child(_toggle("Share Analytics", not Settings.analytics_opt_out, func(v): Settings.set_analytics_opt_out(not v)))
+	box.add_child(_toggle("Sound Effects", Settings.sfx, func(v): Settings.set_sfx(v), "sound_on"))
+	if DevAccess.enabled():
+		box.add_child(_toggle("Music", Settings.music, func(v): Settings.set_music(v), "music"))
+	box.add_child(_toggle("Haptics", Settings.haptics, func(v): Settings.set_haptics(v), "info"))
+	if DevAccess.enabled():
+		box.add_child(_toggle("Share Analytics", not Settings.analytics_opt_out, func(v): Settings.set_analytics_opt_out(not v)))
 	# SEC-IAP-001: no purchase UI in player builds. Debug builds get a labelled simulation.
-	if IAP and IAP.simulation_allowed():
+	if DevAccess.enabled() and IAP and IAP.simulation_allowed():
 		box.add_child(_shop_row())
 	# GP-1: the board theme only affects the dev prototype route so far, so the row is dev-only.
 	if DevAccess.enabled():
@@ -110,9 +112,11 @@ func _refresh_shop_button() -> void:
 	_shop_button.text = "Not saved: retry" if unsaved else ("Test-owned" if owned else "Simulate")
 	_shop_button.disabled = owned and not unsaved
 
-func _toggle(label: String, value: bool, cb: Callable) -> HBoxContainer:
+func _toggle(label: String, value: bool, cb: Callable, icon_name := "") -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
+	row.add_theme_constant_override("separation", 12)
+	if icon_name != "":
+		row.add_child(TD35Theme.make_icon(icon_name, Vector2(28, 28)))
 	var l := Label.new()
 	l.text = label
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL

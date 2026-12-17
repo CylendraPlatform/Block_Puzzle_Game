@@ -126,7 +126,7 @@ func _initialize() -> void:
 		var defn: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(entry["path"])))
 		var s := PuzzleState.from_definition(defn)
 		var steps := 0
-		while not PuzzleEngine.is_won(defn, s) and steps < 30:
+		while not PuzzleEngine.is_won(defn, s) and steps < 50:
 			var h := HintService.lookup_precomputed(tbl, lid, defn, s)
 			if h["status"] != "READY":
 				all_win = false
@@ -139,7 +139,7 @@ func _initialize() -> void:
 			steps += 1
 		if not PuzzleEngine.is_won(defn, s):
 			all_win = false
-	_ok(all_win, "PT03-F06: all commercial ch1-01..05 hints reach PuzzleEngine.is_won() cleanly")
+	_ok(all_win, "PT03-F06: all commercial a01..30 hints reach PuzzleEngine.is_won() cleanly")
 
 	print("== done: %d failure(s) ==" % _fails)
 	quit(_fails)

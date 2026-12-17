@@ -219,73 +219,93 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 	hdr_panel.add_child(hdr)
 	vbox.add_child(hdr_panel)
 
-	# Winding progression path nodes (staggered left / center / right)
-	var slots := [0, 1, 2, 1, 0]
-	for i in levels.size():
-		var lv: Dictionary = levels[i]
-		var lid := str(lv.get("id", ""))
-		var playable := CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
-		var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
-		var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
-		var is_resume := (lid == _resume_id and not completed)
-		var is_opt := not bool(lv.get("mandatory", true))
+	# Winding 2-column compact level node grid over the world diorama
+	var node_grid := VBoxContainer.new()
+	node_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	node_grid.add_theme_constant_override("separation", 10)
+	var global_offset := 0
+	for prev_i in ch_idx:
+		global_offset += (_chapters[prev_i].get("levels", []) as Array).size()
 
-		if i > 0:
-			var conn_row := HBoxContainer.new()
-			conn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-			var connector := ColorRect.new()
-			connector.custom_minimum_size = Vector2(6, 14)
-			connector.color = TD35Theme.CONFIRM if playable else Color(0.65, 0.62, 0.56, 0.7)
-			conn_row.add_child(connector)
-			vbox.add_child(conn_row)
+	var row_idx := 0
+	var idx := 0
+	while idx < levels.size():
+		if row_idx > 0:
+			var vconn_row := HBoxContainer.new()
+			vconn_row.alignment = BoxContainer.ALIGNMENT_CENTER
+			var vconn := ColorRect.new()
+			vconn.custom_minimum_size = Vector2(4, 10)
+			vconn.color = TD35Theme.GOLD if ch_unlocked else Color(0.65, 0.62, 0.56, 0.55)
+			vconn_row.add_child(vconn)
+			node_grid.add_child(vconn_row)
 
-		var raw_name := str(lv.get("title", lid))
-		if " — " in raw_name:
-			raw_name = raw_name.split(" — ", true, 1)[1]
-		var opt_tag := " (Optional)" if is_opt else ""
-		var label_text := "%02d. %s%s" % [i + 1, raw_name, opt_tag]
-		if completed:
-			label_text += "  —  %s (%d/3)" % [_star_glyphs(stars), stars]
-		elif is_resume:
-			label_text += "  —  Next"
-		elif not playable:
-			label_text += "  —  Locked"
+		var pair_row := HBoxContainer.new()
+		pair_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pair_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		pair_row.add_theme_constant_override("separation", 14)
 
-		var row := HBoxContainer.new()
-		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var slot: int = slots[i % slots.size()]
-		if slot > 0:
-			var sp_l := Control.new()
-			sp_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			sp_l.size_flags_stretch_ratio = 0.25 if slot == 1 else 0.45
-			row.add_child(sp_l)
+		var pair_indices: Array[int] = [idx]
+		if idx + 1 < levels.size():
+			pair_indices.append(idx + 1)
+		if row_idx % 2 == 1 and pair_indices.size() == 2:
+			pair_indices = [idx + 1, idx]
 
-		var node_box := HBoxContainer.new()
-		node_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		node_box.size_flags_stretch_ratio = 2.4
-		node_box.add_theme_constant_override("separation", 6)
+		for p_pos in pair_indices.size():
+			if p_pos > 0:
+				var hconn := ColorRect.new()
+				hconn.custom_minimum_size = Vector2(22, 4)
+				hconn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				hconn.color = TD35Theme.GOLD if ch_unlocked else Color(0.65, 0.62, 0.56, 0.55)
+				pair_row.add_child(hconn)
 
-		var icon_path := "res://assets/art08/ui/stars/star_earned.png" if completed else ("res://assets/art08/ui/icons/lock.png" if not playable else ("res://assets/art08/ui/icons/forward.png" if is_resume else "res://assets/art08/ui/stars/star_unearned.png"))
-		node_box.add_child(TD35Theme.make_art_rect(icon_path, Vector2(28, 28)))
+			var i: int = pair_indices[p_pos]
+			var lv: Dictionary = levels[i]
+			var lid := str(lv.get("id", ""))
+			var playable := CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
+			var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
+			var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
+			var is_resume := (lid == _resume_id and not completed)
+			var disp_num := global_offset + i + 1
 
-		var btn := UIKit.button(label_text, _on_level_pressed.bind(lid))
-		btn.custom_minimum_size = Vector2(0, 52)
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		TD35Theme.style_warm_button(btn, "primary" if is_resume else ("gold" if completed else "secondary"))
-		btn.add_theme_font_size_override("font_size", 14)
-		btn.disabled = not playable
-		_level_buttons[lid] = btn
-		node_box.add_child(btn)
-		row.add_child(node_box)
+			var node_col := VBoxContainer.new()
+			node_col.alignment = BoxContainer.ALIGNMENT_CENTER
+			node_col.add_theme_constant_override("separation", 3)
 
-		if slot < 2:
-			var sp_r := Control.new()
-			sp_r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			sp_r.size_flags_stretch_ratio = 0.25 if slot == 1 else 0.45
-			row.add_child(sp_r)
+			var btn := UIKit.button("%d" % disp_num, _on_level_pressed.bind(lid))
+			btn.custom_minimum_size = Vector2(66, 56)
+			btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			TD35Theme.style_warm_button(btn, "primary" if is_resume else ("gold" if completed else "secondary"))
+			btn.add_theme_font_size_override("font_size", 20)
+			if not playable:
+				var lock_tex: Texture2D = load("res://assets/art08/ui/icons/lock.png") if ResourceLoader.exists("res://assets/art08/ui/icons/lock.png") else null
+				if lock_tex != null:
+					btn.icon = lock_tex
+					btn.expand_icon = true
+			btn.disabled = not playable
+			_level_buttons[lid] = btn
+			node_col.add_child(btn)
 
-		vbox.add_child(row)
+			var sub_row := HBoxContainer.new()
+			sub_row.alignment = BoxContainer.ALIGNMENT_CENTER
+			sub_row.add_theme_constant_override("separation", 2)
+			if completed:
+				for s_i in 3:
+					var spath := "res://assets/art08/ui/stars/star_earned.png" if s_i < stars else "res://assets/art08/ui/stars/star_unearned.png"
+					sub_row.add_child(TD35Theme.make_art_rect(spath, Vector2(14, 14)))
+			else:
+				var st_lbl := Label.new()
+				st_lbl.text = "Next" if is_resume else ("Ready" if playable else "Locked")
+				st_lbl.add_theme_font_size_override("font_size", 11)
+				st_lbl.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
+				sub_row.add_child(st_lbl)
+			node_col.add_child(sub_row)
+			pair_row.add_child(node_col)
+
+		node_grid.add_child(pair_row)
+		idx += 2
+		row_idx += 1
+
+	vbox.add_child(node_grid)
 
 	var inner_margin := MarginContainer.new()
 	inner_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL

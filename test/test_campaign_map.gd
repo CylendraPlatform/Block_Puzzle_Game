@@ -85,39 +85,44 @@ func _main_menu_flag_enabled() -> void:
 	GameRoute.navigate_hook = func(p: String) -> void: routes.append(p)
 	camp_btn.pressed.emit()
 	_ok(routes.size() == 1 and str(routes[0]) == GameRoute.CAMPAIGN_MAP_SCENE, "Campaign button routes to CampaignMap.tscn")
-	# Classic Play still launches Classic without campaign context
-	_find_button(menu, "Play").pressed.emit()
-	_ok(str(GameLaunch.take_request()["campaign"]) == CampaignCatalog.CLASSIC, "Classic Play does not inherit campaign context")
+	# Unified Play launches COMMERCIAL (a01), never Classic
+	var play_btn := _find_button(menu, "Play Level 1")
+	if play_btn == null:
+		play_btn = _find_button(menu, "Play")
+	_ok(play_btn != null, "MainMenu shows Play when commercial_campaign=true")
+	play_btn.pressed.emit()
+	var req_play := GameLaunch.take_request()
+	_ok(str(req_play["campaign"]) == CampaignCatalog.COMMERCIAL and str(req_play["level_id"]) == "a01", "Unified Play launches COMMERCIAL a01")
 	GameRoute.navigate_hook = Callable()
 	await _close_scene(menu)
 
 func _campaign_map_states_and_launch() -> void:
 	var map := await _open_scene("res://scenes/CampaignMap.tscn")
-	_ok(map._level_buttons.size() == 14, "CampaignMap renders all 14 Vertical Slice level nodes")
-	_ok(not (map._level_buttons["ch1-01"] as Button).disabled, "fresh: ch1-01 available")
-	_ok((map._level_buttons["ch1-02"] as Button).disabled, "fresh: ch1-02 locked")
-	_ok(map._resume_id == "ch1-01", "fresh: resume target is ch1-01")
+	_ok(map._level_buttons.size() == 30, "CampaignMap renders all 30 Alpha level nodes")
+	_ok(not (map._level_buttons["a01"] as Button).disabled, "fresh: a01 available")
+	_ok((map._level_buttons["a02"] as Button).disabled, "fresh: a02 locked")
+	_ok(map._resume_id == "a01", "fresh: resume target is a01")
 
 	# Locked level button activation does nothing
 	var routes: Array = []
 	GameRoute.navigate_hook = func(p: String) -> void: routes.append(p)
-	map._on_level_pressed("ch1-02")
-	_ok(routes.is_empty(), "locked ch1-02 cannot launch")
+	map._on_level_pressed("a02")
+	_ok(routes.is_empty(), "locked a02 cannot launch")
 
-	# Complete ch1-01, refresh map -> ch1-02 available, ch1-01 replayable with stars
+	# Complete a01, refresh map -> a02 available, a01 replayable with stars
 	var st = _progress.store_for(CampaignCatalog.COMMERCIAL)
-	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 3)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "a01", 0, 3)
 	map.refresh()
-	_ok("3/3" in (map._level_buttons["ch1-01"] as Button).text, "ch1-01 shows 3/3 best-ever stars")
-	_ok(not (map._level_buttons["ch1-01"] as Button).disabled, "completed ch1-01 remains replayable")
-	_ok(not (map._level_buttons["ch1-02"] as Button).disabled, "ch1-02 unlocked after ch1-01")
-	_ok(map._resume_id == "ch1-02", "resume advances to ch1-02")
+	_ok(st.stars(CampaignCatalog.COMMERCIAL, "a01") == 3, "a01 records 3/3 best-ever stars")
+	_ok(not (map._level_buttons["a01"] as Button).disabled, "completed a01 remains replayable")
+	_ok(not (map._level_buttons["a02"] as Button).disabled, "a02 unlocked after a01")
+	_ok(map._resume_id == "a02", "resume advances to a02")
 
-	# Resume launches GameScreen with ch1-02
+	# Resume launches GameScreen with a02
 	map._on_resume()
 	_ok(routes.size() == 1 and str(routes[0]) == GameRoute.V2_SCENE, "Resume routes to GameScreen.tscn")
 	var req := GameLaunch.take_request()
-	_ok(str(req["campaign"]) == CampaignCatalog.COMMERCIAL and str(req["level_id"]) == "ch1-02", "Resume sets COMMERCIAL + ch1-02")
+	_ok(str(req["campaign"]) == CampaignCatalog.COMMERCIAL and str(req["level_id"]) == "a02", "Resume sets COMMERCIAL + a02")
 
 	# Complete remaining levels -> completion banner + Replay button
 	var all_lvs: Array = CampaignCatalog.build_commercial()["levels"]
@@ -158,13 +163,13 @@ func _campaign_map_optional_wording() -> void:
 	base_levels[1]["mandatory"] = false
 	base_ch["levels"] = base_levels
 	var opt_chapters := [base_ch]
-	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-01", 0, 3)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "a01", 0, 3)
 	var map := await _open_scene("res://scenes/CampaignMap.tscn")
 	map._catalog_override = opt_chapters
 	map.refresh()
 	var all_labels := _collect_label_texts(map)
 	_ok("Mandatory Campaign Complete!" in all_labels and not ("All Available Levels Complete!" in all_labels), "R303-F03: does not claim All Available Levels Complete when optional level is unfinished")
-	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
+	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "a02", 1, 3)
 	map.refresh()
 	all_labels = _collect_label_texts(map)
 	_ok("All Available Levels Complete!" in all_labels, "R303-F03: shows All Available Levels Complete when mandatory and optional levels are all finished")
@@ -189,11 +194,11 @@ func _real_navigation_and_dev_hiding() -> void:
 	_ok(current_scene != null and current_scene.scene_file_path == GameRoute.CAMPAIGN_MAP_SCENE, "R303-F04: real transition MainMenu -> CampaignMap")
 	if current_scene != null and current_scene.scene_file_path == GameRoute.CAMPAIGN_MAP_SCENE:
 		var map_node = current_scene
-		if map_node._level_buttons.has("ch1-01"):
-			map_node._level_buttons["ch1-01"].pressed.emit()
+		if map_node._level_buttons.has("a01"):
+			map_node._level_buttons["a01"].pressed.emit()
 			await process_frame
 			await process_frame
-			_ok(current_scene != null and current_scene.scene_file_path == GameRoute.V2_SCENE, "R303-F04: real transition CampaignMap -> GameScreen (ch1-01)")
+			_ok(current_scene != null and current_scene.scene_file_path == GameRoute.V2_SCENE, "R303-F04: real transition CampaignMap -> GameScreen (a01)")
 	ProjectSettings.set_setting("gameplay/hide_dev_routes", false)
 	if current_scene != null:
 		current_scene.queue_free()

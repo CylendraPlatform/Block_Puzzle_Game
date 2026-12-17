@@ -54,11 +54,11 @@ func _initialize() -> void:
 	var conflict: Dictionary = econ.spend_hint_for_request(req_id, "ch1-02", "other_state", {"kind": "move"}, 1)
 	_ok(conflict["status"] == "conflicting_request" and econ.balance == 70, "RV1-F01: conflicting hint payload rejected")
 
-	# Cold reopen Progress.economy() + GameScreen on ch1-01 -> restores paid hint without charging again
+	# Cold reopen Progress.economy() + GameScreen on a01 -> restores paid hint without charging again
 	prog.reset_economy_store()
 	econ = prog.economy()
 	_ok(econ.balance == 70, "RV1-F01: cold reopen preserves bal=70")
-	GameLaunch.commercial("ch1-01")
+	GameLaunch.commercial("a01")
 	var gs: Control = load(GameRoute.V2_SCENE).instantiate()
 	root.add_child(gs)
 	await process_frame

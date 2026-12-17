@@ -252,18 +252,15 @@ func _build() -> void:
 	_title.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var undo := UIKit.button("", _on_undo)
+	var undo := UIKit.button("Undo", _on_undo)
 	TD35Theme.style_warm_button(undo, "secondary")
-	undo.custom_minimum_size = Vector2(48, 48)
+	undo.custom_minimum_size = Vector2(78, 46)
 	undo.tooltip_text = "Undo"
+	undo.add_theme_font_size_override("font_size", 14)
 	var undo_tex: Texture2D = load("res://assets/art08/ui/icons/back.png") if ResourceLoader.exists("res://assets/art08/ui/icons/back.png") else null
 	if undo_tex != null:
 		undo.icon = undo_tex
-		undo.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		undo.expand_icon = true
-	else:
-		undo.text = "Undo"
-		undo.custom_minimum_size = Vector2(68, 48)
 	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# Title with the move count & optional timer under it.
 	var heading := VBoxContainer.new()
@@ -285,7 +282,15 @@ func _build() -> void:
 	bar.add_child(pause)
 	bar.add_child(restart_top)
 	bar.add_child(heading)
-	bar.add_child(undo)
+	var top_coin := HBoxContainer.new()
+	top_coin.add_theme_constant_override("separation", 4)
+	top_coin.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
+	top_coin.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(20, 20)))
+	_coin_lbl = UIKit.wrapping_label("", 14, TD35Theme.GOLD)
+	_coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_coin_lbl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	top_coin.add_child(_coin_lbl)
+	bar.add_child(top_coin)
 	bar_card.add_child(bar)
 	column.add_child(bar_card)
 	_board = BoardViewV2.new()
@@ -299,31 +304,40 @@ func _build() -> void:
 			Audio.sfx("bump")
 			Audio.haptic(12))
 	column.add_child(_board)
+	var dock_card := PanelContainer.new()
+	dock_card.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.20, 0.12, 0.06, 0.88), 16))
+	var dock_row := HBoxContainer.new()
+	dock_row.add_theme_constant_override("separation", 8)
+	dock_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	dock_row.add_child(undo)
 	_assist_bar = HBoxContainer.new()
-	_assist_bar.add_theme_constant_override("separation", 6)
+	_assist_bar.add_theme_constant_override("separation", 8)
 	_assist_bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	_assist_bar.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
-	_assist_bar.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(20, 20)))
-	_coin_lbl = UIKit.wrapping_label("", 14, TD35Theme.GOLD)
-	_coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_coin_lbl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_assist_bar.add_child(_coin_lbl)
 	_hint_btn = UIKit.button("Hint 30c", _on_hint)
 	TD35Theme.style_warm_button(_hint_btn, "gold")
-	_hint_btn.custom_minimum_size = Vector2(92, 44)
-	_hint_btn.add_theme_font_size_override("font_size", 13)
+	_hint_btn.custom_minimum_size = Vector2(96, 46)
+	_hint_btn.add_theme_font_size_override("font_size", 14)
+	var hint_tex: Texture2D = load("res://assets/art08/ui/icons/help.png") if ResourceLoader.exists("res://assets/art08/ui/icons/help.png") else null
+	if hint_tex != null:
+		_hint_btn.icon = hint_tex
+		_hint_btn.expand_icon = true
 	_assist_bar.add_child(_hint_btn)
 	_extra_time_btn = UIKit.button("+15s", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_EXTRA_TIME))
 	TD35Theme.style_warm_button(_extra_time_btn, "secondary")
-	_extra_time_btn.custom_minimum_size = Vector2(72, 44)
-	_extra_time_btn.add_theme_font_size_override("font_size", 13)
+	_extra_time_btn.custom_minimum_size = Vector2(74, 46)
+	_extra_time_btn.add_theme_font_size_override("font_size", 14)
+	_extra_time_btn.visible = false
 	_assist_bar.add_child(_extra_time_btn)
 	_freeze_btn = UIKit.button("Freeze", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_FREEZE_TIMER))
 	TD35Theme.style_warm_button(_freeze_btn, "secondary")
-	_freeze_btn.custom_minimum_size = Vector2(82, 44)
-	_freeze_btn.add_theme_font_size_override("font_size", 13)
+	_freeze_btn.custom_minimum_size = Vector2(82, 46)
+	_freeze_btn.add_theme_font_size_override("font_size", 14)
+	_freeze_btn.visible = false
 	_assist_bar.add_child(_freeze_btn)
-	column.add_child(_assist_bar)
+	dock_row.add_child(_assist_bar)
+	dock_card.add_child(dock_row)
+	column.add_child(dock_card)
 	_assist_note = UIKit.wrapping_label("", 14, TD35Theme.PARCHMENT)
 	_assist_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_assist_note.visible = false
@@ -397,7 +411,7 @@ func _build() -> void:
 	_modal_button(pv, "Restart", func() -> void:
 		_set_pause(false)
 		_on_restart(), false)
-	_modal_button(pv, "Levels", _on_levels, false)
+	_modal_button(pv, "Campaign" if _campaign == CampaignCatalog.COMMERCIAL else "Levels", _on_levels, false)
 	_modal_button(pv, "Main Menu", _on_menu, false)
 	var confirm := _modal(safe, "Progress Not Saved")
 	_confirm_layer = confirm["layer"]
@@ -454,7 +468,7 @@ func _refresh() -> void:
 	if _challenge.time_limit_ms > 0:
 		_timer_label.visible = true
 		_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
-		_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY))
+		_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.PARCHMENT))
 	else:
 		_timer_label.visible = false
 	_refresh_assist_bar()
@@ -473,6 +487,9 @@ func _refresh_assist_bar() -> void:
 	_assist_bar.visible = show_assist
 	if not show_assist:
 		return
+	var has_timer := _challenge.time_limit_ms > 0
+	_extra_time_btn.visible = has_timer
+	_freeze_btn.visible = has_timer
 	var econ := _economy()
 	var timed := _challenge.time_limit_ms > 0 and not _challenge.is_failed() and (_session == null or not _session.is_won())
 	if econ == null:
