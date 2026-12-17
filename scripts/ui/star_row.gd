@@ -11,8 +11,15 @@ var earned := 0:
 		earned = clampi(value, 0, COUNT)
 		queue_redraw()
 
+var _tex_earned: Texture2D = null
+var _tex_unearned: Texture2D = null
+
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if ResourceLoader.exists("res://assets/art08/ui/stars/star_earned.png"):
+		_tex_earned = load("res://assets/art08/ui/stars/star_earned.png")
+	if ResourceLoader.exists("res://assets/art08/ui/stars/star_unearned.png"):
+		_tex_unearned = load("res://assets/art08/ui/stars/star_unearned.png")
 
 func _draw() -> void:
 	var r := minf(size.y * 0.5, size.x / (COUNT * 2.4))
@@ -22,7 +29,12 @@ func _draw() -> void:
 	var left := (size.x - step * (COUNT - 1)) * 0.5
 	for i in COUNT:
 		var center := Vector2(left + step * i, size.y * 0.5)
-		draw_colored_polygon(_star(center, r), FILLED if i < earned else EMPTY)
+		var tex := _tex_earned if i < earned else _tex_unearned
+		if tex != null:
+			var side := r * 2.05
+			draw_texture_rect(tex, Rect2(center - Vector2(side * 0.5, side * 0.5), Vector2(side, side)), false)
+		else:
+			draw_colored_polygon(_star(center, r), FILLED if i < earned else EMPTY)
 
 static func _star(center: Vector2, r: float) -> PackedVector2Array:
 	var points := PackedVector2Array()

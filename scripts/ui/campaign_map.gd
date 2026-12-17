@@ -59,37 +59,44 @@ func refresh() -> void:
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(TD35Theme.make_bg())
+	TD35Theme.make_workshop_bg(self)
 	var safe := SafeArea.new()
 	add_child(safe)
 	var root_col := UIKit.column(safe)
 	root_col.add_theme_constant_override("separation", 12)
 
-	# Header bar: Back | Campaign | Resume
+	# Header bar: Back | Campaign | Coins | Shop | Resume
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 8)
 	var back_btn := UIKit.button("Back", _on_back)
-	TD35Theme.style_compact(back_btn)
-	back_btn.custom_minimum_size = Vector2(72, 44)
+	TD35Theme.style_warm_button(back_btn, "secondary")
+	back_btn.custom_minimum_size = Vector2(76, 46)
+	back_btn.add_theme_font_size_override("font_size", 15)
 	bar.add_child(back_btn)
-	var title := UIKit.wrapping_label("Campaign", 18, TD35Theme.NAVY)
+	var title := UIKit.wrapping_label("Campaign", 20, TD35Theme.PARCHMENT)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.add_child(title)
-	_coin_lbl = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
-	bar.add_child(_coin_lbl)
+	var coin_row := HBoxContainer.new()
+	coin_row.add_theme_constant_override("separation", 4)
+	coin_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(20, 20)))
+	_coin_lbl = UIKit.wrapping_label("", 15, TD35Theme.GOLD)
+	_coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	coin_row.add_child(_coin_lbl)
+	bar.add_child(coin_row)
 	_shop_btn = UIKit.button("Shop", func() -> void:
 		LocalShopModal.open(self, func() -> void:
 			var prog := get_tree().get_root().get_node_or_null("Progress")
 			var econ: EconomyStore = prog.economy() if prog != null else null
 			if _coin_lbl != null and econ != null:
 				_coin_lbl.text = "%dc" % econ.balance))
-	TD35Theme.style_compact(_shop_btn)
-	_shop_btn.custom_minimum_size = Vector2(64, 44)
+	TD35Theme.style_warm_button(_shop_btn, "gold")
+	_shop_btn.custom_minimum_size = Vector2(68, 46)
+	_shop_btn.add_theme_font_size_override("font_size", 15)
 	bar.add_child(_shop_btn)
 	_resume_btn = UIKit.button("Resume", _on_resume)
-	TD35Theme.style_button(_resume_btn, true)
-	TD35Theme.style_compact(_resume_btn)
-	_resume_btn.custom_minimum_size = Vector2(80, 44)
+	TD35Theme.style_warm_button(_resume_btn, "primary")
+	_resume_btn.custom_minimum_size = Vector2(88, 46)
+	_resume_btn.add_theme_font_size_override("font_size", 15)
 	bar.add_child(_resume_btn)
 	root_col.add_child(bar)
 
@@ -175,26 +182,31 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
-	var world_stack := Control.new()
-	world_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var world_svgs := [
-		"res://assets/design/pt02/world1_workshop.svg",
-		"res://assets/design/pt02/world2_harbor_preview.svg",
-		"res://assets/design/pt02/world3_observatory_preview.svg",
+	card.add_theme_stylebox_override("panel", TD35Theme.parchment_card(22))
+	var world_arts := [
+		"res://assets/art08/worlds/world1_workshop.png",
+		"res://assets/art08/worlds/world2_harbor.png",
+		"res://assets/art08/worlds/world3_observatory.png",
 	]
-	var bg_tex := TD35Theme.make_svg(world_svgs[mini(ch_idx, world_svgs.size() - 1)], Vector2(0, 0))
+	var bg_tex := TD35Theme.make_art_rect(world_arts[mini(ch_idx, world_arts.size() - 1)])
 	bg_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg_tex.modulate = Color(1, 1, 1, 0.85)
+	bg_tex.modulate = Color(1, 1, 1, 0.92 if ch_unlocked else 0.55)
+	var scrim := ColorRect.new()
+	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	scrim.color = Color(0.14, 0.08, 0.04, 0.36 if ch_unlocked else 0.58)
+	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var vbox := VBoxContainer.new()
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vbox.add_theme_constant_override("separation", 6)
 
 	# Chapter header
+	var hdr_panel := PanelContainer.new()
+	hdr_panel.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.18, 0.10, 0.05, 0.84), 14))
 	var hdr := HBoxContainer.new()
 	hdr.add_theme_constant_override("separation", 8)
-	var ch_title := UIKit.wrapping_label("World 1 — Sunlit Workshop" if ch_idx == 0 else str(ch.get("title", ch_id)), 19, TD35Theme.NAVY)
+	var world_titles := ["World 1 — Sunlit Workshop", "World 2 — Coastal Harbor", "World 3 — Twilight Observatory"]
+	var ch_title := UIKit.wrapping_label(world_titles[ch_idx] if ch_idx < world_titles.size() else str(ch.get("title", ch_id)), 18, TD35Theme.PARCHMENT)
 	ch_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	ch_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hdr.add_child(ch_title)
@@ -202,9 +214,10 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 	var badge := Label.new()
 	badge.text = badge_text
 	badge.add_theme_font_size_override("font_size", 14)
-	badge.add_theme_color_override("font_color", TD35Theme.NAVY)
+	badge.add_theme_color_override("font_color", TD35Theme.GOLD if ch_unlocked else Color(0.85, 0.80, 0.75))
 	hdr.add_child(badge)
-	vbox.add_child(hdr)
+	hdr_panel.add_child(hdr)
+	vbox.add_child(hdr_panel)
 
 	# Winding progression path nodes (staggered left / center / right)
 	var slots := [0, 1, 2, 1, 0]
@@ -252,14 +265,14 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 		node_box.size_flags_stretch_ratio = 2.4
 		node_box.add_theme_constant_override("separation", 6)
 
-		var icon_path := "res://assets/design/pt02/star_lit.svg" if completed else ("res://assets/design/pt02/lock_badge.svg" if not playable else "res://assets/design/pt02/star_unlit.svg")
-		node_box.add_child(TD35Theme.make_svg(icon_path, Vector2(28, 28)))
+		var icon_path := "res://assets/art08/ui/stars/star_earned.png" if completed else ("res://assets/art08/ui/icons/lock.png" if not playable else ("res://assets/art08/ui/icons/forward.png" if is_resume else "res://assets/art08/ui/stars/star_unearned.png"))
+		node_box.add_child(TD35Theme.make_art_rect(icon_path, Vector2(28, 28)))
 
 		var btn := UIKit.button(label_text, _on_level_pressed.bind(lid))
 		btn.custom_minimum_size = Vector2(0, 52)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		TD35Theme.style_button(btn, is_resume)
+		TD35Theme.style_warm_button(btn, "primary" if is_resume else ("gold" if completed else "secondary"))
 		btn.add_theme_font_size_override("font_size", 14)
 		btn.disabled = not playable
 		_level_buttons[lid] = btn
@@ -285,6 +298,7 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 	var bg_wrap := MarginContainer.new()
 	bg_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bg_wrap.add_child(bg_tex)
+	bg_wrap.add_child(scrim)
 	bg_wrap.add_child(inner_margin)
 	card.add_child(bg_wrap)
 	_content_box.add_child(card)

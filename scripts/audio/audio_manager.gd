@@ -3,26 +3,49 @@ extends Node
 ## gated by the Settings autoload. Also fires device haptics.
 
 const DIR := "res://assets/audio/"
+const ART08_DIR := "res://assets/audio/art08/"
 const SFX_FILES := {
-	"tap": "tap.wav",
-	"slide": "slide.wav",
-	"bump": "bump.wav",
-	"exit": "exit.wav",
-	"win": "win.wav",
+	"tap": ART08_DIR + "ui_tap.wav",
+	"slide": ART08_DIR + "piece_slide_end.wav",
+	"bump": ART08_DIR + "invalid_move.wav",
+	"exit": ART08_DIR + "gate_exit.wav",
+	"win": ART08_DIR + "victory.wav",
+	"pickup": ART08_DIR + "piece_pickup.wav",
+	"undo": ART08_DIR + "undo.wav",
+	"hint": ART08_DIR + "hint.wav",
+	"freeze": ART08_DIR + "freeze.wav",
+	"extra_time": ART08_DIR + "extra_time.wav",
+	"coin_credit": ART08_DIR + "coin_credit.wav",
+	"star_award": ART08_DIR + "star_award.wav",
+	"lock_open": ART08_DIR + "lock_open.wav",
+	"counter_tick": ART08_DIR + "counter_tick.wav",
+	"blocker_remove": ART08_DIR + "blocker_remove.wav",
+	"hidden_reveal": ART08_DIR + "hidden_reveal.wav",
+	"timer_warning": ART08_DIR + "timer_warning.wav",
+	"challenge_failed": ART08_DIR + "challenge_failed.wav",
+}
+const COOLDOWN_MS := {
+	"tap": 40,
+	"slide": 55,
+	"bump": 110,
+	"counter_tick": 90,
+	"timer_warning": 450,
 }
 
 var _sfx: Dictionary = {}          ## name -> AudioStream
 var _players: Array[AudioStreamPlayer] = []
 var _next := 0
+var _last_played_ms: Dictionary = {}
 var _music_player: AudioStreamPlayer
 var _music_stream: AudioStream
 
 func _ready() -> void:
 	for key in SFX_FILES:
-		var s: AudioStream = load(DIR + SFX_FILES[key])
+		var path: String = SFX_FILES[key]
+		var s: AudioStream = load(path) if ResourceLoader.exists(path) else null
 		if s:
 			_sfx[key] = s
-	for i in range(6):                      ## small voice pool for overlap
+	for i in range(8):                      ## small voice pool for overlap
 		var p := AudioStreamPlayer.new()
 		p.bus = "Master"
 		add_child(p)
@@ -45,6 +68,12 @@ func sfx(name: String) -> void:
 	var s: AudioStream = _sfx.get(name)
 	if s == null:
 		return
+	var cd := int(COOLDOWN_MS.get(name, 0))
+	if cd > 0:
+		var now := Time.get_ticks_msec()
+		if now - int(_last_played_ms.get(name, -999999)) < cd:
+			return
+		_last_played_ms[name] = now
 	var p := _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = s

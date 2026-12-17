@@ -9,7 +9,17 @@ func _ready() -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(TD35Theme.make_bg())
+	TD35Theme.make_workshop_bg(self)
+	var frame_path := TD35Theme.ART08_BG + "workshop_frame_rgba.png"
+	if ResourceLoader.exists(frame_path):
+		var frame_rect := TextureRect.new()
+		frame_rect.texture = load(frame_path)
+		frame_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		frame_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		frame_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		frame_rect.modulate = Color(1, 1, 1, 0.50)
+		frame_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(frame_rect)
 	var safe := SafeArea.new()
 	add_child(safe)
 	var center := CenterContainer.new()
@@ -18,63 +28,68 @@ func _build() -> void:
 	safe.add_child(center)
 	var column := VBoxContainer.new()
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	# Dev builds add three rows (paired QA routes, Gate Prototype); a tighter gap keeps them inside
-	# the bottom safe inset on 360x800. The player-facing menu keeps its 16px spacing.
 	var dev_on := DevAccess.enabled()
-	column.add_theme_constant_override("separation", 10 if dev_on else 12)
+	column.add_theme_constant_override("separation", 8 if dev_on else 10)
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(column)
 	center.resized.connect(func() -> void:
 		column.custom_minimum_size.x = minf(420.0, maxf(0.0, center.size.x)))
 
-	var wm_card := PanelContainer.new()
-	wm_card.add_theme_stylebox_override("panel", TD35Theme.round_box(TD35Theme.CANVAS_HIGH, 22))
-	var wm_row := HBoxContainer.new()
-	wm_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	wm_row.add_theme_constant_override("separation", 2)
-	var wm_colors := [
-		TD35Theme.PIECE["red"], TD35Theme.PIECE["blue"], TD35Theme.PIECE["green"],
-		TD35Theme.PIECE["yellow"], TD35Theme.PIECE["orange"], TD35Theme.PIECE["purple"],
-		TD35Theme.PIECE["red"], TD35Theme.PIECE["blue"], TD35Theme.PIECE["green"],
-		TD35Theme.PIECE["yellow"], TD35Theme.PIECE["orange"],
-	]
-	var wm_word := "BLOCKSCAPES"
-	for ci in wm_word.length():
-		var ch := Label.new()
-		ch.text = wm_word[ci]
-		ch.add_theme_font_size_override("font_size", 26 if dev_on else 30)
-		ch.add_theme_color_override("font_color", wm_colors[ci % wm_colors.size()])
-		ch.add_theme_color_override("font_outline_color", TD35Theme.NAVY)
-		ch.add_theme_constant_override("outline_size", 5)
-		wm_row.add_child(ch)
-	wm_card.add_child(wm_row)
-	column.add_child(wm_card)
+	var logo := TD35Theme.make_art_rect("res://assets/art08/brand/blockscapes_logo.png", Vector2(0, 88 if dev_on else 100))
+	logo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(logo)
+
 	if not dev_on:
-		column.add_child(TD35Theme.make_svg("res://assets/design/pt02/hero_board.svg", Vector2(0, 150)))
+		var hero_wrap := Control.new()
+		hero_wrap.custom_minimum_size = Vector2(0, 128)
+		hero_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(110, 124))
+		bloki.set_anchors_preset(Control.PRESET_CENTER)
+		bloki.offset_left = -55
+		bloki.offset_right = 55
+		bloki.offset_top = -62
+		bloki.offset_bottom = 62
+		hero_wrap.add_child(bloki)
+		column.add_child(hero_wrap)
+		var tw := create_tween().set_loops()
+		tw.tween_property(bloki, "position:y", bloki.position.y - 4.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(bloki, "position:y", bloki.position.y + 4.0, 1.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
 	var lvl: int = clampi(_unlocked() + 1, 1, 100)
 	var coin_badge: Label = null
 	if GameRoute.is_commercial_enabled():
 		var econ := Progress.economy() if Progress != null else null
-		coin_badge = UIKit.wrapping_label("Coins: %d" % (econ.balance if econ != null else 0), 16, TD35Theme.NAVY)
-		coin_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		column.add_child(coin_badge)
+		var coin_pill := PanelContainer.new()
+		coin_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		coin_pill.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.24, 0.14, 0.08, 0.88), 16))
+		var coin_row := HBoxContainer.new()
+		coin_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		coin_row.add_theme_constant_override("separation", 6)
+		coin_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(22, 22)))
+		coin_badge = UIKit.wrapping_label("Coins: %d" % (econ.balance if econ != null else 0), 16, TD35Theme.GOLD)
+		coin_badge.autowrap_mode = TextServer.AUTOWRAP_OFF
+		coin_badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		coin_row.add_child(coin_badge)
+		coin_pill.add_child(coin_row)
+		column.add_child(coin_pill)
+
 		var campaign_btn := UIKit.button("Campaign", _on_campaign)
-		TD35Theme.style_button(campaign_btn, true)
+		TD35Theme.style_warm_button(campaign_btn, "primary")
 		column.add_child(campaign_btn)
 		var shop_btn := UIKit.button("Shop", func() -> void:
 			LocalShopModal.open(self, func() -> void:
 				var e := Progress.economy() if Progress != null else null
 				if coin_badge != null and e != null:
 					coin_badge.text = "Coins: %d" % e.balance))
-		TD35Theme.style_button(shop_btn, false)
+		TD35Theme.style_warm_button(shop_btn, "gold")
 		column.add_child(shop_btn)
 	else:
-		column.add_child(UIKit.wrapping_label("Classic Level %d" % lvl, 18, TD35Theme.NAVY))
+		column.add_child(UIKit.wrapping_label("Classic Level %d" % lvl, 18, TD35Theme.PARCHMENT))
 	var play := UIKit.button("Play", _on_play)
-	TD35Theme.style_button(play, not GameRoute.is_commercial_enabled())
+	TD35Theme.style_warm_button(play, "primary" if not GameRoute.is_commercial_enabled() else "secondary")
 	column.add_child(play)
 	var levels := UIKit.button("Levels", _on_levels)
-	TD35Theme.style_button(levels, false)
+	TD35Theme.style_warm_button(levels, "secondary")
 	column.add_child(levels)
 	if bool(ProjectSettings.get_setting("gameplay/alpha30_preview_enabled", false)):
 		column.add_child(_dev_row([
@@ -97,7 +112,7 @@ func _build() -> void:
 		column.add_child(_dev_row([["TD-3.6 QA", _on_td36], ["Advanced QA", _on_advanced]]))
 		column.add_child(_dev_row([["Gate Prototype", _on_gate_proto], ["Chapter 1", _on_chapter1]]))
 	var settings := UIKit.button("Settings", _on_settings)
-	TD35Theme.style_button(settings, false)
+	TD35Theme.style_warm_button(settings, "secondary")
 	column.add_child(settings)
 
 func _dev_row(entries: Array) -> HBoxContainer:

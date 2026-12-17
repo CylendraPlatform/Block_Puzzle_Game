@@ -12,6 +12,8 @@ signal door_pulsed(gate_id: String)
 signal shown_changed
 
 const EASE_SPEED := 16.0
+const TEX_CRATE := preload("res://assets/art08/board/blockers/crate.png")
+const TEX_HIDDEN := preload("res://assets/art08/board/blockers/metal_locked.png")
 ## GP-1 step 2c feedback, skinned path only (ART_SPEC motion table). The unskinned drawing and
 ## the move / exit step times below are unchanged.
 const BUMP_TIME := 0.08
@@ -1308,6 +1310,9 @@ func _badge_on(canvas: CanvasItem, center: Vector2, text: String, r: float) -> v
 func _draw_blocker(cell: Vector2i) -> void:
 	var gap := clampf(_cell * 0.08, 2.0, 4.0)
 	var rect := Rect2(_px(cell) + Vector2(gap, gap), Vector2(_cell - gap * 2.0, _cell - gap * 2.0))
+	if TEX_CRATE != null:
+		draw_texture_rect(TEX_CRATE, rect, false)
+		return
 	_round(rect, TD35Theme.WALL, int(clampf(_cell * 0.14, 6.0, 12.0)))
 	var inset := _cell * 0.22
 	var a := _px(cell) + Vector2(inset, inset)
@@ -1320,11 +1325,14 @@ func _draw_blocker(cell: Vector2i) -> void:
 func _draw_hidden(cell: Vector2i) -> void:
 	var gap := clampf(_cell * 0.08, 2.0, 4.0)
 	var rect := Rect2(_px(cell) + Vector2(gap, gap), Vector2(_cell - gap * 2.0, _cell - gap * 2.0))
-	_round(rect, TD35Theme.FRAME, int(clampf(_cell * 0.16, 6.0, 14.0)))
+	if TEX_HIDDEN != null:
+		draw_texture_rect(TEX_HIDDEN, rect, false, Color(0.75, 0.80, 0.92, 0.95))
+	else:
+		_round(rect, TD35Theme.FRAME, int(clampf(_cell * 0.16, 6.0, 14.0)))
 	var font := ThemeDB.fallback_font
 	var fs := int(_cell * 0.5)
 	var w := font.get_string_size("?", HORIZONTAL_ALIGNMENT_CENTER, -1, fs).x
-	draw_string(font, _px(cell) + Vector2(_cell * 0.5 - w * 0.5, _cell * 0.68), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.9))
+	draw_string(font, _px(cell) + Vector2(_cell * 0.5 - w * 0.5, _cell * 0.68), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 1, 1, 0.95))
 
 func _draw_piece(id: String, geometry: Dictionary, base: Vector2, alpha: float) -> void:
 	if _dragging and id == _drag_id and alpha > 0.99:

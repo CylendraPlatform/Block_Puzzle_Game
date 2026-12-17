@@ -16,27 +16,34 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 	overlay.add_child(center)
 
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
-	card.custom_minimum_size = Vector2(320, 0)
+	card.add_theme_stylebox_override("panel", TD35Theme.parchment_card(22))
+	card.custom_minimum_size = Vector2(330, 0)
 	center.add_child(card)
 
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 10)
 	card.add_child(box)
 
-	var title := UIKit.wrapping_label("Workshop Shop", 22, TD35Theme.NAVY)
+	var title := UIKit.wrapping_label("Workshop Shop", 22, TD35Theme.INK_DARK)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
-	var bal_lbl := UIKit.wrapping_label("", 18, TD35Theme.NAVY)
+	var bal_row := HBoxContainer.new()
+	bal_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	bal_row.add_theme_constant_override("separation", 6)
+	bal_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_stack.png", Vector2(28, 28)))
+	var bal_lbl := UIKit.wrapping_label("", 18, TD35Theme.WOOD_DARK)
+	bal_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	bal_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(bal_lbl)
+	bal_lbl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bal_row.add_child(bal_lbl)
+	box.add_child(bal_row)
 
-	var note_lbl := UIKit.wrapping_label("Earn coins by clearing levels & chapters. Undo is always free.", 13, TD35Theme.FRAME)
+	var note_lbl := UIKit.wrapping_label("Earn coins by clearing levels & chapters. Undo is always free.", 13, TD35Theme.INK_MUTED)
 	note_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(note_lbl)
 
-	var feedback_lbl := UIKit.wrapping_label("", 14, TD35Theme.NAVY)
+	var feedback_lbl := UIKit.wrapping_label("", 14, TD35Theme.INK_DARK)
 	feedback_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback_lbl.visible = false
 	box.add_child(feedback_lbl)
@@ -48,7 +55,7 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 		var item_id: String = item
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
-		var info := UIKit.wrapping_label("", 15, TD35Theme.NAVY)
+		var info := UIKit.wrapping_label("", 15, TD35Theme.INK_DARK)
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var buy_btn := UIKit.button("Buy %dc" % EconomyConfig.BOOSTER_COST, func() -> void:
 			var prog := parent.get_tree().get_root().get_node_or_null("Progress")
@@ -59,6 +66,9 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 			feedback_lbl_ref.visible = true
 			if res["status"] == "ok":
 				feedback_lbl_ref.text = "Purchased %s!" % EconomyConfig.booster_label(item_id)
+				var audio := parent.get_tree().get_root().get_node_or_null("Audio")
+				if audio:
+					audio.sfx("coin_credit")
 			elif res["status"] == "insufficient_funds":
 				feedback_lbl_ref.text = "Not enough coins (need %d)." % EconomyConfig.BOOSTER_COST
 			else:
@@ -67,15 +77,15 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 				refresh_ref.call()
 			if on_changed.is_valid():
 				on_changed.call())
-		TD35Theme.style_button(buy_btn, true)
-		TD35Theme.style_compact(buy_btn)
+		TD35Theme.style_warm_button(buy_btn, "gold")
 		buy_btn.custom_minimum_size = Vector2(96, 44)
+		buy_btn.add_theme_font_size_override("font_size", 14)
 		row.add_child(info)
 		row.add_child(buy_btn)
 		box.add_child(row)
 		rows[item] = {"info": info, "btn": buy_btn}
 
-	var hint_row := UIKit.wrapping_label("In-Level Hint: %d Coins (used inside a puzzle)" % EconomyConfig.HINT_COST, 13, TD35Theme.FRAME)
+	var hint_row := UIKit.wrapping_label("In-Level Hint: %d Coins (used inside a puzzle)" % EconomyConfig.HINT_COST, 13, TD35Theme.INK_MUTED)
 	hint_row.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(hint_row)
 
@@ -83,7 +93,7 @@ static func open(parent: Control, on_changed := Callable()) -> PanelContainer:
 		overlay.queue_free()
 		if on_changed.is_valid():
 			on_changed.call())
-	TD35Theme.style_button(close_btn, false)
+	TD35Theme.style_warm_button(close_btn, "secondary")
 	box.add_child(close_btn)
 
 	var refresh_ui := func() -> void:

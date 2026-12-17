@@ -52,6 +52,7 @@ var _lip_ops: Array[Dictionary] = []
 var _piece_ops := {}
 var _piece_lifted_ops := {}
 var _piece_bodies := {}
+var _tex_cache := {}
 ## One record per opening: its gate, geometry, and prebuilt ops per look (door_key).
 var _doors: Array[Dictionary] = []
 
@@ -103,6 +104,8 @@ func _replay(item: CanvasItem, ops: Array) -> void:
 				item.draw_polyline_colors(op["p"], op["c"], float(op["w"]), true)
 			2:
 				item.draw_line(op["a"], op["b"], op["c"], float(op["w"]), true)
+			3:
+				item.draw_texture_rect(op["tex"], op["r"], false, op.get("mod", Color.WHITE))
 
 func op_count() -> int:
 	var n := _base_ops.size() + _lip_ops.size()
@@ -199,14 +202,20 @@ func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2A
 	for wall in board.get("walls", []):
 		if typeof(wall) == TYPE_ARRAY and wall.size() == 2:
 			walls[Vector2i(int(wall[0]), int(wall[1]))] = true
+	var floor_tex := _tex("res://assets/art08/board/materials/floor.png")
+	var stone_tex := _tex("res://assets/art08/board/materials/stone.png")
 	for y in g.rows:
 		for x in g.cols:
 			var rect := Rect2(g.cell_px(Vector2i(x, y)), Vector2(c, c)).grow(-inset)
 			var tile := rounded_rect(rect, c * t.cell_radius)
 			if walls.has(Vector2i(x, y)):
 				_poly(_base_ops, tile, [t.wall])
+				if stone_tex != null:
+					_tex_rect(_base_ops, stone_tex, rect, Color(0.90, 0.88, 0.85, 0.78))
 				continue
 			_poly(_base_ops, tile, vgrad(tile, rect.position.y, rect.end.y, t.cell_hi, t.cell))
+			if floor_tex != null:
+				_tex_rect(_base_ops, floor_tex, rect, Color(1, 1, 1, 0.24))
 			var r := c * t.cell_radius
 			var w := c * 0.035
 			_line(_base_ops, rect.position + Vector2(r, w * 0.5), Vector2(rect.end.x - r, rect.position.y + w * 0.5), Color(0, 0, 0, 0.22), w)
@@ -494,6 +503,11 @@ func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array
 		_poly(ops, part, [Color(0, 0, 0, 0.12)])
 	# Top face.
 	_poly(ops, body, vgrad(body, top, bottom, col.lerp(Color.WHITE, 0.20), col.lerp(Color.BLACK, 0.05)))
+	var unit_tex := _tex("res://assets/art08/board/unit_%s.png" % color_name)
+	if unit_tex != null:
+		for cell in cells:
+			var cr := Rect2(Vector2(cell) * c, Vector2(c, c)).grow(-c * 0.14)
+			_tex_rect(ops, unit_tex, cr, Color(1, 1, 1, 0.26))
 	# Soft sheen along the top of every arm (light from above), two nested bands.
 	for inner in Geometry2D.offset_polygon(body, -c * 0.10, Geometry2D.JOIN_ROUND):
 		for depth in [0.34, 0.20]:
@@ -967,6 +981,17 @@ func _poly(ops: Array[Dictionary], pts: PackedVector2Array, cols) -> void:
 
 func _line(ops: Array[Dictionary], a: Vector2, b: Vector2, color: Color, width: float) -> void:
 	ops.append({"t": 2, "a": a, "b": b, "c": color, "w": width})
+
+func _tex_rect(ops: Array[Dictionary], tex: Texture2D, r: Rect2, mod: Color = Color.WHITE) -> void:
+	if tex != null:
+		ops.append({"t": 3, "tex": tex, "r": r, "mod": mod})
+
+func _tex(path: String) -> Texture2D:
+	if _tex_cache.has(path):
+		return _tex_cache[path]
+	var t: Texture2D = load(path) if ResourceLoader.exists(path) else null
+	_tex_cache[path] = t
+	return t
 
 ## A blurred rounded-rect shadow approximated by BLUR_LAYERS stacked translucent shapes.
 func _soft(ops: Array[Dictionary], rect: Rect2, radius: float, offset: Vector2, blur: float, color: Color) -> void:

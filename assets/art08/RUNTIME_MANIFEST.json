@@ -1,0 +1,695 @@
+[
+  {
+    "src": "art_source\\ART-01\\assets\\brand\\blockscapes_logo.png",
+    "dst": "assets\\art08\\brand\\blockscapes_logo.png",
+    "size": [
+      1086,
+      362
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-01\\assets\\characters\\bloki_hero.png",
+    "dst": "assets\\art08\\brand\\bloki_hero.png",
+    "size": [
+      512,
+      768
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-01\\assets\\icons\\app_icon_master.png",
+    "dst": "assets\\art08\\brand\\app_icon_512.png",
+    "size": [
+      512,
+      512
+    ],
+    "mode": "RGB"
+  },
+  {
+    "src": "art_source\\ART-02\\assets\\backgrounds\\workshop_backdrop.png",
+    "dst": "assets\\art08\\backgrounds\\workshop_backdrop.png",
+    "size": [
+      768,
+      1365
+    ],
+    "mode": "RGB"
+  },
+  {
+    "src": "art_source\\ART-02\\assets\\backgrounds\\workshop_frame_rgba.png",
+    "dst": "assets\\art08\\backgrounds\\workshop_frame_rgba.png",
+    "size": [
+      768,
+      1365
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-03\\assets\\worlds\\sunlit_workshop_floating_island.png",
+    "dst": "assets\\art08\\worlds\\world1_workshop.png",
+    "size": [
+      768,
+      960
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-03\\assets\\worlds\\colorful_puzzle_harbor_island_diorama.png",
+    "dst": "assets\\art08\\worlds\\world2_harbor.png",
+    "size": [
+      768,
+      960
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-03\\assets\\worlds\\twilight_observatory_floating_puzzle_island.png",
+    "dst": "assets\\art08\\worlds\\world3_observatory.png",
+    "size": [
+      768,
+      960
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\node_1.png",
+    "size": [
+      188,
+      140
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\node_2.png",
+    "size": [
+      188,
+      140
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\node_3.png",
+    "size": [
+      192,
+      140
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\node_4.png",
+    "size": [
+      196,
+      144
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\banner_sm.png",
+    "size": [
+      204,
+      131
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\banner_md.png",
+    "size": [
+      344,
+      132
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\banner_lg.png",
+    "size": [
+      548,
+      132
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source/ART-03/assets/map_ui/glossy_blockscapes_map_asset_sheet.png",
+    "dst": "assets\\art08\\map\\portal.png",
+    "size": [
+      239,
+      238
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\pieces\\unit_blue.png",
+    "dst": "assets\\art08\\board\\unit_blue.png",
+    "size": [
+      92,
+      95
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\pieces\\unit_green.png",
+    "dst": "assets\\art08\\board\\unit_green.png",
+    "size": [
+      89,
+      95
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\pieces\\unit_purple.png",
+    "dst": "assets\\art08\\board\\unit_purple.png",
+    "size": [
+      93,
+      95
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\pieces\\unit_red.png",
+    "dst": "assets\\art08\\board\\unit_red.png",
+    "size": [
+      90,
+      94
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\pieces\\unit_yellow.png",
+    "dst": "assets\\art08\\board\\unit_yellow.png",
+    "size": [
+      90,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\materials\\cracked_stone.png",
+    "dst": "assets\\art08\\board\\materials\\cracked_stone.png",
+    "size": [
+      95,
+      92
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\materials\\floor.png",
+    "dst": "assets\\art08\\board\\materials\\floor.png",
+    "size": [
+      99,
+      90
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\materials\\metal.png",
+    "dst": "assets\\art08\\board\\materials\\metal.png",
+    "size": [
+      90,
+      94
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\materials\\stone.png",
+    "dst": "assets\\art08\\board\\materials\\stone.png",
+    "size": [
+      95,
+      89
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\materials\\wood.png",
+    "dst": "assets\\art08\\board\\materials\\wood.png",
+    "size": [
+      89,
+      94
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\blockers\\crate.png",
+    "dst": "assets\\art08\\board\\blockers\\crate.png",
+    "size": [
+      126,
+      115
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\blockers\\metal_locked.png",
+    "dst": "assets\\art08\\board\\blockers\\metal_locked.png",
+    "size": [
+      122,
+      115
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\blockers\\stone.png",
+    "dst": "assets\\art08\\board\\blockers\\stone.png",
+    "size": [
+      112,
+      114
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\gates\\locked_blue.png",
+    "dst": "assets\\art08\\board\\gates\\locked_blue.png",
+    "size": [
+      188,
+      128
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\gates\\locked_red.png",
+    "dst": "assets\\art08\\board\\gates\\locked_red.png",
+    "size": [
+      195,
+      130
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-04\\assets\\gates\\locked_yellow.png",
+    "dst": "assets\\art08\\board\\gates\\locked_yellow.png",
+    "size": [
+      193,
+      125
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\controls\\toggle_off.png",
+    "dst": "assets\\art08\\ui\\controls\\toggle_off.png",
+    "size": [
+      144,
+      75
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\controls\\toggle_on.png",
+    "dst": "assets\\art08\\ui\\controls\\toggle_on.png",
+    "size": [
+      141,
+      75
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\hud\\empty_bar.png",
+    "dst": "assets\\art08\\ui\\hud\\empty_bar.png",
+    "size": [
+      297,
+      70
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\hud\\hint_bubble.png",
+    "dst": "assets\\art08\\ui\\hud\\hint_bubble.png",
+    "size": [
+      214,
+      95
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\back.png",
+    "dst": "assets\\art08\\ui\\icons\\back.png",
+    "size": [
+      84,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\check.png",
+    "dst": "assets\\art08\\ui\\icons\\check.png",
+    "size": [
+      91,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\close.png",
+    "dst": "assets\\art08\\ui\\icons\\close.png",
+    "size": [
+      82,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\forward.png",
+    "dst": "assets\\art08\\ui\\icons\\forward.png",
+    "size": [
+      84,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\help.png",
+    "dst": "assets\\art08\\ui\\icons\\help.png",
+    "size": [
+      84,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\home.png",
+    "dst": "assets\\art08\\ui\\icons\\home.png",
+    "size": [
+      85,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\info.png",
+    "dst": "assets\\art08\\ui\\icons\\info.png",
+    "size": [
+      85,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\lock.png",
+    "dst": "assets\\art08\\ui\\icons\\lock.png",
+    "size": [
+      93,
+      103
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\music.png",
+    "dst": "assets\\art08\\ui\\icons\\music.png",
+    "size": [
+      72,
+      72
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\pause.png",
+    "dst": "assets\\art08\\ui\\icons\\pause.png",
+    "size": [
+      85,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\plus.png",
+    "dst": "assets\\art08\\ui\\icons\\plus.png",
+    "size": [
+      97,
+      96
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\reset.png",
+    "dst": "assets\\art08\\ui\\icons\\reset.png",
+    "size": [
+      87,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\settings.png",
+    "dst": "assets\\art08\\ui\\icons\\settings.png",
+    "size": [
+      85,
+      84
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\sound_off.png",
+    "dst": "assets\\art08\\ui\\icons\\sound_off.png",
+    "size": [
+      65,
+      72
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\icons\\sound_on.png",
+    "dst": "assets\\art08\\ui\\icons\\sound_on.png",
+    "size": [
+      67,
+      72
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\panels\\dark_header.png",
+    "dst": "assets\\art08\\ui\\panels\\dark_header.png",
+    "size": [
+      341,
+      85
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-05\\assets\\panels\\wood_header.png",
+    "dst": "assets\\art08\\ui\\panels\\wood_header.png",
+    "size": [
+      314,
+      75
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\celebration\\laurel.png",
+    "dst": "assets\\art08\\ui\\celebration\\laurel.png",
+    "size": [
+      137,
+      93
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\celebration\\medal_gold.png",
+    "dst": "assets\\art08\\ui\\celebration\\medal_gold.png",
+    "size": [
+      118,
+      118
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\celebration\\trophy.png",
+    "dst": "assets\\art08\\ui\\celebration\\trophy.png",
+    "size": [
+      114,
+      100
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\currency\\coin_pile.png",
+    "dst": "assets\\art08\\ui\\currency\\coin_pile.png",
+    "size": [
+      123,
+      83
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\currency\\coin_single.png",
+    "dst": "assets\\art08\\ui\\currency\\coin_single.png",
+    "size": [
+      97,
+      97
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\currency\\coin_stack.png",
+    "dst": "assets\\art08\\ui\\currency\\coin_stack.png",
+    "size": [
+      119,
+      94
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\stars\\star_earned.png",
+    "dst": "assets\\art08\\ui\\stars\\star_earned.png",
+    "size": [
+      115,
+      106
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-06\\assets\\stars\\star_unearned.png",
+    "dst": "assets\\art08\\ui\\stars\\star_unearned.png",
+    "size": [
+      116,
+      101
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\burst.png",
+    "dst": "assets\\art08\\vfx\\burst.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\confetti_chip.png",
+    "dst": "assets\\art08\\vfx\\confetti_chip.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\dust_puff.png",
+    "dst": "assets\\art08\\vfx\\dust_puff.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\freeze_flake.png",
+    "dst": "assets\\art08\\vfx\\freeze_flake.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\hint_ring.png",
+    "dst": "assets\\art08\\vfx\\hint_ring.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\soft_glow.png",
+    "dst": "assets\\art08\\vfx\\soft_glow.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\sparkle.png",
+    "dst": "assets\\art08\\vfx\\sparkle.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\vfx\\unlock_ring.png",
+    "dst": "assets\\art08\\vfx\\unlock_ring.png",
+    "size": [
+      256,
+      256
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\blocker_remove.wav",
+    "dst": "assets\\audio\\art08\\blocker_remove.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\challenge_failed.wav",
+    "dst": "assets\\audio\\art08\\challenge_failed.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\coin_credit.wav",
+    "dst": "assets\\audio\\art08\\coin_credit.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\counter_tick.wav",
+    "dst": "assets\\audio\\art08\\counter_tick.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\extra_time.wav",
+    "dst": "assets\\audio\\art08\\extra_time.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\freeze.wav",
+    "dst": "assets\\audio\\art08\\freeze.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\gate_exit.wav",
+    "dst": "assets\\audio\\art08\\gate_exit.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\hidden_reveal.wav",
+    "dst": "assets\\audio\\art08\\hidden_reveal.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\hint.wav",
+    "dst": "assets\\audio\\art08\\hint.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\invalid_move.wav",
+    "dst": "assets\\audio\\art08\\invalid_move.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\lock_open.wav",
+    "dst": "assets\\audio\\art08\\lock_open.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\piece_pickup.wav",
+    "dst": "assets\\audio\\art08\\piece_pickup.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\piece_slide_end.wav",
+    "dst": "assets\\audio\\art08\\piece_slide_end.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\star_award.wav",
+    "dst": "assets\\audio\\art08\\star_award.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\timer_warning.wav",
+    "dst": "assets\\audio\\art08\\timer_warning.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\ui_tap.wav",
+    "dst": "assets\\audio\\art08\\ui_tap.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\undo.wav",
+    "dst": "assets\\audio\\art08\\undo.wav"
+  },
+  {
+    "src": "art_source\\ART-07\\assets\\audio\\victory.wav",
+    "dst": "assets\\audio\\art08\\victory.wav"
+  }
+]

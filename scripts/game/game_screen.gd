@@ -209,38 +209,61 @@ func _analytics(event: String, params: Dictionary) -> void:
 
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(TD35Theme.make_bg())
+	TD35Theme.make_workshop_bg(self)
 	var safe := SafeArea.new()
 	add_child(safe)
 	var column := UIKit.column(safe)
 	column.add_theme_constant_override("separation", 8)
+	var bar_card := PanelContainer.new()
+	bar_card.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.20, 0.12, 0.06, 0.86), 16))
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 4)
-	var pause := UIKit.button("Pause", _on_pause)
-	TD35Theme.style_compact(pause)
-	pause.custom_minimum_size = Vector2(54, 44)
-	pause.clip_text = true
-	pause.add_theme_font_size_override("font_size", 11)
+	bar.add_theme_constant_override("separation", 6)
+	var pause := UIKit.button("", _on_pause)
+	TD35Theme.style_warm_button(pause, "secondary")
+	pause.custom_minimum_size = Vector2(48, 48)
+	pause.tooltip_text = "Pause"
+	var pause_tex: Texture2D = load("res://assets/art08/ui/icons/pause.png") if ResourceLoader.exists("res://assets/art08/ui/icons/pause.png") else null
+	if pause_tex != null:
+		pause.icon = pause_tex
+		pause.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pause.expand_icon = true
+	else:
+		pause.text = "Pause"
+		pause.custom_minimum_size = Vector2(68, 48)
 	pause.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var restart_top := UIKit.button("Reset", _on_restart)
-	TD35Theme.style_compact(restart_top)
-	restart_top.custom_minimum_size = Vector2(54, 44)
-	restart_top.clip_text = true
-	restart_top.add_theme_font_size_override("font_size", 11)
+	var restart_top := UIKit.button("", _on_restart)
+	TD35Theme.style_warm_button(restart_top, "secondary")
+	restart_top.custom_minimum_size = Vector2(48, 48)
+	restart_top.tooltip_text = "Reset"
+	var reset_tex: Texture2D = load("res://assets/art08/ui/icons/reset.png") if ResourceLoader.exists("res://assets/art08/ui/icons/reset.png") else null
+	if reset_tex != null:
+		restart_top.icon = reset_tex
+		restart_top.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		restart_top.expand_icon = true
+	else:
+		restart_top.text = "Reset"
+		restart_top.custom_minimum_size = Vector2(68, 48)
 	restart_top.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_title = Label.new()
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 15)
-	_title.add_theme_color_override("font_color", TD35Theme.NAVY)
+	_title.add_theme_font_size_override("font_size", 16)
+	_title.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
 	_title.clip_text = true
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var undo := UIKit.button("Undo", _on_undo)
-	TD35Theme.style_compact(undo)
-	undo.custom_minimum_size = Vector2(54, 44)
-	undo.clip_text = true
-	undo.add_theme_font_size_override("font_size", 11)
+	var undo := UIKit.button("", _on_undo)
+	TD35Theme.style_warm_button(undo, "secondary")
+	undo.custom_minimum_size = Vector2(48, 48)
+	undo.tooltip_text = "Undo"
+	var undo_tex: Texture2D = load("res://assets/art08/ui/icons/back.png") if ResourceLoader.exists("res://assets/art08/ui/icons/back.png") else null
+	if undo_tex != null:
+		undo.icon = undo_tex
+		undo.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		undo.expand_icon = true
+	else:
+		undo.text = "Undo"
+		undo.custom_minimum_size = Vector2(68, 48)
 	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# Title with the move count & optional timer under it.
 	var heading := VBoxContainer.new()
@@ -251,19 +274,20 @@ func _build() -> void:
 	_moves = Label.new()
 	_moves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_moves.add_theme_font_size_override("font_size", 14)
-	_moves.add_theme_color_override("font_color", TD35Theme.FRAME)
+	_moves.add_theme_color_override("font_color", TD35Theme.GOLD)
 	heading.add_child(_moves)
 	_timer_label = Label.new()
 	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_timer_label.visible = false
 	_timer_label.add_theme_font_size_override("font_size", 13)
-	_timer_label.add_theme_color_override("font_color", TD35Theme.NAVY)
+	_timer_label.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
 	heading.add_child(_timer_label)
 	bar.add_child(pause)
 	bar.add_child(restart_top)
 	bar.add_child(heading)
 	bar.add_child(undo)
-	column.add_child(bar)
+	bar_card.add_child(bar)
+	column.add_child(bar_card)
 	_board = BoardViewV2.new()
 	_board.center_vertically = true
 	_board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -279,22 +303,28 @@ func _build() -> void:
 	_assist_bar.add_theme_constant_override("separation", 6)
 	_assist_bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	_assist_bar.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
-	_coin_lbl = UIKit.wrapping_label("", 13, TD35Theme.NAVY)
+	_assist_bar.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(20, 20)))
+	_coin_lbl = UIKit.wrapping_label("", 14, TD35Theme.GOLD)
+	_coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_coin_lbl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_assist_bar.add_child(_coin_lbl)
 	_hint_btn = UIKit.button("Hint 30c", _on_hint)
-	TD35Theme.style_compact(_hint_btn)
-	_hint_btn.custom_minimum_size = Vector2(56, 40)
+	TD35Theme.style_warm_button(_hint_btn, "gold")
+	_hint_btn.custom_minimum_size = Vector2(92, 44)
+	_hint_btn.add_theme_font_size_override("font_size", 13)
 	_assist_bar.add_child(_hint_btn)
 	_extra_time_btn = UIKit.button("+15s", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_EXTRA_TIME))
-	TD35Theme.style_compact(_extra_time_btn)
-	_extra_time_btn.custom_minimum_size = Vector2(56, 40)
+	TD35Theme.style_warm_button(_extra_time_btn, "secondary")
+	_extra_time_btn.custom_minimum_size = Vector2(72, 44)
+	_extra_time_btn.add_theme_font_size_override("font_size", 13)
 	_assist_bar.add_child(_extra_time_btn)
 	_freeze_btn = UIKit.button("Freeze", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_FREEZE_TIMER))
-	TD35Theme.style_compact(_freeze_btn)
-	_freeze_btn.custom_minimum_size = Vector2(56, 40)
+	TD35Theme.style_warm_button(_freeze_btn, "secondary")
+	_freeze_btn.custom_minimum_size = Vector2(82, 44)
+	_freeze_btn.add_theme_font_size_override("font_size", 13)
 	_assist_bar.add_child(_freeze_btn)
 	column.add_child(_assist_bar)
-	_assist_note = UIKit.wrapping_label("", 14, TD35Theme.NAVY)
+	_assist_note = UIKit.wrapping_label("", 14, TD35Theme.PARCHMENT)
 	_assist_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_assist_note.visible = false
 	column.add_child(_assist_note)
@@ -302,7 +332,7 @@ func _build() -> void:
 	# door's current and next colour. Hidden when the level has nothing to explain (Classic).
 	# The note area is capped at NOTE_MAX_SHARE of the screen height and scrolls past that, so a
 	# long condition never squeezes the board (R2-V01).
-	_gate_note = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
+	_gate_note = UIKit.wrapping_label("", 15, TD35Theme.PARCHMENT)
 	_gate_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_gate_note_box = ScrollContainer.new()
 	_gate_note_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -316,28 +346,37 @@ func _build() -> void:
 	_win_layer = win["layer"]
 	_win_card = win["card"]
 	var wv: VBoxContainer = win["box"]
-	_win_name = UIKit.wrapping_label("", 20, TD35Theme.NAVY)
+	wv.add_theme_constant_override("separation", 5)
+	var celeb_row := HBoxContainer.new()
+	celeb_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	celeb_row.add_theme_constant_override("separation", 8)
+	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/celebration/laurel.png", Vector2(24, 24)))
+	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(28, 34)))
+	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/celebration/trophy.png", Vector2(24, 24)))
+	wv.add_child(celeb_row)
+	wv.move_child(celeb_row, 1)
+	_win_name = UIKit.wrapping_label("", 18, TD35Theme.INK_DARK)
 	wv.add_child(_win_name)
-	wv.move_child(_win_name, 1)
+	wv.move_child(_win_name, 2)
 	_win_star_row = StarRow.new()
-	_win_star_row.custom_minimum_size = Vector2(180, 52)
+	_win_star_row.custom_minimum_size = Vector2(180, 40)
 	_win_star_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	wv.add_child(_win_star_row)
-	wv.move_child(_win_star_row, 2)
-	_win_stars = UIKit.wrapping_label("", 26, TD35Theme.NAVY)
+	wv.move_child(_win_star_row, 3)
+	_win_stars = UIKit.wrapping_label("", 22, TD35Theme.WOOD_DARK)
 	wv.add_child(_win_stars)
-	wv.move_child(_win_stars, 3)
-	_win_best = UIKit.wrapping_label("", 15, TD35Theme.FRAME)
+	wv.move_child(_win_stars, 4)
+	_win_best = UIKit.wrapping_label("", 14, TD35Theme.INK_MUTED)
 	wv.add_child(_win_best)
-	wv.move_child(_win_best, 4)
-	_win_coins = UIKit.wrapping_label("", 16, TD35Theme.NAVY)
+	wv.move_child(_win_best, 5)
+	_win_coins = UIKit.wrapping_label("", 15, TD35Theme.WOOD_DARK)
 	_win_coins.visible = false
 	wv.add_child(_win_coins)
-	wv.move_child(_win_coins, 5)
-	_save_note = UIKit.wrapping_label("", 15, TD35Theme.NAVY)
+	wv.move_child(_win_coins, 6)
+	_save_note = UIKit.wrapping_label("", 13, TD35Theme.INK_DARK)
 	_save_note.visible = false
 	wv.add_child(_save_note)
-	wv.move_child(_save_note, 6)
+	wv.move_child(_save_note, 7)
 	_retry = _modal_button(wv, "Retry Save", _on_retry_save, false)
 	_retry.visible = false
 	_next = _modal_button(wv, "Next", _on_next, true)
@@ -373,15 +412,16 @@ func _build() -> void:
 func _modal(safe: Node, heading: String) -> Dictionary:
 	var modal := UIKit.modal(safe, heading)
 	var card: PanelContainer = modal["card"]
-	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	card.add_theme_stylebox_override("panel", TD35Theme.parchment_card(22))
 	var title := (modal["box"] as VBoxContainer).get_child(0) as Label
 	if title != null:
-		title.add_theme_color_override("font_color", TD35Theme.NAVY)
+		title.add_theme_color_override("font_color", TD35Theme.INK_DARK)
 	return modal
 
 func _modal_button(box: VBoxContainer, text: String, callback: Callable, primary: bool) -> Button:
 	var b := UIKit.button(text, callback)
-	TD35Theme.style_button(b, primary)
+	TD35Theme.style_warm_button(b, "primary" if primary else "secondary")
+	b.custom_minimum_size = Vector2(0, UIKit.touch_size(48))
 	box.add_child(b)
 	return b
 
@@ -513,6 +553,9 @@ func _on_hint() -> void:
 	_assist_note.text = _format_hint_action(res["action"])
 	_assist_note.visible = true
 	econ.mark_hint_delivered(req_id)
+	if Audio:
+		Audio.sfx("hint")
+	_spawn_vfx("res://assets/art08/vfx/hint_ring.png", _board.size * 0.5)
 	_refresh_assist_bar()
 
 func _on_use_booster(item: String) -> void:
@@ -556,6 +599,9 @@ func _on_use_booster(item: String) -> void:
 	_reserved_boosters.append(tx_id)
 	_assist_note.text = "Activated %s!" % EconomyConfig.booster_label(item)
 	_assist_note.visible = true
+	if Audio:
+		Audio.sfx("extra_time" if item == EconomyConfig.BOOSTER_EXTRA_TIME else "freeze")
+	_spawn_vfx("res://assets/art08/vfx/sparkle.png" if item == EconomyConfig.BOOSTER_EXTRA_TIME else "res://assets/art08/vfx/freeze_flake.png", _board.size * 0.5)
 	_refresh()
 
 # --- Level flow ----------------------------------------------------------------------------
@@ -693,6 +739,15 @@ func _on_commit(action: PuzzleAction) -> void:
 	if Audio:
 		Audio.sfx("exit" if leaving else "slide")
 		Audio.haptic(18 if leaving else 8)
+		for ev in applied.get("events", []):
+			if ev is PuzzleEvent:
+				match ev.type:
+					PuzzleEvent.GATE_UNLOCKED: Audio.sfx("lock_open")
+					PuzzleEvent.BLOCKER_REMOVED: Audio.sfx("blocker_remove")
+					PuzzleEvent.PIECE_REVEALED: Audio.sfx("hidden_reveal")
+					PuzzleEvent.GATE_COUNTER_CHANGED: Audio.sfx("counter_tick")
+	if leaving:
+		_spawn_vfx("res://assets/art08/vfx/burst.png", _board.size * 0.5)
 	_refresh()
 	if _session.is_won() and not _challenge.is_failed():
 		_record_win()
@@ -864,6 +919,8 @@ func _exit_tree() -> void:
 
 func _show_challenge_failed() -> void:
 	_board.set_locked(true)
+	if Audio:
+		Audio.sfx("challenge_failed")
 	_challenge_fail_note.text = "Time ran out on this optional challenge." if _challenge.state == ChallengeSession.State.FAILED_TIME else "Move budget exceeded on this optional challenge."
 	_challenge_fail_layer.visible = true
 
@@ -899,7 +956,7 @@ func _process(delta: float) -> void:
 		_challenge.tick()
 		if _timer_label.visible:
 			_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
-			_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.NAVY))
+			_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.PARCHMENT))
 		if _challenge.is_failed() and not _challenge_fail_layer.visible:
 			_show_challenge_failed()
 			return
@@ -935,6 +992,8 @@ func _on_undo() -> void:
 	_board.set_locked(false)
 	if not _session.undo():
 		return
+	if Audio:
+		Audio.sfx("undo")
 	_score.on_undo()
 	_active_hint = {}
 	if _assist_note != null:
@@ -1023,3 +1082,28 @@ func _leave(path: String) -> void:
 	if Settings:
 		Settings.custom_level = null
 	GameRoute.go(get_tree(), path)
+
+func _spawn_vfx(res_path: String, center_px: Vector2) -> void:
+	if _board == null or OS.has_feature("headless") or DisplayServer.get_name().to_lower().contains("headless"):
+		return
+	if not ResourceLoader.exists(res_path):
+		return
+	var tex: Texture2D = load(res_path)
+	if tex == null:
+		return
+	var fx := TextureRect.new()
+	fx.texture = tex
+	fx.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fx.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx.size = Vector2(96, 96)
+	fx.position = center_px - Vector2(48, 48)
+	fx.pivot_offset = Vector2(48, 48)
+	fx.scale = Vector2(0.55, 0.55)
+	fx.modulate = Color(1, 1, 1, 0.92)
+	_board.add_child(fx)
+	var tw := fx.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(fx, "scale", Vector2(1.25, 1.25), 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(fx, "modulate:a", 0.0, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(fx.queue_free)

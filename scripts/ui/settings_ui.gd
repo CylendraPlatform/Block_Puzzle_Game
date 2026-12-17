@@ -7,23 +7,34 @@ func _ready() -> void:
 	_build()
 
 func _build() -> void:
-	var root := UIKit.column(UIKit.mount(self))
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	TD35Theme.make_workshop_bg(self)
+	var safe := SafeArea.new()
+	add_child(safe)
+	var root := UIKit.column(safe)
 
 	var bar := HBoxContainer.new()
 	bar.add_theme_constant_override("separation", 12)
 	var back := UIKit.button("Back", _on_back)
 	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	back.custom_minimum_size = Vector2(120, UIKit.touch_size(UIKit.TOUCH_H))
+	back.custom_minimum_size = Vector2(120, UIKit.touch_size(56))
+	TD35Theme.style_warm_button(back, "secondary")
 	bar.add_child(back)
-	var title := UIKit.wrapping_label("Settings", 26)
+	var title := UIKit.wrapping_label("Settings", 28, TD35Theme.PARCHMENT)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	bar.add_child(title)
 	root.add_child(bar)
 
+	var panel := PanelContainer.new()
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", TD35Theme.parchment_card(22))
+	root.add_child(panel)
+
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	root.add_child(scroll)
+	panel.add_child(scroll)
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 16)
@@ -50,6 +61,7 @@ func _appearance_row() -> HBoxContainer:
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.custom_minimum_size = Vector2(0, UIKit.touch_size(UIKit.TOUCH_H))
 	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", TD35Theme.INK_DARK)
 	row.add_child(l)
 	var pick := OptionButton.new()
 	pick.custom_minimum_size = Vector2(200, UIKit.touch_size(UIKit.TOUCH_H))
@@ -72,6 +84,7 @@ func _shop_row() -> HBoxContainer:
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", TD35Theme.INK_DARK)
 	l.custom_minimum_size = Vector2(0, UIKit.touch_size(UIKit.TOUCH_H))
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.text = "Remove Ads (dev simulation, no charge)"
@@ -107,6 +120,7 @@ func _toggle(label: String, value: bool, cb: Callable) -> HBoxContainer:
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.custom_minimum_size = Vector2(0, UIKit.touch_size(UIKit.TOUCH_H))
 	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", TD35Theme.INK_DARK)
 	row.add_child(l)
 	var cb_btn := CheckButton.new()
 	cb_btn.custom_minimum_size = Vector2(UIKit.touch_size(UIKit.TOUCH_H), UIKit.touch_size(UIKit.TOUCH_H))
