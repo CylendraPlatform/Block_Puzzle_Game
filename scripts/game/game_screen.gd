@@ -29,6 +29,7 @@ var _earned := 0
 ## retried) | failed (neither written: not durable) | read_only (newer save found).
 var _save_status := ""
 var _board: BoardViewV2
+var _gate_rows: VBoxContainer
 var _title: Label
 var _title_sub: Label
 var _moves: Label
@@ -279,23 +280,26 @@ func _build() -> void:
 
 	# Instructions / Gate conditions parchment card
 	_gate_card = PanelContainer.new()
-	_gate_card.add_theme_stylebox_override("panel", BSDesign.box(BSDesign.PARCHMENT, 14, BSDesign.GOLD_500, 2, 2, 12, 8))
+	_gate_card.add_theme_stylebox_override("panel", BSDesign.box(BSDesign.PARCHMENT, BSDesign.px(14.0, s), BSDesign.GOLD_500, BSDesign.px(2.0, s), BSDesign.px(2.0, s), BSDesign.px(16.0, s), BSDesign.px(10.0, s)))
 	_gate_card.visible = false
-	_gate_note = UIKit.wrapping_label("", 13, BSDesign.TEXT_ON_LIGHT)
-	BSDesign.apply_label(_gate_note, 13, 700, BSDesign.TEXT_ON_LIGHT, false)
-	_gate_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_gate_note = UIKit.wrapping_label("", BSDesign.px(16.0, s), BSDesign.TEXT_ON_LIGHT)
+	_gate_note.visible = false
+	add_child(_gate_note)
+	_gate_rows = VBoxContainer.new()
+	_gate_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_gate_rows.add_theme_constant_override("separation", BSDesign.px(6.0, s))
 	_gate_note_box = ScrollContainer.new()
 	_gate_note_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_gate_note_box.visible = false
-	_gate_note_box.add_child(_gate_note)
+	_gate_note_box.add_child(_gate_rows)
 	_gate_card.add_child(_gate_note_box)
 	column.add_child(_gate_card)
-	_gate_note.minimum_size_changed.connect(_fit_gate_note)
+	_gate_rows.minimum_size_changed.connect(_fit_gate_note)
 	get_viewport().size_changed.connect(_fit_gate_note)
 	_board.shown_changed.connect(_refresh_gate_note)
 
-	_assist_note = UIKit.wrapping_label("", 13, BSDesign.GOLD_300)
-	BSDesign.apply_label(_assist_note, 13, 700, BSDesign.GOLD_300, true)
+	_assist_note = UIKit.wrapping_label("", BSDesign.px(14.0, s), BSDesign.GOLD_300)
+	BSDesign.apply_label(_assist_note, BSDesign.px(14.0, s), 700, BSDesign.GOLD_300, true)
 	_assist_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_assist_note.visible = false
 	column.add_child(_assist_note)
@@ -395,15 +399,53 @@ func _notification(what: int) -> void:
 func _refresh_gate_note() -> void:
 	var notes := _board.gate_notes()
 	_gate_note.text = "\n".join(notes)
+	if _gate_rows != null:
+		for c in _gate_rows.get_children():
+			c.queue_free()
+		var s := BSDesign.ui_scale(self)
+		for line in notes:
+			_gate_rows.add_child(_make_instruction_row(str(line), s))
 	_gate_note_box.visible = not notes.is_empty()
 	if _gate_card != null:
 		_gate_card.visible = not notes.is_empty()
 	_fit_gate_note()
 
+func _make_instruction_row(line: String, s: float) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", BSDesign.px(8.0, s))
+	var lower := line.to_lower()
+	if "locked" in lower and ResourceLoader.exists("res://assets/art08/ui/icons/lock.png"):
+		var lock_ic := TD35Theme.make_art_rect("res://assets/art08/ui/icons/lock.png", Vector2(20.0 * s, 20.0 * s))
+		lock_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(lock_ic)
+	var swatch_col := ""
+	for cname in ["red", "blue", "yellow", "green", "purple"]:
+		if cname in lower:
+			swatch_col = cname
+			break
+	if swatch_col != "":
+		var pill := PanelContainer.new()
+		pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pill.add_theme_stylebox_override("panel", BSDesign.box(TD35Theme.piece_color(swatch_col), BSDesign.px(6.0, s), Color(0, 0, 0, 0.35), 1, 0, BSDesign.px(6.0, s), BSDesign.px(2.0, s)))
+		var g_lbl := Label.new()
+		g_lbl.text = ThemeTokens.glyph_for(swatch_col)
+		BSDesign.apply_label(g_lbl, BSDesign.px(12.0, s), 800, BSDesign.TEXT_ON_DARK, true)
+		pill.add_child(g_lbl)
+		row.add_child(pill)
+	var lbl := UIKit.wrapping_label(line, BSDesign.px(16.0, s), BSDesign.TEXT_ON_LIGHT)
+	BSDesign.apply_label(lbl, BSDesign.px(16.0, s), 600, BSDesign.TEXT_ON_LIGHT, false)
+	lbl.add_theme_constant_override("line_spacing", BSDesign.px(3.0, s))
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(lbl)
+	return row
+
 ## Note area height: the text's own height, at most NOTE_MAX_SHARE of the screen.
 func _fit_gate_note() -> void:
 	var cap := get_viewport_rect().size.y * NOTE_MAX_SHARE
-	_gate_note_box.custom_minimum_size.y = minf(_gate_note.get_combined_minimum_size().y, cap)
+	var content_h := _gate_rows.get_combined_minimum_size().y if _gate_rows != null else _gate_note.get_combined_minimum_size().y
+	_gate_note_box.custom_minimum_size.y = minf(content_h, cap)
 
 func _refresh() -> void:
 	_moves.text = _challenge.objective_text(_score.moves)

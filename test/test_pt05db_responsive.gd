@@ -83,6 +83,20 @@ func _run() -> void:
 		gs.queue_free()
 		await process_frame
 
+		# 4. RV5 Locked Gate & Instruction Card Check (a11 has locked gate)
+		GameLaunch.commercial("a11")
+		var gs_lock: Control = load(GameRoute.V2_SCENE).instantiate()
+		root.add_child(gs_lock)
+		for _f in 6:
+			await process_frame
+		if gs_lock._board != null and gs_lock._board.gate_notes().size() > 0:
+			_ok(gs_lock._gate_card.visible and gs_lock._gate_rows.get_child_count() == gs_lock._board.gate_notes().size(),
+				"%dx%d Locked gate renders structured _gate_rows (%d)" % [sz.x, sz.y, gs_lock._gate_rows.get_child_count()])
+			_ok(gs_lock._gate_card.global_position.y >= gs_lock._board.global_position.y + gs_lock._board.frame_rect().end.y - 2.0,
+				"%dx%d Instruction card stays below board frame" % [sz.x, sz.y])
+		gs_lock.queue_free()
+		await process_frame
+
 	GameLaunch.campaign_store_dir = prev_dir
 	ProjectSettings.set_setting(GameRoute.COMMERCIAL_SETTING, prev_comm)
 	ProjectSettings.set_setting(GameRoute.ENGINE_SETTING, prev_eng)

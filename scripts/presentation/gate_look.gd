@@ -33,10 +33,12 @@ static func describe(definition: Dictionary, gate: Dictionary, state: PuzzleStat
 	var glyphs: Array[String] = []
 	for c in colours:
 		glyphs.append(ThemeTokens.glyph_for(c))
+	var mode := str(gstate.get("mode", "OPEN"))
 	var look := {
 		"id": gid, "colours": colours, "glyphs": glyphs, "switching": switching,
 		"next_colour": "", "next_glyph": "",
-		"locked": str(gstate.get("mode", "OPEN")) == "LOCKED",
+		"mode": mode,
+		"locked": mode == "LOCKED",
 		"remaining": int(gstate.get("counter_remaining", -1)),
 		"mechanism": "", "join": "", "requirements": [], "sequence": [], "text": "",
 	}

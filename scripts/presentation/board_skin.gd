@@ -255,19 +255,20 @@ func _build_channel(gate: Dictionary, rect: Rect2, g: BoardGeometry, chans: Arra
 func door_colour(colours: Array, locked: bool) -> Color:
 	var door: Color = tokens.piece_color(str(colours[0])) if colours.size() == 1 else tokens.tray_bot
 	if locked:
-		door = door.darkened(0.45)
-		door.s *= 0.5
+		door = door.darkened(0.55)
+		door.s *= 0.38
 	return door
 
-## Look key of a door: its accepted colours and lock state.
-static func door_key(colours: Array, locked: bool) -> String:
-	return ",".join(PackedStringArray(colours)) + ("|locked" if locked else "")
+## Look key of a door: its accepted colours, lock state, and mode.
+static func door_key(colours: Array, locked: bool, mode: String = "") -> String:
+	var m := mode if mode != "" else ("LOCKED" if locked else "OPEN")
+	return ",".join(PackedStringArray(colours)) + ("|locked" if locked else ("|closed" if m == "CLOSED" else ""))
 
 ## Prebuilt ops of door `i` for a look (built now if the look was not foreseen).
-func door_ops(i: int, colours: Array, locked: bool) -> Array:
-	var key := door_key(colours, locked)
+func door_ops(i: int, colours: Array, locked: bool, mode: String = "") -> Array:
+	var key := door_key(colours, locked, mode)
 	if not (_doors[i]["looks"] as Dictionary).has(key):
-		_door_look(i, colours, locked)
+		_door_look(i, colours, locked, mode)
 	return _doors[i]["looks"][key]
 
 ## Look of every door in `shown`, by gate id: what draw_doors replays (tests compare it with state).
@@ -275,7 +276,8 @@ func door_plan(definition: Dictionary, shown: PuzzleState) -> Dictionary:
 	var plan := {}
 	for door in _doors:
 		var look := GateLook.describe(definition, door["gate"], shown)
-		plan[str(look["id"])] = {"key": door_key(look["colours"], bool(look["locked"])), "colours": look["colours"], "locked": bool(look["locked"])}
+		var m := str(look.get("mode", "OPEN"))
+		plan[str(look["id"])] = {"key": door_key(look["colours"], bool(look["locked"]), m), "colours": look["colours"], "locked": bool(look["locked"]), "mode": m}
 	return plan
 
 ## Replays each door's look for `shown` (the view's doors layer).
@@ -284,7 +286,7 @@ func draw_doors(item: CanvasItem, definition: Dictionary, shown: PuzzleState) ->
 		return
 	for i in _doors.size():
 		var look := GateLook.describe(definition, _doors[i]["gate"], shown)
-		_replay(item, door_ops(i, look["colours"], bool(look["locked"])))
+		_replay(item, door_ops(i, look["colours"], bool(look["locked"]), str(look.get("mode", "OPEN"))))
 
 ## Current tint of door `i` in `shown` (door pulses follow the live colour).
 func live_door_colour(i: int, definition: Dictionary, shown: PuzzleState) -> Color:
@@ -293,15 +295,16 @@ func live_door_colour(i: int, definition: Dictionary, shown: PuzzleState) -> Col
 	var look := GateLook.describe(definition, _doors[i]["gate"], shown)
 	return door_colour(look["colours"], bool(look["locked"]))
 
-func _door_look(i: int, colours: Array, locked: bool) -> void:
+func _door_look(i: int, colours: Array, locked: bool, mode: String = "") -> void:
 	var ops: Array[Dictionary] = []
-	_build_door(ops, _doors[i], colours if not colours.is_empty() else ["red"], locked)
-	_doors[i]["looks"][door_key(colours, locked)] = ops
+	var m := mode if mode != "" else ("LOCKED" if locked else "OPEN")
+	_build_door(ops, _doors[i], colours if not colours.is_empty() else ["red"], locked, m)
+	_doors[i]["looks"][door_key(colours, locked, m)] = ops
 
 ## One door look: channel floor tinted by the door, the threshold strip, then either the exit
-## chevron (open) or a bar across the channel (locked; the view puts its padlock on the bar),
+## chevron (open) or a bar across the channel (locked/closed; the view puts its padlock on locked),
 ## and one colour symbol per accepted colour on the channel floor.
-func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, locked: bool) -> void:
+func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, locked: bool, mode: String = "OPEN") -> void:
 	var gate: Dictionary = record["gate"]
 	var rect: Rect2 = record["rect"]
 	var g: BoardGeometry = record["g"]
@@ -349,14 +352,15 @@ func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, loc
 	# ART-09 gate artwork (HD-F04: module length = 1 cell pitch, repeated across gate span)
 	var gate_color := str(colours[0]) if colours.size() == 1 else ""
 	var is_horiz := (side == "top" or side == "bottom")
-	if locked:
-		# A bar across the channel where the chevron would be: the door reads shut by shape.
+	var is_closed_unlocked := (not locked and mode == "CLOSED")
+	if locked or is_closed_unlocked:
+		# A bar across the channel: locked uses dark steel + gold trim; closed-unlocked uses slate shutter.
 		var bar_len := (rect.size * across).length() - c * 0.14
-		var bar_w := c * 0.13
+		var bar_w := c * (0.16 if locked else 0.13)
 		var mid: Vector2 = record["lock_point"]
 		var bar := Rect2(mid - (across * bar_len + outward.abs() * bar_w) * 0.5, across * bar_len + outward.abs() * bar_w)
-		_poly(ops, rounded_rect(bar, bar_w * 0.5), [Color("#F5B82E") if not is_horiz else t.wall])
-		_poly(ops, rounded_rect(bar.grow(-c * 0.025), bar_w * 0.35), [Color("#3A3D4D") if not is_horiz else Color(t.cell_hi, 0.9)])
+		_poly(ops, rounded_rect(bar, bar_w * 0.5), [Color("#F5B82E") if (locked and not is_horiz) else (t.wall if locked else Color("#9AA4BA"))])
+		_poly(ops, rounded_rect(bar.grow(-c * 0.025), bar_w * 0.35), [Color("#252836") if locked else Color("#464D63")])
 	else:
 		# One chevron pointing out.
 		var tip := base_pt + outward * (depth * 0.70 + k2)
@@ -365,12 +369,13 @@ func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, loc
 
 	if gate_color in ["red", "blue", "yellow", "green", "purple"]:
 		var g_dir := "horizontal" if is_horiz else "vertical"
-		var g_state := "closed" if (locked and is_horiz) else "open"
+		var g_state := "closed" if ((locked or is_closed_unlocked) and is_horiz) else "open"
 		var g_path := "res://assets/art08/gates/%s/%s_%s.png" % [g_dir, gate_color, g_state]
 		var g_tex := _gate_atlas(g_path, is_horiz)
 		if g_tex != null:
 			var span := maxi(1, int(round((rect.size * across).length() / maxf(c, 1.0))))
 			var thick := clampf(depth * 0.92, c * 0.34, c * 0.52)
+			var g_mod := Color(0.38, 0.38, 0.45, 0.95) if locked else (Color(0.84, 0.86, 0.92, 0.92) if is_closed_unlocked else Color.WHITE)
 			for m in span:
 				var mod_rect: Rect2
 				if is_horiz:
@@ -381,7 +386,7 @@ func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, loc
 					var my := rect.position.y + float(m) * c
 					var mx := (board.position.x - thick * 0.65) if side == "left" else (board.end.x - thick * 0.35)
 					mod_rect = Rect2(mx, my, thick, c)
-				_tex_rect(ops, g_tex, mod_rect, Color(0.72, 0.72, 0.78, 1.0) if (locked and not is_horiz) else Color.WHITE)
+				_tex_rect(ops, g_tex, mod_rect, g_mod)
 	# One colour symbol per accepted colour, side by side across the channel floor. A single
 	# colour keeps the original pale-on-tint look; several colours each draw in their own colour.
 	var r := c * 0.075

@@ -850,7 +850,9 @@ func _draw_gate(gate: Dictionary, cols: int, rows: int) -> void:
 	# for a color-switching gate, a locked style + lock glyph while LOCKED, a counter badge.
 	var gid := str(gate.get("id", ""))
 	var gstate: Dictionary = shown_state().gates.get(gid, {})
-	var locked := str(gstate.get("mode", "OPEN")) == "LOCKED"
+	var mode := str(gstate.get("mode", "OPEN"))
+	var locked := mode == "LOCKED"
+	var closed_unlocked := mode == "CLOSED"
 	var color_name := "red"
 	if GateRules.is_color_switching(gate):
 		color_name = GateRules.scheduled_color(gate, int(gstate.get("phase", 0)))
@@ -860,8 +862,11 @@ func _draw_gate(gate: Dictionary, cols: int, rows: int) -> void:
 			color_name = str(accepts[0])
 	var color := TD35Theme.piece_color(color_name)
 	if locked:
-		color = color.darkened(0.45)
-		color.s *= 0.5
+		color = color.darkened(0.55)
+		color.s *= 0.38
+	elif closed_unlocked:
+		color = color.darkened(0.22)
+		color.s *= 0.72
 	var slot := gate_slot(gate, cols, rows)
 	if slot.size == Vector2.ZERO:
 		return
@@ -1278,21 +1283,30 @@ func gate_slot(gate: Dictionary, cols: int, rows: int) -> Rect2:
 func _glyph_lock(center: Vector2) -> void:
 	_glyph_lock_on(self, center)
 
+const TEX_GATE_LOCK := preload("res://assets/art08/ui/icons/lock.png")
+
 ## Padlock on any canvas. `open` lifts the shackle off to one side (the unlock flash), so the
 ## change reads by shape as well as by the bar disappearing.
 func _glyph_lock_on(canvas: CanvasItem, center: Vector2, open := false, alpha := 1.0) -> void:
-	var s := clampf(_cell * 0.22, 8.0, 20.0)
+	var s := clampf(_cell * 0.36, 14.0, 38.0)
+	var badge_r := s * 0.62
+	canvas.draw_circle(center, badge_r, Color(0.06, 0.08, 0.16, 0.92 * alpha))
+	canvas.draw_arc(center, badge_r, 0.0, TAU, 24, Color(0.96, 0.72, 0.18, alpha), maxf(1.8, s * 0.10))
+	if not open and TEX_GATE_LOCK != null:
+		var icon_sz := s * 0.88
+		canvas.draw_texture_rect(TEX_GATE_LOCK, Rect2(center - Vector2(icon_sz * 0.5, icon_sz * 0.5), Vector2(icon_sz, icon_sz)), false, Color(1, 1, 1, alpha))
+		return
 	var ink := Color(0, 0, 0, 0.85 * alpha)
 	var white := Color(1, 1, 1, alpha)
-	var body := Rect2(center - Vector2(s * 0.5, s * 0.1), Vector2(s, s * 0.7))
+	var body := Rect2(center - Vector2(s * 0.34, s * 0.05), Vector2(s * 0.68, s * 0.46))
 	canvas.draw_rect(body, white)
-	canvas.draw_rect(body, ink, false, maxf(1.5, s * 0.08))
-	var r := s * 0.32
-	var hinge := center - Vector2(0, s * 0.1)
+	canvas.draw_rect(body, ink, false, maxf(1.5, s * 0.07))
+	var r := s * 0.22
+	var hinge := center - Vector2(0, s * 0.05)
 	if open:
-		hinge += Vector2(s * 0.3, -s * 0.28)
-	canvas.draw_arc(hinge, r, PI, TAU, 10, white, maxf(2.0, s * 0.12))
-	canvas.draw_circle(center + Vector2(0, s * 0.22), maxf(1.5, s * 0.08), ink)
+		hinge += Vector2(s * 0.22, -s * 0.18)
+	canvas.draw_arc(hinge, r, PI, TAU, 10, white, maxf(2.0, s * 0.10))
+	canvas.draw_circle(center + Vector2(0, s * 0.16), maxf(1.5, s * 0.07), ink)
 
 ## A high-contrast numeric badge (counter remaining), legible on a dense small screen.
 func _badge(center: Vector2, text: String) -> void:
