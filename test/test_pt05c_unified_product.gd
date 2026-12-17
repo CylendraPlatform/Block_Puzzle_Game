@@ -84,13 +84,13 @@ func _run() -> void:
 	await process_frame
 	var mbtns := _find_buttons(menu)
 	var mlabels := _find_labels(menu)
-	_ok(mbtns.has("Play Level 1") and mbtns.has("Campaign") and mbtns.has("Shop") and mbtns.has("Settings"), "2. MainMenu shows Play Level 1, Campaign, Shop, Settings")
+	_ok(mbtns.has("Play") and mbtns.has("Campaign") and mbtns.has("Shop") and mbtns.has("Settings"), "2. MainMenu shows Play, Campaign, Shop, Settings")
 	_ok(not mbtns.has("Levels") and not mbtns.has("Editor") and not mbtns.has("Depth A (6x6)") and not mbtns.has("A: Teach (a03)"), "MainMenu hides Levels and all dev/diagnostic routes")
-	_ok("Coins: 100" in mlabels, "MainMenu displays actual initialized wallet (Coins: 100)")
+	_ok("100" in mlabels, "MainMenu displays actual initialized wallet (100)")
 
-	# Play Level 1 -> GameLaunch.commercial("a01")
+	# Play -> GameLaunch.commercial("a01")
 	GameRoute.navigate_hook = func(_p: String) -> void: pass
-	(mbtns["Play Level 1"] as Button).pressed.emit()
+	(mbtns["Play"] as Button).pressed.emit()
 	var req := GameLaunch.take_request()
 	_ok(str(req["campaign"]) == CampaignCatalog.COMMERCIAL and str(req["level_id"]) == "a01", "3. Play opens a01 in COMMERCIAL campaign")
 	GameRoute.navigate_hook = Callable()

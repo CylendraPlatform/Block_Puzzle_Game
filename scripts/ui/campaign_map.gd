@@ -1,21 +1,63 @@
 extends Control
-## Player-facing commercial campaign map (R3-03).
-## Displays validated chapters & stable-ID level nodes using the Carved Pearl visual system,
-## backed by Progress.store_for(CampaignCatalog.COMMERCIAL) and CampaignProgress.
+## Player-facing commercial campaign map (PT-05D-B: 02 Sunlit Workshop, 03 Coastal Harbor,
+## 04 Twilight Observatory). Uses proportional HexLevelNodes, dotted progression trail,
+## world switcher, and authoritative ProgressStore + CampaignProgress.
+
+const WORLD_ARTS := [
+	"res://assets/art08/worlds/world1_workshop.png",
+	"res://assets/art08/worlds/world2_harbor.png",
+	"res://assets/art08/worlds/world3_observatory.png",
+]
+const WORLD_NAMES := ["Sunlit Workshop", "Coastal Harbor", "Twilight Observatory"]
+## Exact normalized node positions from PT-05D-A SCREEN_LAYOUTS.json (360x800 reference).
+const NODE_POS_REF := [
+	Vector2(70, 642), Vector2(158, 674), Vector2(246, 634), Vector2(230, 554),
+	Vector2(134, 530), Vector2(60, 466), Vector2(138, 406), Vector2(240, 386),
+	Vector2(212, 308), Vector2(110, 270),
+]
 
 var _catalog_override: Variant = null
 var _store: ProgressStore = null
 var _chapters: Array = []
 var _resume_id := ""
-var _level_buttons: Dictionary = {}   # level_id -> Button
+var _level_buttons: Dictionary = {}   # level_id -> HexLevelNode (Button)
 var _resume_btn: Button
 var _coin_lbl: Label
-var _shop_btn: Button
 var _status_card: PanelContainer
 var _status_label: Label
 var _reload_btn: Button
-var _scroll: ScrollContainer
-var _content_box: VBoxContainer
+
+var _world_idx := 0
+var _world_bg: TextureRect
+var _world_title_lbl: Label
+var _world_sub_lbl: Label
+var _locked_banner: PanelContainer
+var _locked_banner_lbl: Label
+var _world_label_btn: Button
+var _prev_world_btn: Button
+var _next_world_btn: Button
+var _trail_layer: Control
+var _nodes_layer: Control
+var _world_pages: Array[Control] = []
+
+class TrailCanvas extends Control:
+	var points: PackedVector2Array = PackedVector2Array()
+	var completed_edges := 0
+	func _draw() -> void:
+		if points.size() < 2:
+			return
+		for i in points.size() - 1:
+			var a := points[i]
+			var b := points[i + 1]
+			var dist := a.distance_to(b)
+			var steps := maxi(2, int(dist / 12.0))
+			var col := BSDesign.GOLD_300 if i < completed_edges else Color(0.82, 0.85, 0.94, 0.72)
+			for s in range(1, steps):
+				var p := a.lerp(b, float(s) / float(steps))
+				draw_circle(p, 4.5, Color(0.04, 0.06, 0.14, 0.65))
+				draw_circle(p, 2.8, col)
+
+var _trail_draw: TrailCanvas
 
 func _ready() -> void:
 	_build_shell()
@@ -23,9 +65,11 @@ func _ready() -> void:
 
 func refresh() -> void:
 	_level_buttons.clear()
-	for child in _content_box.get_children():
-		_content_box.remove_child(child)
-		child.queue_free()
+	for p in _world_pages:
+		if is_instance_valid(p):
+			p.queue_free()
+	_world_pages.clear()
+
 	if not GameRoute.is_commercial_enabled():
 		_show_blocked("Campaign is currently unavailable.")
 		return
@@ -45,85 +89,271 @@ func refresh() -> void:
 	_update_storage_banner()
 	var econ: EconomyStore = prog.economy()
 	if _coin_lbl != null:
-		_coin_lbl.text = "%dc" % econ.balance if econ != null else "--"
+		_coin_lbl.text = "%d" % econ.balance if econ != null else "--"
 	_resume_id = CampaignProgress.resume_level_id(_store, CampaignCatalog.COMMERCIAL, _chapters)
-	var mand_done := CampaignProgress.all_mandatory_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
 	var all_levels_done := CampaignProgress.all_levels_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
 	if _resume_btn != null:
 		_resume_btn.disabled = _resume_id == ""
-		_resume_btn.text = "Replay" if all_levels_done else "Resume"
-	if mand_done:
-		_add_completion_banner(all_levels_done)
+		_resume_btn.text = "Replay" if all_levels_done else ("World %d / %d" % [_world_idx + 1, maxi(1, _chapters.size())])
+	if all_levels_done and _status_card != null and not _status_card.visible:
+		_status_label.text = "All Available Levels Complete!"
+		_reload_btn.visible = false
+		_status_card.visible = true
+	elif CampaignProgress.all_mandatory_completed(_store, CampaignCatalog.COMMERCIAL, _chapters) and _status_card != null and not _status_card.visible:
+		_status_label.text = "Mandatory Campaign Complete!"
+		_reload_btn.visible = false
+		_status_card.visible = true
+
+	var target_world := 0
+	var global_offset := 0
 	for ch_idx in _chapters.size():
-		_add_chapter_card(_chapters[ch_idx], ch_idx)
+		var ch: Dictionary = _chapters[ch_idx]
+		var levels: Array = ch.get("levels", [])
+		var page := Control.new()
+		UIKit.fill(page)
+		page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_nodes_layer.add_child(page)
+		_world_pages.append(page)
+		for i in levels.size():
+			var lv: Dictionary = levels[i]
+			var lid := str(lv.get("id", ""))
+			if lid == _resume_id:
+				target_world = ch_idx
+			var playable := CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
+			var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
+			var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
+			var is_resume := (lid == _resume_id and not completed)
+			var state := "completed" if completed else ("current" if is_resume else ("available" if playable else "locked"))
+			var node := HexLevelNode.new()
+			node.configure(global_offset + i + 1, state, stars)
+			node.pressed.connect(_on_level_pressed.bind(lid))
+			_level_buttons[lid] = node
+			page.add_child(node)
+		global_offset += levels.size()
+
+	_world_idx = clampi(target_world, 0, maxi(0, _chapters.size() - 1))
+	_apply_world_view()
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	TD35Theme.make_workshop_bg(self)
+	var bg_fill := ColorRect.new()
+	bg_fill.color = BSDesign.NAVY_900
+	UIKit.fill(bg_fill)
+	add_child(bg_fill)
+
+	_world_bg = TextureRect.new()
+	_world_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_world_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	UIKit.fill(_world_bg)
+	_world_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_world_bg)
+
+	# Tone-down overlay so baked gold platforms don't compete with real HexLevelNodes
+	var tone := ColorRect.new()
+	tone.color = Color(0.05, 0.08, 0.18, 0.28)
+	UIKit.fill(tone)
+	tone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(tone)
+
+	# Top & bottom scrims (matching SCREEN_LAYOUTS.json 170px top / 100px bottom)
+	var top_scrim := TextureRect.new()
+	top_scrim.texture = _grad_tex(Color(0.04, 0.07, 0.18, 0.85), Color(0.04, 0.07, 0.18, 0.0))
+	top_scrim.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_scrim.custom_minimum_size = Vector2(0, 170)
+	top_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(top_scrim)
+
+	var bot_scrim := TextureRect.new()
+	bot_scrim.texture = _grad_tex(Color(0.04, 0.07, 0.18, 0.0), Color(0.04, 0.07, 0.18, 0.88))
+	bot_scrim.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	bot_scrim.offset_top = -100
+	bot_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bot_scrim)
+
+	_trail_layer = Control.new()
+	UIKit.fill(_trail_layer)
+	_trail_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_trail_layer)
+	_trail_draw = TrailCanvas.new()
+	UIKit.fill(_trail_draw)
+	_trail_draw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_trail_layer.add_child(_trail_draw)
+
+	_nodes_layer = Control.new()
+	UIKit.fill(_nodes_layer)
+	_nodes_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_nodes_layer)
+
 	var safe := SafeArea.new()
+	safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(safe)
 	var root_col := UIKit.column(safe)
-	root_col.add_theme_constant_override("separation", 12)
+	root_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_col.add_theme_constant_override("separation", 8)
 
-	# Header bar: Back | Campaign | Coins | Shop | Resume
-	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 8)
-	var back_btn := UIKit.button("Back", _on_back)
-	TD35Theme.style_warm_button(back_btn, "secondary")
-	back_btn.custom_minimum_size = Vector2(76, 46)
-	back_btn.add_theme_font_size_override("font_size", 15)
-	bar.add_child(back_btn)
-	var title := UIKit.wrapping_label("Campaign", 20, TD35Theme.PARCHMENT)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bar.add_child(title)
-	var coin_row := HBoxContainer.new()
-	coin_row.add_theme_constant_override("separation", 4)
-	coin_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(20, 20)))
-	_coin_lbl = UIKit.wrapping_label("", 15, TD35Theme.GOLD)
-	_coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-	coin_row.add_child(_coin_lbl)
-	bar.add_child(coin_row)
-	_shop_btn = UIKit.button("Shop", func() -> void:
+	# Top HUD: circular Back + Wallet
+	var top_bar := HBoxContainer.new()
+	top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var back_btn := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/back.png", "Back", _on_back, "Back")
+	top_bar.add_child(back_btn)
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top_bar.add_child(sp)
+	var wallet := BSDesign.make_wallet_pill(func() -> void:
 		LocalShopModal.open(self, func() -> void:
 			var prog := get_tree().get_root().get_node_or_null("Progress")
 			var econ: EconomyStore = prog.economy() if prog != null else null
 			if _coin_lbl != null and econ != null:
-				_coin_lbl.text = "%dc" % econ.balance))
-	TD35Theme.style_warm_button(_shop_btn, "gold")
-	_shop_btn.custom_minimum_size = Vector2(68, 46)
-	_shop_btn.add_theme_font_size_override("font_size", 15)
-	bar.add_child(_shop_btn)
-	_resume_btn = UIKit.button("Resume", _on_resume)
-	TD35Theme.style_warm_button(_resume_btn, "primary")
-	_resume_btn.custom_minimum_size = Vector2(88, 46)
-	_resume_btn.add_theme_font_size_override("font_size", 15)
-	bar.add_child(_resume_btn)
-	root_col.add_child(bar)
+				_coin_lbl.text = "%d" % econ.balance))
+	_coin_lbl = wallet["label"]
+	top_bar.add_child(wallet["panel"])
+	root_col.add_child(top_bar)
 
-	# Storage status / recovery banner (shown on read_only, warnings, or blocked store)
+	# World title panel
+	var title_info := BSDesign.make_title_panel("Sunlit Workshop", "★ 0/30 · 0/10 levels", true)
+	var title_panel: PanelContainer = title_info["panel"]
+	title_panel.custom_minimum_size = Vector2(260, 60)
+	_world_title_lbl = title_info["title"]
+	_world_sub_lbl = title_info["subtitle"]
+	root_col.add_child(title_panel)
+
+	# Locked world banner
+	_locked_banner = PanelContainer.new()
+	_locked_banner.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_locked_banner.visible = false
+	_locked_banner.add_theme_stylebox_override("panel", BSDesign.box(Color("#1A2342"), 12, BSDesign.GOLD_500, 1, 1, 12, 6))
+	var lb_row := HBoxContainer.new()
+	lb_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	lb_row.add_theme_constant_override("separation", 6)
+	lb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/icons/lock.png", Vector2(18, 18)))
+	_locked_banner_lbl = Label.new()
+	BSDesign.apply_label(_locked_banner_lbl, 13, 700, BSDesign.TEXT_ON_DARK, false)
+	lb_row.add_child(_locked_banner_lbl)
+	_locked_banner.add_child(lb_row)
+	root_col.add_child(_locked_banner)
+
+	# Storage / completion status banner
 	_status_card = PanelContainer.new()
-	_status_card.add_theme_stylebox_override("panel", TD35Theme.card_box())
+	_status_card.add_theme_stylebox_override("panel", BSDesign.box(BSDesign.PARCHMENT, 14, BSDesign.GOLD_500, 2, 2, 12, 8))
 	_status_card.visible = false
 	var status_row := HBoxContainer.new()
 	status_row.add_theme_constant_override("separation", 8)
-	_status_label = UIKit.wrapping_label("", 14, TD35Theme.NAVY)
+	_status_label = UIKit.wrapping_label("", 13, BSDesign.TEXT_ON_LIGHT)
 	_status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status_row.add_child(_status_label)
 	_reload_btn = UIKit.button("Reload", _on_reload_storage)
-	TD35Theme.style_compact(_reload_btn)
+	BSDesign.style_secondary_btn(_reload_btn, 13)
+	_reload_btn.custom_minimum_size = Vector2(76, 40)
 	status_row.add_child(_reload_btn)
 	_status_card.add_child(status_row)
 	root_col.add_child(_status_card)
 
-	_scroll = ScrollContainer.new()
-	_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_content_box = VBoxContainer.new()
-	_content_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_content_box.add_theme_constant_override("separation", 14)
-	_scroll.add_child(_content_box)
-	root_col.add_child(_scroll)
+	var mid_spacer := Control.new()
+	mid_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	mid_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root_col.add_child(mid_spacer)
+
+	# Bottom world switcher: [<]  [World X / 3]  [>]
+	var nav := HBoxContainer.new()
+	nav.alignment = BoxContainer.ALIGNMENT_CENTER
+	nav.add_theme_constant_override("separation", 14)
+	_prev_world_btn = BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/back.png", "Previous World", func() -> void: _switch_world(-1), "<")
+	nav.add_child(_prev_world_btn)
+
+	_resume_btn = UIKit.button("World 1 / 3", _on_resume)
+	BSDesign.style_primary_btn(_resume_btn, 16)
+	_resume_btn.custom_minimum_size = Vector2(136, 44)
+	_resume_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	nav.add_child(_resume_btn)
+
+	_next_world_btn = BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/forward.png", "Next World", func() -> void: _switch_world(1), ">")
+	nav.add_child(_next_world_btn)
+	root_col.add_child(nav)
+
+	resized.connect(_layout_nodes)
+
+func _apply_world_view() -> void:
+	if _chapters.is_empty():
+		return
+	var ch: Dictionary = _chapters[_world_idx]
+	var ch_id := str(ch.get("id", ""))
+	var ch_unlocked := CampaignProgress.is_chapter_unlocked(_store, CampaignCatalog.COMMERCIAL, _chapters, ch_id)
+	var art_path: String = WORLD_ARTS[mini(_world_idx, WORLD_ARTS.size() - 1)]
+	if ResourceLoader.exists(art_path):
+		_world_bg.texture = load(art_path)
+	_world_bg.modulate = Color.WHITE if ch_unlocked else Color(0.65, 0.68, 0.78, 1.0)
+
+	var levels: Array = ch.get("levels", [])
+	var mand_total := 0
+	var mand_done := 0
+	var stars_earned := 0
+	for lv in levels:
+		var d: Dictionary = lv
+		var st := _store.stars(CampaignCatalog.COMMERCIAL, str(d.get("id", "")))
+		stars_earned += st
+		if bool(d.get("mandatory", true)):
+			mand_total += 1
+			if st >= 1:
+				mand_done += 1
+	_world_title_lbl.text = WORLD_NAMES[_world_idx] if _world_idx < WORLD_NAMES.size() else str(ch.get("title", ch_id))
+	_world_sub_lbl.text = "★ %d/%d · %d/%d levels" % [stars_earned, levels.size() * 3, mand_done, mand_total]
+
+	_locked_banner.visible = not ch_unlocked
+	if not ch_unlocked:
+		_locked_banner_lbl.text = "Complete World %d to unlock" % _world_idx
+
+	_prev_world_btn.disabled = (_world_idx <= 0)
+	_next_world_btn.disabled = (_world_idx >= _chapters.size() - 1)
+	var all_levels_done := CampaignProgress.all_levels_completed(_store, CampaignCatalog.COMMERCIAL, _chapters)
+	_resume_btn.text = "Replay" if all_levels_done else ("World %d / %d" % [_world_idx + 1, _chapters.size()])
+	_resume_btn.disabled = (_resume_id == "")
+
+	for i in _world_pages.size():
+		_world_pages[i].visible = (i == _world_idx)
+	_layout_nodes()
+
+func _layout_nodes() -> void:
+	if _world_pages.is_empty() or _world_idx >= _world_pages.size():
+		return
+	var w := size.x if size.x > 0.0 else 360.0
+	var h := size.y if size.y > 0.0 else 800.0
+	var sx := w / 360.0
+	var sy := h / 800.0
+	var page := _world_pages[_world_idx]
+	var pts := PackedVector2Array()
+	var completed_edges := 0
+	for idx in page.get_child_count():
+		var node := page.get_child(idx) as HexLevelNode
+		if node == null:
+			continue
+		var ref: Vector2 = NODE_POS_REF[mini(idx, NODE_POS_REF.size() - 1)]
+		var px := Vector2(ref.x * sx, ref.y * sy)
+		node.position = px
+		pts.append(px + Vector2(27.0, 26.0))
+		if node.node_state == "completed":
+			completed_edges = idx + 1
+	_trail_draw.points = pts
+	_trail_draw.completed_edges = completed_edges
+	_trail_draw.queue_redraw()
+
+func _switch_world(delta: int) -> void:
+	var next := clampi(_world_idx + delta, 0, maxi(0, _chapters.size() - 1))
+	if next != _world_idx:
+		_world_idx = next
+		_apply_world_view()
+
+func _grad_tex(top: Color, bot: Color) -> GradientTexture2D:
+	var g := Gradient.new()
+	g.set_color(0, top)
+	g.set_color(1, bot)
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill_from = Vector2(0, 0)
+	t.fill_to = Vector2(0, 1)
+	t.width = 4
+	t.height = 64
+	return t
 
 func _show_blocked(msg: String) -> void:
 	_chapters = []
@@ -148,233 +378,24 @@ func _update_storage_banner() -> void:
 	else:
 		_status_card.visible = false
 
-func _add_completion_banner(all_levels_done: bool) -> void:
-	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	if all_levels_done:
-		box.add_child(UIKit.wrapping_label("All Available Levels Complete!", 18, TD35Theme.NAVY))
-		box.add_child(UIKit.wrapping_label("Replay any level below to improve your stars.", 14, TD35Theme.FRAME))
-	else:
-		box.add_child(UIKit.wrapping_label("Mandatory Campaign Complete!", 18, TD35Theme.NAVY))
-		box.add_child(UIKit.wrapping_label("Optional levels remain available below.", 14, TD35Theme.FRAME))
-	card.add_child(box)
-	_content_box.add_child(card)
-
-func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
-	var ch_id := str(ch.get("id", ""))
-	var ch_unlocked := CampaignProgress.is_chapter_unlocked(_store, CampaignCatalog.COMMERCIAL, _chapters, ch_id)
-	var levels: Array = ch.get("levels", [])
-	var mand_total := 0
-	var mand_done := 0
-	var stars_earned := 0
-	var stars_total := levels.size() * 3
-	for lv in levels:
-		var d: Dictionary = lv
-		var lid := str(d.get("id", ""))
-		var st := _store.stars(CampaignCatalog.COMMERCIAL, lid)
-		stars_earned += st
-		if bool(d.get("mandatory", true)):
-			mand_total += 1
-			if st >= 1:
-				mand_done += 1
-
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", TD35Theme.parchment_card(22))
-	var world_arts := [
-		"res://assets/art08/worlds/world1_workshop.png",
-		"res://assets/art08/worlds/world2_harbor.png",
-		"res://assets/art08/worlds/world3_observatory.png",
-	]
-	var bg_tex := TD35Theme.make_art_rect(world_arts[mini(ch_idx, world_arts.size() - 1)])
-	bg_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg_tex.modulate = Color(1, 1, 1, 0.92 if ch_unlocked else 0.55)
-	var scrim := ColorRect.new()
-	scrim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scrim.color = Color(0.14, 0.08, 0.04, 0.36 if ch_unlocked else 0.58)
-	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var vbox := VBoxContainer.new()
-	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox.add_theme_constant_override("separation", 6)
-
-	# Chapter header
-	var hdr_panel := PanelContainer.new()
-	hdr_panel.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.18, 0.10, 0.05, 0.84), 14))
-	var hdr := HBoxContainer.new()
-	hdr.add_theme_constant_override("separation", 8)
-	var world_titles := ["World 1 — Sunlit Workshop", "World 2 — Coastal Harbor", "World 3 — Twilight Observatory"]
-	var ch_title := UIKit.wrapping_label(world_titles[ch_idx] if ch_idx < world_titles.size() else str(ch.get("title", ch_id)), 18, TD35Theme.PARCHMENT)
-	ch_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	ch_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hdr.add_child(ch_title)
-	var badge_text := "%d/%d  ★ %d/%d" % [mand_done, mand_total, stars_earned, stars_total] if ch_unlocked else "Locked"
-	var badge := Label.new()
-	badge.text = badge_text
-	badge.add_theme_font_size_override("font_size", 14)
-	badge.add_theme_color_override("font_color", TD35Theme.GOLD if ch_unlocked else Color(0.85, 0.80, 0.75))
-	hdr.add_child(badge)
-	hdr_panel.add_child(hdr)
-	vbox.add_child(hdr_panel)
-
-	# Winding 2-column compact level node grid over the world diorama
-	var node_grid := VBoxContainer.new()
-	node_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	node_grid.add_theme_constant_override("separation", 10)
-	var global_offset := 0
-	for prev_i in ch_idx:
-		global_offset += (_chapters[prev_i].get("levels", []) as Array).size()
-
-	var row_idx := 0
-	var idx := 0
-	while idx < levels.size():
-		if row_idx > 0:
-			var vconn_row := HBoxContainer.new()
-			vconn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-			var vconn := ColorRect.new()
-			vconn.custom_minimum_size = Vector2(4, 10)
-			vconn.color = TD35Theme.GOLD if ch_unlocked else Color(0.65, 0.62, 0.56, 0.55)
-			vconn_row.add_child(vconn)
-			node_grid.add_child(vconn_row)
-
-		var pair_row := HBoxContainer.new()
-		pair_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pair_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		pair_row.add_theme_constant_override("separation", 14)
-
-		var pair_indices: Array[int] = [idx]
-		if idx + 1 < levels.size():
-			pair_indices.append(idx + 1)
-		if row_idx % 2 == 1 and pair_indices.size() == 2:
-			pair_indices = [idx + 1, idx]
-
-		for p_pos in pair_indices.size():
-			if p_pos > 0:
-				var hconn := ColorRect.new()
-				hconn.custom_minimum_size = Vector2(22, 4)
-				hconn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				hconn.color = TD35Theme.GOLD if ch_unlocked else Color(0.65, 0.62, 0.56, 0.55)
-				pair_row.add_child(hconn)
-
-			var i: int = pair_indices[p_pos]
-			var lv: Dictionary = levels[i]
-			var lid := str(lv.get("id", ""))
-			var playable := CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
-			var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
-			var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
-			var is_resume := (lid == _resume_id and not completed)
-			var disp_num := global_offset + i + 1
-
-			var node_col := VBoxContainer.new()
-			node_col.alignment = BoxContainer.ALIGNMENT_CENTER
-			node_col.add_theme_constant_override("separation", 3)
-
-			var btn := UIKit.button("%d" % disp_num, _on_level_pressed.bind(lid))
-			btn.custom_minimum_size = Vector2(66, 56)
-			btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			TD35Theme.style_warm_button(btn, "primary" if is_resume else ("gold" if completed else "secondary"))
-			btn.add_theme_font_size_override("font_size", 20)
-			if not playable:
-				var lock_tex: Texture2D = load("res://assets/art08/ui/icons/lock.png") if ResourceLoader.exists("res://assets/art08/ui/icons/lock.png") else null
-				if lock_tex != null:
-					btn.icon = lock_tex
-					btn.expand_icon = true
-			btn.disabled = not playable
-			_level_buttons[lid] = btn
-			node_col.add_child(btn)
-
-			var sub_row := HBoxContainer.new()
-			sub_row.alignment = BoxContainer.ALIGNMENT_CENTER
-			sub_row.add_theme_constant_override("separation", 2)
-			if completed:
-				for s_i in 3:
-					var spath := "res://assets/art08/ui/stars/star_earned.png" if s_i < stars else "res://assets/art08/ui/stars/star_unearned.png"
-					sub_row.add_child(TD35Theme.make_art_rect(spath, Vector2(14, 14)))
-			else:
-				var st_lbl := Label.new()
-				st_lbl.text = "Next" if is_resume else ("Ready" if playable else "Locked")
-				st_lbl.add_theme_font_size_override("font_size", 11)
-				st_lbl.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
-				sub_row.add_child(st_lbl)
-			node_col.add_child(sub_row)
-			pair_row.add_child(node_col)
-
-		node_grid.add_child(pair_row)
-		idx += 2
-		row_idx += 1
-
-	vbox.add_child(node_grid)
-
-	var inner_margin := MarginContainer.new()
-	inner_margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inner_margin.add_theme_constant_override("margin_left", 6)
-	inner_margin.add_theme_constant_override("margin_right", 6)
-	inner_margin.add_theme_constant_override("margin_top", 6)
-	inner_margin.add_theme_constant_override("margin_bottom", 6)
-	inner_margin.add_child(vbox)
-
-	var bg_wrap := MarginContainer.new()
-	bg_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bg_wrap.add_child(bg_tex)
-	bg_wrap.add_child(scrim)
-	bg_wrap.add_child(inner_margin)
-	card.add_child(bg_wrap)
-	_content_box.add_child(card)
-
-func _add_world_preview_card(title_text: String, art_path: String, subtitle_text: String) -> void:
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
-	var wrap := MarginContainer.new()
-	wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var bg := TD35Theme.make_svg(art_path, Vector2(0, 110))
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(1, 1, 1, 0.55)
-	wrap.add_child(bg)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 4)
-	var hdr := HBoxContainer.new()
-	hdr.add_child(TD35Theme.make_svg("res://assets/design/pt02/lock_badge.svg", Vector2(24, 24)))
-	var t := UIKit.wrapping_label(title_text, 16, TD35Theme.NAVY)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hdr.add_child(t)
-	box.add_child(hdr)
-	box.add_child(UIKit.wrapping_label(subtitle_text, 13, TD35Theme.FRAME))
-	wrap.add_child(box)
-	card.add_child(wrap)
-	_content_box.add_child(card)
-
-static func _star_glyphs(n: int) -> String:
-	var s := ""
-	for i in 3:
-		s += "★" if i < n else "☆"
-	return s
-
-func _on_level_pressed(lid: String) -> void:
-	if not GameRoute.is_commercial_enabled() or _store == null:
-		return
-	if not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid):
-		return
-	if Settings:
-		Settings.custom_level = null
-	if not GameLaunch.commercial(lid):
-		return
-	var err := GameRoute.go(get_tree(), GameRoute.V2_SCENE)
-	if err != OK:
-		GameLaunch.clear()
-
-func _on_resume() -> void:
-	if _resume_id != "":
-		_on_level_pressed(_resume_id)
-
 func _on_reload_storage() -> void:
 	var prog := get_tree().get_root().get_node_or_null("Progress")
 	if prog != null:
 		prog.reload_commercial_store()
 	refresh()
+
+func _on_level_pressed(lid: String) -> void:
+	if _store == null or not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid):
+		return
+	if Settings:
+		Settings.custom_level = null
+	if GameLaunch.commercial(lid):
+		GameRoute.go(get_tree(), GameRoute.V2_SCENE)
+
+func _on_resume() -> void:
+	if _resume_id == "" or _store == null:
+		return
+	_on_level_pressed(_resume_id)
 
 func _on_back() -> void:
 	GameLaunch.clear()

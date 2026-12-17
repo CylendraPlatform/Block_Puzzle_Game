@@ -58,6 +58,17 @@ static func carved_pearl() -> ThemeTokens:
 	var t := ThemeTokens.new()
 	t.id = "carved_pearl"
 	t.display_name = "Carved Pearl"
+	t.tray_top = Color("#B8743A")
+	t.tray_bot = Color("#5A2E14")
+	t.tray_side = Color("#3D1E0B")
+	t.tray_hi = Color("#F5B82E")
+	t.floor_top = Color("#1F193B")
+	t.floor_bot = Color("#140F28")
+	t.cell_hi = Color("#2A2147")
+	t.cell = Color("#1A1530")
+	t.wall = Color("#2E2648")
+	t.hole = Color("#0D0A1A")
+	return t
 	return t
 
 ## Palette only (render_art_selection.py "glass"); not offered until its skin ships, so

@@ -30,8 +30,13 @@ var _earned := 0
 var _save_status := ""
 var _board: BoardViewV2
 var _title: Label
+var _title_sub: Label
 var _moves: Label
+var _timer_panel: PanelContainer
 var _timer_label: Label
+var _timer_icon: TextureRect
+var _timer_warning_state := false
+var _gate_card: PanelContainer
 var _challenge := ChallengeSession.new()
 var _challenge_cfg: Dictionary = {}
 var _gate_note: Label
@@ -213,86 +218,48 @@ func _build() -> void:
 	var safe := SafeArea.new()
 	add_child(safe)
 	var column := UIKit.column(safe)
-	column.add_theme_constant_override("separation", 8)
-	var bar_card := PanelContainer.new()
-	bar_card.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.20, 0.12, 0.06, 0.86), 16))
+	column.add_theme_constant_override("separation", 6)
+
+	# Top HUD: circular Pause + Reset (left), Wallet pill (right)
 	var bar := HBoxContainer.new()
-	bar.add_theme_constant_override("separation", 6)
-	var pause := UIKit.button("", _on_pause)
-	TD35Theme.style_warm_button(pause, "secondary")
-	pause.custom_minimum_size = Vector2(48, 48)
-	pause.tooltip_text = "Pause"
-	var pause_tex: Texture2D = load("res://assets/art08/ui/icons/pause.png") if ResourceLoader.exists("res://assets/art08/ui/icons/pause.png") else null
-	if pause_tex != null:
-		pause.icon = pause_tex
-		pause.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		pause.expand_icon = true
-	else:
-		pause.text = "Pause"
-		pause.custom_minimum_size = Vector2(68, 48)
-	pause.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var restart_top := UIKit.button("", _on_restart)
-	TD35Theme.style_warm_button(restart_top, "secondary")
-	restart_top.custom_minimum_size = Vector2(48, 48)
-	restart_top.tooltip_text = "Reset"
-	var reset_tex: Texture2D = load("res://assets/art08/ui/icons/reset.png") if ResourceLoader.exists("res://assets/art08/ui/icons/reset.png") else null
-	if reset_tex != null:
-		restart_top.icon = reset_tex
-		restart_top.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		restart_top.expand_icon = true
-	else:
-		restart_top.text = "Reset"
-		restart_top.custom_minimum_size = Vector2(68, 48)
-	restart_top.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_title = Label.new()
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 16)
-	_title.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
-	_title.clip_text = true
-	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var undo := UIKit.button("Undo", _on_undo)
-	TD35Theme.style_warm_button(undo, "secondary")
-	undo.custom_minimum_size = Vector2(78, 46)
-	undo.tooltip_text = "Undo"
-	undo.add_theme_font_size_override("font_size", 14)
-	var undo_tex: Texture2D = load("res://assets/art08/ui/icons/back.png") if ResourceLoader.exists("res://assets/art08/ui/icons/back.png") else null
-	if undo_tex != null:
-		undo.icon = undo_tex
-		undo.expand_icon = true
-	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	# Title with the move count & optional timer under it.
-	var heading := VBoxContainer.new()
-	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.alignment = BoxContainer.ALIGNMENT_CENTER
-	heading.add_theme_constant_override("separation", 2)
-	heading.add_child(_title)
-	_moves = Label.new()
-	_moves.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_moves.add_theme_font_size_override("font_size", 14)
-	_moves.add_theme_color_override("font_color", TD35Theme.GOLD)
-	heading.add_child(_moves)
-	_timer_label = Label.new()
-	_timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_timer_label.visible = false
-	_timer_label.add_theme_font_size_override("font_size", 13)
-	_timer_label.add_theme_color_override("font_color", TD35Theme.PARCHMENT)
-	heading.add_child(_timer_label)
+	bar.add_theme_constant_override("separation", 8)
+	var pause := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/pause.png", "Pause", _on_pause, "Pause")
+	var restart_top := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/reset.png", "Reset", _on_restart, "Reset")
 	bar.add_child(pause)
 	bar.add_child(restart_top)
-	bar.add_child(heading)
-	var top_coin := HBoxContainer.new()
-	top_coin.add_theme_constant_override("separation", 4)
-	top_coin.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
-	top_coin.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(20, 20)))
-	_coin_lbl = UIKit.wrapping_label("", 14, TD35Theme.GOLD)
-	_coin_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-	_coin_lbl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	top_coin.add_child(_coin_lbl)
-	bar.add_child(top_coin)
-	bar_card.add_child(bar)
-	column.add_child(bar_card)
+	var top_sp := Control.new()
+	top_sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.add_child(top_sp)
+	var wallet := BSDesign.make_wallet_pill()
+	wallet["panel"].visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
+	_coin_lbl = wallet["label"]
+	bar.add_child(wallet["panel"])
+	column.add_child(bar)
+
+	# Title panel + Stats row (Moves + optional Timer)
+	var title_info := BSDesign.make_title_panel("Level", "", false)
+	_title = title_info["title"]
+	_title_sub = title_info["subtitle"]
+	_title.clip_text = true
+	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var title_panel: PanelContainer = title_info["panel"]
+	title_panel.custom_minimum_size = Vector2(220, 52)
+	column.add_child(title_panel)
+
+	var stats_row := HBoxContainer.new()
+	stats_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	stats_row.add_theme_constant_override("separation", 10)
+	var moves_pill := BSDesign.make_hud_pill("Moves 0")
+	_moves = moves_pill["label"]
+	stats_row.add_child(moves_pill["panel"])
+	var timer_pill := BSDesign.make_hud_pill("00:00", "res://assets/art08/timer/timer_normal.png")
+	_timer_panel = timer_pill["panel"]
+	_timer_label = timer_pill["label"]
+	_timer_icon = timer_pill["icon"]
+	_timer_panel.visible = false
+	stats_row.add_child(_timer_panel)
+	column.add_child(stats_row)
+
 	_board = BoardViewV2.new()
 	_board.center_vertically = true
 	_board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -304,58 +271,50 @@ func _build() -> void:
 			Audio.sfx("bump")
 			Audio.haptic(12))
 	column.add_child(_board)
-	var dock_card := PanelContainer.new()
-	dock_card.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.20, 0.12, 0.06, 0.88), 16))
-	var dock_row := HBoxContainer.new()
-	dock_row.add_theme_constant_override("separation", 8)
-	dock_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	dock_row.add_child(undo)
-	_assist_bar = HBoxContainer.new()
-	_assist_bar.add_theme_constant_override("separation", 8)
-	_assist_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	_assist_bar.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
-	_hint_btn = UIKit.button("Hint 30c", _on_hint)
-	TD35Theme.style_warm_button(_hint_btn, "gold")
-	_hint_btn.custom_minimum_size = Vector2(96, 46)
-	_hint_btn.add_theme_font_size_override("font_size", 14)
-	var hint_tex: Texture2D = load("res://assets/art08/ui/icons/help.png") if ResourceLoader.exists("res://assets/art08/ui/icons/help.png") else null
-	if hint_tex != null:
-		_hint_btn.icon = hint_tex
-		_hint_btn.expand_icon = true
-	_assist_bar.add_child(_hint_btn)
-	_extra_time_btn = UIKit.button("+15s", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_EXTRA_TIME))
-	TD35Theme.style_warm_button(_extra_time_btn, "secondary")
-	_extra_time_btn.custom_minimum_size = Vector2(74, 46)
-	_extra_time_btn.add_theme_font_size_override("font_size", 14)
-	_extra_time_btn.visible = false
-	_assist_bar.add_child(_extra_time_btn)
-	_freeze_btn = UIKit.button("Freeze", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_FREEZE_TIMER))
-	TD35Theme.style_warm_button(_freeze_btn, "secondary")
-	_freeze_btn.custom_minimum_size = Vector2(82, 46)
-	_freeze_btn.add_theme_font_size_override("font_size", 14)
-	_freeze_btn.visible = false
-	_assist_bar.add_child(_freeze_btn)
-	dock_row.add_child(_assist_bar)
-	dock_card.add_child(dock_row)
-	column.add_child(dock_card)
-	_assist_note = UIKit.wrapping_label("", 14, TD35Theme.PARCHMENT)
-	_assist_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_assist_note.visible = false
-	column.add_child(_assist_note)
-	# Readable gate and hidden-block notes (R2 M-04): what opens each locked door, a switching
-	# door's current and next colour. Hidden when the level has nothing to explain (Classic).
-	# The note area is capped at NOTE_MAX_SHARE of the screen height and scrolls past that, so a
-	# long condition never squeezes the board (R2-V01).
-	_gate_note = UIKit.wrapping_label("", 15, TD35Theme.PARCHMENT)
+
+	# Instructions / Gate conditions parchment card
+	_gate_card = PanelContainer.new()
+	_gate_card.add_theme_stylebox_override("panel", BSDesign.box(BSDesign.PARCHMENT, 14, BSDesign.GOLD_500, 2, 2, 12, 8))
+	_gate_card.visible = false
+	_gate_note = UIKit.wrapping_label("", 13, BSDesign.TEXT_ON_LIGHT)
+	BSDesign.apply_label(_gate_note, 13, 700, BSDesign.TEXT_ON_LIGHT, false)
 	_gate_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_gate_note_box = ScrollContainer.new()
 	_gate_note_box.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_gate_note_box.visible = false
 	_gate_note_box.add_child(_gate_note)
-	column.add_child(_gate_note_box)
+	_gate_card.add_child(_gate_note_box)
+	column.add_child(_gate_card)
 	_gate_note.minimum_size_changed.connect(_fit_gate_note)
 	get_viewport().size_changed.connect(_fit_gate_note)
 	_board.shown_changed.connect(_refresh_gate_note)
+
+	_assist_note = UIKit.wrapping_label("", 13, BSDesign.GOLD_300)
+	BSDesign.apply_label(_assist_note, 13, 700, BSDesign.GOLD_300, true)
+	_assist_note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_assist_note.visible = false
+	column.add_child(_assist_note)
+
+	# Bottom Booster Bar (Undo + Commercial Assist)
+	var dock_row := HBoxContainer.new()
+	dock_row.add_theme_constant_override("separation", 6)
+	dock_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var undo := _make_booster_btn("Undo", "res://assets/art08/boosters/undo_normal.png", "res://assets/art08/boosters/undo_disabled.png", _on_undo)
+	dock_row.add_child(undo)
+	_assist_bar = HBoxContainer.new()
+	_assist_bar.add_theme_constant_override("separation", 6)
+	_assist_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	_assist_bar.visible = _campaign == CampaignCatalog.COMMERCIAL and not _custom
+	_hint_btn = _make_booster_btn("Hint 30c", "res://assets/art08/boosters/hint_normal.png", "res://assets/art08/boosters/hint_disabled.png", _on_hint)
+	_assist_bar.add_child(_hint_btn)
+	_extra_time_btn = _make_booster_btn("+15s", "res://assets/art08/boosters/extra_time_normal.png", "res://assets/art08/boosters/extra_time_disabled.png", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_EXTRA_TIME))
+	_extra_time_btn.visible = false
+	_assist_bar.add_child(_extra_time_btn)
+	_freeze_btn = _make_booster_btn("Freeze", "res://assets/art08/boosters/freeze_normal.png", "res://assets/art08/boosters/freeze_disabled.png", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_FREEZE_TIMER))
+	_freeze_btn.visible = false
+	_assist_bar.add_child(_freeze_btn)
+	dock_row.add_child(_assist_bar)
+	column.add_child(dock_row)
 	var win := _modal(safe, "Level Complete!")
 	_win_layer = win["layer"]
 	_win_card = win["card"]
@@ -364,9 +323,7 @@ func _build() -> void:
 	var celeb_row := HBoxContainer.new()
 	celeb_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	celeb_row.add_theme_constant_override("separation", 8)
-	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/celebration/laurel.png", Vector2(24, 24)))
-	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(28, 34)))
-	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/celebration/trophy.png", Vector2(24, 24)))
+	celeb_row.add_child(TD35Theme.make_art_rect("res://assets/art08/brand/bloki_victory.png", Vector2(54, 58)))
 	wv.add_child(celeb_row)
 	wv.move_child(celeb_row, 1)
 	_win_name = UIKit.wrapping_label("", 18, TD35Theme.INK_DARK)
@@ -424,19 +381,32 @@ func _build() -> void:
 	_modal_button(cv, "Stay", _on_confirm_stay, false)
 
 func _modal(safe: Node, heading: String) -> Dictionary:
-	var modal := UIKit.modal(safe, heading)
-	var card: PanelContainer = modal["card"]
-	card.add_theme_stylebox_override("panel", TD35Theme.parchment_card(22))
-	var title := (modal["box"] as VBoxContainer).get_child(0) as Label
-	if title != null:
-		title.add_theme_color_override("font_color", TD35Theme.INK_DARK)
-	return modal
+	var m := BSDesign.make_modal_shell(safe, heading)
+	return {"layer": m["layer"], "card": m["card"], "box": m["body"]}
 
 func _modal_button(box: VBoxContainer, text: String, callback: Callable, primary: bool) -> Button:
 	var b := UIKit.button(text, callback)
-	TD35Theme.style_warm_button(b, "primary" if primary else "secondary")
+	if primary:
+		BSDesign.style_primary_btn(b, 18)
+	else:
+		BSDesign.style_secondary_btn(b, 15)
 	b.custom_minimum_size = Vector2(0, UIKit.touch_size(48))
 	box.add_child(b)
+	return b
+
+func _make_booster_btn(label_txt: String, normal_tex: String, disabled_tex: String, cb: Callable) -> Button:
+	var b := UIKit.button(label_txt, cb)
+	BSDesign.style_secondary_btn(b, 12)
+	b.custom_minimum_size = Vector2(60, 56)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	b.tooltip_text = label_txt
+	if ResourceLoader.exists(normal_tex):
+		b.icon = load(normal_tex)
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		b.expand_icon = true
+	b.set_meta("normal_tex", normal_tex)
+	b.set_meta("disabled_tex", disabled_tex)
 	return b
 
 func _set_pause(on: bool) -> void:
@@ -456,6 +426,8 @@ func _refresh_gate_note() -> void:
 	var notes := _board.gate_notes()
 	_gate_note.text = "\n".join(notes)
 	_gate_note_box.visible = not notes.is_empty()
+	if _gate_card != null:
+		_gate_card.visible = not notes.is_empty()
 	_fit_gate_note()
 
 ## Note area height: the text's own height, at most NOTE_MAX_SHARE of the screen.
@@ -466,13 +438,31 @@ func _fit_gate_note() -> void:
 func _refresh() -> void:
 	_moves.text = _challenge.objective_text(_score.moves)
 	if _challenge.time_limit_ms > 0:
+		if _timer_panel != null:
+			_timer_panel.visible = true
 		_timer_label.visible = true
 		_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
-		_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.PARCHMENT))
+		_update_timer_style()
 	else:
+		if _timer_panel != null:
+			_timer_panel.visible = false
 		_timer_label.visible = false
 	_refresh_assist_bar()
 	_refresh_gate_note()
+
+func _update_timer_style() -> void:
+	if _timer_panel == null or _timer_label == null:
+		return
+	var frozen := _challenge.is_frozen()
+	var warn := (not frozen) and _challenge.remaining_ms() <= 15000
+	if warn != _timer_warning_state:
+		_timer_warning_state = warn
+		_timer_panel.add_theme_stylebox_override("panel", BSDesign.box(Color("#A8241B") if warn else Color("#1A3170"), 16, BSDesign.GOLD_500, 2, 2, 14, 6))
+		if _timer_icon != null:
+			var tp := "res://assets/art08/timer/timer_warning.png" if warn else "res://assets/art08/timer/timer_normal.png"
+			if ResourceLoader.exists(tp):
+				_timer_icon.texture = load(tp)
+	_timer_label.add_theme_color_override("font_color", BSDesign.STATE_INFO_CYAN if frozen else (BSDesign.GOLD_300 if warn else BSDesign.TEXT_ON_DARK))
 
 func _economy() -> EconomyStore:
 	if _campaign != CampaignCatalog.COMMERCIAL or _custom:
@@ -498,7 +488,7 @@ func _refresh_assist_bar() -> void:
 		_extra_time_btn.disabled = true
 		_freeze_btn.disabled = true
 		return
-	_coin_lbl.text = "%dc" % econ.balance
+	_coin_lbl.text = "%d" % econ.balance
 	var valid_active := _session != null and HintService.is_hint_still_valid(_active_hint, _session.state, str(_entry.get("id", "")))
 	_hint_btn.disabled = econ.read_only or ((not valid_active) and econ.balance < EconomyConfig.HINT_COST) or (_session != null and _session.is_won())
 	var et_cnt := econ.booster_count(EconomyConfig.BOOSTER_EXTRA_TIME)
@@ -649,7 +639,14 @@ func _load_index(index: int) -> void:
 		_title.text = "Level could not be loaded"
 		return
 	_start(loaded["definition"])
-	if _entry.has("title"):
+	if _campaign == CampaignCatalog.COMMERCIAL:
+		_title.text = "Level %d — %s" % [_index + 1, str((raw as Dictionary).get("name", ""))]
+		if _title_sub != null:
+			var w_parts := str(_entry.get("title", "")).split(" — ")
+			var w_name := w_parts[1] if w_parts.size() >= 2 else ""
+			_title_sub.text = "Timed Challenge" if _challenge.time_limit_ms > 0 else w_name
+			_title_sub.visible = _title_sub.text != ""
+	elif _entry.has("title"):
 		_title.text = str(_entry["title"])
 	else:
 		_title.text = "Level %d — %s" % [int(_entry["legacy_id"]), str((raw as Dictionary).get("name", ""))]
@@ -973,7 +970,7 @@ func _process(delta: float) -> void:
 		_challenge.tick()
 		if _timer_label.visible:
 			_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
-			_timer_label.add_theme_color_override("font_color", TD35Theme.PIECE["blue"] if _challenge.is_frozen() else (TD35Theme.PIECE["red"] if _challenge.remaining_ms() <= 10000 else TD35Theme.PARCHMENT))
+			_update_timer_style()
 		if _challenge.is_failed() and not _challenge_fail_layer.visible:
 			_show_challenge_failed()
 			return
@@ -994,6 +991,7 @@ func _process(delta: float) -> void:
 			_win_card.scale = Vector2(0.92, 0.92)
 			var tw := create_tween()
 			tw.tween_property(_win_card, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			_spawn_confetti()
 		if Audio:
 			Audio.sfx("win")
 
@@ -1124,3 +1122,30 @@ func _spawn_vfx(res_path: String, center_px: Vector2) -> void:
 	tw.tween_property(fx, "scale", Vector2(1.25, 1.25), 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(fx, "modulate:a", 0.0, 0.34).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.chain().tween_callback(fx.queue_free)
+
+func _spawn_confetti() -> void:
+	if _win_layer == null or OS.has_feature("headless") or DisplayServer.get_name().to_lower().contains("headless"):
+		return
+	if not ResourceLoader.exists("res://assets/art08/vfx/confetti.png"):
+		return
+	var p := CPUParticles2D.new()
+	p.texture = load("res://assets/art08/vfx/confetti.png")
+	p.one_shot = true
+	p.explosiveness = 0.85
+	p.amount = 36
+	p.lifetime = 1.2
+	p.position = Vector2(size.x * 0.5, size.y * 0.25)
+	p.direction = Vector2(0, -1)
+	p.spread = 65.0
+	p.initial_velocity_min = 160.0
+	p.initial_velocity_max = 320.0
+	p.gravity = Vector2(0, 420.0)
+	p.scale_amount_min = 0.08
+	p.scale_amount_max = 0.16
+	p.angular_velocity_min = -180.0
+	p.angular_velocity_max = 180.0
+	_win_layer.add_child(p)
+	p.emitting = true
+	get_tree().create_timer(1.5).timeout.connect(func() -> void:
+		if is_instance_valid(p):
+			p.queue_free())

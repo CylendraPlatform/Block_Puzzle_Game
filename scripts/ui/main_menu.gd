@@ -17,7 +17,7 @@ func _build() -> void:
 		frame_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 		frame_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		frame_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		frame_rect.modulate = Color(1, 1, 1, 0.50)
+		frame_rect.modulate = Color.WHITE
 		frame_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(frame_rect)
 	var safe := SafeArea.new()
@@ -28,47 +28,30 @@ func _build() -> void:
 
 	if commercial_on and not dev_on:
 		var root_col := UIKit.column(safe)
-		root_col.add_theme_constant_override("separation", 10)
+		root_col.add_theme_constant_override("separation", 6)
 
-		# Compact top bar: Wallet pill (left) + Settings icon button (right)
+		# Top HUD: Wallet pill (left) + Settings circular icon button (right)
 		var top_bar := HBoxContainer.new()
 		top_bar.add_theme_constant_override("separation", 8)
 		var econ := Progress.economy() if Progress != null else null
-		var coin_pill := PanelContainer.new()
-		coin_pill.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		coin_pill.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.24, 0.14, 0.08, 0.90), 18))
-		var coin_row := HBoxContainer.new()
-		coin_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		coin_row.add_theme_constant_override("separation", 6)
-		coin_row.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/currency/coin_single.png", Vector2(22, 22)))
-		coin_badge = UIKit.wrapping_label("Coins: %d" % (econ.balance if econ != null else 0), 16, TD35Theme.GOLD)
-		coin_badge.autowrap_mode = TextServer.AUTOWRAP_OFF
-		coin_badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		coin_row.add_child(coin_badge)
-		coin_pill.add_child(coin_row)
-		top_bar.add_child(coin_pill)
+		var wallet := BSDesign.make_wallet_pill(func() -> void:
+			LocalShopModal.open(self, func() -> void:
+				var e := Progress.economy() if Progress != null else null
+				if coin_badge != null and e != null:
+					coin_badge.text = "%d" % e.balance))
+		coin_badge = wallet["label"]
+		coin_badge.text = "%d" % (econ.balance if econ != null else 0)
+		top_bar.add_child(wallet["panel"])
 
 		var spacer_top := Control.new()
 		spacer_top.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top_bar.add_child(spacer_top)
 
-		var settings_top := UIKit.button("", _on_settings)
-		TD35Theme.style_warm_button(settings_top, "secondary")
-		settings_top.custom_minimum_size = Vector2(48, 48)
-		settings_top.size_flags_horizontal = Control.SIZE_SHRINK_END
-		settings_top.tooltip_text = "Settings"
-		var set_tex: Texture2D = load("res://assets/art08/ui/icons/settings.png") if ResourceLoader.exists("res://assets/art08/ui/icons/settings.png") else null
-		if set_tex != null:
-			settings_top.icon = set_tex
-			settings_top.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			settings_top.expand_icon = true
-		else:
-			settings_top.text = "Settings"
-			settings_top.custom_minimum_size = Vector2(88, 48)
+		var settings_top := BSDesign.make_circular_icon_btn("res://assets/art08/ui/icons/settings.png", "Settings", _on_settings, "Set")
 		top_bar.add_child(settings_top)
 		root_col.add_child(top_bar)
 
-		# Center hero: Logo + BLOKI + current level pill
+		# Center hero: Logo + soft_glow + BLOKI
 		var center := CenterContainer.new()
 		center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		center.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -76,56 +59,80 @@ func _build() -> void:
 
 		var hero_col := VBoxContainer.new()
 		hero_col.alignment = BoxContainer.ALIGNMENT_CENTER
-		hero_col.add_theme_constant_override("separation", 12)
+		hero_col.add_theme_constant_override("separation", 8)
 		hero_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		center.add_child(hero_col)
 		center.resized.connect(func() -> void:
-			hero_col.custom_minimum_size.x = minf(340.0, maxf(0.0, center.size.x)))
+			hero_col.custom_minimum_size.x = minf(328.0, maxf(0.0, center.size.x)))
 
-		var logo := TD35Theme.make_art_rect("res://assets/art08/brand/blockscapes_logo.png", Vector2(0, 108))
+		var logo := TD35Theme.make_art_rect("res://assets/art08/brand/blockscapes_logo.png", Vector2(0, 98))
 		logo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hero_col.add_child(logo)
 
 		var hero_wrap := Control.new()
-		hero_wrap.custom_minimum_size = Vector2(0, 164)
+		hero_wrap.custom_minimum_size = Vector2(0, 240)
 		hero_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(148, 160))
+		var glow := TD35Theme.make_art_rect("res://assets/art08/vfx/soft_glow.png", Vector2(260, 260))
+		glow.set_anchors_preset(Control.PRESET_CENTER)
+		glow.offset_left = -130
+		glow.offset_right = 130
+		glow.offset_top = -130
+		glow.offset_bottom = 130
+		glow.modulate = Color(1, 0.92, 0.72, 0.55)
+		hero_wrap.add_child(glow)
+		var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(180, 236))
 		bloki.set_anchors_preset(Control.PRESET_CENTER)
-		bloki.offset_left = -74
-		bloki.offset_right = 74
-		bloki.offset_top = -80
-		bloki.offset_bottom = 80
+		bloki.offset_left = -90
+		bloki.offset_right = 90
+		bloki.offset_top = -118
+		bloki.offset_bottom = 118
 		hero_wrap.add_child(bloki)
 		hero_col.add_child(hero_wrap)
-		var tw := create_tween().set_loops()
-		tw.tween_property(bloki, "position:y", bloki.position.y - 5.0, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tw.tween_property(bloki, "position:y", bloki.position.y + 5.0, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		if not OS.has_feature("headless") and not DisplayServer.get_name().to_lower().contains("headless"):
+			var tw := create_tween().set_loops()
+			tw.tween_property(bloki, "position:y", bloki.position.y - 4.0, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(bloki, "position:y", bloki.position.y + 4.0, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 		var resume_info := _commercial_resume_info()
-		var play_label := "Play Level 1" if str(resume_info.get("id", "a01")) == "a01" and int(resume_info.get("completed", 0)) == 0 else ("Continue — Level %d" % int(resume_info.get("num", 1)))
-		var sub_pill := PanelContainer.new()
-		sub_pill.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		sub_pill.add_theme_stylebox_override("panel", TD35Theme.round_box(Color(0.18, 0.10, 0.05, 0.85), 14))
-		var sub_lbl := UIKit.wrapping_label(str(resume_info.get("subtitle", "World 1 — Sunlit Workshop")), 14, TD35Theme.PARCHMENT)
-		sub_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
-		sub_pill.add_child(sub_lbl)
-		hero_col.add_child(sub_pill)
-
-		var play_btn := UIKit.button(play_label, _on_play_commercial)
-		TD35Theme.style_warm_button(play_btn, "primary")
-		play_btn.custom_minimum_size = Vector2(0, UIKit.touch_size(64))
-		play_btn.add_theme_font_size_override("font_size", 22)
+		var sub_text := "Continue · Level %d" % int(resume_info.get("num", 1))
+		var play_btn := UIKit.button("", _on_play_commercial)
+		BSDesign.style_primary_btn(play_btn, 24)
+		play_btn.custom_minimum_size = Vector2(264, 68)
+		play_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		play_btn.tooltip_text = "Play"
+		var play_vb := VBoxContainer.new()
+		play_vb.set_anchors_preset(Control.PRESET_FULL_RECT)
+		play_vb.alignment = BoxContainer.ALIGNMENT_CENTER
+		play_vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		play_vb.add_theme_constant_override("separation", 0)
+		var play_top := HBoxContainer.new()
+		play_top.alignment = BoxContainer.ALIGNMENT_CENTER
+		play_top.add_theme_constant_override("separation", 8)
+		play_top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		play_top.add_child(TD35Theme.make_art_rect("res://assets/art08/ui/icons/forward.png", Vector2(22, 22)))
+		var play_lbl := Label.new()
+		play_lbl.text = "Play"
+		BSDesign.apply_label(play_lbl, 24, 900, BSDesign.TEXT_ON_DARK, true)
+		play_top.add_child(play_lbl)
+		play_vb.add_child(play_top)
+		var play_sub := Label.new()
+		play_sub.text = sub_text
+		play_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		BSDesign.apply_label(play_sub, 12, 700, Color(0.95, 1.0, 0.90, 0.92), false)
+		play_vb.add_child(play_sub)
+		play_btn.add_child(play_vb)
 		hero_col.add_child(play_btn)
 
-		# Bottom navigation: Campaign + Shop
+		# Secondary row: Campaign + Shop
 		var nav_row := HBoxContainer.new()
+		nav_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		nav_row.add_theme_constant_override("separation", 12)
 		var campaign_btn := UIKit.button("Campaign", _on_campaign)
-		TD35Theme.style_warm_button(campaign_btn, "secondary")
-		campaign_btn.custom_minimum_size = Vector2(0, UIKit.touch_size(54))
-		var star_tex: Texture2D = load("res://assets/art08/ui/stars/star_earned.png") if ResourceLoader.exists("res://assets/art08/ui/stars/star_earned.png") else null
-		if star_tex != null:
-			campaign_btn.icon = star_tex
+		BSDesign.style_secondary_btn(campaign_btn, 15)
+		campaign_btn.custom_minimum_size = Vector2(140, 48)
+		campaign_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		if ResourceLoader.exists("res://assets/art08/ui/icons/forward.png"):
+			campaign_btn.icon = load("res://assets/art08/ui/icons/forward.png")
 			campaign_btn.expand_icon = true
 		nav_row.add_child(campaign_btn)
 
@@ -133,15 +140,15 @@ func _build() -> void:
 			LocalShopModal.open(self, func() -> void:
 				var e := Progress.economy() if Progress != null else null
 				if coin_badge != null and e != null:
-					coin_badge.text = "Coins: %d" % e.balance))
-		TD35Theme.style_warm_button(shop_btn, "gold")
-		shop_btn.custom_minimum_size = Vector2(0, UIKit.touch_size(54))
-		var coin_tex: Texture2D = load("res://assets/art08/ui/currency/coin_stack.png") if ResourceLoader.exists("res://assets/art08/ui/currency/coin_stack.png") else null
-		if coin_tex != null:
-			shop_btn.icon = coin_tex
+					coin_badge.text = "%d" % e.balance))
+		BSDesign.style_secondary_btn(shop_btn, 15)
+		shop_btn.custom_minimum_size = Vector2(126, 48)
+		shop_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		if ResourceLoader.exists("res://assets/art08/ui/currency/coin_single.png"):
+			shop_btn.icon = load("res://assets/art08/ui/currency/coin_single.png")
 			shop_btn.expand_icon = true
 		nav_row.add_child(shop_btn)
-		root_col.add_child(nav_row)
+		hero_col.add_child(nav_row)
 		return
 
 	var center := CenterContainer.new()

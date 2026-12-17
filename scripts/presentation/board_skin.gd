@@ -345,19 +345,43 @@ func _build_door(ops: Array[Dictionary], record: Dictionary, colours: Array, loc
 	var base_pt := rect.get_center() * across + Vector2(inner_edge, inner_edge) * outward.abs()
 	var k2 := c * 0.10
 	record["lock_point"] = base_pt + outward * depth * 0.68
+
+	# ART-09 gate artwork (HD-F04: module length = 1 cell pitch, repeated across gate span)
+	var gate_color := str(colours[0]) if colours.size() == 1 else ""
+	var is_horiz := (side == "top" or side == "bottom")
 	if locked:
 		# A bar across the channel where the chevron would be: the door reads shut by shape.
 		var bar_len := (rect.size * across).length() - c * 0.14
 		var bar_w := c * 0.13
 		var mid: Vector2 = record["lock_point"]
 		var bar := Rect2(mid - (across * bar_len + outward.abs() * bar_w) * 0.5, across * bar_len + outward.abs() * bar_w)
-		_poly(ops, rounded_rect(bar, bar_w * 0.5), [t.wall])
-		_poly(ops, rounded_rect(bar.grow(-c * 0.025), bar_w * 0.35), [Color(t.cell_hi, 0.9)])
+		_poly(ops, rounded_rect(bar, bar_w * 0.5), [Color("#F5B82E") if not is_horiz else t.wall])
+		_poly(ops, rounded_rect(bar.grow(-c * 0.025), bar_w * 0.35), [Color("#3A3D4D") if not is_horiz else Color(t.cell_hi, 0.9)])
 	else:
 		# One chevron pointing out.
 		var tip := base_pt + outward * (depth * 0.70 + k2)
 		var back := base_pt + outward * (depth * 0.70 - k2 * 0.6)
 		_poly(ops, PackedVector2Array([tip, back + across * k2, back - across * k2]), [Color(door.lerp(Color.WHITE, 0.65), 0.95)])
+
+	if gate_color in ["red", "blue", "yellow", "green", "purple"]:
+		var g_dir := "horizontal" if is_horiz else "vertical"
+		var g_state := "closed" if (locked and is_horiz) else "open"
+		var g_path := "res://assets/art08/gates/%s/%s_%s.png" % [g_dir, gate_color, g_state]
+		var g_tex := _gate_atlas(g_path, is_horiz)
+		if g_tex != null:
+			var span := maxi(1, int(round((rect.size * across).length() / maxf(c, 1.0))))
+			var thick := clampf(depth * 0.92, c * 0.34, c * 0.52)
+			for m in span:
+				var mod_rect: Rect2
+				if is_horiz:
+					var mx := rect.position.x + float(m) * c
+					var my := (board.position.y - thick * 0.65) if side == "top" else (board.end.y - thick * 0.35)
+					mod_rect = Rect2(mx, my, c, thick)
+				else:
+					var my := rect.position.y + float(m) * c
+					var mx := (board.position.x - thick * 0.65) if side == "left" else (board.end.x - thick * 0.35)
+					mod_rect = Rect2(mx, my, thick, c)
+				_tex_rect(ops, g_tex, mod_rect, Color(0.72, 0.72, 0.78, 1.0) if (locked and not is_horiz) else Color.WHITE)
 	# One colour symbol per accepted colour, side by side across the channel floor. A single
 	# colour keeps the original pale-on-tint look; several colours each draw in their own colour.
 	var r := c * 0.075
@@ -992,6 +1016,20 @@ func _tex(path: String) -> Texture2D:
 	var t: Texture2D = load(path) if ResourceLoader.exists(path) else null
 	_tex_cache[path] = t
 	return t
+
+func _gate_atlas(path: String, is_horiz: bool) -> Texture2D:
+	var key := "atlas|%s|%s" % [path, str(is_horiz)]
+	if _tex_cache.has(key):
+		return _tex_cache[key]
+	var base := _tex(path)
+	if base == null:
+		_tex_cache[key] = null
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = base
+	atlas.region = Rect2(52, 2, 95, 51) if is_horiz else Rect2(2, 52, 51, 95)
+	_tex_cache[key] = atlas
+	return atlas
 
 ## A blurred rounded-rect shadow approximated by BLUR_LAYERS stacked translucent shapes.
 func _soft(ops: Array[Dictionary], rect: Rect2, radius: float, offset: Vector2, blur: float, color: Color) -> void:
