@@ -130,16 +130,17 @@ func _end_to_end_win_and_next_navigation() -> void:
 	_ok(gs_rep._session != null and str(gs_rep._entry.get("id", "")) == "ch1-01", "completed ch1-01 remains replayable")
 	await _close_gs(gs_rep)
 
-	# Complete ch1-02..ch1-05 in store and test end-of-campaign Next on ch1-05
+	# Complete ch1-02..ch3-03 in store and test end-of-campaign Next on ch3-04
 	var st = _progress.store_for(CampaignCatalog.COMMERCIAL)
-	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-02", 1, 3)
-	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-03", 2, 3)
-	st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-04", 3, 3)
-	GameLaunch.commercial("ch1-05")
+	var all_lvs: Array = CampaignCatalog.build_commercial()["levels"]
+	for i in range(1, all_lvs.size() - 1):
+		st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, str(all_lvs[i]["id"]), i, 3)
+	var last_id := str(all_lvs[-1]["id"])
+	GameLaunch.commercial(last_id)
 	var gs_end := await _open_gs()
-	_ok(gs_end._session != null and str(gs_end._entry.get("id", "")) == "ch1-05", "GameScreen opens ch1-05")
+	_ok(gs_end._session != null and str(gs_end._entry.get("id", "")) == last_id, "GameScreen opens %s" % last_id)
 	await _solve_current(gs_end)
-	_ok(gs_end._save_status == "saved", "ch1-05 win saved")
+	_ok(gs_end._save_status == "saved", "%s win saved" % last_id)
 	var nav_routes: Array = []
 	GameRoute.navigate_hook = func(p: String) -> void: nav_routes.append(p)
 	gs_end._on_next()

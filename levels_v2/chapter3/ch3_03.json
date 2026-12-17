@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "id": "ch3-03",
+  "name": "Eclipse Sequence",
+  "board": {"cols": 5, "rows": 5, "walls": []},
+  "pieces": [
+    {"id": "blue_disc", "color": "blue", "cells": [[0, 0]], "pos": [3, 2], "required": true, "reveal": "visible"},
+    {"id": "green_disc", "color": "green", "cells": [[0, 0]], "pos": [1, 2], "required": true, "reveal": "visible"},
+    {"id": "red_disc", "color": "red", "cells": [[0, 0]], "pos": [2, 4], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "eclipse_right", "side": "right", "lo": 2, "hi": 2, "accept": ["blue", "green"], "initial_state": "open", "color_schedule": ["blue", "green"]},
+    {"id": "red_top", "side": "top", "lo": 2, "hi": 2, "accept": ["red"], "initial_state": "locked", "unlock_when": {"type": "piece_exited", "piece_id": "blue_disc"}}
+  ],
+  "blockers": [
+    {"id": "b_dome", "cell": [2, 1]}
+  ],
+  "triggers": [
+    {"id": "t_dome", "when": {"event": "piece_exited", "piece_id": "green_disc"}, "effect": {"type": "remove_blocker", "blocker_id": "b_dome"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 5,
+    "prompt": "Align the rotating eclipse gate while clearing the dome blocker.",
+    "intent": "World 3 combined dynamic gate + unlock_when + blocker level."
+  }
+}

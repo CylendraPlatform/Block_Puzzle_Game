@@ -1,0 +1,21 @@
+{
+  "schema_version": 2,
+  "id": "ch3-01",
+  "name": "Starlight Prism",
+  "board": {"cols": 5, "rows": 5, "walls": []},
+  "pieces": [
+    {"id": "blue_star", "color": "blue", "cells": [[0, 0]], "pos": [1, 2], "required": true, "reveal": "visible"},
+    {"id": "red_star", "color": "red", "cells": [[0, 0]], "pos": [3, 2], "required": true, "reveal": "visible"},
+    {"id": "green_moon", "color": "green", "cells": [[0, 0]], "pos": [2, 1], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "prism_right", "side": "right", "lo": 2, "hi": 2, "accept": ["red", "blue"], "initial_state": "open", "color_schedule": ["red", "blue"]},
+    {"id": "green_top", "side": "top", "lo": 2, "hi": 2, "accept": ["green"], "initial_state": "open"}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 3,
+    "prompt": "The prism gate alternates red and blue each move.",
+    "intent": "World 3 opener: introduces dynamic color_schedule gate."
+  }
+}

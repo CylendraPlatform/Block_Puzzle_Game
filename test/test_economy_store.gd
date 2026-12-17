@@ -123,7 +123,7 @@ func _initialize() -> void:
 		ps.record_confirmed_completion(CampaignCatalog.COMMERCIAL, str(lv["id"]), int(lv.get("order", 0)), 2)
 	var er := EconomyStore.open(dp)
 	var rec1 := er.reconcile_from_progress(ps, comm["chapters"])
-	var expected_delta: int = comm["levels"].size() * 15 + 50
+	var expected_delta: int = comm["levels"].size() * 15 + comm["chapters"].size() * 50
 	_ok(rec1["status"] == "ok" and int(rec1["delta"]) == expected_delta and er.balance == 100 + expected_delta, "reconcile_from_progress credits unclaimed levels + chapter (+%d)" % expected_delta)
 	var rec2 := er.reconcile_from_progress(ps, comm["chapters"])
 	_ok(rec2["status"] == "noop" and int(rec2["delta"]) == 0, "reconcile_from_progress is idempotent")

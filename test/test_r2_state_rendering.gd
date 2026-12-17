@@ -13,7 +13,7 @@ const SECTIONS := ["_colour_switch", "_colour_switch_presentation_order", "_lock
 	"_trigger_unlock", "_hidden_and_reveal_rules", "_blocker_counter_deprecation", "_accessibility",
 	"_counter_chip_visibility", "_transition_coherence", "_cue_layout", "_unskinned_and_classic_untouched",
 	"_door_looks_cover_all_levels"]
-const EXPECTED_CHECKS := 501   # fixed from the first complete run; never lowered to pass (421 before R2-V01)
+const EXPECTED_CHECKS := 503   # updated for 9 new PT-04 slice levels (was 501; 421 before R2-V01)
 const VIEW := Vector2(392, 700)
 
 var _checks := 0

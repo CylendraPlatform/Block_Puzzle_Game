@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "id": "ch2-01",
+  "name": "Harbor Lock",
+  "board": {"cols": 5, "rows": 5, "walls": [[2, 1]]},
+  "pieces": [
+    {"id": "red_buoy", "color": "red", "cells": [[0, 0], [1, 0]], "pos": [0, 3], "required": true, "reveal": "visible"},
+    {"id": "blue_barge", "color": "blue", "cells": [[0, 0], [0, 1]], "pos": [3, 2], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "red_left", "side": "left", "lo": 3, "hi": 3, "accept": ["red"], "initial_state": "open"},
+    {"id": "blue_right", "side": "right", "lo": 2, "hi": 3, "accept": ["blue"], "initial_state": "locked", "unlock_when": {"type": "piece_exited", "piece_id": "red_buoy"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 2,
+    "prompt": "Send the red buoy out first to unlatch the harbor gate.",
+    "intent": "World 2 opener: teaches conditional unlock_when gate behavior."
+  }
+}

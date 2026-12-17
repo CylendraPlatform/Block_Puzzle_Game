@@ -91,6 +91,8 @@ func _dev_row(entries: Array) -> HBoxContainer:
 	for entry in entries:
 		var b := UIKit.button(str(entry[0]), entry[1])
 		TD35Theme.style_button(b, false)
+		b.add_theme_font_size_override("font_size", 15)
+		b.clip_text = true
 		row.add_child(b)
 	return row
 

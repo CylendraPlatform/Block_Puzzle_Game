@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "id": "ch2-02",
+  "name": "Tide Gate",
+  "board": {"cols": 5, "rows": 5, "walls": []},
+  "pieces": [
+    {"id": "b1", "color": "blue", "cells": [[0, 0]], "pos": [1, 0], "required": true, "reveal": "visible"},
+    {"id": "b2", "color": "blue", "cells": [[0, 0]], "pos": [1, 1], "required": true, "reveal": "visible"},
+    {"id": "green_ship", "color": "green", "cells": [[0, 0], [1, 0]], "pos": [2, 3], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "blue_left", "side": "left", "lo": 0, "hi": 1, "accept": ["blue"], "initial_state": "open"},
+    {"id": "green_bottom", "side": "bottom", "lo": 2, "hi": 3, "accept": ["green"], "initial_state": "locked", "counter": {"remaining": 2}}
+  ],
+  "triggers": [
+    {"id": "t_b1", "when": {"event": "piece_exited", "piece_id": "b1"}, "effect": {"type": "decrement_counter", "gate_id": "green_bottom"}},
+    {"id": "t_b2", "when": {"event": "piece_exited", "piece_id": "b2"}, "effect": {"type": "decrement_counter", "gate_id": "green_bottom"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 4,
+    "prompt": "Both blue buoys must depart before the tide gate opens.",
+    "intent": "World 2 counter gate level: decrements counter 2 -> 1 -> 0."
+  }
+}

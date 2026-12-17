@@ -191,6 +191,13 @@ static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 				mandatory = bool(lv["mandatory"])
 			if mandatory:
 				mandatory_count += 1
+			var challenge_cfg := {}
+			if lv.has("challenge"):
+				var cval := validate_challenge_cfg(lv["challenge"])
+				if not bool(cval.get("ok", false)):
+					diags.append("level '%s': invalid challenge (%s)" % [lid, str(cval.get("diagnostics", []))])
+					continue
+				challenge_cfg = cval["config"]
 			var entry := {
 				"id": lid,
 				"campaign": COMMERCIAL,
@@ -202,6 +209,8 @@ static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 				"legacy_id": 0,
 				"title": "%s — %s" % [str(ch.get("title", ch_id)), str(def.get("name", lid))],
 			}
+			if not challenge_cfg.is_empty():
+				entry["challenge"] = challenge_cfg
 			ch_levels.append(entry)
 			out_levels.append(entry)
 			global_order += 1
@@ -222,19 +231,57 @@ static func build_commercial(chapters_override: Variant = null) -> Dictionary:
 	}
 
 static func _default_commercial_chapters() -> Array:
+	var ch1_files := CHAPTER1_FILES + ["ch1_06.json"]
 	var ch1_levels: Array = []
-	for i in CHAPTER1_FILES.size():
-		ch1_levels.append({
+	for i in ch1_files.size():
+		var lv := {
 			"id": "ch1-%02d" % (i + 1),
-			"path": CHAPTER1_DIR + CHAPTER1_FILES[i],
+			"path": CHAPTER1_DIR + ch1_files[i],
 			"mandatory": true,
-		})
-	return [{
-		"id": "ch-01",
-		"order": 0,
-		"title": "Chapter 1",
-		"levels": ch1_levels,
-	}]
+		}
+		if i == 5:
+			lv["challenge"] = {"time_limit_sec": 45, "hard_fail": false, "mandatory": true}
+		ch1_levels.append(lv)
+	var ch2_levels: Array = []
+	for i in range(1, 5):
+		var lv := {
+			"id": "ch2-%02d" % i,
+			"path": "res://levels_v2/chapter2/ch2_%02d.json" % i,
+			"mandatory": true,
+		}
+		if i == 4:
+			lv["challenge"] = {"move_budget": 6, "hard_fail": false, "mandatory": true}
+		ch2_levels.append(lv)
+	var ch3_levels: Array = []
+	for i in range(1, 5):
+		var lv := {
+			"id": "ch3-%02d" % i,
+			"path": "res://levels_v2/chapter3/ch3_%02d.json" % i,
+			"mandatory": true,
+		}
+		if i == 4:
+			lv["challenge"] = {"time_limit_sec": 60, "move_budget": 10, "hard_fail": false, "mandatory": true}
+		ch3_levels.append(lv)
+	return [
+		{
+			"id": "ch-01",
+			"order": 0,
+			"title": "World 1 — Sunlit Workshop",
+			"levels": ch1_levels,
+		},
+		{
+			"id": "ch-02",
+			"order": 1,
+			"title": "World 2 — Coastal Harbor",
+			"levels": ch2_levels,
+		},
+		{
+			"id": "ch-03",
+			"order": 2,
+			"title": "World 3 — Twilight Observatory",
+			"levels": ch3_levels,
+		},
+	]
 
 static func levels(campaign: String) -> Array:
 	return build(campaign)["levels"]

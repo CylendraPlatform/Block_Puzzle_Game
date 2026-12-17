@@ -56,9 +56,6 @@ func refresh() -> void:
 		_add_completion_banner(all_levels_done)
 	for ch_idx in _chapters.size():
 		_add_chapter_card(_chapters[ch_idx], ch_idx)
-	if _catalog_override == null:
-		_add_world_preview_card("World 2 — Coastal Harbor", "res://assets/design/pt02/world2_harbor_preview.svg", "Locked World — Preview")
-		_add_world_preview_card("World 3 — Twilight Observatory", "res://assets/design/pt02/world3_observatory_preview.svg", "Locked World — Preview")
 
 func _build_shell() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -181,7 +178,12 @@ func _add_chapter_card(ch: Dictionary, ch_idx: int) -> void:
 	card.add_theme_stylebox_override("panel", TD35Theme.card_box())
 	var world_stack := Control.new()
 	world_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var bg_tex := TD35Theme.make_svg("res://assets/design/pt02/world1_workshop.svg", Vector2(0, 0))
+	var world_svgs := [
+		"res://assets/design/pt02/world1_workshop.svg",
+		"res://assets/design/pt02/world2_harbor_preview.svg",
+		"res://assets/design/pt02/world3_observatory_preview.svg",
+	]
+	var bg_tex := TD35Theme.make_svg(world_svgs[mini(ch_idx, world_svgs.size() - 1)], Vector2(0, 0))
 	bg_tex.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_tex.modulate = Color(1, 1, 1, 0.85)

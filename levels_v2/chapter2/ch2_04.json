@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "id": "ch2-04",
+  "name": "Fogged Crate",
+  "board": {"cols": 5, "rows": 5, "walls": []},
+  "pieces": [
+    {"id": "blue_tug", "color": "blue", "cells": [[0, 0]], "pos": [0, 1], "required": true, "reveal": "visible"},
+    {"id": "red_tug", "color": "red", "cells": [[0, 0]], "pos": [1, 4], "required": true, "reveal": "visible"},
+    {"id": "green_crate", "color": "green", "cells": [[0, 0]], "pos": [2, 2], "required": true, "reveal": "hidden"}
+  ],
+  "gates": [
+    {"id": "blue_top", "side": "top", "lo": 0, "hi": 0, "accept": ["blue"], "initial_state": "open"},
+    {"id": "red_left", "side": "left", "lo": 4, "hi": 4, "accept": ["red"], "initial_state": "open"},
+    {"id": "green_bottom", "side": "bottom", "lo": 2, "hi": 2, "accept": ["green"], "initial_state": "open"}
+  ],
+  "blockers": [
+    {"id": "b_crate", "cell": [2, 3]}
+  ],
+  "triggers": [
+    {"id": "t_reveal", "when": {"event": "piece_exited", "piece_id": "blue_tug"}, "effect": {"type": "reveal_piece", "piece_id": "green_crate"}},
+    {"id": "t_unblock", "when": {"event": "piece_exited", "piece_id": "red_tug"}, "effect": {"type": "remove_blocker", "blocker_id": "b_crate"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 5,
+    "prompt": "Reveal the hidden crate and clear the channel.",
+    "intent": "World 2 finale: combines hidden piece revelation with blocker removal."
+  }
+}

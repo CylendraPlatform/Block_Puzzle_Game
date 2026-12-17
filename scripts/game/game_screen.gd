@@ -204,12 +204,14 @@ func _build() -> void:
 	bar.add_theme_constant_override("separation", 4)
 	var pause := UIKit.button("Pause", _on_pause)
 	TD35Theme.style_compact(pause)
-	pause.custom_minimum_size = Vector2(46, 44)
+	pause.custom_minimum_size = Vector2(44, 44)
+	pause.clip_text = true
 	pause.add_theme_font_size_override("font_size", 12)
 	pause.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var restart_top := UIKit.button("Reset", _on_restart)
 	TD35Theme.style_compact(restart_top)
-	restart_top.custom_minimum_size = Vector2(46, 44)
+	restart_top.custom_minimum_size = Vector2(44, 44)
+	restart_top.clip_text = true
 	restart_top.add_theme_font_size_override("font_size", 12)
 	restart_top.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_title = Label.new()
@@ -222,7 +224,8 @@ func _build() -> void:
 	_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var undo := UIKit.button("Undo", _on_undo)
 	TD35Theme.style_compact(undo)
-	undo.custom_minimum_size = Vector2(46, 44)
+	undo.custom_minimum_size = Vector2(44, 44)
+	undo.clip_text = true
 	undo.add_theme_font_size_override("font_size", 12)
 	undo.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	# Title with the move count & optional timer under it.
@@ -266,15 +269,15 @@ func _build() -> void:
 	_assist_bar.add_child(_coin_lbl)
 	_hint_btn = UIKit.button("Hint 30c", _on_hint)
 	TD35Theme.style_compact(_hint_btn)
-	_hint_btn.custom_minimum_size = Vector2(78, 40)
+	_hint_btn.custom_minimum_size = Vector2(56, 40)
 	_assist_bar.add_child(_hint_btn)
 	_extra_time_btn = UIKit.button("+15s", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_EXTRA_TIME))
 	TD35Theme.style_compact(_extra_time_btn)
-	_extra_time_btn.custom_minimum_size = Vector2(72, 40)
+	_extra_time_btn.custom_minimum_size = Vector2(56, 40)
 	_assist_bar.add_child(_extra_time_btn)
 	_freeze_btn = UIKit.button("Freeze", func() -> void: _on_use_booster(EconomyConfig.BOOSTER_FREEZE_TIMER))
 	TD35Theme.style_compact(_freeze_btn)
-	_freeze_btn.custom_minimum_size = Vector2(78, 40)
+	_freeze_btn.custom_minimum_size = Vector2(56, 40)
 	_assist_bar.add_child(_freeze_btn)
 	column.add_child(_assist_bar)
 	_assist_note = UIKit.wrapping_label("", 14, TD35Theme.NAVY)
@@ -303,7 +306,7 @@ func _build() -> void:
 	wv.add_child(_win_name)
 	wv.move_child(_win_name, 1)
 	_win_star_row = StarRow.new()
-	_win_star_row.custom_minimum_size = Vector2(220, 52)
+	_win_star_row.custom_minimum_size = Vector2(180, 52)
 	_win_star_row.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	wv.add_child(_win_star_row)
 	wv.move_child(_win_star_row, 2)
@@ -484,7 +487,7 @@ func _on_hint() -> void:
 		_assist_note.visible = true
 		return
 	var sk := str(res.get("state_key", ""))
-	var req_id := "hint_%s_%s_%s" % [_attempt_id, lid, sk.substr(0, 12)]
+	var req_id := EconomyStore.hint_request_id(lid, sk)
 	var spend := econ.spend_hint_for_request(req_id, lid, sk, HintService.serialize_action(res["action"]), int(res.get("steps_to_win", 0)))
 	if spend["status"] != "ok" and spend["status"] != "already_paid":
 		_assist_note.text = "Need %d coins for a hint." % EconomyConfig.HINT_COST if spend["status"] == "insufficient_funds" else "Hint unavailable (%s)." % str(spend["status"])
@@ -516,6 +519,15 @@ func _on_use_booster(item: String) -> void:
 		_assist_note.visible = true
 		_refresh_assist_bar()
 		return
+	var del_res := econ.mark_booster_delivered(tx_id)
+	if del_res["status"] != "ok":
+		var rel := econ.release_booster(tx_id)
+		if rel["status"] != "ok" and rel["status"] != "noop":
+			_reserved_boosters.append(tx_id)
+		_assist_note.text = "Booster unavailable (%s)." % str(del_res["status"])
+		_assist_note.visible = true
+		_refresh_assist_bar()
+		return
 	var applied := false
 	if item == EconomyConfig.BOOSTER_EXTRA_TIME:
 		applied = _challenge.add_extra_time(EconomyConfig.EXTRA_TIME_SECONDS)
@@ -527,7 +539,6 @@ func _on_use_booster(item: String) -> void:
 			_reserved_boosters.append(tx_id)
 		_refresh_assist_bar()
 		return
-	econ.mark_booster_delivered(tx_id)
 	_reserved_boosters.append(tx_id)
 	_assist_note.text = "Activated %s!" % EconomyConfig.booster_label(item)
 	_assist_note.visible = true
@@ -611,6 +622,27 @@ func _start(definition: Dictionary) -> void:
 	_confirm_action = Callable()
 	_set_pause(false)
 	_refresh()
+	if _campaign == CampaignCatalog.COMMERCIAL and not _custom:
+		var econ := _economy()
+		var lid := str(_entry.get("id", ""))
+		if econ != null and _session != null and lid != "":
+			var undeliv := econ.find_undelivered_hint(lid, HintService.state_key(_session.state))
+			if not undeliv.is_empty():
+				var act := HintService.deserialize_action(undeliv.get("action", {}))
+				if act != null:
+					_hint_used_in_attempt = true
+					_active_hint = {
+						"status": "READY",
+						"level_id": lid,
+						"state_key": str(undeliv.get("state_key", "")),
+						"action": act,
+						"steps_to_win": int(undeliv.get("steps_to_win", 1)),
+					}
+					if _assist_note != null:
+						_assist_note.text = _format_hint_action(act)
+						_assist_note.visible = true
+					econ.mark_hint_delivered(str(undeliv.get("request_id", "")))
+					_refresh_assist_bar()
 
 func _level_number() -> int:
 	return 0 if _custom else int(_entry.get("legacy_id", 0))

@@ -152,6 +152,17 @@ static func is_valid_json(text: String) -> bool:
 	var dhints: Variant = d.get("delivered_hints", null)
 	if typeof(dhints) != TYPE_DICTIONARY:
 		return false
+	for hk in (dhints as Dictionary).keys():
+		var hv: Variant = (dhints as Dictionary)[hk]
+		if typeof(hv) != TYPE_DICTIONARY:
+			return false
+		var hd: Dictionary = hv
+		if typeof(hd.get("level_id", null)) != TYPE_STRING or typeof(hd.get("state_key", null)) != TYPE_STRING:
+			return false
+		if typeof(hd.get("action", null)) != TYPE_DICTIONARY or typeof(hd.get("delivered", null)) != TYPE_BOOL:
+			return false
+		if not _is_whole_int(hd.get("steps_to_win", null)) or int(hd["steps_to_win"]) < 0:
+			return false
 	var ldg: Variant = d.get("ledger", null)
 	if typeof(ldg) != TYPE_ARRAY or (ldg as Array).size() > MAX_LEDGER_ENTRIES:
 		return false
@@ -173,12 +184,18 @@ static func is_valid_json(text: String) -> bool:
 
 func _load() -> void:
 	if FileAccess.file_exists(journal_path):
+		var raw_p := FileAccess.get_file_as_string(journal_path)
 		var j := JSON.new()
-		if j.parse(FileAccess.get_file_as_string(journal_path)) == OK and typeof(j.data) == TYPE_DICTIONARY:
+		if j.parse(raw_p) == OK and typeof(j.data) == TYPE_DICTIONARY:
 			if int((j.data as Dictionary).get("save_version", 0)) > SAVE_VERSION:
 				read_only = true
 				last_error = "newer_save_version"
 				return
+		var compat := inspect_compatibility(raw_p)
+		if str(compat.get("format", "")) == "pre_rv1_v1":
+			read_only = true
+			last_error = "incompatible_pre_rv1_format"
+			return
 	var valid := AtomicFile.read_valid(journal_path, is_valid_json)
 	var valid_text := str(valid.get("text", ""))
 	if valid_text != "":
@@ -431,11 +448,81 @@ func reconcile_from_progress(pstore: ProgressStore, chapters: Array, fault := ""
 	res["delta"] = total_delta if res["status"] == "ok" else 0
 	return res
 
+static func hint_request_id(level_id: String, state_key: String) -> String:
+	return "hint_%s_%s" % [level_id, state_key.substr(0, 16)]
+
+static func inspect_compatibility(text: String) -> Dictionary:
+	if is_valid_json(text):
+		return {"format": "rv1_v1", "compatible": true}
+	var j := JSON.new()
+	if j.parse(text) != OK or typeof(j.data) != TYPE_DICTIONARY:
+		return {"format": "corrupt", "compatible": false}
+	var d: Dictionary = j.data
+	if int(d.get("save_version", 0)) != 1 or d.has("last_tx_id") or d.has("delivered_hints"):
+		return {"format": "unsupported_or_corrupt", "compatible": false}
+	var pre_core := {
+		"save_version": 1,
+		"economy_version": str(d.get("economy_version", EconomyConfig.ECONOMY_VERSION)),
+		"seq": int(d.get("seq", 0)),
+		"balance": int(d.get("balance", 0)),
+		"rewarded_stars": _norm_json(d.get("rewarded_stars", {})),
+		"chapter_rewarded": _norm_json(d.get("chapter_rewarded", {})),
+		"inventory": _norm_json(d.get("inventory", {})),
+		"pending_reservations": _norm_json(d.get("pending_reservations", {})),
+		"ledger": _norm_json(d.get("ledger", [])),
+	}
+	var pre_sum := JSON.stringify(pre_core, "", true).sha256_text()
+	if str(d.get("checksum", "")) == pre_sum:
+		return {"format": "pre_rv1_v1", "compatible": false}
+	return {"format": "corrupt", "compatible": false}
+
+static func dry_run_migrate_pre_rv1(text: String) -> Dictionary:
+	var compat := inspect_compatibility(text)
+	if str(compat.get("format", "")) != "pre_rv1_v1":
+		return {"ok": false, "reason": str(compat.get("format", "invalid"))}
+	var d: Dictionary = JSON.parse_string(text)
+	var ldg: Array = d.get("ledger", [])
+	var last_id := "migrated_pre_rv1"
+	if not ldg.is_empty() and ldg[-1] is Dictionary:
+		last_id = str((ldg[-1] as Dictionary).get("tx_id", last_id))
+	var out := {
+		"save_version": SAVE_VERSION,
+		"economy_version": EconomyConfig.ECONOMY_VERSION,
+		"seq": int(d["seq"]),
+		"last_tx_id": last_id,
+		"balance": int(d["balance"]),
+		"rewarded_stars": d.get("rewarded_stars", {}),
+		"chapter_rewarded": d.get("chapter_rewarded", {}),
+		"inventory": d.get("inventory", {}),
+		"pending_reservations": d.get("pending_reservations", {}),
+		"delivered_hints": {},
+		"ledger": ldg,
+	}
+	out["checksum"] = _checksum(out)
+	var out_str := JSON.stringify(out)
+	return {"ok": is_valid_json(out_str), "balance": int(out["balance"]), "json": out_str}
+
+func find_undelivered_hint(level_id: String, state_key: String) -> Dictionary:
+	var req_id := hint_request_id(level_id, state_key)
+	if not delivered_hints.has(req_id):
+		return {}
+	var entry: Dictionary = delivered_hints[req_id]
+	if bool(entry.get("delivered", false)):
+		return {}
+	if str(entry.get("level_id", "")) != level_id or str(entry.get("state_key", "")) != state_key:
+		return {}
+	var out := entry.duplicate(true)
+	out["request_id"] = req_id
+	return out
+
 func spend_hint_for_request(request_id: String, level_id: String, state_key: String, action_dict: Dictionary, steps_to_win: int, fault := "") -> Dictionary:
 	if request_id == "" or state_key == "":
 		return {"status": "invalid_request", "balance": balance}
 	if delivered_hints.has(request_id):
-		return {"status": "already_paid", "balance": balance, "hint": delivered_hints[request_id]}
+		var existing: Dictionary = delivered_hints[request_id]
+		if str(existing.get("level_id", "")) != level_id or str(existing.get("state_key", "")) != state_key:
+			return {"status": "conflicting_request", "balance": balance}
+		return {"status": "already_paid", "balance": balance, "hint": existing}
 	if read_only:
 		return {"status": "read_only", "balance": balance}
 	if balance < EconomyConfig.HINT_COST:

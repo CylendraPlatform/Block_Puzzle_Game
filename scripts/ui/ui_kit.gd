@@ -132,9 +132,9 @@ static func modal(safe: Node, title: String) -> Dictionary:
 	center.add_child(card)
 	var box := VBoxContainer.new()
 	box.alignment = BoxContainer.ALIGNMENT_CENTER
-	box.add_theme_constant_override("separation", 12)
+	box.add_theme_constant_override("separation", 8)
 	card.add_child(box)
-	box.add_child(wrapping_label(title, 28))
+	box.add_child(wrapping_label(title, 24))
 	var fit := func() -> void:
 		card.custom_minimum_size.x = minf(POPUP_MAX_W, maxf(160.0, layer.size.x - 32.0))
 	layer.resized.connect(fit)

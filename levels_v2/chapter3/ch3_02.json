@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "id": "ch3-02",
+  "name": "Orbital Relay",
+  "board": {"cols": 5, "rows": 5, "walls": [[0, 2]]},
+  "pieces": [
+    {"id": "red_orb", "color": "red", "cells": [[0, 0]], "pos": [1, 0], "required": true, "reveal": "visible"},
+    {"id": "blue_orb", "color": "blue", "cells": [[0, 0]], "pos": [3, 1], "required": true, "reveal": "visible"},
+    {"id": "yellow_core", "color": "yellow", "cells": [[0, 0]], "pos": [2, 2], "required": true, "reveal": "hidden"}
+  ],
+  "gates": [
+    {"id": "red_top", "side": "top", "lo": 1, "hi": 1, "accept": ["red"], "initial_state": "open"},
+    {"id": "blue_right", "side": "right", "lo": 1, "hi": 1, "accept": ["blue"], "initial_state": "locked", "counter": {"remaining": 1}},
+    {"id": "yellow_bottom", "side": "bottom", "lo": 2, "hi": 2, "accept": ["yellow"], "initial_state": "open"}
+  ],
+  "blockers": [
+    {"id": "b_lens", "cell": [2, 3]}
+  ],
+  "triggers": [
+    {"id": "t_unlock_blue", "when": {"event": "piece_exited", "piece_id": "red_orb"}, "effect": {"type": "decrement_counter", "gate_id": "blue_right"}},
+    {"id": "t_reveal_yellow", "when": {"event": "piece_exited", "piece_id": "blue_orb"}, "effect": {"type": "reveal_piece", "piece_id": "yellow_core"}},
+    {"id": "t_unblock_yellow", "when": {"event": "piece_exited", "piece_id": "blue_orb"}, "effect": {"type": "remove_blocker", "blocker_id": "b_lens"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 5,
+    "prompt": "Trigger the relay chain: red unlocks blue, blue reveals and frees yellow.",
+    "intent": "World 3 trigger cascade level."
+  }
+}

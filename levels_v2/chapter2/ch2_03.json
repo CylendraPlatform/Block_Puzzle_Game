@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "id": "ch2-03",
+  "name": "Driftwood Clear",
+  "board": {"cols": 5, "rows": 5, "walls": []},
+  "pieces": [
+    {"id": "red_skiff", "color": "red", "cells": [[0, 0]], "pos": [1, 0], "required": true, "reveal": "visible"},
+    {"id": "yellow_hull", "color": "yellow", "cells": [[0, 0]], "pos": [2, 1], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "red_left", "side": "left", "lo": 0, "hi": 0, "accept": ["red"], "initial_state": "open"},
+    {"id": "yellow_bottom", "side": "bottom", "lo": 2, "hi": 2, "accept": ["yellow"], "initial_state": "open"}
+  ],
+  "blockers": [
+    {"id": "b_pier", "cell": [2, 3]}
+  ],
+  "triggers": [
+    {"id": "t_unblock", "when": {"event": "piece_exited", "piece_id": "red_skiff"}, "effect": {"type": "remove_blocker", "blocker_id": "b_pier"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 3,
+    "prompt": "Clear the red skiff to haul away the driftwood blocker.",
+    "intent": "World 2 removable blocker level."
+  }
+}

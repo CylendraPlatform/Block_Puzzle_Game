@@ -26,9 +26,9 @@ func _default_commercial_catalog() -> void:
 	_ok((res.get("diagnostics", PackedStringArray()) as PackedStringArray).is_empty(), "default commercial catalog has 0 diagnostics")
 	var chapters: Array = res.get("chapters", [])
 	var levels: Array = res.get("levels", [])
-	_ok(chapters.size() == 1, "default commercial catalog exposes 1 chapter (Chapter 1 only)")
-	_ok(levels.size() == 5, "default commercial catalog exposes 5 Chapter 1 levels")
-	for i in 5:
+	_ok(chapters.size() == 3, "default commercial catalog exposes 3 chapters (Vertical Slice)")
+	_ok(levels.size() == 14, "default commercial catalog exposes 14 Vertical Slice levels")
+	for i in 6:
 		var lv: Dictionary = levels[i]
 		_ok(str(lv.get("id", "")) == "ch1-%02d" % (i + 1), "level %d stable id is ch1-%02d" % [i, i + 1])
 		_ok(bool(lv.get("mandatory", false)), "level %d is mandatory" % i)

@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "id": "ch3-04",
+  "name": "Observatory Finale",
+  "board": {"cols": 5, "rows": 5, "walls": [[0, 0], [4, 0]]},
+  "pieces": [
+    {"id": "red_key", "color": "red", "cells": [[0, 0]], "pos": [1, 1], "required": true, "reveal": "visible"},
+    {"id": "blue_key", "color": "blue", "cells": [[0, 0]], "pos": [3, 1], "required": true, "reveal": "visible"},
+    {"id": "green_core", "color": "green", "cells": [[0, 0]], "pos": [2, 2], "required": true, "reveal": "hidden"},
+    {"id": "yellow_bar", "color": "yellow", "cells": [[0, 0], [1, 0]], "pos": [1, 4], "required": true, "reveal": "visible"}
+  ],
+  "gates": [
+    {"id": "top_prism", "side": "top", "lo": 1, "hi": 3, "accept": ["red", "blue"], "initial_state": "open", "color_schedule": ["red", "blue"]},
+    {"id": "green_bottom", "side": "bottom", "lo": 2, "hi": 2, "accept": ["green"], "initial_state": "locked", "counter": {"remaining": 2}},
+    {"id": "yellow_right", "side": "right", "lo": 4, "hi": 4, "accept": ["yellow"], "initial_state": "open"}
+  ],
+  "blockers": [
+    {"id": "b_seal", "cell": [2, 3]}
+  ],
+  "triggers": [
+    {"id": "t_r", "when": {"event": "piece_exited", "piece_id": "red_key"}, "effect": {"type": "decrement_counter", "gate_id": "green_bottom"}},
+    {"id": "t_b", "when": {"event": "piece_exited", "piece_id": "blue_key"}, "effect": {"type": "decrement_counter", "gate_id": "green_bottom"}},
+    {"id": "t_rev", "when": {"event": "piece_exited", "piece_id": "red_key"}, "effect": {"type": "reveal_piece", "piece_id": "green_core"}},
+    {"id": "t_unb", "when": {"event": "piece_exited", "piece_id": "yellow_bar"}, "effect": {"type": "remove_blocker", "blocker_id": "b_seal"}}
+  ],
+  "goals": {"all_required_pieces_exited": true},
+  "authored_metrics": {
+    "par": 8,
+    "prompt": "Master every observatory mechanism under a 60s bonus challenge.",
+    "intent": "World 3 finale: combines dynamic prism, counter gate, hidden piece, blocker, and optional 60s/10-move challenge."
+  }
+}

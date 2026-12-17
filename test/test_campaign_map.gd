@@ -93,7 +93,7 @@ func _main_menu_flag_enabled() -> void:
 
 func _campaign_map_states_and_launch() -> void:
 	var map := await _open_scene("res://scenes/CampaignMap.tscn")
-	_ok(map._level_buttons.size() == 5, "CampaignMap renders all 5 Chapter 1 level nodes")
+	_ok(map._level_buttons.size() == 14, "CampaignMap renders all 14 Vertical Slice level nodes")
 	_ok(not (map._level_buttons["ch1-01"] as Button).disabled, "fresh: ch1-01 available")
 	_ok((map._level_buttons["ch1-02"] as Button).disabled, "fresh: ch1-02 locked")
 	_ok(map._resume_id == "ch1-01", "fresh: resume target is ch1-01")
@@ -120,8 +120,9 @@ func _campaign_map_states_and_launch() -> void:
 	_ok(str(req["campaign"]) == CampaignCatalog.COMMERCIAL and str(req["level_id"]) == "ch1-02", "Resume sets COMMERCIAL + ch1-02")
 
 	# Complete remaining levels -> completion banner + Replay button
-	for i in range(1, 5):
-		st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, "ch1-%02d" % (i + 1), i, 2)
+	var all_lvs: Array = CampaignCatalog.build_commercial()["levels"]
+	for i in range(1, all_lvs.size()):
+		st.record_confirmed_completion(CampaignCatalog.COMMERCIAL, str(all_lvs[i]["id"]), i, 2)
 	map.refresh()
 	_ok(map._resume_btn.text == "Replay", "all complete switches Resume button to Replay")
 	GameRoute.navigate_hook = Callable()
