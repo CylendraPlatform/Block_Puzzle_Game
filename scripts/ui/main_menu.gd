@@ -65,29 +65,33 @@ func _build() -> void:
 		center.resized.connect(func() -> void:
 			hero_col.custom_minimum_size.x = minf(328.0, maxf(0.0, center.size.x)))
 
-		var logo := TD35Theme.make_art_rect("res://assets/art08/brand/blockscapes_logo.png", Vector2(0, 98))
+		var logo := TD35Theme.make_art_rect("res://assets/art08/brand/blockscapes_logo.png", Vector2(0, 132))
 		logo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		hero_col.add_child(logo)
 
 		var hero_wrap := Control.new()
-		hero_wrap.custom_minimum_size = Vector2(0, 240)
+		hero_wrap.custom_minimum_size = Vector2(0, 286)
 		hero_wrap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var glow := TD35Theme.make_art_rect("res://assets/art08/vfx/soft_glow.png", Vector2(260, 260))
+		var glow := TD35Theme.make_art_rect("res://assets/art08/vfx/soft_glow.png", Vector2(310, 310))
 		glow.set_anchors_preset(Control.PRESET_CENTER)
-		glow.offset_left = -130
-		glow.offset_right = 130
-		glow.offset_top = -130
-		glow.offset_bottom = 130
-		glow.modulate = Color(1, 0.92, 0.72, 0.55)
+		glow.offset_left = -155
+		glow.offset_right = 155
+		glow.offset_top = -155
+		glow.offset_bottom = 155
+		glow.modulate = Color(1, 0.92, 0.72, 0.62)
 		hero_wrap.add_child(glow)
-		var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(180, 236))
+		var bloki := TD35Theme.make_art_rect("res://assets/art08/brand/bloki_hero.png", Vector2(236, 286))
 		bloki.set_anchors_preset(Control.PRESET_CENTER)
-		bloki.offset_left = -90
-		bloki.offset_right = 90
-		bloki.offset_top = -118
-		bloki.offset_bottom = 118
+		bloki.offset_left = -118
+		bloki.offset_right = 118
+		bloki.offset_top = -143
+		bloki.offset_bottom = 143
 		hero_wrap.add_child(bloki)
 		hero_col.add_child(hero_wrap)
+		center.resized.connect(func() -> void:
+			var compact := center.size.y < 600.0
+			logo.custom_minimum_size.y = 104.0 if compact else 132.0
+			hero_wrap.custom_minimum_size.y = 216.0 if compact else 286.0)
 		if not OS.has_feature("headless") and not DisplayServer.get_name().to_lower().contains("headless"):
 			var tw := create_tween().set_loops()
 			tw.tween_property(bloki, "position:y", bloki.position.y - 4.0, 1.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -97,7 +101,7 @@ func _build() -> void:
 		var sub_text := "Continue · Level %d" % int(resume_info.get("num", 1))
 		var play_btn := UIKit.button("", _on_play_commercial)
 		BSDesign.style_primary_btn(play_btn, 24)
-		play_btn.custom_minimum_size = Vector2(264, 68)
+		play_btn.custom_minimum_size = Vector2(292, 68)
 		play_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		play_btn.tooltip_text = "Play"
 		var play_vb := VBoxContainer.new()
@@ -129,7 +133,7 @@ func _build() -> void:
 		nav_row.add_theme_constant_override("separation", 12)
 		var campaign_btn := UIKit.button("Campaign", _on_campaign)
 		BSDesign.style_secondary_btn(campaign_btn, 15)
-		campaign_btn.custom_minimum_size = Vector2(140, 48)
+		campaign_btn.custom_minimum_size = Vector2(142, 48)
 		campaign_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		if ResourceLoader.exists("res://assets/art08/ui/icons/forward.png"):
 			campaign_btn.icon = load("res://assets/art08/ui/icons/forward.png")
@@ -142,7 +146,7 @@ func _build() -> void:
 				if coin_badge != null and e != null:
 					coin_badge.text = "%d" % e.balance))
 		BSDesign.style_secondary_btn(shop_btn, 15)
-		shop_btn.custom_minimum_size = Vector2(126, 48)
+		shop_btn.custom_minimum_size = Vector2(138, 48)
 		shop_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		if ResourceLoader.exists("res://assets/art08/ui/currency/coin_single.png"):
 			shop_btn.icon = load("res://assets/art08/ui/currency/coin_single.png")

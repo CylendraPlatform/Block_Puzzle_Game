@@ -328,9 +328,9 @@ func _layout_nodes() -> void:
 		if node == null:
 			continue
 		var ref: Vector2 = NODE_POS_REF[mini(idx, NODE_POS_REF.size() - 1)]
-		var px := Vector2(ref.x * sx, ref.y * sy)
+		var px := Vector2(ref.x * sx - 5.0, ref.y * sy - 5.0)
 		node.position = px
-		pts.append(px + Vector2(27.0, 26.0))
+		pts.append(px + Vector2(32.0, 31.0))
 		if node.node_state == "completed":
 			completed_edges = idx + 1
 	_trail_draw.points = pts
