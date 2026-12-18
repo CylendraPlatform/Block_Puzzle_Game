@@ -182,8 +182,6 @@ static func make_art_rect(res_path: String, min_size: Vector2 = Vector2.ZERO) ->
 	return tex
 
 static func make_workshop_bg(parent: Control) -> void:
-	var bg := make_bg()
-	parent.add_child(bg)
 	var backdrop_path := ART08_BG + "workshop_backdrop.png"
 	if ResourceLoader.exists(backdrop_path):
 		var back := TextureRect.new()
@@ -191,13 +189,12 @@ static func make_workshop_bg(parent: Control) -> void:
 		back.set_anchors_preset(Control.PRESET_FULL_RECT)
 		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		back.modulate = Color(0.73, 0.718, 0.709, 1.0)
 		back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		parent.add_child(back)
-	var veil := ColorRect.new()
-	veil.color = Color(0.10, 0.06, 0.03, 0.30)
-	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
-	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(veil)
+		return
+	var bg := make_bg()
+	parent.add_child(bg)
 
 static func round_box(color: Color, radius: int) -> StyleBoxFlat:
 	return _box(color, radius)

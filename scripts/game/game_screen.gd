@@ -38,6 +38,7 @@ var _timer_panel: PanelContainer
 var _timer_label: Label
 var _timer_icon: TextureRect
 var _timer_warning_state := false
+var _last_timer_text := ""
 var _gate_card: PanelContainer
 var _challenge := ChallengeSession.new()
 var _challenge_cfg: Dictionary = {}
@@ -1169,8 +1170,11 @@ func _process(delta: float) -> void:
 	if _challenge.state == ChallengeSession.State.RUNNING and _challenge.time_limit_ms > 0 and not _session.is_won():
 		_challenge.tick()
 		if _timer_label.visible:
-			_timer_label.text = (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
-			_update_timer_style()
+			var next_timer := (_challenge.format_time() + " (FROZEN)") if _challenge.is_frozen() else _challenge.format_time()
+			if next_timer != _last_timer_text:
+				_last_timer_text = next_timer
+				_timer_label.text = next_timer
+				_update_timer_style()
 		if _challenge.is_failed() and not _challenge_fail_layer.visible:
 			_show_challenge_failed()
 			return

@@ -1,0 +1,938 @@
+{
+  "levels": [
+    {
+      "id": "a01",
+      "name": "First Slide",
+      "board": "5x5",
+      "pieces": 2,
+      "occupancy": 0.16,
+      "mechanics": [],
+      "steps": 4,
+      "non_exit": 2,
+      "optimality": "PROVEN_OPTIMAL",
+      "init_exits": 0,
+      "avg_branch": 10.8,
+      "decision_pts": 3,
+      "dead_end_rate": 0.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Introductory"
+    },
+    {
+      "id": "a02",
+      "name": "Two-Way Lane",
+      "board": "5x5",
+      "pieces": 3,
+      "occupancy": 0.24,
+      "mechanics": [],
+      "steps": 5,
+      "non_exit": 2,
+      "optimality": "PROVEN_OPTIMAL",
+      "init_exits": 1,
+      "avg_branch": 13.4,
+      "decision_pts": 4,
+      "dead_end_rate": 0.67,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Introductory"
+    },
+    {
+      "id": "a03",
+      "name": "Pillar Bend",
+      "board": "5x5",
+      "pieces": 4,
+      "occupancy": 0.33,
+      "mechanics": [],
+      "steps": 10,
+      "non_exit": 6,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 11.8,
+      "decision_pts": 8,
+      "dead_end_rate": 0.67,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Developing"
+    },
+    {
+      "id": "a04",
+      "name": "Corner Swap",
+      "board": "5x5",
+      "pieces": 4,
+      "occupancy": 0.3,
+      "mechanics": [],
+      "steps": 12,
+      "non_exit": 8,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 11.7,
+      "decision_pts": 10,
+      "dead_end_rate": 0.67,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a05",
+      "name": "Boxed In",
+      "board": "6x6",
+      "pieces": 5,
+      "occupancy": 0.34,
+      "mechanics": [],
+      "steps": 11,
+      "non_exit": 6,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 12.5,
+      "decision_pts": 8,
+      "dead_end_rate": 0.67,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Developing"
+    },
+    {
+      "id": "a06",
+      "name": "Twin Doors",
+      "board": "6x6",
+      "pieces": 5,
+      "occupancy": 0.38,
+      "mechanics": [],
+      "steps": 13,
+      "non_exit": 8,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 10.6,
+      "decision_pts": 11,
+      "dead_end_rate": 0.67,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a07",
+      "name": "Zigzag Bench",
+      "board": "6x6",
+      "pieces": 6,
+      "occupancy": 0.32,
+      "mechanics": [],
+      "steps": 14,
+      "non_exit": 8,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 16.5,
+      "decision_pts": 12,
+      "dead_end_rate": 0.67,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a08",
+      "name": "Cross-Traffic",
+      "board": "6x6",
+      "pieces": 6,
+      "occupancy": 0.37,
+      "mechanics": [],
+      "steps": 15,
+      "non_exit": 9,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 16.8,
+      "decision_pts": 12,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a09",
+      "name": "Tight Corner",
+      "board": "6x6",
+      "pieces": 7,
+      "occupancy": 0.44,
+      "mechanics": [],
+      "steps": 17,
+      "non_exit": 10,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 1,
+      "avg_branch": 17.7,
+      "decision_pts": 14,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a10",
+      "name": "Workshop Master",
+      "board": "6x6",
+      "pieces": 7,
+      "occupancy": 0.5,
+      "mechanics": [],
+      "steps": 16,
+      "non_exit": 9,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 13.2,
+      "decision_pts": 14,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 90,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a11",
+      "name": "Harbor Latch",
+      "board": "6x6",
+      "pieces": 6,
+      "occupancy": 0.31,
+      "mechanics": [
+        "unlock_when"
+      ],
+      "steps": 16,
+      "non_exit": 10,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 19.6,
+      "decision_pts": 13,
+      "dead_end_rate": 0.83,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a12",
+      "name": "Double Latch",
+      "board": "6x6",
+      "pieces": 7,
+      "occupancy": 0.35,
+      "mechanics": [
+        "unlock_when"
+      ],
+      "steps": 17,
+      "non_exit": 10,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 16.9,
+      "decision_pts": 13,
+      "dead_end_rate": 0.83,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a13",
+      "name": "Tide Counter",
+      "board": "6x6",
+      "pieces": 7,
+      "occupancy": 0.44,
+      "mechanics": [
+        "counter"
+      ],
+      "steps": 17,
+      "non_exit": 10,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 14.4,
+      "decision_pts": 15,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a14",
+      "name": "Breakwater",
+      "board": "7x7",
+      "pieces": 8,
+      "occupancy": 0.34,
+      "mechanics": [
+        "counter",
+        "unlock_when"
+      ],
+      "steps": 16,
+      "non_exit": 8,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 1,
+      "avg_branch": 32.1,
+      "decision_pts": 14,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a15",
+      "name": "Driftwood Pier",
+      "board": "6x6",
+      "pieces": 7,
+      "occupancy": 0.34,
+      "mechanics": [
+        "blocker"
+      ],
+      "steps": 10,
+      "non_exit": 3,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 3,
+      "avg_branch": 22.8,
+      "decision_pts": 7,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Developing"
+    },
+    {
+      "id": "a16",
+      "name": "Twin Reefs",
+      "board": "7x7",
+      "pieces": 9,
+      "occupancy": 0.34,
+      "mechanics": [
+        "blocker"
+      ],
+      "steps": 19,
+      "non_exit": 10,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 3,
+      "avg_branch": 25.4,
+      "decision_pts": 15,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a17",
+      "name": "Foggy Hold",
+      "board": "6x6",
+      "pieces": 7,
+      "occupancy": 0.29,
+      "mechanics": [
+        "blocker",
+        "hidden"
+      ],
+      "steps": 11,
+      "non_exit": 4,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 2,
+      "avg_branch": 24.5,
+      "decision_pts": 9,
+      "dead_end_rate": 0.83,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a18",
+      "name": "Cargo Vault",
+      "board": "7x7",
+      "pieces": 9,
+      "occupancy": 0.3,
+      "mechanics": [
+        "counter",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 12,
+      "non_exit": 3,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 3,
+      "avg_branch": 33.8,
+      "decision_pts": 10,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a19",
+      "name": "Calm Mooring",
+      "board": "6x6",
+      "pieces": 6,
+      "occupancy": 0.26,
+      "mechanics": [
+        "unlock_when"
+      ],
+      "steps": 14,
+      "non_exit": 8,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 20.4,
+      "decision_pts": 11,
+      "dead_end_rate": 1.0,
+      "move_budget": 14,
+      "mb_margin": 0,
+      "time_limit": 0,
+      "tier": "Challenging"
+    },
+    {
+      "id": "a20",
+      "name": "Lockkeeper Pier",
+      "board": "7x7",
+      "pieces": 10,
+      "occupancy": 0.43,
+      "mechanics": [
+        "blocker",
+        "counter",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 26,
+      "non_exit": 16,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 22.8,
+      "decision_pts": 23,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 120,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a21",
+      "name": "Meridian Gate",
+      "board": "7x7",
+      "pieces": 10,
+      "occupancy": 0.37,
+      "mechanics": [
+        "blocker",
+        "counter"
+      ],
+      "steps": 22,
+      "non_exit": 12,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 25.7,
+      "decision_pts": 19,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a22",
+      "name": "Starlight Vault",
+      "board": "7x7",
+      "pieces": 10,
+      "occupancy": 0.4,
+      "mechanics": [
+        "blocker",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 20,
+      "non_exit": 10,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 2,
+      "avg_branch": 26.9,
+      "decision_pts": 17,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a23",
+      "name": "Relay Tower",
+      "board": "7x7",
+      "pieces": 11,
+      "occupancy": 0.39,
+      "mechanics": [
+        "counter",
+        "unlock_when"
+      ],
+      "steps": 31,
+      "non_exit": 20,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 31.6,
+      "decision_pts": 27,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a24",
+      "name": "Eclipse Corridor",
+      "board": "7x7",
+      "pieces": 11,
+      "occupancy": 0.4,
+      "mechanics": [
+        "blocker",
+        "counter"
+      ],
+      "steps": 27,
+      "non_exit": 16,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 26.7,
+      "decision_pts": 25,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a25",
+      "name": "Zenith Terrace",
+      "board": "7x7",
+      "pieces": 8,
+      "occupancy": 0.34,
+      "mechanics": [
+        "color_schedule",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 16,
+      "non_exit": 8,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 26.2,
+      "decision_pts": 14,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a26",
+      "name": "Astrolabe Ring",
+      "board": "7x7",
+      "pieces": 11,
+      "occupancy": 0.42,
+      "mechanics": [
+        "blocker",
+        "counter",
+        "hidden"
+      ],
+      "steps": 27,
+      "non_exit": 16,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 3,
+      "avg_branch": 17.8,
+      "decision_pts": 24,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a27",
+      "name": "Nebula Lock",
+      "board": "7x7",
+      "pieces": 12,
+      "occupancy": 0.45,
+      "mechanics": [
+        "blocker",
+        "counter",
+        "unlock_when"
+      ],
+      "steps": 34,
+      "non_exit": 22,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 24.9,
+      "decision_pts": 31,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a28",
+      "name": "Quiet Dome",
+      "board": "7x7",
+      "pieces": 10,
+      "occupancy": 0.41,
+      "mechanics": [
+        "blocker",
+        "color_schedule",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 24,
+      "non_exit": 14,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 21.7,
+      "decision_pts": 21,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a29",
+      "name": "Grand Bastion",
+      "board": "7x7",
+      "pieces": 12,
+      "occupancy": 0.43,
+      "mechanics": [
+        "blocker",
+        "counter",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 31,
+      "non_exit": 19,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 24.3,
+      "decision_pts": 29,
+      "dead_end_rate": 1.0,
+      "move_budget": 0,
+      "mb_margin": null,
+      "time_limit": 0,
+      "tier": "Advanced"
+    },
+    {
+      "id": "a30",
+      "name": "Observatory Zenith",
+      "board": "7x7",
+      "pieces": 13,
+      "occupancy": 0.45,
+      "mechanics": [
+        "blocker",
+        "counter",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 33,
+      "non_exit": 20,
+      "optimality": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "init_exits": 0,
+      "avg_branch": 23.6,
+      "decision_pts": 31,
+      "dead_end_rate": 1.0,
+      "move_budget": 42,
+      "mb_margin": 9,
+      "time_limit": 150,
+      "tier": "Advanced"
+    }
+  ],
+  "similar_pairs_ge_075": [
+    [
+      "a03",
+      "a04",
+      0.83
+    ],
+    [
+      "a05",
+      "a06",
+      0.92
+    ],
+    [
+      "a05",
+      "a07",
+      0.79
+    ],
+    [
+      "a05",
+      "a09",
+      0.86
+    ],
+    [
+      "a05",
+      "a13",
+      0.8
+    ],
+    [
+      "a06",
+      "a09",
+      0.79
+    ],
+    [
+      "a07",
+      "a08",
+      0.79
+    ],
+    [
+      "a07",
+      "a09",
+      0.79
+    ],
+    [
+      "a07",
+      "a11",
+      0.92
+    ],
+    [
+      "a07",
+      "a12",
+      0.79
+    ],
+    [
+      "a07",
+      "a15",
+      0.79
+    ],
+    [
+      "a07",
+      "a19",
+      0.85
+    ],
+    [
+      "a08",
+      "a19",
+      0.79
+    ],
+    [
+      "a09",
+      "a12",
+      0.86
+    ],
+    [
+      "a09",
+      "a13",
+      0.93
+    ],
+    [
+      "a09",
+      "a15",
+      0.86
+    ],
+    [
+      "a11",
+      "a12",
+      0.86
+    ],
+    [
+      "a11",
+      "a19",
+      0.92
+    ],
+    [
+      "a12",
+      "a13",
+      0.8
+    ],
+    [
+      "a12",
+      "a15",
+      0.86
+    ],
+    [
+      "a12",
+      "a19",
+      0.79
+    ],
+    [
+      "a13",
+      "a15",
+      0.8
+    ],
+    [
+      "a14",
+      "a18",
+      0.76
+    ],
+    [
+      "a14",
+      "a20",
+      0.78
+    ],
+    [
+      "a14",
+      "a23",
+      0.75
+    ],
+    [
+      "a14",
+      "a27",
+      0.76
+    ],
+    [
+      "a15",
+      "a17",
+      0.86
+    ],
+    [
+      "a16",
+      "a26",
+      0.75
+    ],
+    [
+      "a18",
+      "a20",
+      0.78
+    ],
+    [
+      "a18",
+      "a23",
+      0.75
+    ],
+    [
+      "a18",
+      "a27",
+      0.76
+    ],
+    [
+      "a18",
+      "a29",
+      0.76
+    ],
+    [
+      "a18",
+      "a30",
+      0.76
+    ],
+    [
+      "a20",
+      "a21",
+      0.82
+    ],
+    [
+      "a20",
+      "a22",
+      0.94
+    ],
+    [
+      "a20",
+      "a26",
+      0.78
+    ],
+    [
+      "a20",
+      "a27",
+      0.78
+    ],
+    [
+      "a20",
+      "a28",
+      0.79
+    ],
+    [
+      "a20",
+      "a29",
+      0.78
+    ],
+    [
+      "a20",
+      "a30",
+      0.78
+    ],
+    [
+      "a21",
+      "a22",
+      0.76
+    ],
+    [
+      "a21",
+      "a24",
+      0.8
+    ],
+    [
+      "a21",
+      "a27",
+      0.81
+    ],
+    [
+      "a22",
+      "a28",
+      0.83
+    ],
+    [
+      "a23",
+      "a24",
+      0.86
+    ],
+    [
+      "a23",
+      "a26",
+      0.75
+    ],
+    [
+      "a23",
+      "a27",
+      0.75
+    ],
+    [
+      "a23",
+      "a29",
+      0.75
+    ],
+    [
+      "a23",
+      "a30",
+      0.75
+    ],
+    [
+      "a24",
+      "a26",
+      0.87
+    ],
+    [
+      "a24",
+      "a27",
+      0.75
+    ],
+    [
+      "a24",
+      "a29",
+      0.75
+    ],
+    [
+      "a24",
+      "a30",
+      0.75
+    ],
+    [
+      "a25",
+      "a28",
+      0.78
+    ],
+    [
+      "a26",
+      "a29",
+      0.76
+    ],
+    [
+      "a26",
+      "a30",
+      0.76
+    ],
+    [
+      "a27",
+      "a29",
+      0.88
+    ],
+    [
+      "a27",
+      "a30",
+      0.76
+    ],
+    [
+      "a29",
+      "a30",
+      0.88
+    ]
+  ]
+}

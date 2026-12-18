@@ -1,0 +1,6620 @@
+[
+  {
+    "id": "a25",
+    "definition": {
+      "schema_version": 2,
+      "id": "a25",
+      "name": "Zenith Terrace",
+      "board": {
+        "cols": 7,
+        "rows": 7,
+        "walls": [
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      "pieces": [
+        {
+          "id": "r1",
+          "color": "red",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "b1",
+          "color": "blue",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "pos": [
+            3,
+            0
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "g1",
+          "color": "green",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "pos": [
+            5,
+            2
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "y1",
+          "color": "yellow",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "pos": [
+            0,
+            3
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "p1",
+          "color": "purple",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            3,
+            3
+          ],
+          "required": true,
+          "reveal": "hidden"
+        },
+        {
+          "id": "r2",
+          "color": "red",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            6,
+            4
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "b2",
+          "color": "blue",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pos": [
+            1,
+            5
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "g2",
+          "color": "green",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            5,
+            6
+          ],
+          "required": true,
+          "reveal": "visible"
+        }
+      ],
+      "gates": [
+        {
+          "id": "grb",
+          "side": "right",
+          "lo": 0,
+          "hi": 1,
+          "accept": [
+            "red",
+            "blue"
+          ],
+          "initial_state": "open",
+          "color_schedule": [
+            "red",
+            "blue"
+          ]
+        },
+        {
+          "id": "gg",
+          "side": "left",
+          "lo": 0,
+          "hi": 2,
+          "accept": [
+            "green"
+          ],
+          "initial_state": "open"
+        },
+        {
+          "id": "gy",
+          "side": "right",
+          "lo": 4,
+          "hi": 5,
+          "accept": [
+            "yellow"
+          ],
+          "initial_state": "locked",
+          "unlock_when": {
+            "type": "piece_exited",
+            "piece_id": "r1"
+          }
+        },
+        {
+          "id": "gp",
+          "side": "bottom",
+          "lo": 3,
+          "hi": 3,
+          "accept": [
+            "purple"
+          ],
+          "initial_state": "open"
+        }
+      ],
+      "goals": {
+        "all_required_pieces_exited": true
+      },
+      "authored_metrics": {
+        "par": 18,
+        "prompt": "Time your exits with the red/blue color-switching gate."
+      },
+      "triggers": [
+        {
+          "id": "trv",
+          "when": {
+            "event": "piece_exited",
+            "piece_id": "b1"
+          },
+          "effect": {
+            "type": "reveal_piece",
+            "piece_id": "p1"
+          }
+        }
+      ]
+    },
+    "initial": {
+      "legal_count": 35,
+      "legal_actions": [
+        "move b1 down 3,1",
+        "move b1 left 2,0",
+        "move b1 right 4,0",
+        "move b1 right 5,0",
+        "move b1 right 6,0",
+        "move b2 down 1,6",
+        "move b2 left 0,5",
+        "move b2 right 2,5",
+        "move b2 right 3,5",
+        "move b2 right 4,5",
+        "move b2 right 5,5",
+        "move g1 down 5,3",
+        "move g1 up 5,0",
+        "move g1 up 5,1",
+        "move g2 left 0,6",
+        "move g2 left 1,6",
+        "move g2 left 2,6",
+        "move g2 left 3,6",
+        "move g2 left 4,6",
+        "move g2 right 6,6",
+        "move g2 up 5,4",
+        "move g2 up 5,5",
+        "move r1 down 0,1",
+        "move r1 down 0,2",
+        "move r1 right 1,0",
+        "move r2 down 6,5",
+        "move r2 down 6,6",
+        "move r2 left 2,4",
+        "move r2 left 3,4",
+        "move r2 left 4,4",
+        "move r2 left 5,4",
+        "move r2 up 6,3",
+        "move y1 right 1,3",
+        "move y1 up 0,1",
+        "move y1 up 0,2"
+      ],
+      "pieces": {
+        "r1": {
+          "pos": [
+            0,
+            0
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "b1": {
+          "pos": [
+            3,
+            0
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "g1": {
+          "pos": [
+            5,
+            2
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "y1": {
+          "pos": [
+            0,
+            3
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "p1": {
+          "pos": [
+            3,
+            3
+          ],
+          "active": true,
+          "revealed": false
+        },
+        "r2": {
+          "pos": [
+            6,
+            4
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "b2": {
+          "pos": [
+            1,
+            5
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "g2": {
+          "pos": [
+            5,
+            6
+          ],
+          "active": true,
+          "revealed": true
+        }
+      },
+      "gates": {
+        "grb": {
+          "mode": "OPEN",
+          "counter_remaining": -1,
+          "scheduled_color": "red"
+        },
+        "gg": {
+          "mode": "OPEN",
+          "counter_remaining": -1
+        },
+        "gy": {
+          "mode": "LOCKED",
+          "counter_remaining": -1
+        },
+        "gp": {
+          "mode": "OPEN",
+          "counter_remaining": -1
+        }
+      },
+      "blockers": {}
+    },
+    "steps": [
+      {
+        "action": [
+          "move",
+          "r1",
+          "right",
+          1,
+          0
+        ],
+        "expected": {
+          "legal_count": 34,
+          "legal_actions": [
+            "exit b1 grb",
+            "move b1 down 3,1",
+            "move b1 right 4,0",
+            "move b1 right 5,0",
+            "move b1 right 6,0",
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g1 down 5,3",
+            "move g1 up 5,0",
+            "move g1 up 5,1",
+            "move g2 left 0,6",
+            "move g2 left 1,6",
+            "move g2 left 2,6",
+            "move g2 left 3,6",
+            "move g2 left 4,6",
+            "move g2 right 6,6",
+            "move g2 up 5,4",
+            "move g2 up 5,5",
+            "move r1 down 1,1",
+            "move r1 left 0,0",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                2
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": false
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "b1",
+          "grb"
+        ],
+        "expected": {
+          "legal_count": 43,
+          "legal_actions": [
+            "exit p1 gp",
+            "exit r1 grb",
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g1 down 5,3",
+            "move g1 up 5,0",
+            "move g1 up 5,1",
+            "move g2 left 0,6",
+            "move g2 left 1,6",
+            "move g2 left 2,6",
+            "move g2 left 3,6",
+            "move g2 left 4,6",
+            "move g2 right 6,6",
+            "move g2 up 5,4",
+            "move g2 up 5,5",
+            "move p1 down 3,4",
+            "move p1 down 3,5",
+            "move p1 down 3,6",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move r1 down 1,1",
+            "move r1 left 0,0",
+            "move r1 right 2,0",
+            "move r1 right 3,0",
+            "move r1 right 4,0",
+            "move r1 right 5,0",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                2
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "r1",
+          "grb"
+        ],
+        "expected": {
+          "legal_count": 37,
+          "legal_actions": [
+            "exit p1 gp",
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g1 down 5,3",
+            "move g1 up 5,0",
+            "move g1 up 5,1",
+            "move g2 left 0,6",
+            "move g2 left 1,6",
+            "move g2 left 2,6",
+            "move g2 left 3,6",
+            "move g2 left 4,6",
+            "move g2 right 6,6",
+            "move g2 up 5,4",
+            "move g2 up 5,5",
+            "move p1 down 3,4",
+            "move p1 down 3,5",
+            "move p1 down 3,6",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 up 0,0",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                2
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "p1",
+          "gp"
+        ],
+        "expected": {
+          "legal_count": 30,
+          "legal_actions": [
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g1 down 5,3",
+            "move g1 up 5,0",
+            "move g1 up 5,1",
+            "move g2 left 0,6",
+            "move g2 left 1,6",
+            "move g2 left 2,6",
+            "move g2 left 3,6",
+            "move g2 left 4,6",
+            "move g2 right 6,6",
+            "move g2 up 5,4",
+            "move g2 up 5,5",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 up 0,0",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                2
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "g1",
+          "up",
+          5,
+          0
+        ],
+        "expected": {
+          "legal_count": 41,
+          "legal_actions": [
+            "exit g1 gg",
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g1 down 5,1",
+            "move g1 down 5,2",
+            "move g1 down 5,3",
+            "move g1 left 0,0",
+            "move g1 left 1,0",
+            "move g1 left 2,0",
+            "move g1 left 3,0",
+            "move g1 left 4,0",
+            "move g2 left 0,6",
+            "move g2 left 1,6",
+            "move g2 left 2,6",
+            "move g2 left 3,6",
+            "move g2 left 4,6",
+            "move g2 right 6,6",
+            "move g2 up 5,2",
+            "move g2 up 5,3",
+            "move g2 up 5,4",
+            "move g2 up 5,5",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,1",
+            "move r2 up 6,2",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 up 0,0",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "g1",
+          "gg"
+        ],
+        "expected": {
+          "legal_count": 35,
+          "legal_actions": [
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g2 left 0,6",
+            "move g2 left 1,6",
+            "move g2 left 2,6",
+            "move g2 left 3,6",
+            "move g2 left 4,6",
+            "move g2 right 6,6",
+            "move g2 up 5,0",
+            "move g2 up 5,1",
+            "move g2 up 5,2",
+            "move g2 up 5,3",
+            "move g2 up 5,4",
+            "move g2 up 5,5",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,0",
+            "move r2 up 6,1",
+            "move r2 up 6,2",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 up 0,0",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "g2",
+          "up",
+          5,
+          1
+        ],
+        "expected": {
+          "legal_count": 36,
+          "legal_actions": [
+            "exit g2 gg",
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move g2 down 5,2",
+            "move g2 down 5,3",
+            "move g2 down 5,4",
+            "move g2 down 5,5",
+            "move g2 down 5,6",
+            "move g2 left 0,1",
+            "move g2 left 1,1",
+            "move g2 left 2,1",
+            "move g2 left 3,1",
+            "move g2 left 4,1",
+            "move g2 right 6,1",
+            "move g2 up 5,0",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,0",
+            "move r2 up 6,1",
+            "move r2 up 6,2",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 up 0,0",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "g2",
+          "gg"
+        ],
+        "expected": {
+          "legal_count": 23,
+          "legal_actions": [
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 2,4",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,0",
+            "move r2 up 6,1",
+            "move r2 up 6,2",
+            "move r2 up 6,3",
+            "move y1 right 1,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 up 0,0",
+            "move y1 up 0,1",
+            "move y1 up 0,2"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "y1",
+          "right",
+          1,
+          3
+        ],
+        "expected": {
+          "legal_count": 19,
+          "legal_actions": [
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 3,4",
+            "move r2 left 4,4",
+            "move r2 left 5,4",
+            "move r2 up 6,0",
+            "move r2 up 6,1",
+            "move r2 up 6,2",
+            "move r2 up 6,3",
+            "move y1 left 0,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "r2",
+          "up",
+          6,
+          1
+        ],
+        "expected": {
+          "legal_count": 24,
+          "legal_actions": [
+            "exit r2 grb",
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move r2 down 6,2",
+            "move r2 down 6,3",
+            "move r2 down 6,4",
+            "move r2 down 6,5",
+            "move r2 down 6,6",
+            "move r2 left 0,1",
+            "move r2 left 1,1",
+            "move r2 left 2,1",
+            "move r2 left 3,1",
+            "move r2 left 4,1",
+            "move r2 left 5,1",
+            "move r2 up 6,0",
+            "move y1 left 0,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 right 5,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "r2",
+          "grb"
+        ],
+        "expected": {
+          "legal_count": 11,
+          "legal_actions": [
+            "move b2 down 1,6",
+            "move b2 left 0,5",
+            "move b2 right 2,5",
+            "move b2 right 3,5",
+            "move b2 right 4,5",
+            "move b2 right 5,5",
+            "move y1 left 0,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 right 5,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "b2",
+          "right",
+          5,
+          5
+        ],
+        "expected": {
+          "legal_count": 18,
+          "legal_actions": [
+            "move b2 down 5,6",
+            "move b2 left 0,5",
+            "move b2 left 1,5",
+            "move b2 left 2,5",
+            "move b2 left 3,5",
+            "move b2 left 4,5",
+            "move b2 up 5,0",
+            "move b2 up 5,1",
+            "move b2 up 5,2",
+            "move b2 up 5,3",
+            "move b2 up 5,4",
+            "move y1 down 1,4",
+            "move y1 down 1,5",
+            "move y1 left 0,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 right 5,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                5,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "b2",
+          "up",
+          5,
+          1
+        ],
+        "expected": {
+          "legal_count": 19,
+          "legal_actions": [
+            "exit b2 grb",
+            "move b2 down 5,2",
+            "move b2 down 5,3",
+            "move b2 down 5,4",
+            "move b2 down 5,5",
+            "move b2 down 5,6",
+            "move b2 left 0,1",
+            "move b2 left 1,1",
+            "move b2 left 2,1",
+            "move b2 left 3,1",
+            "move b2 left 4,1",
+            "move b2 up 5,0",
+            "move y1 down 1,4",
+            "move y1 down 1,5",
+            "move y1 left 0,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 right 5,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "b2",
+          "grb"
+        ],
+        "expected": {
+          "legal_count": 7,
+          "legal_actions": [
+            "move y1 down 1,4",
+            "move y1 down 1,5",
+            "move y1 left 0,3",
+            "move y1 right 2,3",
+            "move y1 right 3,3",
+            "move y1 right 4,3",
+            "move y1 right 5,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "move",
+          "y1",
+          "down",
+          1,
+          4
+        ],
+        "expected": {
+          "legal_count": 8,
+          "legal_actions": [
+            "exit y1 gy",
+            "move y1 down 1,5",
+            "move y1 left 0,4",
+            "move y1 right 2,4",
+            "move y1 right 3,4",
+            "move y1 right 4,4",
+            "move y1 right 5,4",
+            "move y1 up 1,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "y1",
+          "gy"
+        ],
+        "expected": {
+          "legal_count": 0,
+          "legal_actions": [],
+          "pieces": {
+            "r1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                1,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                6,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                5,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "grb": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gg": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {}
+        }
+      }
+    ]
+  },
+  {
+    "id": "a28",
+    "definition": {
+      "schema_version": 2,
+      "id": "a28",
+      "name": "Quiet Dome",
+      "board": {
+        "cols": 7,
+        "rows": 7,
+        "walls": [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "pieces": [
+        {
+          "id": "g1",
+          "color": "green",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pos": [
+            0,
+            0
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "y1",
+          "color": "yellow",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "pos": [
+            3,
+            0
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "r1",
+          "color": "red",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "pos": [
+            5,
+            0
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "b1",
+          "color": "blue",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "pos": [
+            0,
+            3
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "p1",
+          "color": "purple",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            3,
+            3
+          ],
+          "required": true,
+          "reveal": "hidden"
+        },
+        {
+          "id": "g2",
+          "color": "green",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            6,
+            3
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "y2",
+          "color": "yellow",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pos": [
+            1,
+            5
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "r2",
+          "color": "red",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            0,
+            6
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "b2",
+          "color": "blue",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pos": [
+            4,
+            6
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "p2",
+          "color": "purple",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            6,
+            6
+          ],
+          "required": true,
+          "reveal": "visible"
+        }
+      ],
+      "gates": [
+        {
+          "id": "ggy",
+          "side": "top",
+          "lo": 2,
+          "hi": 4,
+          "accept": [
+            "green",
+            "yellow"
+          ],
+          "initial_state": "open",
+          "color_schedule": [
+            "green",
+            "yellow"
+          ]
+        },
+        {
+          "id": "gr",
+          "side": "left",
+          "lo": 0,
+          "hi": 1,
+          "accept": [
+            "red"
+          ],
+          "initial_state": "open"
+        },
+        {
+          "id": "gb",
+          "side": "right",
+          "lo": 4,
+          "hi": 5,
+          "accept": [
+            "blue"
+          ],
+          "initial_state": "locked",
+          "unlock_when": {
+            "type": "piece_exited",
+            "piece_id": "r1"
+          }
+        },
+        {
+          "id": "gp",
+          "side": "bottom",
+          "lo": 2,
+          "hi": 3,
+          "accept": [
+            "purple"
+          ],
+          "initial_state": "open"
+        }
+      ],
+      "goals": {
+        "all_required_pieces_exited": true
+      },
+      "authored_metrics": {
+        "par": 24,
+        "prompt": "Master the color-switching dome, blocker, and hidden core."
+      },
+      "blockers": [
+        {
+          "id": "blk1",
+          "cell": [
+            3,
+            4
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "tb1",
+          "when": {
+            "event": "piece_exited",
+            "piece_id": "g1"
+          },
+          "effect": {
+            "type": "remove_blocker",
+            "blocker_id": "blk1"
+          }
+        },
+        {
+          "id": "trv",
+          "when": {
+            "event": "piece_exited",
+            "piece_id": "y1"
+          },
+          "effect": {
+            "type": "reveal_piece",
+            "piece_id": "p1"
+          }
+        }
+      ]
+    },
+    "initial": {
+      "legal_count": 27,
+      "legal_actions": [
+        "move b1 right 1,3",
+        "move b2 left 1,6",
+        "move b2 left 2,6",
+        "move b2 left 3,6",
+        "move b2 up 4,3",
+        "move b2 up 4,4",
+        "move b2 up 4,5",
+        "move g1 down 0,1",
+        "move g1 right 1,0",
+        "move g2 down 6,4",
+        "move g2 down 6,5",
+        "move g2 left 4,3",
+        "move g2 left 5,3",
+        "move g2 up 6,1",
+        "move g2 up 6,2",
+        "move p2 up 6,4",
+        "move p2 up 6,5",
+        "move r1 left 4,0",
+        "move r2 right 1,6",
+        "move r2 right 2,6",
+        "move r2 right 3,6",
+        "move r2 up 0,5",
+        "move y1 down 3,1",
+        "move y1 left 2,0",
+        "move y1 right 4,0",
+        "move y2 down 1,6",
+        "move y2 left 0,5"
+      ],
+      "pieces": {
+        "g1": {
+          "pos": [
+            0,
+            0
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "y1": {
+          "pos": [
+            3,
+            0
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "r1": {
+          "pos": [
+            5,
+            0
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "b1": {
+          "pos": [
+            0,
+            3
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "p1": {
+          "pos": [
+            3,
+            3
+          ],
+          "active": true,
+          "revealed": false
+        },
+        "g2": {
+          "pos": [
+            6,
+            3
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "y2": {
+          "pos": [
+            1,
+            5
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "r2": {
+          "pos": [
+            0,
+            6
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "b2": {
+          "pos": [
+            4,
+            6
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "p2": {
+          "pos": [
+            6,
+            6
+          ],
+          "active": true,
+          "revealed": true
+        }
+      },
+      "gates": {
+        "ggy": {
+          "mode": "OPEN",
+          "counter_remaining": -1,
+          "scheduled_color": "green"
+        },
+        "gr": {
+          "mode": "OPEN",
+          "counter_remaining": -1
+        },
+        "gb": {
+          "mode": "LOCKED",
+          "counter_remaining": -1
+        },
+        "gp": {
+          "mode": "OPEN",
+          "counter_remaining": -1
+        }
+      },
+      "blockers": {
+        "blk1": true
+      }
+    },
+    "steps": [
+      {
+        "action": [
+          "move",
+          "g1",
+          "right",
+          1,
+          0
+        ],
+        "expected": {
+          "legal_count": 27,
+          "legal_actions": [
+            "exit y1 ggy",
+            "move b1 right 1,3",
+            "move b2 left 1,6",
+            "move b2 left 2,6",
+            "move b2 left 3,6",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move b2 up 4,5",
+            "move g1 down 1,1",
+            "move g1 left 0,0",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r1 left 4,0",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 up 0,5",
+            "move y1 down 3,1",
+            "move y1 right 4,0",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": false
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": true
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "y1",
+          "ggy"
+        ],
+        "expected": {
+          "legal_count": 33,
+          "legal_actions": [
+            "move b1 right 1,3",
+            "move b2 left 1,6",
+            "move b2 left 2,6",
+            "move b2 left 3,6",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move b2 up 4,5",
+            "move g1 down 1,1",
+            "move g1 left 0,0",
+            "move g1 right 2,0",
+            "move g1 right 3,0",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r1 left 3,0",
+            "move r1 left 4,0",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                1,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": true
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "g1",
+          "left",
+          0,
+          0
+        ],
+        "expected": {
+          "legal_count": 34,
+          "legal_actions": [
+            "move b1 right 1,3",
+            "move b2 left 1,6",
+            "move b2 left 2,6",
+            "move b2 left 3,6",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move b2 up 4,5",
+            "move g1 down 0,1",
+            "move g1 right 1,0",
+            "move g1 right 2,0",
+            "move g1 right 3,0",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r1 left 2,0",
+            "move r1 left 3,0",
+            "move r1 left 4,0",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                0,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": true
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "g1",
+          "right",
+          2,
+          0
+        ],
+        "expected": {
+          "legal_count": 33,
+          "legal_actions": [
+            "exit g1 ggy",
+            "move b1 right 1,3",
+            "move b2 left 1,6",
+            "move b2 left 2,6",
+            "move b2 left 3,6",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move b2 up 4,5",
+            "move g1 down 2,1",
+            "move g1 down 2,2",
+            "move g1 left 0,0",
+            "move g1 left 1,0",
+            "move g1 right 3,0",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r1 left 4,0",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": true
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "g1",
+          "ggy"
+        ],
+        "expected": {
+          "legal_count": 34,
+          "legal_actions": [
+            "exit r1 gr",
+            "move b1 right 1,3",
+            "move b2 left 1,6",
+            "move b2 left 2,6",
+            "move b2 left 3,6",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move b2 up 4,5",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 3,4",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r1 left 0,0",
+            "move r1 left 1,0",
+            "move r1 left 2,0",
+            "move r1 left 3,0",
+            "move r1 left 4,0",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "r1",
+          "gr"
+        ],
+        "expected": {
+          "legal_count": 29,
+          "legal_actions": [
+            "move b1 right 1,3",
+            "move b2 left 1,6",
+            "move b2 left 2,6",
+            "move b2 left 3,6",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move b2 up 4,5",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,0",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 3,4",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "b2",
+          "up",
+          4,
+          5
+        ],
+        "expected": {
+          "legal_count": 35,
+          "legal_actions": [
+            "exit b2 gb",
+            "move b1 right 1,3",
+            "move b2 down 4,6",
+            "move b2 right 5,5",
+            "move b2 up 4,3",
+            "move b2 up 4,4",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,0",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 3,4",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 left 1,6",
+            "move p2 left 2,6",
+            "move p2 left 3,6",
+            "move p2 left 4,6",
+            "move p2 left 5,6",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "b2",
+          "gb"
+        ],
+        "expected": {
+          "legal_count": 30,
+          "legal_actions": [
+            "move b1 right 1,3",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,0",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 3,4",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 left 1,6",
+            "move p2 left 2,6",
+            "move p2 left 3,6",
+            "move p2 left 4,6",
+            "move p2 left 5,6",
+            "move p2 up 6,4",
+            "move p2 up 6,5",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                6,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "p2",
+          "left",
+          3,
+          6
+        ],
+        "expected": {
+          "legal_count": 27,
+          "legal_actions": [
+            "exit p2 gp",
+            "move b1 right 1,3",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 down 6,6",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,0",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 3,4",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move p2 left 1,6",
+            "move p2 left 2,6",
+            "move p2 right 4,6",
+            "move p2 right 5,6",
+            "move p2 right 6,6",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "p2",
+          "gp"
+        ],
+        "expected": {
+          "legal_count": 25,
+          "legal_actions": [
+            "move b1 right 1,3",
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 down 6,6",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,0",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 3,4",
+            "move p1 left 2,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 3,0",
+            "move p1 up 3,1",
+            "move p1 up 3,2",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "p1",
+          "left",
+          2,
+          3
+        ],
+        "expected": {
+          "legal_count": 25,
+          "legal_actions": [
+            "move g2 down 6,4",
+            "move g2 down 6,5",
+            "move g2 down 6,6",
+            "move g2 left 3,3",
+            "move g2 left 4,3",
+            "move g2 left 5,3",
+            "move g2 up 6,0",
+            "move g2 up 6,1",
+            "move g2 up 6,2",
+            "move p1 down 2,4",
+            "move p1 right 3,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 up 2,0",
+            "move p1 up 2,1",
+            "move p1 up 2,2",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                6,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "g2",
+          "left",
+          3,
+          3
+        ],
+        "expected": {
+          "legal_count": 21,
+          "legal_actions": [
+            "exit g2 ggy",
+            "move g2 down 3,4",
+            "move g2 right 4,3",
+            "move g2 right 5,3",
+            "move g2 right 6,3",
+            "move g2 up 3,0",
+            "move g2 up 3,1",
+            "move g2 up 3,2",
+            "move p1 down 2,4",
+            "move p1 up 2,0",
+            "move p1 up 2,1",
+            "move p1 up 2,2",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "g2",
+          "ggy"
+        ],
+        "expected": {
+          "legal_count": 17,
+          "legal_actions": [
+            "move p1 down 2,4",
+            "move p1 right 3,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 right 6,3",
+            "move p1 up 2,0",
+            "move p1 up 2,1",
+            "move p1 up 2,2",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "y2",
+          "left",
+          0,
+          5
+        ],
+        "expected": {
+          "legal_count": 18,
+          "legal_actions": [
+            "exit p1 gp",
+            "move p1 down 2,4",
+            "move p1 down 2,5",
+            "move p1 down 2,6",
+            "move p1 right 3,3",
+            "move p1 right 4,3",
+            "move p1 right 5,3",
+            "move p1 right 6,3",
+            "move p1 up 2,0",
+            "move p1 up 2,1",
+            "move p1 up 2,2",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move y2 right 1,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                0,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "p1",
+          "gp"
+        ],
+        "expected": {
+          "legal_count": 12,
+          "legal_actions": [
+            "move b1 right 1,3",
+            "move b1 right 2,3",
+            "move b1 right 3,3",
+            "move b1 right 4,3",
+            "move b1 right 5,3",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move y2 right 1,5"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                0,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                0,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "b1",
+          "right",
+          4,
+          3
+        ],
+        "expected": {
+          "legal_count": 16,
+          "legal_actions": [
+            "move b1 down 4,4",
+            "move b1 down 4,5",
+            "move b1 left 0,3",
+            "move b1 left 1,3",
+            "move b1 left 2,3",
+            "move b1 left 3,3",
+            "move b1 right 5,3",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move y2 right 1,5",
+            "move y2 up 0,3",
+            "move y2 up 0,4"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                0,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "b1",
+          "down",
+          4,
+          4
+        ],
+        "expected": {
+          "legal_count": 13,
+          "legal_actions": [
+            "exit b1 gb",
+            "move b1 down 4,5",
+            "move b1 right 5,4",
+            "move b1 up 4,3",
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move y2 right 1,5",
+            "move y2 up 0,3",
+            "move y2 up 0,4"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                0,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "b1",
+          "gb"
+        ],
+        "expected": {
+          "legal_count": 9,
+          "legal_actions": [
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move y2 right 1,5",
+            "move y2 up 0,3",
+            "move y2 up 0,4"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                0,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "y2",
+          "right",
+          1,
+          5
+        ],
+        "expected": {
+          "legal_count": 16,
+          "legal_actions": [
+            "move r2 right 1,6",
+            "move r2 right 2,6",
+            "move r2 right 3,6",
+            "move r2 right 4,6",
+            "move r2 right 5,6",
+            "move r2 right 6,6",
+            "move r2 up 0,0",
+            "move r2 up 0,1",
+            "move r2 up 0,2",
+            "move r2 up 0,3",
+            "move r2 up 0,4",
+            "move r2 up 0,5",
+            "move y2 down 1,6",
+            "move y2 left 0,5",
+            "move y2 up 1,3",
+            "move y2 up 1,4"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                6
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "r2",
+          "up",
+          0,
+          1
+        ],
+        "expected": {
+          "legal_count": 17,
+          "legal_actions": [
+            "exit r2 gr",
+            "move r2 down 0,2",
+            "move r2 down 0,3",
+            "move r2 down 0,4",
+            "move r2 down 0,5",
+            "move r2 down 0,6",
+            "move r2 right 1,1",
+            "move r2 right 2,1",
+            "move r2 right 3,1",
+            "move r2 right 4,1",
+            "move r2 right 5,1",
+            "move r2 right 6,1",
+            "move r2 up 0,0",
+            "move y2 down 1,6",
+            "move y2 left 0,5",
+            "move y2 up 1,3",
+            "move y2 up 1,4"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                1
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "r2",
+          "gr"
+        ],
+        "expected": {
+          "legal_count": 4,
+          "legal_actions": [
+            "move y2 down 1,6",
+            "move y2 left 0,5",
+            "move y2 up 1,3",
+            "move y2 up 1,4"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                5
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "y2",
+          "up",
+          1,
+          4
+        ],
+        "expected": {
+          "legal_count": 8,
+          "legal_actions": [
+            "move y2 down 1,5",
+            "move y2 down 1,6",
+            "move y2 left 0,4",
+            "move y2 right 2,4",
+            "move y2 right 3,4",
+            "move y2 right 4,4",
+            "move y2 right 5,4",
+            "move y2 up 1,3"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                1,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "move",
+          "y2",
+          "right",
+          2,
+          4
+        ],
+        "expected": {
+          "legal_count": 10,
+          "legal_actions": [
+            "exit y2 ggy",
+            "move y2 left 0,4",
+            "move y2 left 1,4",
+            "move y2 right 3,4",
+            "move y2 right 4,4",
+            "move y2 right 5,4",
+            "move y2 up 2,0",
+            "move y2 up 2,1",
+            "move y2 up 2,2",
+            "move y2 up 2,3"
+          ],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                2,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "yellow"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "y2",
+          "ggy"
+        ],
+        "expected": {
+          "legal_count": 0,
+          "legal_actions": [],
+          "pieces": {
+            "g1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                3,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r1": {
+              "pos": [
+                5,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p1": {
+              "pos": [
+                2,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g2": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y2": {
+              "pos": [
+                2,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "r2": {
+              "pos": [
+                0,
+                1
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b2": {
+              "pos": [
+                4,
+                5
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "p2": {
+              "pos": [
+                3,
+                6
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "ggy": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gr": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gb": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            },
+            "gp": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rv1_cyc3_equiv",
+    "definition": {
+      "schema_version": 2,
+      "id": "rv1_cyc3_equiv",
+      "name": "3-Period Color Cycle Equivalence",
+      "board": {
+        "cols": 5,
+        "rows": 5,
+        "walls": []
+      },
+      "pieces": [
+        {
+          "id": "r1",
+          "color": "red",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            2,
+            0
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "g1",
+          "color": "green",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            0,
+            2
+          ],
+          "required": true,
+          "reveal": "visible"
+        },
+        {
+          "id": "b1",
+          "color": "blue",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            3,
+            3
+          ],
+          "required": true,
+          "reveal": "hidden"
+        },
+        {
+          "id": "y1",
+          "color": "yellow",
+          "cells": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pos": [
+            4,
+            4
+          ],
+          "required": true,
+          "reveal": "visible"
+        }
+      ],
+      "gates": [
+        {
+          "id": "gcyc",
+          "side": "right",
+          "lo": 0,
+          "hi": 4,
+          "accept": [
+            "red",
+            "green",
+            "blue"
+          ],
+          "initial_state": "open",
+          "color_schedule": [
+            "red",
+            "green",
+            "blue"
+          ]
+        },
+        {
+          "id": "gy",
+          "side": "bottom",
+          "lo": 4,
+          "hi": 4,
+          "accept": [
+            "yellow"
+          ],
+          "initial_state": "locked",
+          "unlock_when": {
+            "type": "piece_exited",
+            "piece_id": "g1"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "id": "blk1",
+          "cell": [
+            4,
+            3
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "t_rev",
+          "when": {
+            "event": "piece_exited",
+            "piece_id": "r1"
+          },
+          "effect": {
+            "type": "reveal_piece",
+            "piece_id": "b1"
+          }
+        },
+        {
+          "id": "t_blk",
+          "when": {
+            "event": "piece_exited",
+            "piece_id": "g1"
+          },
+          "effect": {
+            "type": "remove_blocker",
+            "blocker_id": "blk1"
+          }
+        }
+      ],
+      "goals": {
+        "all_required_pieces_exited": true
+      }
+    },
+    "initial": {
+      "legal_count": 21,
+      "legal_actions": [
+        "exit r1 gcyc",
+        "move g1 down 0,3",
+        "move g1 down 0,4",
+        "move g1 right 1,2",
+        "move g1 right 2,2",
+        "move g1 right 3,2",
+        "move g1 right 4,2",
+        "move g1 up 0,0",
+        "move g1 up 0,1",
+        "move r1 down 2,1",
+        "move r1 down 2,2",
+        "move r1 down 2,3",
+        "move r1 down 2,4",
+        "move r1 left 0,0",
+        "move r1 left 1,0",
+        "move r1 right 3,0",
+        "move r1 right 4,0",
+        "move y1 left 0,4",
+        "move y1 left 1,4",
+        "move y1 left 2,4",
+        "move y1 left 3,4"
+      ],
+      "pieces": {
+        "r1": {
+          "pos": [
+            2,
+            0
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "g1": {
+          "pos": [
+            0,
+            2
+          ],
+          "active": true,
+          "revealed": true
+        },
+        "b1": {
+          "pos": [
+            3,
+            3
+          ],
+          "active": true,
+          "revealed": false
+        },
+        "y1": {
+          "pos": [
+            4,
+            4
+          ],
+          "active": true,
+          "revealed": true
+        }
+      },
+      "gates": {
+        "gcyc": {
+          "mode": "OPEN",
+          "counter_remaining": -1,
+          "scheduled_color": "red"
+        },
+        "gy": {
+          "mode": "LOCKED",
+          "counter_remaining": -1
+        }
+      },
+      "blockers": {
+        "blk1": true
+      }
+    },
+    "steps": [
+      {
+        "action": [
+          "exit",
+          "r1",
+          "gcyc"
+        ],
+        "expected": {
+          "legal_count": 20,
+          "legal_actions": [
+            "exit g1 gcyc",
+            "move b1 down 3,4",
+            "move b1 left 0,3",
+            "move b1 left 1,3",
+            "move b1 left 2,3",
+            "move b1 up 3,0",
+            "move b1 up 3,1",
+            "move b1 up 3,2",
+            "move g1 down 0,3",
+            "move g1 down 0,4",
+            "move g1 right 1,2",
+            "move g1 right 2,2",
+            "move g1 right 3,2",
+            "move g1 right 4,2",
+            "move g1 up 0,0",
+            "move g1 up 0,1",
+            "move y1 left 0,4",
+            "move y1 left 1,4",
+            "move y1 left 2,4",
+            "move y1 left 3,4"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                0,
+                2
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "gcyc": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gy": {
+              "mode": "LOCKED",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": true
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "g1",
+          "gcyc"
+        ],
+        "expected": {
+          "legal_count": 18,
+          "legal_actions": [
+            "exit b1 gcyc",
+            "exit y1 gy",
+            "move b1 down 3,4",
+            "move b1 left 0,3",
+            "move b1 left 1,3",
+            "move b1 left 2,3",
+            "move b1 right 4,3",
+            "move b1 up 3,0",
+            "move b1 up 3,1",
+            "move b1 up 3,2",
+            "move y1 left 0,4",
+            "move y1 left 1,4",
+            "move y1 left 2,4",
+            "move y1 left 3,4",
+            "move y1 up 4,0",
+            "move y1 up 4,1",
+            "move y1 up 4,2",
+            "move y1 up 4,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                0,
+                2
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": true,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "gcyc": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "blue"
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "b1",
+          "gcyc"
+        ],
+        "expected": {
+          "legal_count": 9,
+          "legal_actions": [
+            "exit y1 gy",
+            "move y1 left 0,4",
+            "move y1 left 1,4",
+            "move y1 left 2,4",
+            "move y1 left 3,4",
+            "move y1 up 4,0",
+            "move y1 up 4,1",
+            "move y1 up 4,2",
+            "move y1 up 4,3"
+          ],
+          "pieces": {
+            "r1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                0,
+                2
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": true,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "gcyc": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "red"
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      },
+      {
+        "action": [
+          "exit",
+          "y1",
+          "gy"
+        ],
+        "expected": {
+          "legal_count": 0,
+          "legal_actions": [],
+          "pieces": {
+            "r1": {
+              "pos": [
+                2,
+                0
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "g1": {
+              "pos": [
+                0,
+                2
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "b1": {
+              "pos": [
+                3,
+                3
+              ],
+              "active": false,
+              "revealed": true
+            },
+            "y1": {
+              "pos": [
+                4,
+                4
+              ],
+              "active": false,
+              "revealed": true
+            }
+          },
+          "gates": {
+            "gcyc": {
+              "mode": "OPEN",
+              "counter_remaining": -1,
+              "scheduled_color": "green"
+            },
+            "gy": {
+              "mode": "OPEN",
+              "counter_remaining": -1
+            }
+          },
+          "blockers": {
+            "blk1": false
+          }
+        }
+      }
+    ]
+  }
+]

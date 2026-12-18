@@ -67,10 +67,15 @@ static func classic_id(index: int) -> String:
 	return "legacy-%d" % (index + 1)
 
 func unlocked(campaign: String) -> int:
-	return int(_campaign(campaign)["unlocked"])
+	if not campaigns.has(campaign) or not (campaigns[campaign] is Dictionary):
+		return 0
+	return int((campaigns[campaign] as Dictionary).get("unlocked", 0))
 
 func stars(campaign: String, level_id: String) -> int:
-	return int(_campaign(campaign)["stars"].get(level_id, 0))
+	if not campaigns.has(campaign) or not (campaigns[campaign] is Dictionary):
+		return 0
+	var st: Variant = (campaigns[campaign] as Dictionary).get("stars", {})
+	return int((st as Dictionary).get(level_id, 0)) if st is Dictionary else 0
 
 ## Records a completed level with durable confirmation (R3-IR-003, R301-F01, R301-F02).
 ## Rejects stale stores, reconciles persisted seq + checksum + exact state, and cleans up

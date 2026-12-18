@@ -18,8 +18,8 @@ extends RefCounted
 ## theme (Midnight Glass) is a new token set, not new board code.
 
 const CORNER_SEGMENTS := 6
-const BLUR_LAYERS := 6
-const HALO_LAYERS := 8
+const BLUR_LAYERS := 3
+const HALO_LAYERS := 6
 
 var tokens: ThemeTokens
 ## Diagnostics for tests and the benchmark.

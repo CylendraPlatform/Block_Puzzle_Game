@@ -3,6 +3,12 @@ extends Control
 ## The level editor is a development tool and is not shown on player builds.
 
 func _ready() -> void:
+	if OS.get_cmdline_user_args().has("--perf_suite") or bool(ProjectSettings.get_setting("debug/perf_suite", false)):
+		var suite_script := load("res://scripts/debug/perf_suite.gd") as GDScript
+		if suite_script != null:
+			var runner: Node = suite_script.new()
+			get_tree().root.add_child.call_deferred(runner)
+			return
 	if Audio:
 		Audio._apply_music()
 	_build()

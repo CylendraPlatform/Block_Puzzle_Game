@@ -13,6 +13,16 @@ func _ok(cond: bool, msg: String) -> void:
 func _check_snapshot(lid: String, step_label: String, defn: Dictionary, state: PuzzleState, expected: Dictionary) -> void:
 	var legal := PuzzleEngine.legal_actions(defn, state)
 	_ok(legal.size() == int(expected["legal_count"]), "%s [%s] legal_actions count (%d == %d)" % [lid, step_label, legal.size(), int(expected["legal_count"])])
+	if expected.has("legal_actions"):
+		var live_acts: Array[String] = []
+		for a in legal:
+			live_acts.append(a.canonical_text())
+		live_acts.sort()
+		var exp_acts: Array[String] = []
+		for s_act in (expected["legal_actions"] as Array):
+			exp_acts.append(str(s_act))
+		exp_acts.sort()
+		_ok(live_acts == exp_acts, "%s [%s] legal_actions canonical set matches" % [lid, step_label])
 
 	var exp_pieces: Dictionary = expected["pieces"]
 	for pid in exp_pieces.keys():
@@ -43,7 +53,7 @@ func _check_snapshot(lid: String, step_label: String, defn: Dictionary, state: P
 
 func _test_f01_equivalence() -> void:
 	print("-- F01: Color Schedule Solver Equivalence --")
-	var trace_path := "C:/Users/derma/.gemini/antigravity/brain/f1bd02bd-84fe-4573-99a3-70604ffa36e7/scratch/pt06a_rv1_equiv_traces.json"
+	var trace_path := "res://test/fixtures/pt06a_rv1_equiv_traces.json"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--traces="):
 			trace_path = arg.substr("--traces=".length())

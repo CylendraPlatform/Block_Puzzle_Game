@@ -103,6 +103,31 @@ var _shown: PuzzleState = null
 var _steps: Array[Dictionary] = []
 var _step_t := 0.0
 var _step_begun := false
+var perf_board_draws := 0
+var perf_cues_draws := 0
+var perf_doors_draws := 0
+var perf_process_usec := 0
+var perf_layout_usec := 0
+var perf_last_input_usec := 0
+var _cached_geo: Dictionary = {}
+var _cached_geo_def: Dictionary = {}
+var _layout_def: Dictionary = {}
+var _layout_size := Vector2(-1, -1)
+var _layout_center := false
+var _board_dirty := true
+var _cues_dirty := true
+var _cues_follow_pieces := false
+var _last_preview_key := ""
+var _sprites_dirty := true
+var _state_dirty := true
+
+func reset_perf_counters() -> void:
+	perf_board_draws = 0
+	perf_cues_draws = 0
+	perf_doors_draws = 0
+	perf_process_usec = 0
+	perf_layout_usec = 0
+	perf_last_input_usec = 0
 var _flashes: Array[Dictionary] = []
 const STEP_MOVE := 0.18
 const STEP_EXIT := 0.34
@@ -174,6 +199,9 @@ func _exit_gate(piece_id: String, origin: Vector2i, direction: String) -> String
 func show_state(next_definition: Dictionary, next_state: PuzzleState, keep_exits: bool = false) -> void:
 	definition = next_definition
 	state = next_state
+	if not is_same(_cached_geo_def, next_definition):
+		_cached_geo = PuzzleEngine._geometry(next_definition)
+		_cached_geo_def = next_definition
 	_dragging = false
 	_drag_id = ""
 	_axis = ""
@@ -188,6 +216,10 @@ func show_state(next_definition: Dictionary, next_state: PuzzleState, keep_exits
 	# Skinned win presentation: plays once the winning move's steps and exit have finished.
 	_win_pending = skin != null and PuzzleEngine.is_won(next_definition, next_state)
 	_win_t = -1.0
+	_state_dirty = true
+	_board_dirty = true
+	_cues_dirty = true
+	_sprites_dirty = true
 	_refresh_state_layers()
 	queue_redraw()
 
@@ -213,6 +245,10 @@ func begin_transition(previous: PuzzleState, events: Array, leaving: bool) -> vo
 			_steps.append({"kind": kind, "subject": str(event.subject_id), "time": STEP_EVENT})
 	_step_t = 0.0
 	_step_begun = false
+	_state_dirty = true
+	_board_dirty = true
+	_cues_dirty = true
+	_sprites_dirty = true
 	queue_redraw()
 
 ## True while queued steps remain; the controller keeps input locked until this is false.
@@ -243,6 +279,10 @@ func fast_forward() -> void:
 	_step_begun = false
 	_shown = null
 	_flashes.clear()
+	_state_dirty = true
+	_board_dirty = true
+	_cues_dirty = true
+	_sprites_dirty = true
 	queue_redraw()
 
 ## Settle any transition and drop exit slides so the next redraw is the authoritative state.
@@ -280,6 +320,10 @@ func advance_transition(delta: float) -> void:
 	if _steps.is_empty():
 		_step_t = 0.0
 		_shown = null
+		_state_dirty = true
+		_board_dirty = true
+		_cues_dirty = true
+		_sprites_dirty = true
 	queue_redraw()
 
 func _begin_step(step: Dictionary) -> void:
@@ -396,6 +440,8 @@ static func steps_for_drag(travel_cells: float, max_dist: int, exit_ready: bool,
 	return mini(landed, max_dist)
 
 func _process(delta: float) -> void:
+	var _perf_t0 := Time.get_ticks_usec()
+	var had_exits := not _exits.is_empty()
 	var still: Array[Dictionary] = []
 	for item in _exits:
 		item["t"] = float(item["t"]) + delta
@@ -404,6 +450,10 @@ func _process(delta: float) -> void:
 		elif str(item.get("gate", "")) != "":
 			_start_pulse(str(item["gate"]), 0.0)
 	_exits = still
+	if had_exits and _exits.is_empty():
+		_sprites_dirty = true
+		_board_dirty = true
+		_cues_dirty = true
 	if skin != null:
 		_advance_feedback(delta)
 	if not _flashes.is_empty():
@@ -419,11 +469,14 @@ func _process(delta: float) -> void:
 	advance_transition(delta)
 	if state == null:
 		return
-	var notes_sig := shown_state().canonical_text()
-	if notes_sig != _notes_sig:
-		_notes_sig = notes_sig
-		shown_changed.emit()
+	if _state_dirty:
+		var notes_sig := shown_state().canonical_text()
+		if notes_sig != _notes_sig:
+			_notes_sig = notes_sig
+			shown_changed.emit()
+		_state_dirty = false
 	_layout()
+	var visual_moving := false
 	for id in state.pieces.keys():
 		var piece: Dictionary = state.pieces[id]
 		if not bool(piece["active"]):
@@ -434,28 +487,52 @@ func _process(delta: float) -> void:
 		if not _visual.has(id):
 			# Skinned: a released piece eases on from where the finger let go.
 			_visual[id] = _drop["px"] if skin != null and str(_drop.get("id", "")) == str(id) else target
+			visual_moving = true
 		else:
 			var current: Vector2 = _visual[id]
 			if current.distance_to(target) > 0.5:
 				_visual[id] = current.lerp(target, minf(1.0, delta * EASE_SPEED))
-			else:
+				visual_moving = true
+			elif current != target:
 				_visual[id] = target
+				visual_moving = true
 	_drop = {}
-	_sync_piece_sprites()
-	_refresh_state_layers()
-	queue_redraw()
+	var animating := _dragging or visual_moving or not _exits.is_empty() or not _flashes.is_empty() or not _steps.is_empty() or not _align.is_empty() or not _bump.is_empty()
+	var drag_visual_dirty := false
+	if _dragging:
+		var pkey := "%s:%s:%d" % [_drag_id, _axis, _drag_preview_steps()]
+		if pkey != _last_preview_key:
+			_last_preview_key = pkey
+			drag_visual_dirty = true
+	elif _last_preview_key != "":
+		_last_preview_key = ""
+		drag_visual_dirty = true
+	if _sprites_dirty or animating:
+		_sync_piece_sprites()
+		_sprites_dirty = false
+	_refresh_state_layers(visual_moving or _dragging or not _exits.is_empty())
+	var board_anim := not _exits.is_empty() or not _flashes.is_empty() or not _steps.is_empty() or not _align.is_empty() or not _bump.is_empty()
+	if _board_dirty or board_anim or drag_visual_dirty:
+		queue_redraw()
+		_board_dirty = false
+	perf_process_usec += Time.get_ticks_usec() - _perf_t0
 
 ## Skinned: redraw the doors layer when the shown gate state changes (a replay of prebuilt
 ## looks), and the cues layer every frame (markers follow moving pieces; a few small shapes).
-func _refresh_state_layers() -> void:
+func _refresh_state_layers(pieces_moving: bool = true) -> void:
 	if skin == null or _skin_doors == null:
 		return
-	var shown := shown_state()
-	var sig := str(shown.gates) if shown != null else ""
-	if sig != _door_sig:
-		_door_sig = sig
-		_skin_doors.queue_redraw()
-	_cues.queue_redraw()
+	if _state_dirty or _door_sig == "":
+		var shown := shown_state()
+		var sig := str(shown.gates) if shown != null else ""
+		if sig != _door_sig:
+			_door_sig = sig
+			_skin_doors.queue_redraw()
+			_cues_dirty = true
+		_cues_follow_pieces = shown != null and not _reveal_sources(shown).is_empty()
+	if _cues_dirty or (pieces_moving and _cues_follow_pieces):
+		_cues.queue_redraw()
+		_cues_dirty = false
 
 ## Skinned feedback clocks: bump, threshold highlight, door pulses and the win presentation.
 func _advance_feedback(delta: float) -> void:
@@ -559,9 +636,17 @@ func _draw_fx() -> void:
 ## same content edges as the HUD buttons) unless the height is the limit, and it never
 ## leaves the view. Gates are drawn inside the frame band.
 func _layout() -> void:
-	geometry.refit(definition.get("board", {}), size, center_vertically)
-	_cell = geometry.cell
-	_origin = geometry.origin
+	var _lt0 := Time.get_ticks_usec()
+	if not is_same(_layout_def, definition) or _layout_size != size or _layout_center != center_vertically:
+		geometry.refit(definition.get("board", {}), size, center_vertically)
+		_layout_def = definition
+		_layout_size = size
+		_layout_center = center_vertically
+		_cell = geometry.cell
+		_origin = geometry.origin
+		_board_dirty = true
+		_cues_dirty = true
+		_sprites_dirty = true
 	if skin != null and not definition.is_empty() and _cell >= 4.0:
 		if not is_same(_skin_def, definition) or _skin_cell != _cell or _skin_origin != _origin:
 			skin.rebuild(definition, geometry)
@@ -578,6 +663,7 @@ func _layout() -> void:
 			_cues.queue_redraw()
 			_door_sig = ""
 			_rebuild_piece_sprites()
+	perf_layout_usec += Time.get_ticks_usec() - _lt0
 
 ## One sprite per piece, inside the frame-sized clip box between the base and the lip layer;
 ## the lip stays on top so a piece leaving through an opening passes under the frame, and the
@@ -695,6 +781,7 @@ func set_skin(next: BoardSkin) -> void:
 		_skin_doors = Node2D.new()
 		_skin_doors.show_behind_parent = true
 		_skin_doors.draw.connect(func() -> void:
+			perf_doors_draws += 1
 			if skin != null:
 				skin.draw_doors(_skin_doors, definition, shown_state()))
 		_cues = Node2D.new()
@@ -745,6 +832,7 @@ func _cell_at(px: Vector2) -> Vector2i:
 	return geometry.cell_at(px)
 
 func _draw() -> void:
+	perf_board_draws += 1
 	if state == null or definition.is_empty():
 		return
 	_layout()
@@ -798,7 +886,10 @@ func _draw_dynamic() -> void:
 			var bcell = blocker.get("cell", null)
 			if typeof(bcell) == TYPE_ARRAY and bcell.size() == 2:
 				_draw_blocker(Vector2i(int(bcell[0]), int(bcell[1])))
-	var geometry := PuzzleEngine._geometry(definition)
+	if not is_same(_cached_geo_def, definition):
+		_cached_geo = PuzzleEngine._geometry(definition)
+		_cached_geo_def = definition
+	var geometry := _cached_geo
 	_draw_preview(geometry)
 	var ids: Array = geometry.keys()
 	ids.sort()
@@ -830,6 +921,14 @@ func _draw_dynamic() -> void:
 	# Transition flashes: on a skinned board the fx layer draws them over the piece sprites.
 	if flash_layer() == self:
 		_draw_flashes(self)
+
+func _drag_preview_steps() -> int:
+	if not _dragging or _axis == "" or _drag_id == "" or not _cached_geo.has(_drag_id):
+		return 0
+	var limits := _limits(_axis)
+	var max_dist := int(limits["max"])
+	var travel := _drag_px / maxf(_cell, 0.001)
+	return steps_for_drag(travel, max_dist, bool(limits["exit"]), _near_screen_edge(_axis, _pointer))
 
 func _draw_preview(geometry: Dictionary) -> void:
 	if not _dragging or _axis == "" or _drag_id == "" or not geometry.has(_drag_id):
@@ -1189,6 +1288,7 @@ func _reveal_sources(shown: PuzzleState) -> Array:
 
 ## Draws cue_plan() on `canvas` (the cues layer, over the lip and the pieces).
 func _draw_cues(canvas: CanvasItem) -> void:
+	perf_cues_draws += 1
 	var r := cue_radius()
 	var font := BSDesign.font(900)
 	for item in cue_plan():
@@ -1455,6 +1555,8 @@ func _limits(direction: String) -> Dictionary:
 	return result
 
 func _gui_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventMouseButton or event is InputEventMouseMotion:
+		perf_last_input_usec = Time.get_ticks_usec()
 	if state == null:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -1563,7 +1665,10 @@ func _near_screen_edge(direction: String, px: Vector2) -> bool:
 	return false
 
 func _piece_at(cell: Vector2i) -> String:
-	var geometry := PuzzleEngine._geometry(definition)
+	if not is_same(_cached_geo_def, definition):
+		_cached_geo = PuzzleEngine._geometry(definition)
+		_cached_geo_def = definition
+	var geometry := _cached_geo
 	for id in geometry.keys():
 		if not bool(state.pieces[id]["active"]):
 			continue

@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "id": "rv1_cyc3_equiv",
+  "name": "3-Period Color Cycle Equivalence",
+  "board": {
+    "cols": 5,
+    "rows": 5,
+    "walls": []
+  },
+  "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [[0, 0]],
+      "pos": [2, 0],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [[0, 0]],
+      "pos": [0, 2],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [[0, 0]],
+      "pos": [3, 3],
+      "required": true,
+      "reveal": "hidden"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [[0, 0]],
+      "pos": [4, 4],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "gcyc",
+      "side": "right",
+      "lo": 0,
+      "hi": 4,
+      "accept": ["red", "green", "blue"],
+      "initial_state": "open",
+      "color_schedule": ["red", "green", "blue"]
+    },
+    {
+      "id": "gy",
+      "side": "bottom",
+      "lo": 4,
+      "hi": 4,
+      "accept": ["yellow"],
+      "initial_state": "locked",
+      "unlock_when": {
+        "type": "piece_exited",
+        "piece_id": "g1"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "id": "blk1",
+      "cell": [4, 3]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "t_rev",
+      "when": {"event": "piece_exited", "piece_id": "r1"},
+      "effect": {"type": "reveal_piece", "piece_id": "b1"}
+    },
+    {
+      "id": "t_blk",
+      "when": {"event": "piece_exited", "piece_id": "g1"},
+      "effect": {"type": "remove_blocker", "blocker_id": "blk1"}
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  }
+}
