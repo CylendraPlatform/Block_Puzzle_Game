@@ -1,0 +1,3399 @@
+{
+  "source": "Figma file atKQ5fC6zqW3WCDNOAJ2Wj · page 04 — Final Editable Screens · version PT-05D-A-RV2 + handoff fixes",
+  "units": "logical px (360×800 reference = Samsung Galaxy M31 portrait)",
+  "extraction": "absoluteBoundingBox relative to frame, read via the Figma plugin API in the editor on 2026-12-17; hidden component props omitted; depth 0–1 shown (board internals documented separately)",
+  "all_values_illustrative": "example_values are sample data — Godot is authoritative",
+  "screens": [
+    {
+      "frame_name": "01 — Main Menu",
+      "figma_node_id": "14:547",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-547",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / workshop_backdrop",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_backdrop",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / workshop frame overlay",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_frame_rgba",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "fx / soft glow behind BLOKI",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 30.0,
+          "y": 200.0,
+          "width": 300.0,
+          "height": 300.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-07:soft_glow",
+          "dynamic_binding": null
+        },
+        {
+          "name": "logo / Blockscapes",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 25.0,
+          "y": 62.0,
+          "width": 310.0,
+          "height": 103.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-01:blockscapes_logo",
+          "dynamic_binding": null
+        },
+        {
+          "name": "mascot / BLOKI hero",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 62.0,
+          "y": 170.0,
+          "width": 236.0,
+          "height": 354.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "center"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-01:bloki_hero",
+          "dynamic_binding": null
+        },
+        {
+          "name": "wallet",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 16.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "settings",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 296.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Settings",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / Play (primary)",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 48.0,
+          "y": 560.0,
+          "width": 264.0,
+          "height": 68.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": "Button/Primary[State: Default]",
+          "example_values": {
+            "Show sublabel": "true",
+            "Sublabel": "Continue · Level 4",
+            "Label": "Play"
+          },
+          "asset": null,
+          "dynamic_binding": "Sublabel <- current campaign level id ('Continue · Level N')"
+        },
+        {
+          "name": "row / secondary actions",
+          "parent": "01 — Main Menu",
+          "depth": 0,
+          "x": 41.0,
+          "y": 646.0,
+          "width": 278.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / Campaign",
+          "parent": "row / secondary actions",
+          "depth": 1,
+          "x": 41.0,
+          "y": 646.0,
+          "width": 140.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Campaign"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / Shop",
+          "parent": "row / secondary actions",
+          "depth": 1,
+          "x": 193.0,
+          "y": 646.0,
+          "width": 126.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Shop"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ]
+    },
+    {
+      "frame_name": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+      "figma_node_id": "14:612",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-612",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "env / sunlit_workshop_floating_island (environmental art only)",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-03:sunlit_workshop_floating_island",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "env tone-down (non-destructive: lowers competing gold platforms)",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "env desaturate",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / top",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 170.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / bottom",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 700.0,
+          "width": 360.0,
+          "height": 100.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "wallet",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "back",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 16.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Back",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "panel / world title · chapter progress",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 50.0,
+          "y": 84.0,
+          "width": 260.0,
+          "height": 62.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/World Title",
+          "example_values": {
+            "Subtitle": "★ 6 / 30   ·   3 / 10 levels",
+            "Title": "Sunlit Workshop"
+          },
+          "asset": null,
+          "dynamic_binding": "Title <- world display name; Subtitle <- stars earned/30 and levels completed/10 for this world (progression save)"
+        },
+        {
+          "name": "path / trail underlay",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 86.0,
+          "y": 296.0,
+          "width": 186.0,
+          "height": 404.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "path / progression trail",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 86.0,
+          "y": 296.0,
+          "width": 186.0,
+          "height": 404.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "level nodes",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "node / Level 1 · Completed",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 70.0,
+          "y": 642.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Completed]",
+          "example_values": {
+            "Number": "1"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 2 · Completed",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 158.0,
+          "y": 674.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Completed]",
+          "example_values": {
+            "Number": "2"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 3 · Completed",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 246.0,
+          "y": 634.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Completed]",
+          "example_values": {
+            "Number": "3"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 4 · Current",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 230.0,
+          "y": 554.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Current]",
+          "example_values": {
+            "Number": "4"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 5 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 134.0,
+          "y": 530.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "5"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 6 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 60.0,
+          "y": 466.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "6"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 7 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 138.0,
+          "y": 406.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "7"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 8 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 240.0,
+          "y": 386.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "8"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 9 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 212.0,
+          "y": 308.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "9"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 10 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 110.0,
+          "y": 270.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "10"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "nav / world switcher",
+          "parent": "02 — Sunlit Workshop (World 1 · Levels 1–10)",
+          "depth": 0,
+          "x": 56.5,
+          "y": 736.0,
+          "width": 247.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "label <- world index / world count; prev/next Disabled at first/last world"
+        },
+        {
+          "name": "btn / prev world (disabled)",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 56.5,
+          "y": 736.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Icon (circular)[State: Disabled]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "label / world index",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 118.5,
+          "y": 740.0,
+          "width": 123.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "label <- world index / world count; prev/next Disabled at first/last world"
+        },
+        {
+          "name": "btn / next world",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 255.5,
+          "y": 736.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Icon (circular)[State: Default]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "Sublabel <- next level id; disabled/hidden if no next level"
+        }
+      ]
+    },
+    {
+      "frame_name": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+      "figma_node_id": "14:709",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-709",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "env / colorful_puzzle_harbor_island_diorama (environmental art only)",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-03:colorful_puzzle_harbor_island_diorama",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "env tone-down (non-destructive: lowers competing gold platforms)",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "env desaturate",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / top",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 170.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / bottom",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 700.0,
+          "width": 360.0,
+          "height": 100.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "wallet",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "back",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 16.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Back",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "panel / world title · chapter progress",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 50.0,
+          "y": 84.0,
+          "width": 260.0,
+          "height": 62.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/World Title",
+          "example_values": {
+            "Subtitle": "★ 0 / 30   ·   0 / 10 levels",
+            "Title": "Coastal Harbor"
+          },
+          "asset": null,
+          "dynamic_binding": "Title <- world display name; Subtitle <- stars earned/30 and levels completed/10 for this world (progression save)"
+        },
+        {
+          "name": "path / trail underlay",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 86.0,
+          "y": 296.0,
+          "width": 186.0,
+          "height": 404.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "path / progression trail",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 86.0,
+          "y": 296.0,
+          "width": 186.0,
+          "height": 404.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "level nodes",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "node / Level 11 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 70.0,
+          "y": 642.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "11"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 12 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 158.0,
+          "y": 674.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "12"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 13 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 246.0,
+          "y": 634.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "13"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 14 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 230.0,
+          "y": 554.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "14"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 15 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 134.0,
+          "y": 530.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "15"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 16 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 60.0,
+          "y": 466.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "16"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 17 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 138.0,
+          "y": 406.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "17"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 18 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 240.0,
+          "y": 386.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "18"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 19 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 212.0,
+          "y": 308.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "19"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 20 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 110.0,
+          "y": 270.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "20"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "nav / world switcher",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 56.5,
+          "y": 736.0,
+          "width": 247.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "label <- world index / world count; prev/next Disabled at first/last world"
+        },
+        {
+          "name": "btn / prev world",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 56.5,
+          "y": 736.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Icon (circular)[State: Default]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "label / world index",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 118.5,
+          "y": 740.0,
+          "width": 123.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "label <- world index / world count; prev/next Disabled at first/last world"
+        },
+        {
+          "name": "btn / next world",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 255.5,
+          "y": 736.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Icon (circular)[State: Default]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "Sublabel <- next level id; disabled/hidden if no next level"
+        },
+        {
+          "name": "banner / locked world",
+          "parent": "03 — Coastal Harbor (World 2 · Levels 11–20)",
+          "depth": 0,
+          "x": 62.0,
+          "y": 154.0,
+          "width": 236.0,
+          "height": 34.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "visible when world is locked; message <- unlock requirement text from progression rules"
+        },
+        {
+          "name": "Icon/lock",
+          "parent": "banner / locked world",
+          "depth": 1,
+          "x": 76.0,
+          "y": 162.0,
+          "width": 18.0,
+          "height": 18.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Icon/lock",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "lock message",
+          "parent": "banner / locked world",
+          "depth": 1,
+          "x": 100.0,
+          "y": 162.0,
+          "width": 184.0,
+          "height": 18.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ]
+    },
+    {
+      "frame_name": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+      "figma_node_id": "14:793",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-793",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "env / twilight_observatory_floating_puzzle_island (environmental art only)",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-03:twilight_observatory_floating_puzzle_island",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "env tone-down (non-destructive: lowers competing gold platforms)",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "env desaturate",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / top",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 170.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / bottom",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 700.0,
+          "width": 360.0,
+          "height": 100.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "wallet",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "back",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 16.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Back",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "panel / world title · chapter progress",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 50.0,
+          "y": 84.0,
+          "width": 260.0,
+          "height": 62.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/World Title",
+          "example_values": {
+            "Subtitle": "★ 0 / 30   ·   0 / 10 levels",
+            "Title": "Twilight Observatory"
+          },
+          "asset": null,
+          "dynamic_binding": "Title <- world display name; Subtitle <- stars earned/30 and levels completed/10 for this world (progression save)"
+        },
+        {
+          "name": "path / trail underlay",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 86.0,
+          "y": 296.0,
+          "width": 186.0,
+          "height": 404.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "path / progression trail",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 86.0,
+          "y": 296.0,
+          "width": 186.0,
+          "height": 404.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "level nodes",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "node / Level 21 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 70.0,
+          "y": 642.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "21"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 22 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 158.0,
+          "y": 674.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "22"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 23 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 246.0,
+          "y": 634.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "23"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 24 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 230.0,
+          "y": 554.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "24"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 25 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 134.0,
+          "y": 530.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "25"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 26 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 60.0,
+          "y": 466.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "26"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 27 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 138.0,
+          "y": 406.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "27"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 28 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 240.0,
+          "y": 386.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "28"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 29 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 212.0,
+          "y": 308.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "29"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "node / Level 30 · Locked",
+          "parent": "level nodes",
+          "depth": 1,
+          "x": 110.0,
+          "y": 270.0,
+          "width": 52.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": "Level Node[State: Locked]",
+          "example_values": {
+            "Number": "30"
+          },
+          "asset": null,
+          "dynamic_binding": "Number <- level id; State <- progression (Locked/Available/Current/Completed); star count <- best stars earned (0–3)"
+        },
+        {
+          "name": "nav / world switcher",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 56.5,
+          "y": 736.0,
+          "width": 247.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "label <- world index / world count; prev/next Disabled at first/last world"
+        },
+        {
+          "name": "btn / prev world",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 56.5,
+          "y": 736.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Icon (circular)[State: Default]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "label / world index",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 118.5,
+          "y": 740.0,
+          "width": 123.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "label <- world index / world count; prev/next Disabled at first/last world"
+        },
+        {
+          "name": "btn / next world (disabled)",
+          "parent": "nav / world switcher",
+          "depth": 1,
+          "x": 255.5,
+          "y": 736.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Icon (circular)[State: Disabled]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "Sublabel <- next level id; disabled/hidden if no next level"
+        },
+        {
+          "name": "banner / locked world",
+          "parent": "04 — Twilight Observatory (World 3 · Levels 21–30)",
+          "depth": 0,
+          "x": 62.0,
+          "y": 154.0,
+          "width": 236.0,
+          "height": 34.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "visible when world is locked; message <- unlock requirement text from progression rules"
+        },
+        {
+          "name": "Icon/lock",
+          "parent": "banner / locked world",
+          "depth": 1,
+          "x": 76.0,
+          "y": 162.0,
+          "width": 18.0,
+          "height": 18.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Icon/lock",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "lock message",
+          "parent": "banner / locked world",
+          "depth": 1,
+          "x": 100.0,
+          "y": 162.0,
+          "width": 184.0,
+          "height": 18.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ]
+    },
+    {
+      "frame_name": "05A — Standard Gameplay",
+      "figma_node_id": "14:949",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-949",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / workshop_backdrop",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_backdrop",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / readability dim",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "hud / pause",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 16.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Pause",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / restart",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 72.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Reset",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / wallet",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "hud / level identification",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 70.0,
+          "y": 82.0,
+          "width": 220.0,
+          "height": 56.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/Level Title",
+          "example_values": {
+            "Subtitle": "Sunlit Workshop",
+            "Title": "Level 4"
+          },
+          "asset": null,
+          "dynamic_binding": "Title <- level label; Subtitle <- world name or mode label ('Timed Challenge')"
+        },
+        {
+          "name": "hud / stats row",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 133.0,
+          "y": 146.0,
+          "width": 94.0,
+          "height": 32.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / moves",
+          "parent": "hud / stats row",
+          "depth": 1,
+          "x": 133.0,
+          "y": 146.0,
+          "width": 94.0,
+          "height": 32.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Moves",
+          "example_values": {
+            "Moves": "Moves 0"
+          },
+          "asset": null,
+          "dynamic_binding": "Moves <- PuzzleEngine move counter"
+        },
+        {
+          "name": "board / frame (wood + brass)",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 34.0,
+          "y": 228.7,
+          "width": 292.0,
+          "height": 292.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "center"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / recessed well",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 44.6,
+          "y": 239.3,
+          "width": 270.8,
+          "height": 270.8,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / cells",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 48.2,
+          "y": 242.8,
+          "width": 265.5,
+          "height": 265.5,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / pieces and blockers — EXAMPLE ARRANGEMENT",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 48.2,
+          "y": 242.8,
+          "width": 265.5,
+          "height": 265.5,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / gates — EXAMPLE POSITIONS (engine-defined)",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 34.0,
+          "y": 228.7,
+          "width": 292.0,
+          "height": 292.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "info / instructions and gate conditions",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 12.0,
+          "y": 567.0,
+          "width": 336.0,
+          "height": 92.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "text <- level definition (gate requirement summary / tutorial copy)"
+        },
+        {
+          "name": "instruction",
+          "parent": "info / instructions and gate conditions",
+          "depth": 1,
+          "x": 30.0,
+          "y": 579.0,
+          "width": 300.0,
+          "height": 36.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "text <- level definition (gate requirement summary / tutorial copy)"
+        },
+        {
+          "name": "gate conditions",
+          "parent": "info / instructions and gate conditions",
+          "depth": 1,
+          "x": 30.0,
+          "y": 619.0,
+          "width": 300.0,
+          "height": 28.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "text <- level definition (gate requirement summary / tutorial copy)"
+        },
+        {
+          "name": "hud / booster bar",
+          "parent": "05A — Standard Gameplay",
+          "depth": 0,
+          "x": 103.0,
+          "y": 695.0,
+          "width": 154.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "booster / Undo",
+          "parent": "hud / booster bar",
+          "depth": 1,
+          "x": 103.0,
+          "y": 695.0,
+          "width": 72.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Booster Button[Type: Undo, State: Default]",
+          "example_values": {
+            "Show quantity": "false",
+            "Quantity": "0",
+            "Label": "Undo"
+          },
+          "asset": null,
+          "dynamic_binding": "Undo is free: Show quantity false; State Disabled when no undo history"
+        },
+        {
+          "name": "booster / Hint",
+          "parent": "hud / booster bar",
+          "depth": 1,
+          "x": 185.0,
+          "y": 695.0,
+          "width": 72.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Booster Button[Type: Hint, State: Default]",
+          "example_values": {
+            "Show quantity": "true",
+            "Quantity": "1",
+            "Label": "Hint"
+          },
+          "asset": null,
+          "dynamic_binding": "Quantity <- hint inventory; price for buying in-game <- economy config"
+        }
+      ],
+      "layout_note": "Responsive: board/instructions/booster positions are computed by the rule in RESPONSIVE_LAYOUT_SPEC.md; coordinates shown are the 360×800 result."
+    },
+    {
+      "frame_name": "05B — Timed Gameplay",
+      "figma_node_id": "14:1087",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-1087",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / workshop_backdrop",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_backdrop",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / readability dim",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "hud / pause",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 16.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Pause",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / restart",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 72.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Reset",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / wallet",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "hud / level identification",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 70.0,
+          "y": 82.0,
+          "width": 220.0,
+          "height": 56.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/Level Title",
+          "example_values": {
+            "Subtitle": "Timed Challenge",
+            "Title": "Level 20"
+          },
+          "asset": null,
+          "dynamic_binding": "Title <- level label; Subtitle <- world name or mode label ('Timed Challenge')"
+        },
+        {
+          "name": "hud / stats row",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 78.5,
+          "y": 146.0,
+          "width": 203.0,
+          "height": 42.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / moves",
+          "parent": "hud / stats row",
+          "depth": 1,
+          "x": 78.5,
+          "y": 151.0,
+          "width": 94.0,
+          "height": 32.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Moves",
+          "example_values": {
+            "Moves": "Moves 0"
+          },
+          "asset": null,
+          "dynamic_binding": "Moves <- PuzzleEngine move counter"
+        },
+        {
+          "name": "hud / timer (timed levels only)",
+          "parent": "hud / stats row",
+          "depth": 1,
+          "x": 182.5,
+          "y": 146.0,
+          "width": 99.0,
+          "height": 42.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Timer[State: Normal]",
+          "example_values": {
+            "Time": "02:00"
+          },
+          "asset": null,
+          "dynamic_binding": "Time <- remaining seconds (mm:ss) from level timer; State Warning at runtime-configured threshold; node exists only on timed levels"
+        },
+        {
+          "name": "board / frame (wood + brass)",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 34.0,
+          "y": 235.3,
+          "width": 292.0,
+          "height": 292.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "center"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / recessed well",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 44.6,
+          "y": 246.0,
+          "width": 270.8,
+          "height": 270.8,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / cells",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 48.2,
+          "y": 249.5,
+          "width": 265.5,
+          "height": 265.5,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / pieces and blockers — EXAMPLE ARRANGEMENT",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 48.2,
+          "y": 249.5,
+          "width": 265.5,
+          "height": 265.5,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "board / gates — EXAMPLE POSITIONS (engine-defined)",
+          "parent": "board / frame (wood + brass)",
+          "depth": 1,
+          "x": 34.0,
+          "y": 235.3,
+          "width": 292.0,
+          "height": 292.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "geometry, cells, pieces, blockers, gates <- PuzzleEngine level definition + live state (Figma content is EXAMPLE)"
+        },
+        {
+          "name": "info / instructions and gate conditions",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 12.0,
+          "y": 572.0,
+          "width": 336.0,
+          "height": 92.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "text <- level definition (gate requirement summary / tutorial copy)"
+        },
+        {
+          "name": "instruction",
+          "parent": "info / instructions and gate conditions",
+          "depth": 1,
+          "x": 30.0,
+          "y": 584.0,
+          "width": 300.0,
+          "height": 36.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "text <- level definition (gate requirement summary / tutorial copy)"
+        },
+        {
+          "name": "gate conditions",
+          "parent": "info / instructions and gate conditions",
+          "depth": 1,
+          "x": 30.0,
+          "y": 624.0,
+          "width": 300.0,
+          "height": 28.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "text <- level definition (gate requirement summary / tutorial copy)"
+        },
+        {
+          "name": "hud / booster bar",
+          "parent": "05B — Timed Gameplay",
+          "depth": 0,
+          "x": 21.0,
+          "y": 696.0,
+          "width": 318.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "booster / Undo",
+          "parent": "hud / booster bar",
+          "depth": 1,
+          "x": 21.0,
+          "y": 696.0,
+          "width": 72.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Booster Button[Type: Undo, State: Default]",
+          "example_values": {
+            "Show quantity": "false",
+            "Quantity": "0",
+            "Label": "Undo"
+          },
+          "asset": null,
+          "dynamic_binding": "Undo is free: Show quantity false; State Disabled when no undo history"
+        },
+        {
+          "name": "booster / Hint",
+          "parent": "hud / booster bar",
+          "depth": 1,
+          "x": 103.0,
+          "y": 696.0,
+          "width": 72.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Booster Button[Type: Hint, State: Default]",
+          "example_values": {
+            "Show quantity": "true",
+            "Quantity": "1",
+            "Label": "Hint"
+          },
+          "asset": null,
+          "dynamic_binding": "Quantity <- hint inventory; price for buying in-game <- economy config"
+        },
+        {
+          "name": "booster / +15s",
+          "parent": "hud / booster bar",
+          "depth": 1,
+          "x": 185.0,
+          "y": 696.0,
+          "width": 72.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Booster Button[Type: Extra Time, State: Default]",
+          "example_values": {
+            "Show quantity": "true",
+            "Quantity": "2",
+            "Label": "+15s"
+          },
+          "asset": null,
+          "dynamic_binding": "timed levels only; Quantity <- inventory; State Disabled when 0 / not applicable"
+        },
+        {
+          "name": "booster / Freeze",
+          "parent": "hud / booster bar",
+          "depth": 1,
+          "x": 267.0,
+          "y": 696.0,
+          "width": 72.0,
+          "height": 84.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Booster Button[Type: Freeze, State: Default]",
+          "example_values": {
+            "Show quantity": "true",
+            "Quantity": "2",
+            "Label": "Freeze"
+          },
+          "asset": null,
+          "dynamic_binding": "timed levels only; Quantity <- inventory; State Disabled when 0 / not applicable"
+        }
+      ],
+      "layout_note": "Same as 05A; timer present only on timed levels."
+    },
+    {
+      "frame_name": "06 — Workshop Shop",
+      "figma_node_id": "14:1264",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-1264",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / workshop_backdrop",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_backdrop",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / workshop frame overlay",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_frame_rgba",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / dim",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "nav / back",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 16.0,
+          "y": 24.0,
+          "width": 48.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Back",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "hud / wallet",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "right/bottom (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "100"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "logo / Blockscapes",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 70.0,
+          "y": 70.0,
+          "width": 220.0,
+          "height": 73.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-01:blockscapes_logo",
+          "dynamic_binding": null
+        },
+        {
+          "name": "panel / shop title",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 50.0,
+          "y": 150.0,
+          "width": 260.0,
+          "height": 62.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/World Title",
+          "example_values": {
+            "Subtitle": "Spend coins on boosters",
+            "Title": "Workshop Shop"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "list / shop items",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 24.0,
+          "y": 236.0,
+          "width": 312.0,
+          "height": 326.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "card / Extra Time · Default",
+          "parent": "list / shop items",
+          "depth": 1,
+          "x": 24.0,
+          "y": 236.0,
+          "width": 312.0,
+          "height": 94.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Shop Item Card[State: Default]",
+          "example_values": {
+            "Price": "50",
+            "Owned": "Owned: 2",
+            "Description": "Adds 15 seconds to a timed challenge",
+            "Title": "Extra Time"
+          },
+          "asset": null,
+          "dynamic_binding": "Title/Description <- catalogue; Price <- economy config; Owned <- inventory; State <- Default | Insufficient Funds (balance < price) | Disabled | Info Only (Hint)"
+        },
+        {
+          "name": "card / Freeze · Default",
+          "parent": "list / shop items",
+          "depth": 1,
+          "x": 24.0,
+          "y": 344.0,
+          "width": 312.0,
+          "height": 94.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Shop Item Card[State: Default]",
+          "example_values": {
+            "Price": "50",
+            "Owned": "Owned: 2",
+            "Description": "Stops the timer for 10 seconds",
+            "Title": "Freeze"
+          },
+          "asset": null,
+          "dynamic_binding": "Title/Description <- catalogue; Price <- economy config; Owned <- inventory; State <- Default | Insufficient Funds (balance < price) | Disabled | Info Only (Hint)"
+        },
+        {
+          "name": "card / Hint · Info Only",
+          "parent": "list / shop items",
+          "depth": 1,
+          "x": 24.0,
+          "y": 452.0,
+          "width": 312.0,
+          "height": 110.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Shop Item Card[State: Info Only]",
+          "example_values": {
+            "Description": "Available inside gameplay · 30 coins per hint",
+            "Price": "30",
+            "Owned": "Owned: 1",
+            "Title": "Hint"
+          },
+          "asset": null,
+          "dynamic_binding": "Title/Description <- catalogue; Price <- economy config; Owned <- inventory; State <- Default | Insufficient Funds (balance < price) | Disabled | Info Only (Hint)"
+        },
+        {
+          "name": "btn / back to workshop",
+          "parent": "06 — Workshop Shop",
+          "depth": 0,
+          "x": 80.5,
+          "y": 712.0,
+          "width": 199.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "right/bottom (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Back to Workshop"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ],
+      "layout_note": "List width = min(312, W−16) centred; back button pinned to bottom safe area."
+    },
+    {
+      "frame_name": "07 — Victory (2 stars · newly credited)",
+      "figma_node_id": "14:1458",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-1458",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / workshop_backdrop",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_backdrop",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / dim",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "hud / wallet",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 260.0,
+          "y": 28.0,
+          "width": 84.0,
+          "height": 40.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "HUD/Wallet",
+          "example_values": {
+            "Coins": "125"
+          },
+          "asset": null,
+          "dynamic_binding": "Wallet.Coins <- wallet balance (Godot economy/save)"
+        },
+        {
+          "name": "celebration / BLOKI victory + confetti",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 0.0,
+          "y": 283.0,
+          "width": 360.0,
+          "height": 230.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Victory/Celebration (BLOKI + glow + confetti)",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "title / level complete",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 40.0,
+          "y": 84.0,
+          "width": 280.0,
+          "height": 64.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/Level Title",
+          "example_values": {
+            "Subtitle": "Level 4 · Sunlit Workshop",
+            "Title": "Level Complete!"
+          },
+          "asset": null,
+          "dynamic_binding": "Subtitle <- current level label"
+        },
+        {
+          "name": "stars / 3 independent slots",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 78.0,
+          "y": 160.0,
+          "width": 204.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "each slot State <- Earned if index < attempt stars (0–3); never assume 3"
+        },
+        {
+          "name": "star slot 1 · earned",
+          "parent": "stars / 3 independent slots",
+          "depth": 1,
+          "x": 78.0,
+          "y": 172.0,
+          "width": 58.0,
+          "height": 54.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Star[State: Earned]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "each slot State <- Earned if index < attempt stars (0–3); never assume 3"
+        },
+        {
+          "name": "star slot 2 · earned",
+          "parent": "stars / 3 independent slots",
+          "depth": 1,
+          "x": 144.0,
+          "y": 160.0,
+          "width": 72.0,
+          "height": 66.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Star[State: Earned]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "each slot State <- Earned if index < attempt stars (0–3); never assume 3"
+        },
+        {
+          "name": "star slot 3 · unearned",
+          "parent": "stars / 3 independent slots",
+          "depth": 1,
+          "x": 224.0,
+          "y": 172.0,
+          "width": 58.0,
+          "height": 54.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Star[State: Unearned]",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "each slot State <- Earned if index < attempt stars (0–3); never assume 3"
+        },
+        {
+          "name": "reward / new",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 60.5,
+          "y": 570.0,
+          "width": 239.0,
+          "height": 58.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": "amount <- settled reward; variant <- settlement state: new | collected | pending | unavailable"
+        },
+        {
+          "name": "coin art",
+          "parent": "reward / new",
+          "depth": 1,
+          "x": 79.5,
+          "y": 583.0,
+          "width": 48.0,
+          "height": 32.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-06:coin_pile",
+          "dynamic_binding": null
+        },
+        {
+          "name": "text",
+          "parent": "reward / new",
+          "depth": 1,
+          "x": 137.5,
+          "y": 581.0,
+          "width": 109.0,
+          "height": 36.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "status icon",
+          "parent": "reward / new",
+          "depth": 1,
+          "x": 256.5,
+          "y": 587.0,
+          "width": 24.0,
+          "height": 24.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Icon/check",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / next",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 60.0,
+          "y": 646.0,
+          "width": 240.0,
+          "height": 68.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Primary[State: Default]",
+          "example_values": {
+            "Show sublabel": "true",
+            "Sublabel": "Level 5",
+            "Label": "Next"
+          },
+          "asset": null,
+          "dynamic_binding": "Sublabel <- next level id; disabled/hidden if no next level"
+        },
+        {
+          "name": "row / retry · campaign",
+          "parent": "07 — Victory (2 stars · newly credited)",
+          "depth": 0,
+          "x": 34.0,
+          "y": 728.0,
+          "width": 292.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / retry",
+          "parent": "row / retry · campaign",
+          "depth": 1,
+          "x": 34.0,
+          "y": 728.0,
+          "width": 140.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Retry"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / campaign",
+          "parent": "row / retry · campaign",
+          "depth": 1,
+          "x": 186.0,
+          "y": 728.0,
+          "width": 140.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Campaign"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ],
+      "layout_note": "Positions computed bottom-up (buttons → Next → reward chip) with celebration scaled into remaining space (see RESPONSIVE_LAYOUT_SPEC.md)."
+    },
+    {
+      "frame_name": "08 — Settings",
+      "figma_node_id": "14:1764",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-1764",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / workshop_backdrop",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_backdrop",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "bg / workshop frame overlay",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-02:workshop_frame_rgba",
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "logo / Blockscapes",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 60.0,
+          "y": 70.0,
+          "width": 240.0,
+          "height": 80.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": "ART-01:blockscapes_logo",
+          "dynamic_binding": null
+        },
+        {
+          "name": "modal / Settings",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 30.0,
+          "y": 285.0,
+          "width": 300.0,
+          "height": 250.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/Modal",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "modal header / Settings",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 70.0,
+          "y": 259.0,
+          "width": 220.0,
+          "height": 56.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Panel/Level Title",
+          "example_values": {
+            "Subtitle": "Saved on this device",
+            "Title": "Settings"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "list / settings",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 48.0,
+          "y": 337.0,
+          "width": 264.0,
+          "height": 116.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "setting / Sound Effects",
+          "parent": "list / settings",
+          "depth": 1,
+          "x": 48.0,
+          "y": 337.0,
+          "width": 264.0,
+          "height": 53.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Settings Row",
+          "example_values": {
+            "Label": "Sound Effects"
+          },
+          "asset": null,
+          "dynamic_binding": "toggle State <- persisted setting value"
+        },
+        {
+          "name": "setting / Haptics",
+          "parent": "list / settings",
+          "depth": 1,
+          "x": 48.0,
+          "y": 400.0,
+          "width": 264.0,
+          "height": 53.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Settings Row",
+          "example_values": {
+            "Label": "Haptics"
+          },
+          "asset": null,
+          "dynamic_binding": "toggle State <- persisted setting value"
+        },
+        {
+          "name": "note / music excluded (remove in build)",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 48.0,
+          "y": 469.0,
+          "width": 264.0,
+          "height": 30.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / back",
+          "parent": "08 — Settings",
+          "depth": 0,
+          "x": 110.0,
+          "y": 559.0,
+          "width": 140.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Back"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ]
+    },
+    {
+      "frame_name": "09 — Pause",
+      "figma_node_id": "14:1798",
+      "figma_link": "https://www.figma.com/design/atKQ5fC6zqW3WCDNOAJ2Wj/?node-id=14-1798",
+      "reference_width": 360.0,
+      "reference_height": 800.0,
+      "elements": [
+        {
+          "name": "bg / Timed gameplay — corrected RV2 layout (dimmed, non-interactive)",
+          "parent": "09 — Pause",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "scale (proportional)",
+            "vertical": "scale (proportional)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "scrim / 70%",
+          "parent": "09 — Pause",
+          "depth": 0,
+          "x": 0.0,
+          "y": 0.0,
+          "width": 360.0,
+          "height": 800.0,
+          "anchor": {
+            "horizontal": "stretch (both edges)",
+            "vertical": "stretch (both edges)"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null,
+          "role": "background/decoration"
+        },
+        {
+          "name": "modal / Paused",
+          "parent": "09 — Pause",
+          "depth": 0,
+          "x": 30.0,
+          "y": 245.0,
+          "width": 300.0,
+          "height": 330.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "center"
+          },
+          "component": "Panel/Modal",
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "modal header / Paused",
+          "parent": "09 — Pause",
+          "depth": 0,
+          "x": 70.0,
+          "y": 219.0,
+          "width": 220.0,
+          "height": 56.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "center"
+          },
+          "component": "Panel/Level Title",
+          "example_values": {
+            "Subtitle": "Level 20 · Timed Challenge",
+            "Title": "Paused"
+          },
+          "asset": null,
+          "dynamic_binding": "Subtitle <- current level label"
+        },
+        {
+          "name": "actions / pause",
+          "parent": "09 — Pause",
+          "depth": 0,
+          "x": 64.0,
+          "y": 301.0,
+          "width": 232.0,
+          "height": 234.0,
+          "anchor": {
+            "horizontal": "center",
+            "vertical": "center"
+          },
+          "component": null,
+          "example_values": {},
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / resume",
+          "parent": "actions / pause",
+          "depth": 1,
+          "x": 64.0,
+          "y": 301.0,
+          "width": 232.0,
+          "height": 54.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Primary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Resume"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / restart",
+          "parent": "actions / pause",
+          "depth": 1,
+          "x": 64.0,
+          "y": 367.0,
+          "width": 232.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Restart"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / campaign",
+          "parent": "actions / pause",
+          "depth": 1,
+          "x": 64.0,
+          "y": 427.0,
+          "width": 232.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Campaign"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        },
+        {
+          "name": "btn / home",
+          "parent": "actions / pause",
+          "depth": 1,
+          "x": 64.0,
+          "y": 487.0,
+          "width": 232.0,
+          "height": 48.0,
+          "anchor": {
+            "horizontal": "left/top (fixed offset)",
+            "vertical": "left/top (fixed offset)"
+          },
+          "component": "Button/Secondary[State: Default]",
+          "example_values": {
+            "Show sublabel": "false",
+            "Label": "Home"
+          },
+          "asset": null,
+          "dynamic_binding": null
+        }
+      ]
+    }
+  ]
+}

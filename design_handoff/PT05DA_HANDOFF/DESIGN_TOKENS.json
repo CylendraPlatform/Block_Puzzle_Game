@@ -1,0 +1,614 @@
+{
+  "source": "Figma local styles + component masters (page 03 — Design System), extracted 2026-12-17",
+  "reference_frame": {
+    "width": 360,
+    "height": 800,
+    "device": "Samsung Galaxy M31 (portrait, logical units)"
+  },
+  "colors": {
+    "Brand/Green 500": "#3DBE29",
+    "Brand/Green 700": "#1F8A17",
+    "Brand/Green 300": "#8BE35A",
+    "Brand/Navy 900": "#0E1E4A",
+    "Brand/Navy 700": "#1B3478",
+    "Brand/Navy 500": "#2E52B0",
+    "Accent/Gold 500": "#F5B82E",
+    "Accent/Gold 300": "#FFE08A",
+    "Accent/Brass 700": "#A8691C",
+    "Surface/Wood 700": "#6B3A1E",
+    "Surface/Wood 500": "#9A5A2C",
+    "Surface/Wood 300": "#D49A5E",
+    "Surface/Parchment": "#FBEFD5",
+    "Surface/Board Cell": "#1A1530",
+    "Surface/Scrim": "#0A0F24",
+    "Text/On Dark": "#FFFFFF",
+    "Text/On Light": "#3A1F0E",
+    "Text/Muted": "#B9C3E6",
+    "State/Disabled": "#7D7F8C",
+    "State/Danger": "#E0453A",
+    "State/Info Cyan": "#3FD6F2"
+  },
+  "gradients": {
+    "button_primary": {
+      "default": [
+        "#6EDC3A",
+        "#1F8A17"
+      ],
+      "pressed": [
+        "#3DBE29",
+        "#17690F"
+      ],
+      "disabled": [
+        "#A7A9B4",
+        "#6D6F7C"
+      ],
+      "selected": [
+        "#8BE35A",
+        "#3DBE29"
+      ],
+      "direction": "top→bottom"
+    },
+    "button_secondary": {
+      "default": [
+        "#3A63C9",
+        "#0E1E4A"
+      ],
+      "pressed": [
+        "#2E52B0",
+        "#0A1636"
+      ],
+      "disabled": [
+        "#A7A9B4",
+        "#6D6F7C"
+      ],
+      "selected": [
+        "#4E7AE8",
+        "#1B3478"
+      ]
+    },
+    "button_icon_circular": {
+      "default": [
+        "#3A63C9",
+        "#0E1E4A"
+      ],
+      "disabled": [
+        "#6D6F7C",
+        "#3E3F4C"
+      ]
+    },
+    "hud_pill": [
+      "#24418F",
+      "#0E1E4A"
+    ],
+    "hud_timer_warning": [
+      "#C0392B",
+      "#5A1010"
+    ],
+    "modal_frame": [
+      "#B8743A",
+      "#6B3A1E"
+    ],
+    "modal_inner": [
+      "#FFF6E0",
+      "#F1D9A8"
+    ],
+    "board_frame": [
+      "#B8743A",
+      "#5A2E14"
+    ],
+    "board_cell": [
+      "#2A2147",
+      "#140F28"
+    ],
+    "board_cell_hidden": [
+      "#4B3F7A",
+      "#2A2147"
+    ],
+    "level_node": {
+      "Locked": [
+        "#9A9AA6",
+        "#55566A"
+      ],
+      "Available": [
+        "#3A63C9",
+        "#0E1E4A"
+      ],
+      "Current": [
+        "#8BE35A",
+        "#1F8A17"
+      ],
+      "Completed": [
+        "#FFE08A",
+        "#C98A1E"
+      ]
+    },
+    "gate_counter": [
+      "#24418F",
+      "#0E1E4A"
+    ],
+    "gate_condition": [
+      "#FFF6E0",
+      "#F1D9A8"
+    ],
+    "gate_barrier": [
+      "#6B6E7E",
+      "#2B2D38"
+    ]
+  },
+  "typography": {
+    "family": "Nunito",
+    "styles": {
+      "Display/Title 28": {
+        "weight": "Black",
+        "weight_num": 900,
+        "size": 28,
+        "line_height": 32
+      },
+      "Heading/H1 22": {
+        "weight": "Black",
+        "weight_num": 900,
+        "size": 22,
+        "line_height": 26
+      },
+      "Heading/H2 18": {
+        "weight": "ExtraBold",
+        "weight_num": 800,
+        "size": 18,
+        "line_height": 22
+      },
+      "Body/Label 14": {
+        "weight": "Bold",
+        "weight_num": 700,
+        "size": 14,
+        "line_height": 18
+      },
+      "Body/Body 13": {
+        "weight": "SemiBold",
+        "weight_num": 600,
+        "size": 13,
+        "line_height": 18
+      },
+      "Caption/Caption 11": {
+        "weight": "Bold",
+        "weight_num": 700,
+        "size": 11,
+        "line_height": 14
+      },
+      "Numeric/Value 16": {
+        "weight": "Black",
+        "weight_num": 900,
+        "size": 16,
+        "line_height": 20
+      },
+      "Button/Primary 24": {
+        "weight": "Black",
+        "weight_num": 900,
+        "size": 24,
+        "line_height": 28
+      },
+      "Button/Secondary 15": {
+        "weight": "ExtraBold",
+        "weight_num": 800,
+        "size": 15,
+        "line_height": 18
+      }
+    },
+    "text_shadow_on_buttons": {
+      "color": "#00000073",
+      "x": 0,
+      "y": 2,
+      "blur": 0
+    }
+  },
+  "spacing": {
+    "scale": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      48
+    ],
+    "screen_side_margin": 16,
+    "hud_top_y": 24,
+    "button_row_gap": 12,
+    "list_gap": 14
+  },
+  "radii": {
+    "chip": 10,
+    "secondary_button": 14,
+    "card": 16,
+    "primary_button": 18,
+    "modal": 24,
+    "hud_pill": 20,
+    "settings_row": 12,
+    "board_frame": 22,
+    "board_cell": 8,
+    "circular": "50%"
+  },
+  "borders": {
+    "interactive_gold": {
+      "color": "#F5B82E",
+      "width": [
+        2,
+        3
+      ]
+    },
+    "modal": {
+      "color": "#F5B82E",
+      "width": 4
+    },
+    "disabled": {
+      "color": "#5B5D68",
+      "width": 3
+    },
+    "disabled_circular": {
+      "color": "#55566A",
+      "width": 3
+    },
+    "settings_row": {
+      "color": "#D49A5E",
+      "width": 1.5
+    }
+  },
+  "shadows": {
+    "Elevation/Button Depth": [
+      {
+        "type": "drop",
+        "color": "#00000073",
+        "x": 0,
+        "y": 4,
+        "blur": 0,
+        "spread": 0
+      },
+      {
+        "type": "inner",
+        "color": "#FFFFFF59",
+        "x": 0,
+        "y": 2,
+        "blur": 0
+      }
+    ],
+    "Elevation/Panel": [
+      {
+        "type": "drop",
+        "color": "#00000059",
+        "x": 0,
+        "y": 6,
+        "blur": 12,
+        "spread": 0
+      }
+    ],
+    "Elevation/Recessed": [
+      {
+        "type": "inner",
+        "color": "#00000099",
+        "x": 0,
+        "y": 2,
+        "blur": 4
+      }
+    ],
+    "Elevation/Pressed": [
+      {
+        "type": "inner",
+        "color": "#00000059",
+        "x": 0,
+        "y": 3,
+        "blur": 2
+      }
+    ]
+  },
+  "components": {
+    "Button/Primary": {
+      "min_width": 200,
+      "height": 68,
+      "padding": [
+        10,
+        24
+      ],
+      "radius": 18,
+      "label": "Button/Primary 24",
+      "sublabel": "Caption 11 Gold 300",
+      "states": [
+        "Default",
+        "Pressed (+3px content offset, Elevation/Pressed)",
+        "Disabled",
+        "Selected"
+      ],
+      "props": [
+        "Label",
+        "Sublabel",
+        "Show sublabel",
+        "Icon",
+        "State"
+      ]
+    },
+    "Button/Secondary": {
+      "min_width": 140,
+      "height": 48,
+      "padding": [
+        10,
+        16
+      ],
+      "radius": 14,
+      "label": "Button/Secondary 15",
+      "states": [
+        "Default",
+        "Pressed",
+        "Disabled",
+        "Selected"
+      ]
+    },
+    "Button/Icon (circular)": {
+      "size": [
+        48,
+        48
+      ],
+      "icon": [
+        30,
+        30
+      ],
+      "stroke": 3,
+      "states": [
+        "Default",
+        "Pressed",
+        "Disabled (grey, no shadow, 55% layer, icon 45%)"
+      ]
+    },
+    "HUD/Wallet": {
+      "height": 40,
+      "min_width": 84,
+      "padding": [
+        4,
+        12,
+        4,
+        4
+      ],
+      "gap": 6,
+      "radius": 20,
+      "icon": [
+        28,
+        28
+      ],
+      "value": "Numeric/Value 16"
+    },
+    "HUD/Moves": {
+      "height": 32,
+      "min_width": 94,
+      "padding": [
+        4,
+        12,
+        4,
+        14
+      ],
+      "radius": 20
+    },
+    "HUD/Timer": {
+      "size": [
+        99,
+        42
+      ],
+      "icon": [
+        30,
+        30
+      ],
+      "states": [
+        "Normal",
+        "Warning"
+      ]
+    },
+    "Panel/Level Title": {
+      "size": [
+        220,
+        56
+      ],
+      "art": "ART-05 dark_header",
+      "title": "Heading/H1 22",
+      "subtitle": "Caption 11 Gold 300"
+    },
+    "Panel/World Title": {
+      "size": [
+        240,
+        58
+      ],
+      "used_at": [
+        260,
+        62
+      ],
+      "art": "ART-05 wood_header"
+    },
+    "Panel/Modal": {
+      "size": [
+        300,
+        340
+      ],
+      "radius": 24,
+      "inner_inset": 14,
+      "inner_radius": 16
+    },
+    "Star": {
+      "size": [
+        40,
+        37
+      ],
+      "victory_slots": [
+        [
+          58,
+          54
+        ],
+        [
+          72,
+          66
+        ],
+        [
+          58,
+          54
+        ]
+      ],
+      "states": [
+        "Earned",
+        "Unearned"
+      ]
+    },
+    "Level Node": {
+      "size": [
+        52,
+        66
+      ],
+      "disc": 44,
+      "hex_plate": 60,
+      "states": [
+        "Locked",
+        "Available",
+        "Current",
+        "Completed"
+      ],
+      "completed_star": [
+        16,
+        15
+      ]
+    },
+    "Booster Button": {
+      "size": [
+        72,
+        84
+      ],
+      "art": [
+        60,
+        60
+      ],
+      "label_plate": [
+        64,
+        16
+      ],
+      "badge_pos": [
+        50,
+        0
+      ],
+      "types": [
+        "Undo",
+        "Hint",
+        "Extra Time",
+        "Freeze"
+      ],
+      "states": [
+        "Default",
+        "Pressed (art 56, +3px)",
+        "Disabled (disabled art, 100% opacity)",
+        "Selected (green glow ring)"
+      ]
+    },
+    "Shop Item Card": {
+      "width": 312,
+      "heights": {
+        "Default": 94,
+        "Insufficient Funds": 110,
+        "Disabled": 110,
+        "Info Only": 96
+      },
+      "padding": [
+        10,
+        12
+      ],
+      "gap": 10,
+      "radius": 16,
+      "icon": [
+        64,
+        64
+      ]
+    },
+    "Settings Row": {
+      "size": [
+        264,
+        53
+      ],
+      "padding": [
+        8,
+        12
+      ],
+      "gap": 10,
+      "radius": 12,
+      "icon": [
+        28,
+        28
+      ]
+    },
+    "Settings Toggle": {
+      "size": [
+        64,
+        34
+      ],
+      "states": [
+        "On",
+        "Off"
+      ]
+    },
+    "Board/Cell": {
+      "size": [
+        48,
+        48
+      ],
+      "pitch": 50,
+      "radius": 8,
+      "states": [
+        "Empty",
+        "Hidden"
+      ]
+    },
+    "Board/Frame": {
+      "padding": 16,
+      "well_inset": 12,
+      "radius": 22,
+      "stroke": 4
+    },
+    "Board/Gate": {
+      "module_horizontal": [
+        52,
+        28
+      ],
+      "module_vertical": [
+        28,
+        52
+      ],
+      "variant_horizontal": [
+        56,
+        50
+      ],
+      "variant_vertical": [
+        53,
+        53
+      ],
+      "variants": 60
+    },
+    "Victory/Celebration": {
+      "size": [
+        360,
+        230
+      ],
+      "bloki_crop": [
+        220,
+        214
+      ]
+    },
+    "Icon/Haptics": {
+      "size": [
+        48,
+        48
+      ],
+      "states": [
+        "On",
+        "Off"
+      ],
+      "status": "vector stand-in"
+    }
+  },
+  "safe_area": {
+    "top_inset": 24,
+    "bottom_inset": 16,
+    "side_margin": 16,
+    "min_touch_target": 48,
+    "notes": "HUD row y=24–72; bottom controls end ≥16 above frame bottom"
+  },
+  "gate_gutter": 26
+}
