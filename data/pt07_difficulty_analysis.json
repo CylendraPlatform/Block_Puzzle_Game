@@ -7,18 +7,18 @@
       "playable_cells": 38,
       "voids": 10,
       "walls": 1,
-      "pieces": 8,
-      "occupancy": 0.47,
-      "free_cells": 20,
+      "pieces": 12,
+      "occupancy": 0.74,
+      "free_cells": 10,
       "mechanics": [
         "unlock_when"
       ],
-      "steps": 14,
-      "non_exit": 6,
-      "avg_branch": 13.9,
-      "decision_pts": 11,
+      "steps": 29,
+      "non_exit": 17,
+      "avg_branch": 15.3,
+      "decision_pts": 27,
       "dead_end_rate": 1.0,
-      "cognitive_complexity": 15.69
+      "cognitive_complexity": 32.55
     },
     {
       "id": "a32",
@@ -27,19 +27,19 @@
       "playable_cells": 45,
       "voids": 10,
       "walls": 1,
-      "pieces": 9,
-      "occupancy": 0.44,
-      "free_cells": 25,
+      "pieces": 13,
+      "occupancy": 0.64,
+      "free_cells": 16,
       "mechanics": [
         "blocker",
         "unlock_when"
       ],
-      "steps": 17,
-      "non_exit": 8,
-      "avg_branch": 17.9,
-      "decision_pts": 14,
+      "steps": 34,
+      "non_exit": 21,
+      "avg_branch": 21.1,
+      "decision_pts": 31,
       "dead_end_rate": 1.0,
-      "cognitive_complexity": 19.98
+      "cognitive_complexity": 38.88
     },
     {
       "id": "a33",
@@ -48,39 +48,37 @@
       "playable_cells": 46,
       "voids": 16,
       "walls": 2,
-      "pieces": 10,
-      "occupancy": 0.46,
-      "free_cells": 25,
+      "pieces": 16,
+      "occupancy": 0.74,
+      "free_cells": 12,
       "mechanics": [
         "blocker",
-        "color_schedule",
         "counter",
-        "hidden",
         "unlock_when"
       ],
-      "steps": 20,
-      "non_exit": 10,
-      "avg_branch": 20.9,
-      "decision_pts": 18,
+      "steps": 48,
+      "non_exit": 32,
+      "avg_branch": 21.4,
+      "decision_pts": 46,
       "dead_end_rate": 1.0,
-      "cognitive_complexity": 27.73
+      "cognitive_complexity": 56.26
     }
   ],
   "pairwise_similarity": [
     [
       "a31",
       "a32",
-      0.47
+      0.5
     ],
     [
       "a31",
       "a33",
-      0.52
+      0.58
     ],
     [
       "a32",
       "a33",
-      0.52
+      0.53
     ]
   ]
 }

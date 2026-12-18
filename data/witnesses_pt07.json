@@ -4,24 +4,14 @@
     "name": "Stepped Alcove",
     "path": "res://levels_v2/pt07/a31.json",
     "status": "SOLVED",
-    "verified_solution_steps": 14,
+    "verified_solution_steps": 29,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "witness": [
       [
-        "exit",
-        "g1",
-        "g_right"
-      ],
-      [
-        "exit",
-        "y1",
-        "g_top"
-      ],
-      [
         "move",
-        "p1",
-        "up",
-        3,
+        "y2",
+        "down",
+        6,
         3
       ],
       [
@@ -30,15 +20,34 @@
         "g_right"
       ],
       [
+        "move",
+        "y2",
+        "down",
+        6,
+        5
+      ],
+      [
         "exit",
-        "b1",
-        "g_left"
+        "g2",
+        "g_right"
+      ],
+      [
+        "move",
+        "b3",
+        "left",
+        2,
+        6
+      ],
+      [
+        "exit",
+        "r3",
+        "g_bot"
       ],
       [
         "move",
         "r2",
-        "left",
-        3,
+        "right",
+        4,
         4
       ],
       [
@@ -48,27 +57,41 @@
       ],
       [
         "move",
-        "b2",
-        "up",
+        "b1",
+        "right",
         4,
-        4
-      ],
-      [
-        "exit",
-        "b2",
-        "g_left"
+        3
       ],
       [
         "move",
-        "g2",
+        "b1",
+        "up",
+        4,
+        2
+      ],
+      [
+        "move",
+        "p2",
         "up",
         2,
         4
       ],
       [
         "exit",
-        "g2",
+        "p2",
         "g_right"
+      ],
+      [
+        "move",
+        "b3",
+        "up",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "b3",
+        "g_left"
       ],
       [
         "move",
@@ -88,6 +111,80 @@
         "exit",
         "r1",
         "g_bot"
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        2,
+        1
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "b2",
+        "g_left"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "y1",
+        "g_top"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "b1",
+        "g_left"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        1,
+        0
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        1,
+        3
+      ],
+      [
+        "exit",
+        "g1",
+        "g_right"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        2,
+        5
+      ],
+      [
+        "exit",
+        "y2",
+        "g_top"
       ]
     ]
   },
@@ -96,12 +193,33 @@
     "name": "Twin Chambers",
     "path": "res://levels_v2/pt07/a32.json",
     "status": "SOLVED",
-    "verified_solution_steps": 17,
+    "verified_solution_steps": 34,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "witness": [
       [
-        "exit",
+        "move",
         "p1",
+        "down",
+        5,
+        2
+      ],
+      [
+        "move",
+        "y2",
+        "down",
+        5,
+        1
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        7,
+        2
+      ],
+      [
+        "exit",
+        "y2",
         "g_right"
       ],
       [
@@ -110,21 +228,16 @@
         "g_top_r"
       ],
       [
-        "exit",
-        "g1",
-        "g_bot_l"
-      ],
-      [
         "move",
         "g2",
-        "left",
-        2,
-        3
+        "up",
+        7,
+        0
       ],
       [
         "exit",
-        "g2",
-        "g_bot_l"
+        "p1",
+        "g_right"
       ],
       [
         "move",
@@ -147,15 +260,22 @@
       ],
       [
         "move",
-        "y2",
-        "up",
-        5,
-        4
+        "r2",
+        "left",
+        3,
+        2
       ],
       [
         "exit",
-        "y2",
-        "g_right"
+        "b3",
+        "g_top_r"
+      ],
+      [
+        "move",
+        "r2",
+        "right",
+        5,
+        2
       ],
       [
         "exit",
@@ -164,22 +284,53 @@
       ],
       [
         "move",
-        "r1",
+        "g1",
         "up",
         0,
-        3
+        2
       ],
       [
         "move",
-        "r1",
-        "right",
-        5,
+        "p2",
+        "up",
+        1,
         3
       ],
       [
         "exit",
-        "r1",
-        "g_bot_r"
+        "p2",
+        "g_right"
+      ],
+      [
+        "move",
+        "y3",
+        "right",
+        1,
+        6
+      ],
+      [
+        "move",
+        "y3",
+        "up",
+        1,
+        3
+      ],
+      [
+        "exit",
+        "y3",
+        "g_right"
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "g_bot_l"
       ],
       [
         "move",
@@ -199,6 +350,63 @@
         "exit",
         "b1",
         "g_top_r"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        2,
+        2
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "r1",
+        "g_bot_r"
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        7,
+        2
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "g_bot_l"
+      ],
+      [
+        "move",
+        "g4",
+        "up",
+        7,
+        2
+      ],
+      [
+        "move",
+        "g4",
+        "left",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g4",
+        "g_bot_l"
       ]
     ]
   },
@@ -207,9 +415,30 @@
     "name": "Observatory Cross",
     "path": "res://levels_v2/pt07/a33.json",
     "status": "SOLVED",
-    "verified_solution_steps": 20,
+    "verified_solution_steps": 48,
     "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
     "witness": [
+      [
+        "move",
+        "r2",
+        "up",
+        6,
+        2
+      ],
+      [
+        "move",
+        "y4",
+        "left",
+        6,
+        4
+      ],
+      [
+        "move",
+        "b4",
+        "down",
+        7,
+        4
+      ],
       [
         "exit",
         "r2",
@@ -217,10 +446,38 @@
       ],
       [
         "move",
-        "y1",
+        "p1",
         "left",
-        1,
+        2,
+        4
+      ],
+      [
+        "move",
+        "b3",
+        "down",
+        4,
+        3
+      ],
+      [
+        "move",
+        "p3",
+        "down",
+        4,
         2
+      ],
+      [
+        "move",
+        "p3",
+        "right",
+        5,
+        2
+      ],
+      [
+        "move",
+        "p3",
+        "down",
+        5,
+        3
       ],
       [
         "move",
@@ -236,10 +493,10 @@
       ],
       [
         "move",
-        "y1",
+        "g1",
         "right",
         4,
-        2
+        0
       ],
       [
         "exit",
@@ -248,10 +505,29 @@
       ],
       [
         "move",
-        "b2",
+        "y3",
         "right",
+        2,
+        2
+      ],
+      [
+        "exit",
+        "y3",
+        "g_top"
+      ],
+      [
+        "move",
+        "y2",
+        "up",
         4,
         6
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        4,
+        7
       ],
       [
         "exit",
@@ -262,20 +538,65 @@
         "move",
         "p1",
         "up",
-        4,
+        2,
         1
       ],
       [
         "move",
+        "b3",
+        "left",
+        2,
+        3
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        3,
+        2
+      ],
+      [
+        "move",
+        "b3",
+        "right",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "b3",
+        "g_bot"
+      ],
+      [
+        "move",
         "p2",
-        "down",
-        1,
-        5
+        "right",
+        4,
+        4
+      ],
+      [
+        "move",
+        "g2",
+        "right",
+        4,
+        2
+      ],
+      [
+        "move",
+        "b1",
+        "right",
+        3,
+        2
       ],
       [
         "exit",
         "b1",
-        "g_right"
+        "g_bot"
+      ],
+      [
+        "exit",
+        "p3",
+        "g_left"
       ],
       [
         "exit",
@@ -286,7 +607,7 @@
         "move",
         "p1",
         "down",
-        4,
+        2,
         2
       ],
       [
@@ -296,10 +617,93 @@
       ],
       [
         "move",
+        "y4",
+        "up",
+        6,
+        3
+      ],
+      [
+        "move",
+        "y4",
+        "left",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "y4",
+        "g_top"
+      ],
+      [
+        "move",
+        "b4",
+        "up",
+        7,
+        3
+      ],
+      [
+        "move",
+        "b4",
+        "left",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "b4",
+        "g_bot"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        3,
+        6
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        3,
+        4
+      ],
+      [
+        "move",
         "y2",
         "left",
         2,
+        4
+      ],
+      [
+        "exit",
+        "y2",
+        "g_top"
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        3,
         7
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        3,
+        4
+      ],
+      [
+        "exit",
+        "r3",
+        "g_right"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        3,
+        2
       ],
       [
         "exit",
@@ -309,7 +713,7 @@
       [
         "move",
         "g1",
-        "right",
+        "left",
         3,
         0
       ],
@@ -317,18 +721,6 @@
         "exit",
         "g1",
         "g_bot"
-      ],
-      [
-        "move",
-        "y2",
-        "right",
-        3,
-        7
-      ],
-      [
-        "exit",
-        "y2",
-        "g_top"
       ]
     ]
   }

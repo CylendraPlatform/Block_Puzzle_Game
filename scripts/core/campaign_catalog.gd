@@ -284,7 +284,7 @@ static func _default_commercial_chapters() -> Array:
 				"mandatory": true,
 			}
 			if n == 33:
-				lv["challenge"] = {"move_budget": 38, "hard_fail": false, "mandatory": true}
+				lv["challenge"] = {"move_budget": 56, "hard_fail": false, "mandatory": true}
 			pt07_lvls.append(lv)
 		out.append({
 			"id": "ch-04-pt07",
