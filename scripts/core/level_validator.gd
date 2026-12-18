@@ -11,7 +11,7 @@ const REVEALS := ["visible", "hidden"]
 const CONDITION_EVENTS := ["piece_exited", "color_exits_at_least"]
 const EFFECT_TYPES := ["reveal_piece", "unlock_gate", "decrement_counter", "remove_blocker"]
 const TOP_LEVEL := ["schema_version", "id", "name", "chapter", "board", "rules", "pieces", "gates", "triggers", "blockers", "goals", "authored_metrics", "legacy_index"]
-const BOARD_FIELDS := ["cols", "rows", "walls"]
+const BOARD_FIELDS := ["cols", "rows", "walls", "voids"]
 const RULE_FIELDS := ["rotation", "timer_seconds"]
 const PIECE_FIELDS := ["id", "cells", "pos", "color", "required", "reveal"]
 const GATE_FIELDS := ["id", "side", "lo", "hi", "accept", "initial_state", "unlock_when", "counter", "color_schedule"]
@@ -54,6 +54,7 @@ static func validate_v2(data: Dictionary) -> Array:
 	var rows_i := 0 if rows == null else int(rows)
 	var wall_set := {}
 	_check_walls(board, cols_i, rows_i, wall_set, diags)
+	_check_voids(board, cols_i, rows_i, wall_set, diags)
 	_check_rules(data, diags)
 	var pieces = data.get("pieces", null)
 	if not data.has("pieces"):
@@ -138,6 +139,25 @@ static func _check_walls(board: Dictionary, cols: int, rows: int, wall_set: Dict
 			diags.append(_diag("OUT_OF_BOUNDS", "board.walls[%d]" % i, "Wall %s is outside the board." % str(cell)))
 		elif wall_set.has(cell):
 			diags.append(_diag("OVERLAP", "board.walls[%d]" % i, "Duplicate wall at %s." % str(cell)))
+		else:
+			wall_set[cell] = true
+
+static func _check_voids(board: Dictionary, cols: int, rows: int, wall_set: Dictionary, diags: Array) -> void:
+	if not board.has("voids"):
+		return
+	var voids = board["voids"]
+	if typeof(voids) != TYPE_ARRAY:
+		diags.append(_diag("INVALID_TYPE", "board.voids", "voids must be an array of [x, y] pairs."))
+		return
+	for i in voids.size():
+		var cell: Variant = _cell(voids[i])
+		if cell == null:
+			diags.append(_diag("INVALID_COORDINATE", "board.voids[%d]" % i, "Void must be exactly two integer coordinates."))
+			continue
+		if not _inside(cell, cols, rows):
+			diags.append(_diag("OUT_OF_BOUNDS", "board.voids[%d]" % i, "Void %s is outside the board." % str(cell)))
+		elif wall_set.has(cell):
+			diags.append(_diag("OVERLAP", "board.voids[%d]" % i, "Duplicate void or wall at %s." % str(cell)))
 		else:
 			wall_set[cell] = true
 

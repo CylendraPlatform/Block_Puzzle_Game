@@ -860,9 +860,17 @@ func _draw_board(board: Dictionary, cols: int, rows: int) -> void:
 	_round(frame_rect(), TD35Theme.FRAME, int(clampf(_cell * 0.22, 12.0, 28.0)))
 	var inner := Rect2(_origin, Vector2(cols, rows) * _cell)
 	_round(inner, TD35Theme.BASE, int(clampf(_cell * 0.12, 8.0, 18.0)))
+	var voids := {}
+	for vcell in board.get("voids", []):
+		if typeof(vcell) == TYPE_ARRAY and vcell.size() == 2:
+			voids[Vector2i(int(vcell[0]), int(vcell[1]))] = true
 	var gap := clampf(_cell * 0.08, 2.0, 4.0)
 	for y in rows:
 		for x in cols:
+			if voids.has(Vector2i(x, y)):
+				var vrect := Rect2(_px(Vector2i(x, y)), Vector2(_cell, _cell))
+				_round(vrect, TD35Theme.FRAME, 0.0)
+				continue
 			var rect := Rect2(_px(Vector2i(x, y)) + Vector2(gap, gap), Vector2(_cell - gap * 2.0, _cell - gap * 2.0))
 			_round(rect, TD35Theme.CELL, int(clampf(_cell * 0.16, 6.0, 14.0)))
 	for wall in board.get("walls", []):

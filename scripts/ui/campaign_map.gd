@@ -121,7 +121,8 @@ func refresh() -> void:
 			var lid := str(lv.get("id", ""))
 			if lid == _resume_id:
 				target_world = ch_idx
-			var playable := CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
+			var pt07_open := bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and lid in ["a31", "a32", "a33"]
+			var playable := pt07_open or CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
 			var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
 			var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
 			var is_resume := (lid == _resume_id and not completed)
@@ -390,7 +391,8 @@ func _on_reload_storage() -> void:
 	refresh()
 
 func _on_level_pressed(lid: String) -> void:
-	if _store == null or not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid):
+	var pt07_open := bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and lid in ["a31", "a32", "a33"]
+	if _store == null or (not pt07_open and not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)):
 		return
 	if Settings:
 		Settings.custom_level = null

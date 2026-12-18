@@ -202,13 +202,34 @@ func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2A
 	for wall in board.get("walls", []):
 		if typeof(wall) == TYPE_ARRAY and wall.size() == 2:
 			walls[Vector2i(int(wall[0]), int(wall[1]))] = true
+	var voids := {}
+	for vcell in board.get("voids", []):
+		if typeof(vcell) == TYPE_ARRAY and vcell.size() == 2:
+			voids[Vector2i(int(vcell[0]), int(vcell[1]))] = true
 	var floor_tex := _tex("res://assets/art08/board/materials/floor.png")
 	var stone_tex := _tex("res://assets/art08/board/materials/stone.png")
 	for y in g.rows:
 		for x in g.cols:
-			var rect := Rect2(g.cell_px(Vector2i(x, y)), Vector2(c, c)).grow(-inset)
+			var coord := Vector2i(x, y)
+			if voids.has(coord):
+				# Carved exterior void cutout: matches the raised board frame so the playable
+				# well reads as an intentional non-rectangular silhouette.
+				var vrect := Rect2(g.cell_px(coord), Vector2(c, c)).grow(0.5)
+				var vpoly := rect_poly(vrect)
+				_poly(_base_ops, vpoly, vgrad(vpoly, frame.position.y, frame.end.y, t.tray_top, t.tray_bot))
+				var bev := c * 0.055
+				if x > 0 and not voids.has(Vector2i(x - 1, y)):
+					_line(_base_ops, vrect.position, Vector2(vrect.position.x, vrect.end.y), Color(t.tray_side, 0.75), bev)
+				if x < g.cols - 1 and not voids.has(Vector2i(x + 1, y)):
+					_line(_base_ops, Vector2(vrect.end.x, vrect.position.y), vrect.end, Color(t.tray_hi, 0.75), bev)
+				if y > 0 and not voids.has(Vector2i(x, y - 1)):
+					_line(_base_ops, vrect.position, Vector2(vrect.end.x, vrect.position.y), Color(t.tray_side, 0.75), bev)
+				if y < g.rows - 1 and not voids.has(Vector2i(x, y + 1)):
+					_line(_base_ops, Vector2(vrect.position.x, vrect.end.y), vrect.end, Color(t.tray_hi, 0.75), bev)
+				continue
+			var rect := Rect2(g.cell_px(coord), Vector2(c, c)).grow(-inset)
 			var tile := rounded_rect(rect, c * t.cell_radius)
-			if walls.has(Vector2i(x, y)):
+			if walls.has(coord):
 				_poly(_base_ops, tile, [t.wall])
 				if stone_tex != null:
 					_tex_rect(_base_ops, stone_tex, rect, Color(0.90, 0.88, 0.85, 0.78))

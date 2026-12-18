@@ -1,0 +1,86 @@
+{
+  "levels": [
+    {
+      "id": "a31",
+      "name": "Stepped Alcove",
+      "board": "7x7",
+      "playable_cells": 38,
+      "voids": 10,
+      "walls": 1,
+      "pieces": 8,
+      "occupancy": 0.47,
+      "free_cells": 20,
+      "mechanics": [
+        "unlock_when"
+      ],
+      "steps": 14,
+      "non_exit": 6,
+      "avg_branch": 13.9,
+      "decision_pts": 11,
+      "dead_end_rate": 1.0,
+      "cognitive_complexity": 15.69
+    },
+    {
+      "id": "a32",
+      "name": "Twin Chambers",
+      "board": "8x7",
+      "playable_cells": 45,
+      "voids": 10,
+      "walls": 1,
+      "pieces": 9,
+      "occupancy": 0.44,
+      "free_cells": 25,
+      "mechanics": [
+        "blocker",
+        "unlock_when"
+      ],
+      "steps": 17,
+      "non_exit": 8,
+      "avg_branch": 17.9,
+      "decision_pts": 14,
+      "dead_end_rate": 1.0,
+      "cognitive_complexity": 19.98
+    },
+    {
+      "id": "a33",
+      "name": "Observatory Cross",
+      "board": "8x8",
+      "playable_cells": 46,
+      "voids": 16,
+      "walls": 2,
+      "pieces": 10,
+      "occupancy": 0.46,
+      "free_cells": 25,
+      "mechanics": [
+        "blocker",
+        "color_schedule",
+        "counter",
+        "hidden",
+        "unlock_when"
+      ],
+      "steps": 20,
+      "non_exit": 10,
+      "avg_branch": 20.9,
+      "decision_pts": 18,
+      "dead_end_rate": 1.0,
+      "cognitive_complexity": 27.73
+    }
+  ],
+  "pairwise_similarity": [
+    [
+      "a31",
+      "a32",
+      0.47
+    ],
+    [
+      "a31",
+      "a33",
+      0.52
+    ],
+    [
+      "a32",
+      "a33",
+      0.52
+    ]
+  ]
+}

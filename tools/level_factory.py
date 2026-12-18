@@ -12,7 +12,7 @@ from typing import Dict, List, Set, Tuple
 def solve_bounded(defn: dict, weight: float = 3.0, max_states: int = 200000) -> dict:
     t0 = time.perf_counter()
     cols, rows = defn["board"]["cols"], defn["board"]["rows"]
-    walls = {tuple(w) for w in defn["board"].get("walls", [])}
+    walls = {tuple(w) for w in defn["board"].get("walls", [])} | {tuple(v) for v in defn["board"].get("voids", [])}
     pieces_meta = {p["id"]: p for p in defn["pieces"]}
     gates_meta = {g["id"]: g for g in defn["gates"]}
     triggers = defn.get("triggers", [])

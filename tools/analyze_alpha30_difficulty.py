@@ -22,7 +22,7 @@ CHALLENGE_CFGS = {
 
 def _make_engine(defn: dict):
     cols, rows = defn["board"]["cols"], defn["board"]["rows"]
-    walls = {tuple(w) for w in defn["board"].get("walls", [])}
+    walls = {tuple(w) for w in defn["board"].get("walls", [])} | {tuple(v) for v in defn["board"].get("voids", [])}
     pieces_meta = {p["id"]: p for p in defn["pieces"]}
     gates_meta = {g["id"]: g for g in defn["gates"]}
     triggers = defn.get("triggers", [])

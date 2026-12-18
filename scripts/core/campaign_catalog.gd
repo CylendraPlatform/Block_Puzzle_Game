@@ -27,6 +27,7 @@ const ADVANCED_QA_FILES := ["adv_001.json", "adv_002.json", "adv_003.json"]
 const DEPTH_PILOT_DIR := "res://levels_v2/depth_pilot/"
 const DEPTH_PILOT_FILES := ["dp_01.json", "dp_02.json", "dp_03.json"]
 const ALPHA30_DIR := "res://levels_v2/alpha30/"
+const PT07_DIR := "res://levels_v2/pt07/"
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -273,6 +274,23 @@ static func _default_commercial_chapters() -> Array:
 			"order": int(w["order"]),
 			"title": str(w["title"]),
 			"levels": lvls,
+		})
+	if bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)):
+		var pt07_lvls: Array = []
+		for n in [31, 32, 33]:
+			var lv := {
+				"id": "a%02d" % n,
+				"path": PT07_DIR + ("a%02d.json" % n),
+				"mandatory": true,
+			}
+			if n == 33:
+				lv["challenge"] = {"move_budget": 38, "hard_fail": false, "mandatory": true}
+			pt07_lvls.append(lv)
+		out.append({
+			"id": "ch-04-pt07",
+			"order": out.size(),
+			"title": "World 4 — PT-07 Prototype (31–33)",
+			"levels": pt07_lvls,
 		})
 	return out
 

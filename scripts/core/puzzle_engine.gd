@@ -358,6 +358,10 @@ static func _wall_cells(definition: Dictionary) -> Dictionary:
 		var cell = _pair(wall)
 		if cell != null:
 			walls[cell] = true
+	for vcell in board.get("voids", []):
+		var cell = _pair(vcell)
+		if cell != null:
+			walls[cell] = true
 	return walls
 
 static func _state_matches(definition: Dictionary, state: PuzzleState) -> bool:
