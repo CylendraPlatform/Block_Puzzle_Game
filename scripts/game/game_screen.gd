@@ -597,12 +597,18 @@ func _on_hint() -> void:
 			for k in (pt10_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map4[k] = pt10_tbl["levels"][k]
 			_hint_table["levels"] = lv_map4
+		if lid.begins_with("p11_") and FileAccess.file_exists("res://data/hints_pt11.json"):
+			var pt11_tbl := HintService.load_table("res://data/hints_pt11.json")
+			var lv_map5: Dictionary = _hint_table.get("levels", {})
+			for k in (pt11_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map5[k] = pt11_tbl["levels"][k]
+			_hint_table["levels"] = lv_map5
 	var res := HintService.request_hint(_hint_table, lid, _definition, _session.state, false)
 	if str(res.get("status", "")) != "READY":
 		_assist_note.text = "No verified hint available for this board state (0 coins charged)."
 		_assist_note.visible = true
 		return
-	if _custom and (lid.begins_with("p09_") or lid.begins_with("p10_")):
+	if _custom and (lid.begins_with("p09_") or lid.begins_with("p10_") or lid.begins_with("p11_")):
 		_hint_used_in_attempt = true
 		_active_hint = res
 		_assist_note.text = _format_hint_action(res["action"])
@@ -734,7 +740,7 @@ func _open_custom() -> void:
 		_title.text = "%s • %s" % [str(defn.get("name", "PT-09 Prototype")), pt09_tok.display_name]
 	else:
 		_title.text = "Custom Level"
-	if Settings and ((Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return"))) or (Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return")))):
+	if Settings and ((Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return"))) or (Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return"))) or (Settings.has_meta("pt11_lab_return") and bool(Settings.get_meta("pt11_lab_return")))):
 		_next.text = "Back to Lab"
 
 func _start(definition: Dictionary) -> void:
@@ -1295,7 +1301,10 @@ func _on_resume() -> void:
 func _on_next() -> void:
 	if _custom:
 		var back_scene := GameRoute.EDITOR_SCENE
-		if Settings and Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return")):
+		if Settings and Settings.has_meta("pt11_lab_return") and bool(Settings.get_meta("pt11_lab_return")):
+			back_scene = GameRoute.PT11_LAB_SCENE
+			Settings.set_meta("pt11_lab_return", false)
+		elif Settings and Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return")):
 			back_scene = GameRoute.PT10_LAB_SCENE
 			Settings.set_meta("pt10_lab_return", false)
 		elif Settings and Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return")):
@@ -1340,6 +1349,9 @@ func _on_menu() -> void:
 ## Classic: the level select. Chapter 1: its own level list. The prototype has no list (it is not
 ## in the Classic list): Levels goes to the menu.
 func _on_levels() -> void:
+	if _custom and Settings and Settings.has_meta("pt11_lab_return") and bool(Settings.get_meta("pt11_lab_return")):
+		_leave(GameRoute.PT11_LAB_SCENE)
+		return
 	if _custom and Settings and Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return")):
 		_leave(GameRoute.PT10_LAB_SCENE)
 		return

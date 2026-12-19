@@ -178,6 +178,13 @@ func _build() -> void:
 			lab10_btn.custom_minimum_size = Vector2(292.0 * s, 44.0 * s)
 			lab10_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			hero_col.add_child(lab10_btn)
+		if bool(ProjectSettings.get_setting("gameplay/pt11_lab_enabled", false)) or OS.has_feature("pt11_lab"):
+			var lab11_btn := UIKit.button("PT-11 Opening Lab", func() -> void:
+				GameRoute.go(get_tree(), GameRoute.PT11_LAB_SCENE))
+			BSDesign.style_secondary_btn(lab11_btn, 15, s)
+			lab11_btn.custom_minimum_size = Vector2(292.0 * s, 44.0 * s)
+			lab11_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			hero_col.add_child(lab11_btn)
 		return
 
 	var center := CenterContainer.new()

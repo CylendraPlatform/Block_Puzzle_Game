@@ -1,0 +1,193 @@
+[
+  {
+    "id": "p11_a",
+    "name": "P11-A Opening Lock",
+    "cols": 6,
+    "rows": 5,
+    "playable_cells": 26,
+    "occupied_cells": 23,
+    "occupancy": 0.885,
+    "free_cells": 3,
+    "steps": 44,
+    "non_exit": 31,
+    "explored": 6922,
+    "opening_analysis": {
+      "init_legal_actions": 6,
+      "init_movable_pieces": 3,
+      "viable_initial_actions": 1,
+      "dead_initial_actions": 5,
+      "min_steps_before_1st_exit": 5,
+      "distinct_1st_exit_pieces_at_min_depth": 1,
+      "bfs_opening_explored": 418,
+      "opening_pieces_involved": [
+        "g12",
+        "g3",
+        "r1",
+        "r13"
+      ],
+      "curve": [
+        {
+          "stage": "0_initial",
+          "step_idx": 0,
+          "exited_pieces": 0,
+          "remaining_pieces": 13,
+          "free_cells": 3,
+          "legal_actions": 6,
+          "movable_pieces": 3,
+          "remaining_steps": 44,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "1_before_1st_exit",
+          "step_idx": 5,
+          "exited_pieces": 0,
+          "remaining_pieces": 13,
+          "free_cells": 3,
+          "legal_actions": 7,
+          "movable_pieces": 4,
+          "remaining_steps": 39,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "2_after_1st_exit",
+          "step_idx": 6,
+          "exited_pieces": 1,
+          "remaining_pieces": 12,
+          "free_cells": 4,
+          "legal_actions": 5,
+          "movable_pieces": 5,
+          "remaining_steps": 38,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "3_25pct_removed",
+          "step_idx": 14,
+          "exited_pieces": 3,
+          "remaining_pieces": 10,
+          "free_cells": 7,
+          "legal_actions": 13,
+          "movable_pieces": 7,
+          "remaining_steps": 30,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "4_50pct_removed",
+          "step_idx": 21,
+          "exited_pieces": 6,
+          "remaining_pieces": 7,
+          "free_cells": 12,
+          "legal_actions": 14,
+          "movable_pieces": 5,
+          "remaining_steps": 23,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "5_75pct_removed",
+          "step_idx": 37,
+          "exited_pieces": 10,
+          "remaining_pieces": 3,
+          "free_cells": 19,
+          "legal_actions": 14,
+          "movable_pieces": 3,
+          "remaining_steps": 7,
+          "alt_dead_ends_sampled": "3/3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "p11_b",
+    "name": "P11-B Cascading Liberation",
+    "cols": 8,
+    "rows": 6,
+    "playable_cells": 39,
+    "occupied_cells": 29,
+    "occupancy": 0.744,
+    "free_cells": 10,
+    "steps": 45,
+    "non_exit": 30,
+    "explored": 2138,
+    "opening_analysis": {
+      "init_legal_actions": 9,
+      "init_movable_pieces": 8,
+      "viable_initial_actions": 1,
+      "dead_initial_actions": 8,
+      "min_steps_before_1st_exit": 3,
+      "distinct_1st_exit_pieces_at_min_depth": 1,
+      "bfs_opening_explored": 476,
+      "opening_pieces_involved": [
+        "g12",
+        "r1",
+        "r10"
+      ],
+      "curve": [
+        {
+          "stage": "0_initial",
+          "step_idx": 0,
+          "exited_pieces": 0,
+          "remaining_pieces": 15,
+          "free_cells": 10,
+          "legal_actions": 9,
+          "movable_pieces": 8,
+          "remaining_steps": 45,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "1_before_1st_exit",
+          "step_idx": 3,
+          "exited_pieces": 0,
+          "remaining_pieces": 15,
+          "free_cells": 10,
+          "legal_actions": 11,
+          "movable_pieces": 8,
+          "remaining_steps": 42,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "2_after_1st_exit",
+          "step_idx": 4,
+          "exited_pieces": 1,
+          "remaining_pieces": 14,
+          "free_cells": 12,
+          "legal_actions": 12,
+          "movable_pieces": 8,
+          "remaining_steps": 41,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "3_25pct_removed",
+          "step_idx": 14,
+          "exited_pieces": 4,
+          "remaining_pieces": 11,
+          "free_cells": 18,
+          "legal_actions": 16,
+          "movable_pieces": 8,
+          "remaining_steps": 31,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "4_50pct_removed",
+          "step_idx": 26,
+          "exited_pieces": 8,
+          "remaining_pieces": 7,
+          "free_cells": 24,
+          "legal_actions": 15,
+          "movable_pieces": 6,
+          "remaining_steps": 19,
+          "alt_dead_ends_sampled": "3/3"
+        },
+        {
+          "stage": "5_75pct_removed",
+          "step_idx": 36,
+          "exited_pieces": 11,
+          "remaining_pieces": 4,
+          "free_cells": 30,
+          "legal_actions": 13,
+          "movable_pieces": 4,
+          "remaining_steps": 9,
+          "alt_dead_ends_sampled": "3/3"
+        }
+      ]
+    }
+  }
+]

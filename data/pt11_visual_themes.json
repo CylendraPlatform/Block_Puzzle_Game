@@ -1,0 +1,32 @@
+{
+  "p11_a": {
+    "id": "sunstone_lock",
+    "display_name": "Sunstone Lock",
+    "page": "#241914",
+    "tray_top": "#C47D3B",
+    "tray_bot": "#633614",
+    "tray_side": "#3D1E08",
+    "tray_hi": "#FFD584",
+    "floor_top": "#211715",
+    "floor_bot": "#140E0C",
+    "cell_hi": "#3B2924",
+    "cell": "#2B1E1A",
+    "wall": "#523B32",
+    "hole": "#0D0806"
+  },
+  "p11_b": {
+    "id": "tidal_vault",
+    "display_name": "Tidal Vault",
+    "page": "#111E29",
+    "tray_top": "#5E8299",
+    "tray_bot": "#2D4659",
+    "tray_side": "#172736",
+    "tray_hi": "#C2E3FF",
+    "floor_top": "#142433",
+    "floor_bot": "#0C1722",
+    "cell_hi": "#22394D",
+    "cell": "#182A3B",
+    "wall": "#324A61",
+    "hole": "#060D14"
+  }
+}

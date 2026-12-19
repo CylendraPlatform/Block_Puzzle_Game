@@ -97,10 +97,10 @@ static func midnight_glass() -> ThemeTokens:
 static var _pt09_cache: Dictionary = {}
 
 static func pt09_theme(level_id: String) -> ThemeTokens:
-	if not level_id.begins_with("p09_") and not level_id.begins_with("p10_"):
+	if not level_id.begins_with("p09_") and not level_id.begins_with("p10_") and not level_id.begins_with("p11_"):
 		return null
 	if _pt09_cache.is_empty():
-		for path in ["res://data/pt09_visual_themes.json", "res://data/pt10_visual_themes.json"]:
+		for path in ["res://data/pt09_visual_themes.json", "res://data/pt10_visual_themes.json", "res://data/pt11_visual_themes.json"]:
 			if FileAccess.file_exists(path):
 				var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 				if parsed is Dictionary:
