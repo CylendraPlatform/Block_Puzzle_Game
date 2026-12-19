@@ -121,7 +121,7 @@ func refresh() -> void:
 			var lid := str(lv.get("id", ""))
 			if lid == _resume_id:
 				target_world = ch_idx
-			var pt07_open := bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and lid in ["a31", "a32", "a33"]
+			var pt07_open := _is_diag_level_open(lid)
 			var playable := pt07_open or CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)
 			var completed := CampaignProgress.is_level_completed(_store, CampaignCatalog.COMMERCIAL, lid)
 			var stars := _store.stars(CampaignCatalog.COMMERCIAL, lid)
@@ -390,8 +390,17 @@ func _on_reload_storage() -> void:
 		prog.reload_commercial_store()
 	refresh()
 
+func _is_diag_level_open(lid: String) -> bool:
+	if bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and lid in ["a31", "a32", "a33"]:
+		return true
+	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))):
+		if lid.begins_with("a") and lid.length() == 3:
+			var num := lid.substr(1).to_int()
+			return num >= 31 and num <= 60
+	return false
+
 func _on_level_pressed(lid: String) -> void:
-	var pt07_open := bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and lid in ["a31", "a32", "a33"]
+	var pt07_open := _is_diag_level_open(lid)
 	if _store == null or (not pt07_open and not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)):
 		return
 	if Settings:

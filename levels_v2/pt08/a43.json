@@ -1,0 +1,399 @@
+{
+  "schema_version": 2,
+  "id": "a43",
+  "name": "Stepped Funnel 43",
+  "board": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [
+      [
+        1,
+        1
+      ]
+    ],
+    "voids": [
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        4,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g3",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y4",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "pos": [
+        3,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p5",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r6",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        6,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b7",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g8",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        4,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y9",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p10",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        6,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r11",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b12",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "g_left",
+      "side": "left",
+      "lo": 1,
+      "hi": 4,
+      "accept": [
+        "purple",
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_right",
+      "side": "right",
+      "lo": 3,
+      "hi": 6,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_bottom",
+      "side": "bottom",
+      "lo": 3,
+      "hi": 6,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_top",
+      "side": "top",
+      "lo": 1,
+      "hi": 4,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "locked",
+      "counter": {
+        "remaining": 2
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "id": "blk1",
+      "cell": [
+        2,
+        2
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "t_c1",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "b2"
+      },
+      "effect": {
+        "type": "decrement_counter",
+        "gate_id": "g_top"
+      }
+    },
+    {
+      "id": "t_c2",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "g3"
+      },
+      "effect": {
+        "type": "decrement_counter",
+        "gate_id": "g_top"
+      }
+    },
+    {
+      "id": "t_blk",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "r1"
+      },
+      "effect": {
+        "type": "remove_blocker",
+        "blocker_id": "blk1"
+      }
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  },
+  "authored_metrics": {
+    "par": 37
+  }
+}

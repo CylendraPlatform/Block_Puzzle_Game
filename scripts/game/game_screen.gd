@@ -183,7 +183,7 @@ func _open_commercial(req_id: String) -> void:
 		_title.text = "Level unavailable"
 		return
 	var store := _store()
-	var pt07_open := bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and req_id in ["a31", "a32", "a33"]
+	var pt07_open := (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and req_id in ["a31", "a32", "a33"]) or (bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))) and req_id.begins_with("a") and req_id.substr(1).to_int() >= 31 and req_id.substr(1).to_int() <= 60)
 	if store == null or (not pt07_open and not CampaignProgress.is_level_playable(store, _campaign, _chapters, req_id)):
 		_session = null
 		_title.text = "Level is locked"
@@ -570,12 +570,19 @@ func _on_hint() -> void:
 		return
 	if _hint_table.is_empty():
 		_hint_table = HintService.load_table()
-		if bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and FileAccess.file_exists("res://data/hints_pt07.json"):
+		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false))
+		if (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) or pt08_on) and FileAccess.file_exists("res://data/hints_pt07.json"):
 			var pt07_tbl := HintService.load_table("res://data/hints_pt07.json")
 			var lv_map: Dictionary = _hint_table.get("levels", {})
 			for k in (pt07_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map[k] = pt07_tbl["levels"][k]
 			_hint_table["levels"] = lv_map
+		if pt08_on and FileAccess.file_exists("res://data/hints_pt08.json"):
+			var pt08_tbl := HintService.load_table("res://data/hints_pt08.json")
+			var lv_map2: Dictionary = _hint_table.get("levels", {})
+			for k in (pt08_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map2[k] = pt08_tbl["levels"][k]
+			_hint_table["levels"] = lv_map2
 	var res := HintService.request_hint(_hint_table, lid, _definition, _session.state, false)
 	if str(res.get("status", "")) != "READY":
 		_assist_note.text = "No verified hint available for this board state (0 coins charged)."

@@ -28,6 +28,7 @@ const DEPTH_PILOT_DIR := "res://levels_v2/depth_pilot/"
 const DEPTH_PILOT_FILES := ["dp_01.json", "dp_02.json", "dp_03.json"]
 const ALPHA30_DIR := "res://levels_v2/alpha30/"
 const PT07_DIR := "res://levels_v2/pt07/"
+const PT08_DIR := "res://levels_v2/pt08/"
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -275,7 +276,37 @@ static func _default_commercial_chapters() -> Array:
 			"title": str(w["title"]),
 			"levels": lvls,
 		})
-	if bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)):
+	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)):
+		var pt08_worlds := [
+			{"id": "ch-04-bottlenecks", "order": out.size(), "title": "World 4 — Bottleneck Mastery (31–40)", "nums": range(31, 41)},
+			{"id": "ch-05-interdependent", "order": out.size() + 1, "title": "World 5 — Interdependent Reasoning (41–50)", "nums": range(41, 51)},
+			{"id": "ch-06-mastery", "order": out.size() + 2, "title": "World 6 — Multi-Step Mastery (51–60)", "nums": range(51, 61)},
+		]
+		var pt08_challenges := {
+			33: {"move_budget": 56, "hard_fail": false, "mandatory": true},
+			40: {"move_budget": 52, "hard_fail": false, "mandatory": true},
+			50: {"move_budget": 64, "hard_fail": false, "mandatory": true},
+			60: {"move_budget": 72, "hard_fail": false, "mandatory": true},
+		}
+		for pw in pt08_worlds:
+			var w_lvls: Array = []
+			for n in (pw["nums"] as Array):
+				var base_dir := PT07_DIR if n <= 33 else PT08_DIR
+				var lv := {
+					"id": "a%02d" % n,
+					"path": base_dir + ("a%02d.json" % n),
+					"mandatory": true,
+				}
+				if pt08_challenges.has(n):
+					lv["challenge"] = pt08_challenges[n]
+				w_lvls.append(lv)
+			out.append({
+				"id": str(pw["id"]),
+				"order": int(pw["order"]),
+				"title": str(pw["title"]),
+				"levels": w_lvls,
+			})
+	elif bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)):
 		var pt07_lvls: Array = []
 		for n in [31, 32, 33]:
 			var lv := {
