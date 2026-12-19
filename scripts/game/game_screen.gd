@@ -564,6 +564,8 @@ func _on_hint() -> void:
 	if econ == null:
 		return
 	var lid := str(_entry.get("id", ""))
+	if lid == "" and _custom:
+		lid = str(_definition.get("id", ""))
 	if HintService.is_hint_still_valid(_active_hint, _session.state, lid):
 		_assist_note.text = _format_hint_action(_active_hint["action"])
 		_assist_note.visible = true
@@ -583,10 +585,24 @@ func _on_hint() -> void:
 			for k in (pt08_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map2[k] = pt08_tbl["levels"][k]
 			_hint_table["levels"] = lv_map2
+		if lid.begins_with("p09_") and FileAccess.file_exists("res://data/hints_pt09.json"):
+			var pt09_tbl := HintService.load_table("res://data/hints_pt09.json")
+			var lv_map3: Dictionary = _hint_table.get("levels", {})
+			for k in (pt09_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map3[k] = pt09_tbl["levels"][k]
+			_hint_table["levels"] = lv_map3
 	var res := HintService.request_hint(_hint_table, lid, _definition, _session.state, false)
 	if str(res.get("status", "")) != "READY":
 		_assist_note.text = "No verified hint available for this board state (0 coins charged)."
 		_assist_note.visible = true
+		return
+	if _custom and lid.begins_with("p09_"):
+		_hint_used_in_attempt = true
+		_active_hint = res
+		_assist_note.text = _format_hint_action(res["action"])
+		_assist_note.visible = true
+		if Audio:
+			Audio.sfx("hint")
 		return
 	var sk := str(res.get("state_key", ""))
 	var req_id := EconomyStore.hint_request_id(lid, sk)
@@ -617,6 +633,8 @@ func _on_use_booster(item: String) -> void:
 	if econ == null:
 		return
 	var lid := str(_entry.get("id", ""))
+	if lid == "" and _custom:
+		lid = str(_definition.get("id", ""))
 	var tx_id := "b_%s_%d_%d" % [item, Time.get_ticks_msec(), _reserved_boosters.size()]
 	var r := econ.reserve_booster(item, lid, tx_id)
 	if r["status"] != "ok":
@@ -700,8 +718,18 @@ func _open_custom() -> void:
 		_session = null
 		_title.text = "Custom level is not valid"
 		return
-	_start(loaded["definition"])
-	_title.text = "Custom Level"
+	var defn: Dictionary = loaded["definition"]
+	var lid := str(defn.get("id", ""))
+	var pt09_tok := ThemeTokens.pt09_theme(lid)
+	if pt09_tok != null and _board != null:
+		_board.set_skin(BoardSkin.new(pt09_tok))
+	_start(defn)
+	if pt09_tok != null:
+		_title.text = "%s • %s" % [str(defn.get("name", "PT-09 Prototype")), pt09_tok.display_name]
+	else:
+		_title.text = "Custom Level"
+	if Settings and Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return")):
+		_next.text = "Back to Lab"
 
 func _start(definition: Dictionary) -> void:
 	_release_reserved_boosters()
@@ -1260,8 +1288,12 @@ func _on_resume() -> void:
 
 func _on_next() -> void:
 	if _custom:
+		var back_scene := GameRoute.EDITOR_SCENE
+		if Settings and Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return")):
+			back_scene = GameRoute.PT09_LAB_SCENE
+			Settings.set_meta("pt09_lab_return", false)
 		Settings.custom_level = null
-		GameRoute.go(get_tree(), GameRoute.EDITOR_SCENE)
+		GameRoute.go(get_tree(), back_scene)
 		return
 	_retry_pending_save()
 	if _save_status in ["failed", "unresolved", "stale_conflict"] or (_campaign == CampaignCatalog.COMMERCIAL and _save_status != "saved"):
@@ -1299,6 +1331,9 @@ func _on_menu() -> void:
 ## Classic: the level select. Chapter 1: its own level list. The prototype has no list (it is not
 ## in the Classic list): Levels goes to the menu.
 func _on_levels() -> void:
+	if _custom and Settings and Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return")):
+		_leave(GameRoute.PT09_LAB_SCENE)
+		return
 	var targets := {
 		CampaignCatalog.CLASSIC: GameRoute.LEVELS_SCENE,
 		CampaignCatalog.CHAPTER1: GameRoute.CHAPTER1_SCENE,

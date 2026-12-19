@@ -164,6 +164,13 @@ func _build() -> void:
 			shop_btn.expand_icon = true
 		nav_row.add_child(shop_btn)
 		hero_col.add_child(nav_row)
+		if bool(ProjectSettings.get_setting("gameplay/pt09_lab_enabled", false)) or OS.has_feature("pt09_lab"):
+			var lab_btn := UIKit.button("PT-09 Prototype Lab", func() -> void:
+				GameRoute.go(get_tree(), GameRoute.PT09_LAB_SCENE))
+			BSDesign.style_secondary_btn(lab_btn, 15, s)
+			lab_btn.custom_minimum_size = Vector2(292.0 * s, 44.0 * s)
+			lab_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			hero_col.add_child(lab_btn)
 		return
 
 	var center := CenterContainer.new()

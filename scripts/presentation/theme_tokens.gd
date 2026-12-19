@@ -93,3 +93,23 @@ static func midnight_glass() -> ThemeTokens:
 		"yellow": Color8(255, 206, 72), "orange": Color("#FF8E3C"), "purple": Color("#9C68E6")}
 	t.piece_radius = 0.18
 	return t
+
+static var _pt09_cache: Dictionary = {}
+
+static func pt09_theme(level_id: String) -> ThemeTokens:
+	if not level_id.begins_with("p09_"):
+		return null
+	if _pt09_cache.is_empty() and FileAccess.file_exists("res://data/pt09_visual_themes.json"):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/pt09_visual_themes.json"))
+		if parsed is Dictionary:
+			_pt09_cache = parsed
+	if not _pt09_cache.has(level_id):
+		return null
+	var spec: Dictionary = _pt09_cache[level_id]
+	var t := ThemeTokens.carved_pearl()
+	t.id = str(spec.get("id", level_id))
+	t.display_name = str(spec.get("display_name", level_id))
+	for k in ["page", "tray_top", "tray_bot", "tray_side", "tray_hi", "floor_top", "floor_bot", "cell_hi", "cell", "wall", "hole"]:
+		if spec.has(k):
+			t.set(k, Color(str(spec[k])))
+	return t

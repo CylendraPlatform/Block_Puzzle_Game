@@ -17,6 +17,8 @@ const EDITOR_SCENE := "res://scenes/Editor.tscn"
 const CHAPTER1_SCENE := "res://scenes/Chapter1Select.tscn"
 ## Player-facing commercial campaign map (gated by gameplay/commercial_campaign).
 const CAMPAIGN_MAP_SCENE := "res://scenes/CampaignMap.tscn"
+## Isolated PT-09 Prototype Lab (gated by gameplay/pt09_lab_enabled or pt09_lab feature).
+const PT09_LAB_SCENE := "res://scenes/PT09Lab.tscn"
 
 static func is_commercial_enabled() -> bool:
 	return bool(ProjectSettings.get_setting(COMMERCIAL_SETTING, false))
