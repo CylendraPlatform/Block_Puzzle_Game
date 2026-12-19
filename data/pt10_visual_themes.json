@@ -1,0 +1,62 @@
+{
+  "p10_a": {
+    "id": "molten_crucible",
+    "display_name": "Molten Crucible",
+    "page": "#261814",
+    "tray_top": "#C97A3E",
+    "tray_bot": "#6B3618",
+    "tray_side": "#401E0A",
+    "tray_hi": "#FFD078",
+    "floor_top": "#211615",
+    "floor_bot": "#140D0C",
+    "cell_hi": "#3B2825",
+    "cell": "#2B1C1A",
+    "wall": "#523832",
+    "hole": "#0D0706"
+  },
+  "p10_b": {
+    "id": "fjord_vault",
+    "display_name": "Fjord Vault",
+    "page": "#12202B",
+    "tray_top": "#66859C",
+    "tray_bot": "#32495C",
+    "tray_side": "#1B2936",
+    "tray_hi": "#C7E4FA",
+    "floor_top": "#152533",
+    "floor_bot": "#0D1822",
+    "cell_hi": "#233A4D",
+    "cell": "#192C3B",
+    "wall": "#344C61",
+    "hole": "#070E14"
+  },
+  "p10_c": {
+    "id": "gilded_labyrinth",
+    "display_name": "Gilded Labyrinth",
+    "page": "#1C2117",
+    "tray_top": "#AD934E",
+    "tray_bot": "#5C4C22",
+    "tray_side": "#382E12",
+    "tray_hi": "#F5E6A6",
+    "floor_top": "#1D241A",
+    "floor_bot": "#121710",
+    "cell_hi": "#2F3B2A",
+    "cell": "#232C1F",
+    "wall": "#46543E",
+    "hole": "#0A0D09"
+  },
+  "p10_d": {
+    "id": "imperial_obsidian",
+    "display_name": "Imperial Obsidian",
+    "page": "#161221",
+    "tray_top": "#B88A38",
+    "tray_bot": "#5C4112",
+    "tray_side": "#382608",
+    "tray_hi": "#FFE085",
+    "floor_top": "#191526",
+    "floor_bot": "#0F0C1A",
+    "cell_hi": "#2A2440",
+    "cell": "#1F1A30",
+    "wall": "#3E3459",
+    "hole": "#08060F"
+  }
+}

@@ -19,6 +19,8 @@ const CHAPTER1_SCENE := "res://scenes/Chapter1Select.tscn"
 const CAMPAIGN_MAP_SCENE := "res://scenes/CampaignMap.tscn"
 ## Isolated PT-09 Prototype Lab (gated by gameplay/pt09_lab_enabled or pt09_lab feature).
 const PT09_LAB_SCENE := "res://scenes/PT09Lab.tscn"
+## Isolated PT-10 Difficulty Lab (gated by gameplay/pt10_lab_enabled or pt10_lab feature).
+const PT10_LAB_SCENE := "res://scenes/PT10Lab.tscn"
 
 static func is_commercial_enabled() -> bool:
 	return bool(ProjectSettings.get_setting(COMMERCIAL_SETTING, false))
