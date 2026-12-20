@@ -1,0 +1,11 @@
+# PT-12B6 — Strategic Decision Quality (`a56`–`a60`)
+
+**Note:** This qualitative evaluation maps observed board/witness properties to gameplay hypotheses; it is not a substitute for human playtesting.
+
+| Level | 1. Decision Relevance | 2. Dependency Clarity | 3. Planning Depth | 4. Recovery Fairness | 5. Liberation Satisfaction | 6. Structural Novelty | 7. Endgame Quality |
+|---|---|---|---|---|---|---|---|
+| `a56` (`Crossroad Choice`) | `5` viable initial openings branch across 3 gates (`B+R+T`) | Clear 8x6 staggered voids (`[2,2],[5,2]`) show open vs. blocked lanes | `2` moves minimum to 1st exit; `29` non-exit moves | Multiple viable openings reduce brittle restarts | Early exits open central crossroad | Distinct from `a55` (`7x7 B+L+R+T`) and `a57` (`8x7`) | `46` total steps, no bloated cleanup |
+| `a57` (`Nexus Bridge`) | Bridge crossing between twin chambers dictates gate access | Visible 3-row central bridge separates `T` gates from `B/L` | `4` moves before 1st exit; `38` non-exit moves | Shared 7 free cells allow temporary staging | Clearing bridge unlocks cross-chamber routing | Distinct twin-chamber `8x7 B+L+T+T` | `56` total steps |
+| `a58` (`Citadel Steps`) | Central spine (`[3,2..4]`) forces lane selection around core | Spine + asymmetric corners clearly partition routes | `3` moves to 1st exit; `44` non-exit moves | `6` free cells support staged shifts | Each exit expands corridor around spine | Distinct `7x7 B+R+T+T` | `62` total steps |
+| `a59` (`Relay Gauntlet`) | Vertical `6x8` relay requires coordinating `g_right_u`/`g_right_l` | Dual right gates + offset voids `[2,3],[3,4]` show bottlenecks | `5` moves before 1st exit; `47` non-exit moves | Compact `5` free cells; mistakes require early reset | Clearing central offset opens both vertical lanes | Distinct `6x8 B+L+R+R` | `65` total steps |
+| `a60` (`Grand Sanctuary`) | Only `3` initial moves in `91.7%`-full octagonal citadel | Octagonal corners + central `[3,3]` pillar make blockers immediately legible | `3` moves to 1st exit; `32` non-exit moves in tight `36`-cell arena | Compact `49`-step witness makes retries brisk | Progressive opening from `3` free cells to full 4-gate clearance | Signature `7x7` octagonal `B+L+R+T` finale | `49` steps (`<= 72` challenge budget), crisp resolution |
