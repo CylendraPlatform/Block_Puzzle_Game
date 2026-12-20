@@ -1218,134 +1218,46 @@
       }
     },
     "a36": {
-      "definition_digest": "8051cb5cc495a0d2f099415b2d13a860c6c39881a2b9978953cac91a06ab2a24",
+      "definition_digest": "0d152fda85b9f436264ca51d3eb05779202dc88b6def7f9396f031b50f4a5292",
       "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
       "states": {
-        "00b9c9a5574205d92a59da68817ed440376ed2bc59e999467a548986b893390e": {
+        "008ab64f1c5018ea76b4082c5cb23669a544b83f180620146b28c8a5eff5e862": {
           "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "y9"
-          },
-          "steps_to_win": 14
-        },
-        "12eec448ec210c4a2fdfca384885635c582649c9cc4809f6bde327a9fd68bf4b": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "g3"
-          },
-          "steps_to_win": 16
-        },
-        "1c28ff083c9aaa68024cedf96a800c0cbbf6aaecd85d3d02f99f5f272ec22219": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "p5"
-          },
-          "steps_to_win": 21
-        },
-        "1eb22c0dbf76d7f4f7d5e377525544b3b8a50a4099770ece02b0579b9aaec791": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "g8"
-          },
-          "steps_to_win": 11
-        },
-        "2fb464fceb5a03a14e645acad168a68ea2580ec88a0f0592b0d5fa048050daa9": {
-          "action": {
-            "direction": "right",
+            "direction": "up",
             "kind": "move",
             "landing": [
               2,
-              4
+              2
             ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 6
-        },
-        "3f659c58c94604cfce9316810ac371201d9dfe7d5265431783fd4f9191bd395d": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              0,
-              5
-            ],
-            "piece_id": "b2"
-          },
-          "steps_to_win": 8
-        },
-        "42dfdcc5e214377faf87a47d3d392d747c61951d00fa35f9c34fb19b4e55f594": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "r1"
-          },
-          "steps_to_win": 19
-        },
-        "451c981d6b384c1907e2f30635392f58079ea512b19f71fd43e172db4de74e14": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              1,
-              5
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 17
-        },
-        "4f90c290e79f70d6d39fae96560b7e7f4352162b873175ec0c3db542d3b857cf": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              3,
-              3
-            ],
-            "piece_id": "b7"
-          },
-          "steps_to_win": 13
-        },
-        "56eda32cdf5be3c54fadf07530c2b471c2596758e08f231f69feed34add2e60d": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              6,
-              3
-            ],
-            "piece_id": "y4"
+            "piece_id": "y5"
           },
           "steps_to_win": 24
         },
-        "63b693faef8fa97e92b954ca3cf0a5ec150c209195dffb2166cdf88fe7487a99": {
+        "02ecb9b080cee29ad2249467602fbe245bcf5d3829a7e6defbb1bee0cb121cdd": {
           "action": {
-            "direction": "right",
+            "direction": "up",
             "kind": "move",
             "landing": [
-              2,
-              6
+              1,
+              4
             ],
-            "piece_id": "p5"
+            "piece_id": "b5"
           },
-          "steps_to_win": 22
+          "steps_to_win": 50
         },
-        "671afbfd24c47a6461c9e2e3aa7f2e57d4bb513eff40d4628d36939a449b7fb6": {
+        "0a3c7e128191f78607ab8ecbb0e1f1d187abaa527eb05c8247fd843074bc0487": {
           "action": {
             "direction": "left",
             "kind": "move",
             "landing": [
-              1,
-              6
+              4,
+              1
             ],
-            "piece_id": "g3"
+            "piece_id": "r3"
           },
-          "steps_to_win": 20
+          "steps_to_win": 2
         },
-        "734819eeccf0eb4b7f29f324565c1c1c43588410db4439fab00f25d0c10b68d2": {
+        "0addc5180d574909e02a286d6e0c5bd41bb09e3822e102debd9aecc2096e7318": {
           "action": {
             "direction": "down",
             "kind": "move",
@@ -1353,19 +1265,103 @@
               5,
               4
             ],
-            "piece_id": "g8"
+            "piece_id": "b1"
           },
-          "steps_to_win": 12
+          "steps_to_win": 6
         },
-        "79b30204e4451cd3b0b186bdc78750b6bfbf4fe58eadf21a2f00aa96171c063b": {
+        "120ca9c308de67ee463214590c8b4791a8adab9c880a3c604de29f9bfd42f271": {
           "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "p10"
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              2,
+              1
+            ],
+            "piece_id": "y3"
           },
-          "steps_to_win": 9
+          "steps_to_win": 41
         },
-        "801ba85c7ca4b0f1bf2fee3392619349047355a6f3e725fb961a889c1340f763": {
+        "1602edc7ed8256aced9a3f4eca725f3c8ca0b63457242d4dd350767335f9dad9": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              3
+            ],
+            "piece_id": "r5"
+          },
+          "steps_to_win": 38
+        },
+        "1fc962a9eaf3b4693f8383209254e1ae9f0b0426b7548deb01c014e4d8414f5d": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              5,
+              1
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 19
+        },
+        "278c044afdecea6839061e893442ae5f845e8031b026118d26a3e798aed07575": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y1"
+          },
+          "steps_to_win": 27
+        },
+        "281579efa1130eb1041ff58c3ca28d4012f8d2f753200e25e24d6e4f09020650": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y5"
+          },
+          "steps_to_win": 23
+        },
+        "2b0874ae02435fd06615f8157c42bd877cfdb173c5ad48583b765227a91b158a": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r5"
+          },
+          "steps_to_win": 37
+        },
+        "2cbff9d5924b0e54182b0d9ca9c63fb66f30878df5ae58f495ccd9fd0d5fd4b5": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              4
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 39
+        },
+        "3bc08f4fce8ad4726f740b6d38bd2c37a9c27c81f174829e01dfc022d8318232": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "b6"
+          },
+          "steps_to_win": 54
+        },
+        "3c32e0d2349560900c609891922057a2cf15f4bac55de33ccf8302d7990fb5d2": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y4"
+          },
+          "steps_to_win": 31
+        },
+        "3c972b0d243400712d707d2cecd0e0cf76064661a24d885c709e93d26ca50265": {
           "action": {
             "direction": "left",
             "kind": "move",
@@ -1373,91 +1369,23 @@
               5,
               1
             ],
-            "piece_id": "p10"
+            "piece_id": "b3"
           },
-          "steps_to_win": 10
+          "steps_to_win": 21
         },
-        "8bce11c706badb66552eb14096c866741b9ff3b7d4268292bafb8a9d7246e98c": {
-          "action": {
-            "gate_id": "g_top",
-            "kind": "exit",
-            "piece_id": "b7"
-          },
-          "steps_to_win": 1
-        },
-        "98dd00023cf260e8f1ff94a171ab01bb4299ca86a595effc954735ddd83ad404": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "y4"
-          },
-          "steps_to_win": 15
-        },
-        "ac9eaa0c3cae0ad2556e94643a4fbb743f99e412bcdb952c9929a21eade11031": {
+        "3f7993f6c4ecff41fde88734527af7593649241243395e034f5fb0257aa75024": {
           "action": {
             "direction": "right",
             "kind": "move",
             "landing": [
-              4,
-              5
+              6,
+              1
             ],
-            "piece_id": "y9"
+            "piece_id": "b1"
           },
           "steps_to_win": 18
         },
-        "b17fe18d958e3d28e77fc7d3f217edd2e8fdccaf4a623686bfe57bf073116615": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              3,
-              4
-            ],
-            "piece_id": "b7"
-          },
-          "steps_to_win": 3
-        },
-        "cbaffdded6d4596badd96bbc12b412928278aa59cafcedc460ea76342dd68d65": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              1,
-              4
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 7
-        },
-        "d16369dd34af979cc301f7fd7ddd510f944af4e5b45d8473697b75be0a8fc2b9": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              6
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 23
-        },
-        "d1b54df53da7fc78aab2538ad05be3cfa73309c92dfe8d100c9a1dfadc942447": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "r6"
-          },
-          "steps_to_win": 4
-        },
-        "d9f446c4d5206836daff99a192c6dc744112ff370af7e3182727feb3aa504fc7": {
-          "action": {
-            "gate_id": "g_top",
-            "kind": "exit",
-            "piece_id": "b2"
-          },
-          "steps_to_win": 5
-        },
-        "f337e76e5cfafadf55053830f55ba9ed2d8e9ad2aefd4bd1536f3e8b86a8dff8": {
+        "40e9006eb865ec015b0f0e067c0a2633f7da78736929a5fbfb028e3d24ec2aef": {
           "action": {
             "direction": "left",
             "kind": "move",
@@ -1465,205 +1393,717 @@
               0,
               4
             ],
-            "piece_id": "b7"
+            "piece_id": "r1"
           },
-          "steps_to_win": 2
+          "steps_to_win": 34
+        },
+        "45a6b3b6224f1920611005132de553428973dfe71af3e8adb8fc2cce3bd0a428": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              2,
+              3
+            ],
+            "piece_id": "y6"
+          },
+          "steps_to_win": 55
+        },
+        "47f7c3e1b1bb4b5a1b9ddc34366fb8153651480c538e8ac6f42b566d4b9596de": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 35
+        },
+        "48d2f6e475a3ed32129a31b3ce61fc612dce303ab9c2d9cdcf060c56c3388ae7": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              2,
+              2
+            ],
+            "piece_id": "y1"
+          },
+          "steps_to_win": 28
+        },
+        "4960a25531fd76bc996d8fca1912516aa33e303baa0b5635787899310b27ace7": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b5"
+          },
+          "steps_to_win": 46
+        },
+        "4c15c9816a178bca701f26394c21907c997b9a8f4eb00267db8eaaf2b98ab630": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b6"
+          },
+          "steps_to_win": 43
+        },
+        "4d73f9e60e53cc9691ab6fd77a1088755c232f5434f3efdc2f8e59e7cefb0854": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              6,
+              4
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 10
+        },
+        "4da4c394f111078f8680991dd86b5baf6f9fab6969bcaf96fdfb04cfd1ccaf96": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b4"
+          },
+          "steps_to_win": 48
+        },
+        "54befc06032b8973864c78d853fb37daa0409384c2db01be99d65f1440f14e46": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 9
+        },
+        "55b87733f92dd195ed1ccff89f320f75de97fae9ba17dffd1cfc48edf7fa040d": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r1"
+          },
+          "steps_to_win": 11
+        },
+        "5a96c8ee20a4561f78e18c8bffc5e8038b13efe8f129db5c1f0c44361364963c": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "y1"
+          },
+          "steps_to_win": 29
+        },
+        "5db48e19fb11184966e52bfcdad5a71a6a57eeb28abdeeaaa902917d2b4ae520": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              3
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 56
+        },
+        "5ed0acf5396e9045c2ac7dcc56700586514294022557d062094271e546fe53b3": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              2,
+              1
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 15
+        },
+        "61608a2d1996dad8782e7ebeb3507760b683ab5a66abbe174b0e7fd71c9de7cc": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              0,
+              1
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 13
+        },
+        "62ba1c5fdffcffeaa39a25a6ecaab6b1d3a88af67166a6514c217165843a53ee": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              0,
+              2
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 53
+        },
+        "62ee9c87d9b98e950347bd4693c4444062e3ab3af41dbff5fa1431ecc470b001": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              2
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 42
+        },
+        "6fe241408d8c40c9425215c0610d4972fb82cfd49e5fa570fd56e60fa8563691": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              3,
+              4
+            ],
+            "piece_id": "b5"
+          },
+          "steps_to_win": 47
+        },
+        "740014f63b24f40c70b3e3dfa72d864c18304c0416d93a7b0884a5d6997e02ee": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              5
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 49
+        },
+        "7556b2c034b0af5dfea0825689f84e3ad729b3d26e2ced469f6620e3a9c1db36": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              3,
+              4
+            ],
+            "piece_id": "b6"
+          },
+          "steps_to_win": 44
+        },
+        "85be91fe190ace111f6220d4cb007f436c83124500cfaf44055fd053bec6e6e0": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y2"
+          },
+          "steps_to_win": 52
+        },
+        "908080907a7ddf83736459f0502ef7f931a6eb296c7b0533dd96fdeb78629e66": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r2"
+          },
+          "steps_to_win": 14
+        },
+        "9468829c5feb14171834fb5dc2e1b87ae619bc03bcbc819dbb1d6a32440859f3": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              5,
+              4
+            ],
+            "piece_id": "y1"
+          },
+          "steps_to_win": 30
+        },
+        "a03d2e7caa2add47ec8b3f28357f4c55ef778ecd9fa216c195d6f3bd3f1dbee1": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "b6"
+          },
+          "steps_to_win": 45
+        },
+        "aa62813d185e61177a01ba99084664c1a08337b5c78617c0561ac8d8dc5dc721": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b1"
+          },
+          "steps_to_win": 4
+        },
+        "ad5bc992fbd78509fb0726e424379e1b50f5b000358ae54b5695ed3f1d9d7f6f": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              2,
+              2
+            ],
+            "piece_id": "y4"
+          },
+          "steps_to_win": 32
+        },
+        "afe5681fffa01f38622792241238ad7ad40b76d29bd32789c706dc8c4e780c59": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r4"
+          },
+          "steps_to_win": 8
+        },
+        "c3888b96e68ae4897864feba0b0c8fff48ee7a1d879d93464ccc251aa214fd8b": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              7,
+              1
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 3
+        },
+        "c399b552359858776fbdf34e564409f532eaf76b2242a3c044fd57059f8b77d1": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y6"
+          },
+          "steps_to_win": 51
+        },
+        "c4432dd9a31ec885e91a431051e73f0fe9ab99c74d48a332edb6d473abc7e1a8": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              2,
+              1
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 12
+        },
+        "c4463797657715dc856487519c7ab900d408083e3dc7b39420ca7fb1cbad5c8f": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              6,
+              4
+            ],
+            "piece_id": "y5"
+          },
+          "steps_to_win": 26
+        },
+        "d6933a2b7099f3586fc019f17de4564b6f5ff4fade6ff01736a7bf6798eadc62": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b2"
+          },
+          "steps_to_win": 16
+        },
+        "d9b979dd0f152b142d8b43fe4f8324cd979db00cad6590ddfbe13538b3a02136": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              6,
+              3
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 22
+        },
+        "d9f53bc3107bfe4a6922943511fa04d1c7bd015ea718bbdbbe41afdaca5434cb": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b3"
+          },
+          "steps_to_win": 20
+        },
+        "db3140eaae5d8209443b39f715fe9dcba510e014d8a9918eea4b624f85a45025": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r3"
+          },
+          "steps_to_win": 1
+        },
+        "dcf5829846444cbadf307cd1537c7a602054cbb9536f7133eca6a9f5e1d0aa2f": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              5,
+              0
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 17
+        },
+        "dd7a6bd04b346a8591f8478605e9fc45d4f94f9f4e00c4172a93427395c3a642": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y3"
+          },
+          "steps_to_win": 40
+        },
+        "de5417f338cba11b434aa560fcb193276c3e2a88f5aa05a12ff188f3704c6f36": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              0,
+              1
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 36
+        },
+        "ea6c0c9987932533054ff31d6791b97669b01ab0c0307a4b564ed3f804b0e63c": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 5
+        },
+        "eddc5f741815fa86734a40e74c1160da47fc839ca7487044f444c7bb8a94a821": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              5,
+              1
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 7
+        },
+        "f397befc4956ed90643aa208444c32eac9f3506bb19955634b4de3cf9cdbb039": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "y4"
+          },
+          "steps_to_win": 33
+        },
+        "fb8eceff3b12ba388e5aa7cebec0fa515c4ed644abf09b5d0a1d353251c5e83c": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "y5"
+          },
+          "steps_to_win": 25
         }
       }
     },
     "a37": {
-      "definition_digest": "dec7f6534ff65adf7d77715ba479282b3150b8942982d927e251322a46e90eef",
+      "definition_digest": "35731261fa0165b1ae5a797236c7754f2261c0434484d3420507798384a8dc82",
       "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
       "states": {
-        "0ef4507c6a29d007b5c8a30ac1666bdd01ba4dd328d932db216d1bde63097d1e": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              5,
-              4
-            ],
-            "piece_id": "y9"
-          },
-          "steps_to_win": 25
-        },
-        "1f89adaf47a558c3c0a03021e796014ba0362f97f8606499d0b50613c63daa7b": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              4,
-              1
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 36
-        },
-        "2cbe0cbf272d992c7c5fa4fef66dd2614f2125c6200119d9bf379bc1a96be716": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              3,
-              3
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 13
-        },
-        "32ff589716c9363b81dacedc60a93a26b1d3bae0bea6c300eab5680264d5366b": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              1,
-              4
-            ],
-            "piece_id": "y4"
-          },
-          "steps_to_win": 8
-        },
-        "38fc09f4576f8962d0c29d80c6dd434a3824d5d05482a08021c462f2472f9804": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              0
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 3
-        },
-        "3ccd54c847840a9a867f7c29765fffc6c26acbed57de754730a3415618ea8b40": {
-          "action": {
-            "gate_id": "g_top",
-            "kind": "exit",
-            "piece_id": "g3"
-          },
-          "steps_to_win": 10
-        },
-        "4ce746a9b93583258e169dd4be459d84db420057ee524b4f28ecb2a33f75a52e": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              5,
-              1
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 17
-        },
-        "577e0e1b48608bcc31c918a8299c857c148ef6f711dbd191d76d272bbbf28325": {
-          "action": {
-            "gate_id": "g_top",
-            "kind": "exit",
-            "piece_id": "g8"
-          },
-          "steps_to_win": 15
-        },
-        "5d3e7d1710d86f3cda6f1b9ff3611398f52d1aa9fbd14f4872aac4c618e5e5b1": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              3,
-              3
-            ],
-            "piece_id": "b2"
-          },
-          "steps_to_win": 19
-        },
-        "63611464cac72cd67b15ecfe3e73b3613a481e91346056ac98a62d6a1f40a7ad": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              4,
-              1
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 30
-        },
-        "7006e7b7624bbbda7c5951e07fe0c24b3e85b27b39314dbf8beee47c235841ae": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              5,
-              3
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 14
-        },
-        "708ced46e6056078954a689470b8184acb08a78d63bb3c752974079e34e6b371": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              0,
-              4
-            ],
-            "piece_id": "y4"
-          },
-          "steps_to_win": 29
-        },
-        "840aeaa5dfe15dd9f2f7483b73590a58984ce33a8b5bbfcd907e4ecc60b9de9a": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              7,
-              3
-            ],
-            "piece_id": "p10"
-          },
-          "steps_to_win": 5
-        },
-        "851b794a0af78eed00623bf4b05e1778f8aa37267375aa7174a39a2d370c0872": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              0,
-              3
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 21
-        },
-        "862dc2369552fa721be1dad364e79d8776a25d50c2b03363232772f5bfcfda2b": {
+        "0d08354bf1c303aa3233fcc9a94e60a0d433f74c1e16c052fa9362f57dd93ee7": {
           "action": {
             "gate_id": "g_right",
             "kind": "exit",
+            "piece_id": "r1"
+          },
+          "steps_to_win": 16
+        },
+        "0d6da7cc6eef69d4acd805141162834f8cc8290b952552f2998a962224bd8cf5": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g4"
+          },
+          "steps_to_win": 20
+        },
+        "1213173d85d7f56a344893bf705ad83faaca9ef9622b5c832bbfa8639056dfb3": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
             "piece_id": "b2"
           },
-          "steps_to_win": 18
+          "steps_to_win": 38
         },
-        "8e74362106762ce551012ab00d9f4ee91488dbe130f862065d1bc105212820d7": {
+        "188133929fe93db9a57c64c2dfda2b02b608396384433e33c70ecfe24c073f43": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
+            "piece_id": "b6"
+          },
+          "steps_to_win": 3
+        },
+        "1ad552396cad73ff8a1d7256b1d82302376c0fe993ef1b6e3478652c1fbe8b87": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b5"
+          },
+          "steps_to_win": 41
+        },
+        "1baccc27db6f331f283a982eef045e4541a0f65481a7a67625c3574fce2063d7": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b4"
+          },
+          "steps_to_win": 12
+        },
+        "1c465bc5209b462b3e1bbe612fcc3346b4cdbe7ce54e6b109d6f2998bddb0513": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g2"
+          },
+          "steps_to_win": 44
+        },
+        "2e3df302c1bb5cc04997548ce2da2702fad22f6a854223eb8f09241530d434c3": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "r5"
+          },
+          "steps_to_win": 37
+        },
+        "2f2a1161bf887dd9bb21b3932f9488af7f01888e3d00bbe68fa30697e606efc3": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b3"
+          },
+          "steps_to_win": 32
+        },
+        "3ad66b4905a84172d46107fd889e4b30199337423c9299aab70f6367ca97a13d": {
           "action": {
             "direction": "right",
             "kind": "move",
             "landing": [
-              4,
+              5,
+              4
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 35
+        },
+        "3ad8da1ad724b1f3c72e6257930a6d3a7665412118c4839cf9311d2daadfccfa": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              2,
+              1
+            ],
+            "piece_id": "b4"
+          },
+          "steps_to_win": 13
+        },
+        "4a18bb4e4752051368cc883128422023d3af94e324adf64b399a7db08c334743": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              1
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 6
+        },
+        "4b8ff5126d1e902f5fd7e2a0655ec3da0e8785d356cc3a3a82eab00ee096f0f4": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              5,
               5
             ],
-            "piece_id": "g8"
+            "piece_id": "g1"
           },
-          "steps_to_win": 16
+          "steps_to_win": 27
         },
-        "9595e8bea4f57a1187ea4ce42bdd3def3801e7511446a038d811022ca31a1865": {
+        "4ca0b6356b34d237d50dad23f34ebd2a977d64956d22aee0a9708a1d9952df0e": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b6"
+          },
+          "steps_to_win": 1
+        },
+        "50160ae0c8c806bea27275c7afa75c2a545ecfc34cc9c0ab860b86e5a917202c": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "r2"
+          },
+          "steps_to_win": 14
+        },
+        "508d8c7cd22521594498cbee183dcc13d6e4a720b246454973aad2327537b62d": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              6,
+              2
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 9
+        },
+        "50a16a75319ef5169f6ec8f819b6f2f32b062d7331f2813ebb410d71b3ba6da3": {
           "action": {
             "gate_id": "g_left",
             "kind": "exit",
-            "piece_id": "r11"
+            "piece_id": "g3"
+          },
+          "steps_to_win": 22
+        },
+        "50aa9c90508920b4442bcc634a97287de37d3eea1668793cf546e3a5c8308b43": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              5,
+              4
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 19
+        },
+        "5205e1d5eecf5bfbec21e61e23b29ab3e33879ef582753bf38002ed49be1f7b1": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              2,
+              3
+            ],
+            "piece_id": "b6"
+          },
+          "steps_to_win": 2
+        },
+        "56e75b6a3505fab7e324c6f0f27697cdf557f7bda8c6c8984c153120c5f11946": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b2"
+          },
+          "steps_to_win": 28
+        },
+        "5da9cd0ecb09120fabf1b9467ac66d86bf5ca8b85f71177aa8ccb5589002d6e8": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              4
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 31
+        },
+        "65593e1bd2f4e278843a91af2a317e8528ba97fda5a7e2bbaeb96fb1260173fd": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
+            "piece_id": "g3"
           },
           "steps_to_win": 23
         },
-        "96c0af972335ad33b8b8cc42d2ad9aec68a73293aa428d7ae2c74f9086de69c4": {
+        "687f8e529f5ed1a5ddebe073b0cc04d28440708ed958f252254744329495476e": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              5
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 24
+        },
+        "6f7b05fe737d0a14f61a5cf05f6f2836224134dbdfd3648b9a941aeb17333c7b": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              3
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 5
+        },
+        "71644f67ee008eeaf8010c666cf581e36adee04b2969e15cbb0da30d8a5fca62": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              0,
+              1
+            ],
+            "piece_id": "b4"
+          },
+          "steps_to_win": 47
+        },
+        "71b7535576d300611217122fcbf4e93e86dd9f6f51329ad84e4d374f6afe25c0": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              1
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 48
+        },
+        "7292537d70849fd7959ef932cd7f176853383e3c0e4ca1fbef0f6b82477b16a5": {
           "action": {
             "direction": "left",
             "kind": "move",
@@ -1671,385 +2111,281 @@
               1,
               4
             ],
-            "piece_id": "y9"
+            "piece_id": "r2"
           },
-          "steps_to_win": 20
+          "steps_to_win": 43
         },
-        "a10df71dfe549eda0a48f26f197c09416573ac41e9557f28713103f69b21461a": {
+        "75582d73473b425ab12c1e12d6c22626353fae7734399e30468a83a9439a6db4": {
           "action": {
             "direction": "down",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "g4"
+          },
+          "steps_to_win": 26
+        },
+        "78208e3a2c79b0377f876c3860b47880e38862c066cddf98cb2bfb3807395f98": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "r5"
+          },
+          "steps_to_win": 36
+        },
+        "8effb9248707826f58e8ade9b758d6c5e3ceff5757425a3ac639ff0f287b6441": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b1"
+          },
+          "steps_to_win": 7
+        },
+        "920941bba47e78ab43083422297887e8ea1c5811ccc8f765b46af0954a6c8383": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              2,
+              3
+            ],
+            "piece_id": "b3"
+          },
+          "steps_to_win": 39
+        },
+        "93fb0ea96a2e55f490eaafe44612621e75ea475ae0c94a43d629f84342aeb06c": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              3
+            ],
+            "piece_id": "g4"
+          },
+          "steps_to_win": 21
+        },
+        "9dff2b87de2707ae64e92935efa64f0be03f95d31f64a5f89a77ec9b90a778d5": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "r4"
+          },
+          "steps_to_win": 25
+        },
+        "a52b69f256fff54c6d760ebd28a874cfef03fe129f02fbb1811fd45d8f6b488d": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              6,
+              4
+            ],
+            "piece_id": "g5"
+          },
+          "steps_to_win": 11
+        },
+        "a55e09b202eaa6509423ea50a07b6ed1dbfaec29150f83d41ebff7795fb90c61": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g6"
+          },
+          "steps_to_win": 46
+        },
+        "a8050f0584b67b9d94b018ff2963aba9c4f05298ecdbcb6584211c2c19e30b01": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 30
+        },
+        "a80fe4c2cb3391eb1d553d0f24447134e75c41db2e87e32a662cbb543f561940": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              0,
+              3
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 15
+        },
+        "b13c51e6f3267b77c8dabcd94817206e5f4b1346beb2cc8fbcc454eb09d54ca1": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 33
+        },
+        "b709823c993cc3a36be561606038e8401b9c8388e0ad79934c0e3ff382a407ec": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g1"
+          },
+          "steps_to_win": 18
+        },
+        "b777a0850e64aa67baa54385a594447e62cdd29d195b3da4ef2c3ccb9590d3be": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "r3"
+          },
+          "steps_to_win": 4
+        },
+        "b9fcceca7e2dcb68106f917f8e24ee81c67ce64886e2df8208f7b0222a802f4a": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g5"
+          },
+          "steps_to_win": 10
+        },
+        "c28eb45dd836dbd1754f9e5d269c24fd1242051ad10366b47542ac13712c19c6": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              3,
+              4
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 34
+        },
+        "ce199b69141311a52b498232da56af7114daca12c7d907eb4ca1f71c64e8e75b": {
+          "action": {
+            "direction": "left",
             "kind": "move",
             "landing": [
               4,
               2
             ],
-            "piece_id": "r1"
+            "piece_id": "b1"
           },
-          "steps_to_win": 33
+          "steps_to_win": 8
         },
-        "ab43b0cd423ca6f85c33fa2e052c5b3b8b72fe95cba7ba5310640cf3a758f171": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "y4"
-          },
-          "steps_to_win": 7
-        },
-        "ad96b8a13e7616c38522e13eb71f43bee527a52856ba31911061e0e63b031fa6": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "p10"
-          },
-          "steps_to_win": 4
-        },
-        "bcffd47546b5dc7e08e3951f6dbbd495b674aa5436faf5d2016680976253ec28": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              4,
-              3
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 2
-        },
-        "bddc7e430b59e2558612c183a30c0a164f3180a4c9882f8e345289c0d480d1ab": {
+        "d0fe20ccac1f2ac9df35372cd9b1f1c4924467f78db50dbf4af3f467dad6a8e2": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
-              6,
-              3
+              0,
+              4
             ],
-            "piece_id": "p5"
+            "piece_id": "g2"
           },
-          "steps_to_win": 27
+          "steps_to_win": 45
         },
-        "c1deb70e0e39abe75da773ba5853dfcfefefb9c450b17fe9d3b7a5e1fe2fe3d1": {
+        "d81275a4834ea6f28e2db8a76fcecd1d8660c603df3494dc68cedc42d0a3ceea": {
           "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "r6"
-          },
-          "steps_to_win": 1
-        },
-        "c214c29e3a5c0ab80617dc7bfbbb3411cf56f97acfbd1d30f3cb8cba2122a814": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "p5"
-          },
-          "steps_to_win": 26
-        },
-        "c43eabe2a900c285d68cb234abeb41e05c09b75f0e9a3ef8c6818bf139e6eb2d": {
-          "action": {
-            "direction": "up",
+            "direction": "left",
             "kind": "move",
             "landing": [
-              7,
-              1
+              2,
+              4
             ],
-            "piece_id": "p10"
+            "piece_id": "b3"
           },
-          "steps_to_win": 28
+          "steps_to_win": 40
         },
-        "d4052a3262d3092646625536fbe766f74c9a2a598d706c00a9464c03ebb2ce4f": {
+        "ee7a3a15b055d5fab1be0a42b234c0cea34b7ee2c633d7f5ac13e3f02e695269": {
           "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              3
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 11
-        },
-        "d650a03fade6ead0e4dc2d520514f59822b5b2dcc4956080b72a906d4434dfbc": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              4,
-              3
-            ],
-            "piece_id": "r11"
-          },
-          "steps_to_win": 24
-        },
-        "d7a9d67c9410bd96f913ef6c86d4146e82b55dc1201d180b179f8a9cbfa772b5": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              6,
-              1
-            ],
-            "piece_id": "b7"
-          },
-          "steps_to_win": 35
-        },
-        "d8a5cafdae76b60aef07a909d12193b3a64ed86fece27e7dd3ef9a23aec2ad46": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "b7"
-          },
-          "steps_to_win": 34
-        },
-        "df07d5469d9b1fbc90690793528a911c751d8988d6a494e501ca40cc01519390": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "b12"
-          },
-          "steps_to_win": 31
-        },
-        "e1b27194346936debfde20c9fc62e38781a4ff4192296be6394d638094f21631": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "y9"
-          },
-          "steps_to_win": 9
-        },
-        "f055a37d92a039ede4c890cb06d3b9973e3322480cd0799dbbe96387f323eb60": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "r1"
-          },
-          "steps_to_win": 6
-        },
-        "f3ce8d4042f79f0a1a052433708ad11a7bb68d515f87cf22787675b9667d4da4": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              1,
-              3
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 22
-        },
-        "f6276312de05ccb0ec1649a93541fa1de2ee32f5211b7f43b6d54080015f6a28": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              5,
-              1
-            ],
-            "piece_id": "b12"
-          },
-          "steps_to_win": 32
-        },
-        "f99b2883fc0cd7df7d95464b28e9774c4cc3c4a1bfb5a392a91c85d73f3b855b": {
-          "action": {
-            "direction": "down",
+            "direction": "left",
             "kind": "move",
             "landing": [
               3,
               4
             ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 29
+        },
+        "f162f40dc4e1d4a0b8e745762cbaced276d249ee1e5326191d12bc6d2d39e234": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              3
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 42
+        },
+        "f5592b2ab33c8f064d8e7e4c52271d04bca339d2b3209249151cbc22d38219d4": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
             "piece_id": "r1"
           },
-          "steps_to_win": 12
+          "steps_to_win": 17
         }
       }
     },
     "a38": {
-      "definition_digest": "f0cf0423195c9040300a66dc39c9bd7a38e778d0024602201f48ff0568f85568",
+      "definition_digest": "0bf7e8a46764cbd9b80700aed2fc2bc9bed6bbac8521d1e129e66f5784cc0b5c",
       "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
       "states": {
-        "1caebe5246fc672581a735db5f5d9bc9bb7abd6256daa112b352d9b65fdf20a8": {
+        "011f89869ef86a6fdc49bc89f5052d2e41c65e73d8f3902b6ff859ccfa8f5653": {
           "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              1,
-              3
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 7
-        },
-        "1f42d17c458779ae0a709fc169303377510d317be6ed2be88b2afdb4c6a7e17a": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              4,
-              4
-            ],
-            "piece_id": "y4"
-          },
-          "steps_to_win": 4
-        },
-        "38abad8d6a0b456df95496f5b1565b7d44441da41501ff960da3194ec02c3b41": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              1,
-              4
-            ],
-            "piece_id": "b7"
-          },
-          "steps_to_win": 20
-        },
-        "3efb638f171f52fd244d687716580617139d72c278c3b1038e2629836d1a194f": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              0,
-              4
-            ],
-            "piece_id": "y9"
-          },
-          "steps_to_win": 2
-        },
-        "413c1e5aa340467ccbe6aeff8a003005632ecbf43788488d298c9587b966fe99": {
-          "action": {
-            "gate_id": "g_right",
+            "gate_id": "g_top_l",
             "kind": "exit",
-            "piece_id": "b7"
-          },
-          "steps_to_win": 19
-        },
-        "6152b7dbccb95ddcdbae03405776b1a90c33440dfe58750a6eb5b132ebc8a78f": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              6
-            ],
-            "piece_id": "y4"
-          },
-          "steps_to_win": 25
-        },
-        "624b4c6856551d9cb1d7bbed9262ee77a966f9a4b1112a87a01335f30ba92c01": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              6,
-              4
-            ],
-            "piece_id": "p5"
-          },
-          "steps_to_win": 28
-        },
-        "7d039e32ce5077209e31d2c9a96e487b24a6045bc36d1791e7dc62f5762cbc6b": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              2,
-              4
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 11
-        },
-        "8ad41de790c83e4195ec602c68470c36ae751efb31e0df104796b8fbd31ca0da": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "y9"
-          },
-          "steps_to_win": 1
-        },
-        "8b12d5aaf9651485b41a9cdf15b96b0550e0ac14e9b68686b93181b02bd7924e": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              5,
-              4
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 9
-        },
-        "9133d79376c4af214f6ea81d6d273c11e675e5af91ac0ee4c5c5365336d277a7": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "b2"
-          },
-          "steps_to_win": 16
-        },
-        "91ac9c31215ce8862032c7382fe81b281df86fccfce1711f4ac69b3b2e61f92a": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              4,
-              4
-            ],
-            "piece_id": "g8"
-          },
-          "steps_to_win": 15
-        },
-        "968b8bdba8b965baf4af2d89c7e56f98142821efa6bdf823d697213363312319": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              0,
-              3
-            ],
-            "piece_id": "g3"
+            "piece_id": "r1"
           },
           "steps_to_win": 6
         },
-        "97a3c84dcb501b9cc94db852bda1d8da61189a14d675de0808c95ef75032dd97": {
+        "02ba9f3d9878a013a6ee66650b52a6386a0f432ab6dd45b322cb8bdc7a5c9d24": {
           "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              0,
-              5
-            ],
-            "piece_id": "y9"
+            "gate_id": "g_top_l",
+            "kind": "exit",
+            "piece_id": "r2"
           },
-          "steps_to_win": 18
+          "steps_to_win": 32
         },
-        "ade6c7b5f5f684779bb4b847b6b331f78f76d2a14f435cc30244062d3e9f28bd": {
+        "09902e3f8ed7e2b086c29f9623e6da6384819497b441dd0d3f20c63a8b94fd4a": {
           "action": {
             "direction": "left",
             "kind": "move",
             "landing": [
               2,
-              6
+              2
             ],
-            "piece_id": "y4"
+            "piece_id": "y2"
           },
-          "steps_to_win": 29
+          "steps_to_win": 25
         },
-        "af9fe2bf93a1ccef8edcc78e69a61df37dc8897e2f9b8d0d50941261b4713773": {
+        "0e8de3cdb0331b1ab285e71d5f2ee3ada85fd3eff45fb3308c825aa24dd11aea": {
           "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "p5"
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              0
+            ],
+            "piece_id": "b5"
           },
-          "steps_to_win": 26
+          "steps_to_win": 27
         },
-        "b6a149f5cbff529dbc3e3a4a06bb97741f33d68e0ea60811c955fb802fbafd97": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "y4"
-          },
-          "steps_to_win": 3
-        },
-        "bbebd6564c54d98e738c9f462d0b33f9a945f8ff982479dff661a26c5288a921": {
+        "17266e5289f8bd5d4a2a564d46d377992cac8e0ab1f55cea9c0edd69e8ea35eb": {
           "action": {
             "direction": "down",
             "kind": "move",
@@ -2057,51 +2393,359 @@
               5,
               4
             ],
-            "piece_id": "r6"
+            "piece_id": "y4"
           },
-          "steps_to_win": 12
+          "steps_to_win": 51
         },
-        "bc8c7699789aa950932720f19b298cf42b5050e9990ef52e3b79943a7eef0541": {
+        "1adaa093eddc0ed160878918ea9758841c861e6c35a59d7de6fd1f2390fdc889": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g4"
+          },
+          "steps_to_win": 16
+        },
+        "2b19e4572a1e139ccafe74363134222452b1150b4087657e1e24c3694e1f24ff": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b5"
+          },
+          "steps_to_win": 26
+        },
+        "2fde26d0abbc161c7c072b1d26df9c67a259547960a9a0da76e6e8db8d92c66b": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              5,
+              4
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 10
+        },
+        "36b1f60f2d375d323f05ce58f0af7c8461cc05c4f753c1f13b8224f53c9b090e": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              3,
+              3
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 36
+        },
+        "38a864903c2a8fe43247733c1f600522676507cc8239437948e90559ed5ec721": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              5,
+              4
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 5
+        },
+        "396f440673962b88f22c56a8ae748e5e021c30847b38ef4aee0cc77e73e61641": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 2
+        },
+        "3977ab56d3f71f3fef927591920815747d2debcd1b938f929de53118b49f8a8b": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              5,
+              2
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 13
+        },
+        "39c9c16f69eec59bdc65c140b9be64beaf3a644c32a16a8744d45d77f9e1b97e": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              2
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 43
+        },
+        "3f7193b2fd94f3fc0ceb59c1bf69c69814bc73716b9e9ba94d25e94f371e8ebb": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "b3"
+          },
+          "steps_to_win": 15
+        },
+        "45ee8cec5cddd5f421cdee96daeec7fbb652e432a41911bd0e0764ce13e9c7b5": {
           "action": {
             "direction": "left",
             "kind": "move",
             "landing": [
               0,
-              4
+              2
             ],
-            "piece_id": "g8"
+            "piece_id": "y2"
           },
-          "steps_to_win": 14
+          "steps_to_win": 19
         },
-        "bfb82ebc6d805206607dd422667387650bef038912c70b29f72e15285457aebe": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "r1"
-          },
-          "steps_to_win": 22
-        },
-        "c110a8d7228e7b4f0991fbd133197284140531c4bd4a6c4508acdeccc15bd091": {
+        "4e8e564b040f307d3ad1e744ebb8957debf68278f9d1bdf5a610c25f43959c97": {
           "action": {
             "direction": "right",
             "kind": "move",
             "landing": [
-              2,
-              5
+              1,
+              4
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 48
+        },
+        "4f58ec24f3e966fd65c16b0fe03842a4644036fe63115515358532085159fa31": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              2
             ],
             "piece_id": "r1"
           },
-          "steps_to_win": 23
+          "steps_to_win": 7
         },
-        "cdc3b68a17c20fd16ead1b18564961978fb469223c45dc9eaf9c96e693d358a4": {
+        "52aa3c85d88b3230bb6d0f55f633bdbe24f6b86b8bcdd97e5f27596df26c9a1f": {
           "action": {
-            "gate_id": "g_top",
-            "kind": "exit",
-            "piece_id": "g8"
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              2
+            ],
+            "piece_id": "r5"
           },
-          "steps_to_win": 13
+          "steps_to_win": 39
         },
-        "cf9410cdb828f6a55e5addfdeadc061aba19e40d90a20a1961848285d34d635e": {
+        "54fa7aa0728177b78c359f8fecfe611c4ec7ef201e4f784dee7f17128f745983": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 31
+        },
+        "5d5a7ce7f7e74e15283dff6474386dcf5fb514eb5e6473355f30bfe1f8c03c54": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              0
+            ],
+            "piece_id": "b5"
+          },
+          "steps_to_win": 35
+        },
+        "5f776a70756207b1085ff00b4c4581da257108d623c08293f2b9df0507dabb58": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              3
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 50
+        },
+        "640503232b294705ec79160ed7a1318c5acc45f524e0b8d39144c1d87e96b3fe": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b4"
+          },
+          "steps_to_win": 28
+        },
+        "7e2b6fa06c2860f251fc4bf4012fd013ff8dc88439ba9e480dca8dd3dceb868c": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 17
+        },
+        "8667a748a5a81cffcd04e37eb5892d631cbf4f9e99e6e6483fbaa223b24fe93d": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              2,
+              3
+            ],
+            "piece_id": "g2"
+          },
+          "steps_to_win": 49
+        },
+        "87cad22520590d77f3c873bd63f66dc44297690abbfd3822bfe164f96b619218": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b2"
+          },
+          "steps_to_win": 30
+        },
+        "89b1f8390be5854d8e751065bb07440d7cb4d3a5e15f93639f4d78e3f8132b61": {
+          "action": {
+            "gate_id": "g_top_l",
+            "kind": "exit",
+            "piece_id": "r4"
+          },
+          "steps_to_win": 33
+        },
+        "913f6997d43586023f4ec4fae812de99ecca011340a7fc55f886bbc94c53ce1f": {
+          "action": {
+            "gate_id": "g_top_r",
+            "kind": "exit",
+            "piece_id": "y3"
+          },
+          "steps_to_win": 9
+        },
+        "92d9c9d63d39a8b8857eda7924b5ab3f2ccae2315cafdc7412b550ef2e3bb2c6": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b3"
+          },
+          "steps_to_win": 14
+        },
+        "990c6cfb05e7e8f17e7d5689e8800a724dbbb077040f511f64868d68a0d7e780": {
+          "action": {
+            "gate_id": "g_top_r",
+            "kind": "exit",
+            "piece_id": "y2"
+          },
+          "steps_to_win": 4
+        },
+        "9af19de3019ba28bd2cfc852a7eca4ff150bcef451e85d6374480dbd56bd02c3": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g2"
+          },
+          "steps_to_win": 46
+        },
+        "9c9931617acb17dd270f1cb47c93f313aaacce4ab0b9d5aa47fd7a3a91c74176": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g1"
+          },
+          "steps_to_win": 42
+        },
+        "a18451205ff698271c70f36ee391239897cb3f01d9a217025620a0b10edb3fe9": {
+          "action": {
+            "gate_id": "g_top_l",
+            "kind": "exit",
+            "piece_id": "r3"
+          },
+          "steps_to_win": 34
+        },
+        "a301e1b0d571c33f3cfc8ed01019eac83dff463448754cc3763a86d389e3031f": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "g3"
+          },
+          "steps_to_win": 40
+        },
+        "a58a2684e709168c8d90503b72edc8c3d1f46c308aad67ca6fb9d045ce3c089a": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              2
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 41
+        },
+        "a7232c90565ebd4ed39e9b8b61251e54af4280ea7c5ddff8a4cb1ed81c825050": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              5
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 52
+        },
+        "adf1c527f5ee1aac511f1e7b555379b0c86e255d83e61e2ea8d82276503104d0": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 45
+        },
+        "b1d3bd06a2c79873319d3e0e31085bd690ffe00032d4cb5f05283fbe0e745aef": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b1"
+          },
+          "steps_to_win": 1
+        },
+        "b1f433dd5ed44c066180f9be95bd56b87ca91a0d90b9e199c91cce4f0ab506e6": {
+          "action": {
+            "gate_id": "g_top_r",
+            "kind": "exit",
+            "piece_id": "y4"
+          },
+          "steps_to_win": 11
+        },
+        "bf8c253e76c41db803a4fa4a1f67c205f4208fd6b467697b6385af2833675163": {
+          "action": {
+            "gate_id": "g_top_r",
+            "kind": "exit",
+            "piece_id": "y1"
+          },
+          "steps_to_win": 20
+        },
+        "c03b86db8257835cdcfa121636b558165509b28b165b70ad80df564f2bfc7ede": {
           "action": {
             "direction": "down",
             "kind": "move",
@@ -2111,323 +2755,563 @@
             ],
             "piece_id": "b2"
           },
-          "steps_to_win": 17
+          "steps_to_win": 47
         },
-        "d3a389cccc55265cef24caae5a247c25b4d6d2e9c5214f42a5ff228d5f9bcafa": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "r6"
-          },
-          "steps_to_win": 10
-        },
-        "d6c9da7c465922c9c7d4d282d87626e09b39c41895df443a2beaad313043e46b": {
+        "c4191dde8f18db09f73c1186df2b2f072713f2f2d44f96455407a6610a72be6e": {
           "action": {
             "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "b4"
+          },
+          "steps_to_win": 29
+        },
+        "cd733858657f8751110f5f40e1af3df11096b75879e8586ac7680a42e9800b45": {
+          "action": {
+            "direction": "up",
             "kind": "move",
             "landing": [
               0,
-              4
+              1
             ],
-            "piece_id": "y9"
+            "piece_id": "y2"
           },
-          "steps_to_win": 21
+          "steps_to_win": 18
         },
-        "daeee1a927e4d860b256edd97e83adb1745451e4add6d159131db3be032cfe60": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              4
-            ],
-            "piece_id": "y9"
-          },
-          "steps_to_win": 24
-        },
-        "efb73bfb43f85b3804f777d601976224845e8b7a9f77a2a07d55280b36c3a2a2": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              1,
-              4
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 8
-        },
-        "f91d63069385979e12350cd964046778dcc67ff3f949b9adf625cc1fa64520b2": {
+        "d0e54a79edf299423c45e12ca7bada9e2256faa3e8abe2fcc2ff4b1ef6ff77ba": {
           "action": {
             "direction": "left",
             "kind": "move",
             "landing": [
               5,
+              0
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 21
+        },
+        "d3c69c5273c70a18b4090491f414d5675fb5f4a38ae83bf088ffd70d3e6b9b5f": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              3
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 23
+        },
+        "d6c18c710ced8b3e5c7fd31581c6082f1b58e832eede76dad0378fd8c181c26e": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              6,
+              2
+            ],
+            "piece_id": "b3"
+          },
+          "steps_to_win": 24
+        },
+        "e2b449b99bcfce99b2cb2459abde5e0b82674c5892ac954e10d7abd45417a987": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 37
+        },
+        "e2cfbe6301862c6c5c76172a4d1b2845c22e66e4b14c1dc9820901c37db0337d": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              5,
+              3
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 3
+        },
+        "e4ef00c55e456204905171581c187585109f6d876b3888e4d1aaf32d35be61e9": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
               4
             ],
-            "piece_id": "p5"
+            "piece_id": "y2"
           },
-          "steps_to_win": 27
+          "steps_to_win": 8
         },
-        "fdac9b9d075288450eb69f88d9ec0a4b5f1dc8a35b616301bfa0e54f06045082": {
+        "e89d3ef9d0a639904719a660367c9c4c110784c53e24f050c447290588da1b78": {
           "action": {
-            "gate_id": "g_top",
+            "gate_id": "g_top_l",
             "kind": "exit",
-            "piece_id": "g3"
+            "piece_id": "r5"
           },
-          "steps_to_win": 5
+          "steps_to_win": 38
+        },
+        "f5ef462b395555cf22c7c30ae313fd84d195bfd8eab5168104e6e2e9cae37641": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 44
+        },
+        "f8056169fa8e24188444eaa27b547f71c8a5cf29f937bb7b034805122da2ce31": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              5,
+              2
+            ],
+            "piece_id": "g4"
+          },
+          "steps_to_win": 22
+        },
+        "f880e923cc90789ef2beebc2175512de5eae28c7f9508d15e45075a222b1f0d9": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              3,
+              2
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 12
+        },
+        "fb79daf4db74bbe6d2f210d8fcea748437b1304a3b0d4ff656b4f60c36b7269e": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "b4"
+          },
+          "steps_to_win": 53
         }
       }
     },
     "a39": {
-      "definition_digest": "ca0840f575a147e33a22e338e04d3c210000b132e228ec8b7f60283c2f825b5c",
+      "definition_digest": "a58d9489262cb73bfa31da6e29dc1ec82b88831e2049c9cfea7b8a008b6d8b4b",
       "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
       "states": {
-        "032fdb5590db205142695350e672ba8d2f4284aaf5372c7778bdf73fad3bfbd2": {
+        "0528230b61edc748af62db5c4954f163fa1ae71a475db2b7570997c9edb08a87": {
           "action": {
-            "gate_id": "g_top",
+            "gate_id": "g_right_l",
             "kind": "exit",
-            "piece_id": "b7"
+            "piece_id": "g5"
           },
-          "steps_to_win": 24
+          "steps_to_win": 7
         },
-        "1615439e44e63af4e164b951b7cdf80893f81ddc297c9e0dff42a0950f3343e7": {
+        "05a10ff2f8cd2616e1dc35813db6f5e7853610b88dbdde8f58075b5db656cccb": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 22
+        },
+        "097be9253bda3b7b292a40db9e86cdeba6e3039b2e18ef96a73204fb6a4b9398": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              1
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 31
+        },
+        "10d99d7ea94b73cbb8a3fea253451d802f05435204623a5921902bfcec705141": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
-              2,
+              1,
               3
             ],
-            "piece_id": "b7"
+            "piece_id": "y1"
           },
-          "steps_to_win": 26
+          "steps_to_win": 51
         },
-        "26bff767df5104bbd58416e30658fe26411d5c4f84c47531f55e9a9f0a2e95e4": {
+        "18ffc465d068520566b29083c9e0ae3465e63489c3da3c4513bb6c3bb8c9ed93": {
           "action": {
-            "gate_id": "g_bottom",
+            "gate_id": "g_bot",
             "kind": "exit",
-            "piece_id": "y4"
+            "piece_id": "b2"
           },
-          "steps_to_win": 3
+          "steps_to_win": 10
         },
-        "317d1aff56d5f99af64d1ae5353a44944d68aae181be248b5a2b48d357083d2c": {
+        "1c02a17060e02bfd490d276c7a4522e87a0a469aade3eee6459e13b30ced7956": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y3"
+          },
+          "steps_to_win": 53
+        },
+        "2291232edb0b306c1eee6cadd60aafbb0366c38f645e2f90fdc81ac498137a0f": {
+          "action": {
+            "gate_id": "g_right_u",
+            "kind": "exit",
+            "piece_id": "r4"
+          },
+          "steps_to_win": 24
+        },
+        "2525710379fb9bc06e8d71c00296754ea7eff7af10f9ebc050112370da120c48": {
           "action": {
             "direction": "down",
             "kind": "move",
             "landing": [
-              3,
+              1,
+              3
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 18
+        },
+        "2b0a19f657e9ab5690fc0ad9b0755c91dd515ea5f787f3956b10cf0b5fdf2dbc": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
               3
             ],
             "piece_id": "r1"
           },
-          "steps_to_win": 12
+          "steps_to_win": 47
         },
-        "3ce5d6470d8572ee258108b44e7822155ddddf224196e3d6b3a2d075fb9c2b1a": {
+        "2d1af2c9ddea43017c5183d41f5780bbe9308aca1d3c20159553066465d1cf93": {
           "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "r6"
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "y1"
           },
-          "steps_to_win": 17
+          "steps_to_win": 52
         },
-        "44ea02610213c96df970179c8b6704204428781d0bcbae67cde74728d6886c1b": {
+        "36c27ad82e673d52baaffb43574d5f507537bc6d9ac59f6bb8c83358531bcea6": {
+          "action": {
+            "gate_id": "g_right_u",
+            "kind": "exit",
+            "piece_id": "r1"
+          },
+          "steps_to_win": 16
+        },
+        "3913de3a68982ef76ddd6d5a936ebcd3ed08e4a8c53e919fdaa4504fc4ef3cbe": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
-              2,
-              4
+              4,
+              1
             ],
-            "piece_id": "g3"
+            "piece_id": "y2"
           },
-          "steps_to_win": 9
+          "steps_to_win": 4
         },
-        "45fa56847363a83283a48c87f6affc301a44be70e352cb870416e5ee15235849": {
+        "438a30108664805430726a3870b3e86b1609485bc23db4b1c23340ee90ee10e9": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 55
+        },
+        "45d9fae4f9fa875fff98e9b0e4650f0bbe1480f1e6981ce2915af544f2f63ba2": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              1
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 61
+        },
+        "495a7defb4e1eb179c826c4d27e2b77a6547d7987fe6140f66f22c21ef0b99e3": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              5,
+              3
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 17
+        },
+        "4c638d8d9d6d27fafeb33dffc2d5652ea151436d113edde6adda4cd3f5765a34": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
               0,
-              0
+              1
             ],
-            "piece_id": "y4"
+            "piece_id": "r1"
           },
-          "steps_to_win": 6
+          "steps_to_win": 19
         },
-        "49a11c0a27dac81755762d4e6fd9348d7e4776c73697312ef885f3aebf06e4e6": {
+        "4d94fe33a809390fed6bb348a19e48ccfd1066e6a344b2bee1cdd6666f2b9570": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
               4,
-              0
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 20
-        },
-        "571dd03385970f5f362303f50f825c6352bb9ef1e38db461383c193a49faf999": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              3,
-              2
-            ],
-            "piece_id": "b2"
-          },
-          "steps_to_win": 28
-        },
-        "5d2978177d95391333c554c60765791a0afd598490b0e2e4cec1c529377b6617": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
-            "piece_id": "g3"
-          },
-          "steps_to_win": 8
-        },
-        "65d3da2c1b1a081a30985c50b26aa12b932a6b7263b8fae490c8acf22280083d": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "p5"
-          },
-          "steps_to_win": 21
-        },
-        "6f53f4f44da121078b59ee5543d9eaaca9c2f666c13ae3d224b76f8d08816716": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              4,
               3
             ],
-            "piece_id": "r6"
+            "piece_id": "y2"
           },
-          "steps_to_win": 18
+          "steps_to_win": 9
         },
-        "73540f444744d17877dd286fdad6e624b3d2c1232b54df9075df8446712a0ead": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              3,
-              3
-            ],
-            "piece_id": "b7"
-          },
-          "steps_to_win": 25
-        },
-        "797c426e49aa44c64dedaf4f4d963b4a8ec0a24c14656bac618035a064564a9d": {
+        "4dd77730481bc720d1103e2474797f3d0404522a85187ab012452eb85305fd1f": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
-              4,
+              3,
               2
             ],
-            "piece_id": "r6"
+            "piece_id": "y5"
           },
-          "steps_to_win": 23
+          "steps_to_win": 36
         },
-        "7ee691df3a861b5fdf3647f07811aa4ae9ed98168564ef6d0ce500ee1026ed91": {
+        "4dd785b222926e7df1ed6ffdee50ea496802507c0a634298523b6a5d88ebb9e3": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
               5,
-              2
+              3
             ],
-            "piece_id": "g8"
+            "piece_id": "b2"
           },
-          "steps_to_win": 22
+          "steps_to_win": 60
         },
-        "81b836f8edb547fc38608075175e2b9115b38932d8e3583aa06c1beec459ef60": {
+        "502805a267b927e9cb675cbd5867c6339ec1752f76e773552facc60362c01b54": {
           "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "r1"
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              3
+            ],
+            "piece_id": "r3"
           },
-          "steps_to_win": 11
+          "steps_to_win": 59
         },
-        "8f631efdae6d8149572c23415af761649bb2e15f692d36c0170a603f5553019e": {
+        "5512e3a728e16149b9a92fdab091e95217f76d8647e378925cba8832fe3a2adb": {
+          "action": {
+            "gate_id": "g_right_l",
+            "kind": "exit",
+            "piece_id": "g1"
+          },
+          "steps_to_win": 5
+        },
+        "553f54747dcd1e67f3642aad65ab9a78103d883ac06223e8dc442a25e77e58c6": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y2"
+          },
+          "steps_to_win": 1
+        },
+        "58c0184a21cb93cac59ee9e08c2e301ee43d0c699b02591d0ecd41df8f46ee5d": {
           "action": {
             "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              0
+            ],
+            "piece_id": "y4"
+          },
+          "steps_to_win": 34
+        },
+        "6b454efb6a2960acf4262f54470e3fe134f45091eef5e777b3da10cca74fdd04": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              1
+            ],
+            "piece_id": "b3"
+          },
+          "steps_to_win": 39
+        },
+        "6c61f4d9e281ce740fee8bad092f623bcf9bdb7bcb12d10ae2f84098f8b453eb": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b4"
+          },
+          "steps_to_win": 44
+        },
+        "6d196c39f191ac0fd3648659997220f1f770fa9f58cd743915a950ced187ae83": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              0,
+              1
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 37
+        },
+        "6f6c14c7ddd665f2edd7b49361a7bcdcc6dd5a653190ea106b8dbf08170e4835": {
+          "action": {
+            "direction": "right",
             "kind": "move",
             "landing": [
               2,
               6
             ],
+            "piece_id": "g5"
+          },
+          "steps_to_win": 45
+        },
+        "7007e012d8a9fa7973d0e1b1df4039f0a75a13afb02aed8d29de67afb95c3b61": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 26
+        },
+        "70dcb5d9c2ea5e4e68eed8b0de25d3be29b0a961d69b1713f1160b207f759123": {
+          "action": {
+            "gate_id": "g_right_l",
+            "kind": "exit",
             "piece_id": "g3"
           },
-          "steps_to_win": 10
+          "steps_to_win": 20
         },
-        "97ae5259b41a2df93a19c2f5015db76b1dc855404130c78627e6210cd52583cc": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "y9"
-          },
-          "steps_to_win": 7
-        },
-        "9928a0175ebc2675e30ee7e56919954ca4e6cb48a50103074c5d732e02cb9981": {
+        "7260cc4559bddd8cd65c2538043ed0fe46e7309adef201a2c46885ac3412f5ee": {
           "action": {
             "direction": "left",
             "kind": "move",
             "landing": [
-              3,
-              2
-            ],
-            "piece_id": "g8"
-          },
-          "steps_to_win": 19
-        },
-        "9fda158f69bef5bbf1a5649b3b8151b7b238aaa77085424d09f20435254e26ae": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              4,
+              1,
               1
             ],
-            "piece_id": "g8"
+            "piece_id": "b2"
           },
-          "steps_to_win": 2
+          "steps_to_win": 11
         },
-        "a472271d27b736a4b1159906e4e6895e30836e49f8654447f033fff9470d225d": {
+        "76f5002659a77fd135e8d4caeb4c4643b0a42784eda1ef32214e3f511f66af52": {
           "action": {
-            "gate_id": "g_left",
+            "gate_id": "g_right_u",
             "kind": "exit",
-            "piece_id": "g8"
+            "piece_id": "r3"
           },
-          "steps_to_win": 1
+          "steps_to_win": 28
         },
-        "aad18879b0cd6e8baabc2de205ab6087c844c2872f61b110550d55a5ada270f3": {
+        "799b3b6e794336035fd86b31217211b03dfa8ff0d8a24f7a0b2175495ccbc1bd": {
           "action": {
-            "direction": "right",
+            "direction": "left",
             "kind": "move",
             "landing": [
-              5,
-              5
+              1,
+              1
             ],
-            "piece_id": "y9"
+            "piece_id": "g1"
           },
-          "steps_to_win": 30
+          "steps_to_win": 27
         },
-        "aaef3c0c0523b3b01d6c671db7e3ed463a65c6fc6296a6ae36a1e6f532ada09e": {
+        "7e4789cd29104161c4470839dcd145764e02f0171797ceb75821ad6ded82debf": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
-              3,
-              3
+              0,
+              1
             ],
-            "piece_id": "p10"
+            "piece_id": "r2"
           },
           "steps_to_win": 15
         },
-        "be7ad4b800d0758ee904b97b409bcb75b259361959e033a5f8e8c44ec80b92b2": {
+        "80bfda206eec56f486672477ac536fa69fa648f2298b6e4a13ec14c02e6bced2": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b3"
+          },
+          "steps_to_win": 38
+        },
+        "87bbfc83d2fcf48ac5dd645be4ea24122aa42a4a4625f20adf5a5f086148a898": {
+          "action": {
+            "gate_id": "g_right_l",
+            "kind": "exit",
+            "piece_id": "g2"
+          },
+          "steps_to_win": 48
+        },
+        "8ba34bdadf0b91f59c6d9b043dcd5a185f0ad23104463f522b7a43d584e51473": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              5,
+              1
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 12
+        },
+        "921ee570099706f11d31956b1ee564bd1ba02e082a12c37fba77b24de27f6246": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              3
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 13
+        },
+        "92c3958cc1ce58d7f0dad737e11aea62b382c8e8e779385b6c0a2d436c2afb55": {
           "action": {
             "direction": "down",
             "kind": "move",
@@ -2435,141 +3319,67 @@
               4,
               4
             ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 29
-        },
-        "c156b28a70e37df1ed30b63e6274585dc8e7a2098498d764ed6cc66376f6bd72": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              2
-            ],
-            "piece_id": "g8"
-          },
-          "steps_to_win": 5
-        },
-        "c63751ea907ec63285fc0e243b21f058fbaefa2f5a25b7defa3f6f07396c232f": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "p10"
-          },
-          "steps_to_win": 14
-        },
-        "cf91e0c3e96c379f9252a128f0f18095dc2010796a48953bb385da1b28fcaa9d": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              2,
-              2
-            ],
-            "piece_id": "g8"
-          },
-          "steps_to_win": 16
-        },
-        "cfbfbab38eaac1264ce7a6e50f288b5f6b69e37ae50d2c047573a5940258e3dc": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              3,
-              0
-            ],
-            "piece_id": "y4"
-          },
-          "steps_to_win": 4
-        },
-        "e5cf4bca3eb901460712e04b7a99a562d518efc59a70330d6261703fedccb1a4": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              3,
-              0
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 13
-        },
-        "e7c25445800458928fd0da4a640e788b109f271a0340473b6100501720ae9a01": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              1
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 31
-        },
-        "fe67261a996abdaf6ecf6f73321035cb0588fee61e676b8ba4baeae67c571863": {
-          "action": {
-            "gate_id": "g_top",
-            "kind": "exit",
-            "piece_id": "b2"
-          },
-          "steps_to_win": 27
-        }
-      }
-    },
-    "a40": {
-      "definition_digest": "2f5e11cd85adc35eb5efc45f2d5c498b5816eb6fc332dfa673702403c63ec379",
-      "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-      "states": {
-        "0592ea3531bde15ab88bed77636a652edcc21f4c9b3b8f09db37bfd9f276ba3d": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
             "piece_id": "g3"
           },
-          "steps_to_win": 8
+          "steps_to_win": 21
         },
-        "0d4028bb2cb00a7426a2fb87cd6e1a47fc76fdaf946cc4488169710078e254bd": {
-          "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              3,
-              1
-            ],
-            "piece_id": "g8"
-          },
-          "steps_to_win": 5
-        },
-        "19bb6bb571d516724fc7c2eb9a0218ca418de9b35f3305adf221955a41de95f2": {
-          "action": {
-            "gate_id": "g_bottom",
-            "kind": "exit",
-            "piece_id": "g8"
-          },
-          "steps_to_win": 4
-        },
-        "19c389c8e782ebd4271a553510fbddceb44cc04b79340ed96d20b867c8f340b1": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              2,
-              0
-            ],
-            "piece_id": "b2"
-          },
-          "steps_to_win": 17
-        },
-        "22ecb9b96112dc521a3c50cf6eb95bec898712801fc5a70092aaf7f726c6ff3c": {
+        "9521e6529a6fb85e5bde1179bcf852c7a70997de8100ebb2202c514953044f81": {
           "action": {
             "gate_id": "g_left",
             "kind": "exit",
-            "piece_id": "r6"
+            "piece_id": "y5"
           },
-          "steps_to_win": 9
+          "steps_to_win": 35
         },
-        "36b305c5826e7ce324d8c8b2370e38b2e5e97c331cd803597a65d8d6fbc35f3b": {
+        "99ffafc851aaef48c93f133dbb5e38e03efba702603d9629ed0f4ad9fab2ae73": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 2
+        },
+        "9aa4ec2e07b5c873340df62a25af79b502a3033e506197d23ff9bed4c76182db": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              0,
+              2
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 46
+        },
+        "a19f102e817f760620969f259a1051151139640103d3584cf4c718880a3a10af": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              2,
+              5
+            ],
+            "piece_id": "g2"
+          },
+          "steps_to_win": 49
+        },
+        "a1a3dc4634c45b5e45a79fd199a5eef69c938a196165aec5cd89eaaf88470f37": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              5,
+              2
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 23
+        },
+        "a8070a588690b6cef3e262567f582dbc673df0d22a0649d15fe7f2d0eca41ddc": {
           "action": {
             "direction": "down",
             "kind": "move",
@@ -2577,127 +3387,31 @@
               2,
               2
             ],
-            "piece_id": "p5"
-          },
-          "steps_to_win": 18
-        },
-        "379914559283375761ad4639dbc97cc73851ed0a35ec1886ab8bccfc6e4408bf": {
-          "action": {
-            "direction": "right",
-            "kind": "move",
-            "landing": [
-              4,
-              0
-            ],
             "piece_id": "y4"
           },
-          "steps_to_win": 19
+          "steps_to_win": 33
         },
-        "3ab01228bb48977446cef6198838389c0ea70fa112d3d2b8f5032c90a35a256d": {
+        "b07eed112dfbc6ee51a63d389c972599d25ec43d63d274734b4eb8688a7e3a42": {
           "action": {
-            "direction": "left",
-            "kind": "move",
-            "landing": [
-              3,
-              0
-            ],
-            "piece_id": "y4"
-          },
-          "steps_to_win": 7
-        },
-        "3b6063d67b8d569cca61b1167f9e6b167333eb9f815627b725280e91e35740cc": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              3,
-              3
-            ],
-            "piece_id": "r6"
-          },
-          "steps_to_win": 10
-        },
-        "3ca67002a2e6f05e8760d8b8ccfd6785d2a78aee64822f9031569d53580c6053": {
-          "action": {
-            "gate_id": "g_top",
+            "gate_id": "g_bot",
             "kind": "exit",
-            "piece_id": "y4"
+            "piece_id": "b5"
           },
-          "steps_to_win": 6
+          "steps_to_win": 40
         },
-        "45196dbf9e1a36ae3748ba54b0d4c02cafdabbb71c131068fb8fdb2c92659db4": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              3,
-              2
-            ],
-            "piece_id": "r1"
-          },
-          "steps_to_win": 12
-        },
-        "5094c4e6cd4cef752d2a47a9f6d178423bccaf8e364d0e66fb98905d6b172d61": {
-          "action": {
-            "direction": "down",
-            "kind": "move",
-            "landing": [
-              3,
-              2
-            ],
-            "piece_id": "g3"
-          },
-          "steps_to_win": 20
-        },
-        "7286feddc08ab83879d729f315b8a3fd51fb0b3da63f303756912e0bdfed5c87": {
+        "b0844d2189f4554be7c10916499be5a3f546f380498abbce39577bf15ce09b92": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
               0,
-              0
-            ],
-            "piece_id": "b2"
-          },
-          "steps_to_win": 21
-        },
-        "8048e151f5dd57d20e5e71c0a4252927afb01bb4721879b70600dcc282c0d15d": {
-          "action": {
-            "direction": "up",
-            "kind": "move",
-            "landing": [
-              2,
               1
             ],
-            "piece_id": "p5"
-          },
-          "steps_to_win": 16
-        },
-        "8ca104be092eb51297aaa2568f1ab626bcd036e03e977636215f49a9eb28b031": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "b7"
-          },
-          "steps_to_win": 1
-        },
-        "9338b051ee6ec97bd55d0cce3b2f88a7eb931f28a98a3815f691a453c828d649": {
-          "action": {
-            "gate_id": "g_left",
-            "kind": "exit",
             "piece_id": "r1"
           },
-          "steps_to_win": 11
+          "steps_to_win": 54
         },
-        "a5f4f00115b8f5f832ba120d378b033c20d398333547ee0cd42ba03cbf4edbf7": {
-          "action": {
-            "gate_id": "g_right",
-            "kind": "exit",
-            "piece_id": "b2"
-          },
-          "steps_to_win": 3
-        },
-        "bcacfe57de25f915faeb112e7895ea313057a783883b199d6bb2e8323603e4fc": {
+        "b2fdbdf67b8a0e20f8d930c872434214102bb6ec9ca199ce0c85173f54fece6f": {
           "action": {
             "direction": "left",
             "kind": "move",
@@ -2705,41 +3419,695 @@
               1,
               0
             ],
-            "piece_id": "b2"
+            "piece_id": "b1"
           },
-          "steps_to_win": 14
+          "steps_to_win": 43
         },
-        "c5309aee3dbe87dc9e773cebd22e66d0486f5e1d28330d21e50ef7d9a0fde5da": {
+        "b85a17a86443b0eb66c2be019b47793cd3fc0e5050b4b8445ae4eb7f2adfa43f": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b1"
+          },
+          "steps_to_win": 42
+        },
+        "c40b5fcb88a8eaa557861e6d0070da7a1f1154e81c18aafb54c8397bd954cd14": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
+              4,
+              1
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 29
+        },
+        "c4769ceabcca8e7a65978c4ff7e81c1833d345c010439a7d3cf2b03810bc0739": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              0,
+              5
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 6
+        },
+        "c84c71235180db7624f077e4913daac3252c3d5a14ec0de88dec99f5592e4de3": {
+          "action": {
+            "gate_id": "g_right_l",
+            "kind": "exit",
+            "piece_id": "g4"
+          },
+          "steps_to_win": 58
+        },
+        "d1b0aa3e8d22fcf98989f849a2aba59ae3ba06e6a07b7703aaa07d9a9678b2bb": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
               3,
-              0
+              2
             ],
             "piece_id": "g3"
           },
-          "steps_to_win": 13
+          "steps_to_win": 25
         },
-        "deda1d0f4a3ae7ddd8c2196bd20fc517f44ce913bc59e492096c1b64a078d66f": {
+        "d3d6fa22cbe121d925a9ed50be706bdbb8ba4740bbe8eb9daa23faec921c32a2": {
+          "action": {
+            "gate_id": "g_right_u",
+            "kind": "exit",
+            "piece_id": "r2"
+          },
+          "steps_to_win": 14
+        },
+        "dc67be7b1ab49eedbb735a9fb37272c371fb181476b380b95e0fda655c090f0d": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y1"
+          },
+          "steps_to_win": 50
+        },
+        "ec47a73d6319dc2d4ccd5fe5ed1918849f503fcd426bbd3d02fb27f3fc4e16d7": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "b5"
+          },
+          "steps_to_win": 41
+        },
+        "ed4a80d56ef5c9e3752b1969121235774190db40041598a4bc279d80d3aa5fc3": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y4"
+          },
+          "steps_to_win": 32
+        },
+        "f1afc5cb165c99a19a59c3698d7ae3b35fe9804b640ae3dcb0c6444ac899e228": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              3,
+              1
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 30
+        },
+        "f7bf02f741c4bdc6a27af9c17166f2368438bb5dfcd8ecb796d362021e39af8f": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 56
+        },
+        "f99c8dc53da1429f7ba131df86baf3bb567f9123af6bd776ce538e63b066dadb": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "y1"
+          },
+          "steps_to_win": 57
+        },
+        "fb26c73a2ffcd555102c45f56c40f4e4a8a22f12ce6339c51ed070e7bfd67033": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              1,
+              1
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 3
+        },
+        "fcab47c4fdef642b503d563c14b3ff37ae5d79950d1e1523261edc99492bd3e3": {
           "action": {
             "direction": "up",
             "kind": "move",
             "landing": [
               2,
-              0
+              5
             ],
-            "piece_id": "b7"
+            "piece_id": "g5"
           },
-          "steps_to_win": 2
+          "steps_to_win": 8
+        }
+      }
+    },
+    "a40": {
+      "definition_digest": "89870482d53b5737a24c0fb670e056e0409202bf6b9820b57bd8d455b1ec689f",
+      "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+      "states": {
+        "0091221eb52f1f52ba86a5648a40dede0a94fbd5b3a5be1951d6c829d6d932a3": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 13
         },
-        "fa6ca88ee14c9cc99678e445ddff9ada13df8a1f761780c3769e34752a41575d": {
+        "0460d04beaf394c71a17131f400378f74d8187d983b05abc26f25fcccbbeff25": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              1
+            ],
+            "piece_id": "r4"
+          },
+          "steps_to_win": 36
+        },
+        "0914277235b30e7db9dd4b603fd6579c6bcfd71d427cde5d6f455e1ef344d9b2": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              1,
+              1
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 50
+        },
+        "138ccf6d5ccb173d52bd717d3320e32ac6272308801ecd936e7c8567a2f00509": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              1
+            ],
+            "piece_id": "g2"
+          },
+          "steps_to_win": 7
+        },
+        "1a5f33965c0ae392515184980a0a677da716131f3848e3d95b1aa1d8adb25afa": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              5,
+              4
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 18
+        },
+        "209f420eecd138751f227e79d074fa3e233f7bb92221e88cd8c611d08f058f00": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "g4"
+          },
+          "steps_to_win": 39
+        },
+        "28073f641d6f170d66ebc818dd88d62c1c7e062f48dd371d686b0f1f98f7d755": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b4"
+          },
+          "steps_to_win": 22
+        },
+        "2eca1e06f726168ae05c6ade76784dbf64761c6b2eddccf56b967e18dc128b49": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              5,
+              2
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 42
+        },
+        "318e3713f842e6e249fe5e750094d28de3ce011c82a9fda95e10c3836f919f5c": {
           "action": {
             "gate_id": "g_left",
             "kind": "exit",
-            "piece_id": "p5"
+            "piece_id": "y1"
+          },
+          "steps_to_win": 12
+        },
+        "3e4dee5f511cbbb93366626a0d4cc586817e3a1eb8ce174279afde0d9878e23f": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "g4"
+          },
+          "steps_to_win": 38
+        },
+        "43505c7429713d6788b545e76403356f7964e2b6254b321d9f994d7d04e9dda9": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b2"
+          },
+          "steps_to_win": 30
+        },
+        "43dd528f74f0992c4decb5971ac230fecc86f4899e59758571a99f2b86f54bda": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 19
+        },
+        "43dee8a8352840a108491552f873691c06368f405678f47960bbafc8965682bc": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r4"
+          },
+          "steps_to_win": 35
+        },
+        "442949cbba42c49adb21071dd6ea5218e0fcb093a29e6bb9b604a4a0b1734215": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y4"
+          },
+          "steps_to_win": 40
+        },
+        "4c4d286f3babcf97c93339eba5898dd4fc12424f234f5de9da3f183c221d1fe3": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "b2"
+          },
+          "steps_to_win": 31
+        },
+        "5571c80bf7d763dd9f429c8bc6e551140effaada5a5f17b5de78449807ea79e9": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 11
+        },
+        "572ecbb12beec96311f67228476789d91af6db86efe98331d9f02ffae99124b1": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b1"
+          },
+          "steps_to_win": 32
+        },
+        "58169cf2fa77cfebe32f41d44dae6e51fac7b8de02aeeedc0d069cd48342164c": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "g4"
+          },
+          "steps_to_win": 48
+        },
+        "5f437edffc26e50e6874edfa2908543ca475b13f23e1f7e85066832d3b399a93": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              2,
+              1
+            ],
+            "piece_id": "g2"
+          },
+          "steps_to_win": 8
+        },
+        "6236e274c967b3be2311b6f51d4e93312007d42645e90c737b94690e63790b25": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              1,
+              4
+            ],
+            "piece_id": "y2"
+          },
+          "steps_to_win": 45
+        },
+        "66f4101dbf78d27510227cd88073dae87e3daa0b5f66467bb756bdc52a809f58": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              2,
+              5
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 43
+        },
+        "73aaa09c75a27db3823e9a05393c7db78c7bd21656117b5fa9bcac1266d07bce": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r5"
+          },
+          "steps_to_win": 20
+        },
+        "749b110fb47325ac630a9c0610604f92096b486420ac01f66fcf9ad5671d5eba": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              5
+            ],
+            "piece_id": "r5"
+          },
+          "steps_to_win": 21
+        },
+        "76afd34169656e3bfa530765b298518dd4ffcd0b901afc942481ab5996bee212": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              5
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 27
+        },
+        "793c885c1ef59dcaf445b48aaaf284e48d334e515f6f1515951858cd84a4ae5e": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              1
+            ],
+            "piece_id": "b4"
+          },
+          "steps_to_win": 23
+        },
+        "7ee983ae7bd455cc9e5cebbc0419c3f04910de2dd4f672ee741e949d1ed16943": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "g2"
+          },
+          "steps_to_win": 6
+        },
+        "836d4a9d0cb792cf03ddf088ca1409faf662425c4d2ca643311b201c1bf956c9": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              4,
+              5
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 41
+        },
+        "893366c7b5e289ac51594b07acf0bb65f5523bafaf366cffe3cf9f153adced12": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              3,
+              1
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 2
+        },
+        "8a3cf9e43f445b2910e713181c886ff9e6d37744ad0eaedd5ad5b2ea83e5c772": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "g1"
           },
           "steps_to_win": 15
+        },
+        "8c4bbaa803fabd9cda787fe90a078f4c59d3d4e88f383ef4aaae6bf7d0587e95": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "b3"
+          },
+          "steps_to_win": 25
+        },
+        "9d5d8c20cb3551d96c09ffeae615055179781e8f6bccb5c778d7f63038f8aadd": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "r2"
+          },
+          "steps_to_win": 29
+        },
+        "a457a39186965560989f7b95ab0d525b748064efdf9862e2b18f643753fb3d86": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 16
+        },
+        "a6429f389c1971957e5c7bc69b8d98542654267c3927bfc8208b7ac9da7f5b24": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r2"
+          },
+          "steps_to_win": 28
+        },
+        "a75e9f50f096e98eaef48a2b7f09be9d6ac8fbb8239b22b872eca686df46682f": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r3"
+          },
+          "steps_to_win": 26
+        },
+        "a9816eea6e2657695e5ad085df096d121a771632781de528cda813f6acff4838": {
+          "action": {
+            "gate_id": "g_top",
+            "kind": "exit",
+            "piece_id": "r1"
+          },
+          "steps_to_win": 1
+        },
+        "ae07a98831e21f00890362bf0af30edbb3c4c38484371b3423b779444fe9a65d": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 10
+        },
+        "c31421c972e29b75454968dc08eec70a50eaf9ca3b574067a552d62760aee364": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "g1"
+          },
+          "steps_to_win": 17
+        },
+        "c4a713f52baa720e36af3bef11da0f3255ab43e93ad998bbc3b1391da9e088bd": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "g3"
+          },
+          "steps_to_win": 9
+        },
+        "c7a070be35210cb42addf08f4d9145e20f553d82a456ebe9503732d43b12e372": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y2"
+          },
+          "steps_to_win": 44
+        },
+        "cccc9c03159d10fc80d3ccfe230e0d9b0f022158654d0c013a1bfb694d2f8c01": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              4,
+              4
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 4
+        },
+        "cdd4e0ff35e81081fbbf7821eb1c548b9005a2e99952b871d0da73a13c2a71d6": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              1,
+              2
+            ],
+            "piece_id": "g3"
+          },
+          "steps_to_win": 14
+        },
+        "d5e449ace03dafaccfe728b67f5ee295311bdf6cb9dba62d4007549a481cb0b7": {
+          "action": {
+            "direction": "right",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "y3"
+          },
+          "steps_to_win": 49
+        },
+        "d6340da2947ca350019cf4ea7de6831717483122541a8739f6401a164b7549a3": {
+          "action": {
+            "gate_id": "g_bot",
+            "kind": "exit",
+            "piece_id": "b3"
+          },
+          "steps_to_win": 24
+        },
+        "e04387fbcc98b175eb2253128ddd51f842f2be88aa60b0b388c4cbb9ae01f657": {
+          "action": {
+            "direction": "left",
+            "kind": "move",
+            "landing": [
+              3,
+              5
+            ],
+            "piece_id": "r3"
+          },
+          "steps_to_win": 33
+        },
+        "e2813b5c857d15e0c57da392b9d8a4a57af480dde0e71d41d1bba98ee56a650e": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              2,
+              4
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 34
+        },
+        "e82ea6f2f65c0a9581ea6ee24e71c38a008271b4d9b515dca20c12a9244b8c28": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              4,
+              1
+            ],
+            "piece_id": "r1"
+          },
+          "steps_to_win": 3
+        },
+        "e87070ab146916070cd225d8fdf94936a8f4af2e08744ce0cfac122e9e40710c": {
+          "action": {
+            "gate_id": "g_right",
+            "kind": "exit",
+            "piece_id": "g2"
+          },
+          "steps_to_win": 5
+        },
+        "f39683c7276d61174f6452ef44ba376e3799e759a679e21e4dcd5a13bf96a3b9": {
+          "action": {
+            "gate_id": "g_left",
+            "kind": "exit",
+            "piece_id": "y3"
+          },
+          "steps_to_win": 46
+        },
+        "f443e1a3712b6636d8b972eafd77e2b529e8165cd00e37b131e0bb64c124b928": {
+          "action": {
+            "direction": "down",
+            "kind": "move",
+            "landing": [
+              4,
+              2
+            ],
+            "piece_id": "b1"
+          },
+          "steps_to_win": 37
+        },
+        "fc91c824c2f308f9a216e4d2676b924e5ca2066992b7609466856b94b52e28ab": {
+          "action": {
+            "direction": "up",
+            "kind": "move",
+            "landing": [
+              1,
+              3
+            ],
+            "piece_id": "g4"
+          },
+          "steps_to_win": 47
         }
       }
     },
