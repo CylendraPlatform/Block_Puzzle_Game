@@ -8,7 +8,16 @@ const WORLD_ARTS := [
 	"res://assets/art08/worlds/world2_harbor.png",
 	"res://assets/art08/worlds/world3_observatory.png",
 ]
-const WORLD_NAMES := ["Sunlit Workshop", "Coastal Harbor", "Twilight Observatory"]
+const WORLD_NAMES := [
+	"Sunlit Workshop",
+	"Coastal Harbor",
+	"Twilight Observatory",
+	"Bottleneck Mastery",
+	"Interdependent Paths",
+	"Multi-Step Mastery",
+]
+
+static var _sticky_world_idx: int = -1
 ## Exact normalized node positions from PT-05D-A SCREEN_LAYOUTS.json (360x800 reference).
 const NODE_POS_REF := [
 	Vector2(70, 642), Vector2(158, 674), Vector2(246, 634), Vector2(230, 554),
@@ -134,6 +143,8 @@ func refresh() -> void:
 			page.add_child(node)
 		global_offset += levels.size()
 
+	if _sticky_world_idx >= 0:
+		target_world = _sticky_world_idx
 	_world_idx = clampi(target_world, 0, maxi(0, _chapters.size() - 1))
 	_apply_world_view()
 
@@ -221,6 +232,8 @@ func _build_shell() -> void:
 	var title_panel: PanelContainer = title_info["panel"]
 	title_panel.custom_minimum_size = Vector2(260.0 * s, 60.0 * s)
 	_world_title_lbl = title_info["title"]
+	_world_title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_world_title_lbl.custom_minimum_size = Vector2(220.0 * s, 0.0)
 	_world_sub_lbl = title_info["subtitle"]
 	root_col.add_child(title_panel)
 
@@ -347,6 +360,7 @@ func _switch_world(delta: int) -> void:
 	var next := clampi(_world_idx + delta, 0, maxi(0, _chapters.size() - 1))
 	if next != _world_idx:
 		_world_idx = next
+		_sticky_world_idx = _world_idx
 		_apply_world_view()
 
 func _grad_tex(top: Color, bot: Color) -> GradientTexture2D:
@@ -403,6 +417,12 @@ func _on_level_pressed(lid: String) -> void:
 	var pt07_open := _is_diag_level_open(lid)
 	if _store == null or (not pt07_open and not CampaignProgress.is_level_playable(_store, CampaignCatalog.COMMERCIAL, _chapters, lid)):
 		return
+	_sticky_world_idx = _world_idx
+	for ch_idx in _chapters.size():
+		for lv in (_chapters[ch_idx].get("levels", []) as Array):
+			if str((lv as Dictionary).get("id", "")) == lid:
+				_sticky_world_idx = ch_idx
+				break
 	if Settings:
 		Settings.custom_level = null
 	if GameLaunch.commercial(lid):
@@ -414,5 +434,6 @@ func _on_resume() -> void:
 	_on_level_pressed(_resume_id)
 
 func _on_back() -> void:
+	_sticky_world_idx = -1
 	GameLaunch.clear()
 	GameRoute.go(get_tree(), GameRoute.MENU_SCENE)

@@ -1,18 +1,14 @@
 {
   "schema_version": 2,
   "id": "a33",
-  "name": "Observatory Cross",
+  "name": "Split Corridor",
   "board": {
-    "cols": 8,
-    "rows": 8,
+    "cols": 7,
+    "rows": 7,
     "walls": [
       [
-        2,
-        5
-      ],
-      [
-        5,
-        5
+        1,
+        3
       ]
     ],
     "voids": [
@@ -21,64 +17,28 @@
         0
       ],
       [
-        1,
-        0
-      ],
-      [
-        0,
-        1
-      ],
-      [
-        1,
-        1
-      ],
-      [
         6,
         0
-      ],
-      [
-        7,
-        0
-      ],
-      [
-        6,
-        1
-      ],
-      [
-        7,
-        1
       ],
       [
         0,
         6
       ],
       [
-        1,
-        6
-      ],
-      [
-        0,
-        7
-      ],
-      [
-        1,
-        7
-      ],
-      [
         6,
         6
       ],
       [
-        7,
-        6
+        3,
+        2
       ],
       [
-        6,
-        7
+        3,
+        3
       ],
       [
-        7,
-        7
+        3,
+        4
       ]
     ]
   },
@@ -92,13 +52,13 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        2,
-        0
+        6,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -117,76 +77,8 @@
         ]
       ],
       "pos": [
-        4,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p3",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        4,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y1",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ],
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "pos": [
         2,
-        2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b3",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "pos": [
-        4,
-        2
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -200,13 +92,13 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        4,
-        4
+        0,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -220,37 +112,17 @@
           0
         ],
         [
-          0,
-          1
+          1,
+          0
         ],
         [
-          0,
-          2
+          2,
+          0
         ]
       ],
       "pos": [
         0,
-        2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y3",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "pos": [
-        1,
-        2
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -262,18 +134,22 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        1,
-        4
+        4,
+        5
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "b4",
-      "color": "blue",
+      "id": "g2",
+      "color": "green",
       "cells": [
         [
           0,
@@ -285,8 +161,28 @@
         ]
       ],
       "pos": [
-        7,
-        2
+        2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -306,14 +202,14 @@
       ],
       "pos": [
         6,
-        3
+        1
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "y4",
-      "color": "yellow",
+      "id": "b3",
+      "color": "blue",
       "cells": [
         [
           0,
@@ -325,14 +221,14 @@
         ]
       ],
       "pos": [
-        7,
-        4
+        5,
+        0
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "g2",
+      "id": "g3",
       "color": "green",
       "cells": [
         [
@@ -340,33 +236,17 @@
           0
         ],
         [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        3,
-        5
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b2",
-      "color": "blue",
-      "cells": [
-        [
           0,
-          0
+          1
         ],
         [
-          1,
-          0
+          0,
+          2
         ]
       ],
       "pos": [
-        2,
-        6
+        5,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -380,20 +260,20 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        2,
-        7
+        4,
+        3
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "y2",
-      "color": "yellow",
+      "id": "p3",
+      "color": "purple",
       "cells": [
         [
           0,
@@ -405,8 +285,84 @@
         ]
       ],
       "pos": [
+        5,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b4",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "pos": [
+        1,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r4",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "p4",
+      "color": "purple",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g4",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
         4,
-        7
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -414,102 +370,52 @@
   ],
   "gates": [
     {
-      "id": "g_top",
+      "id": "g_top_l",
       "side": "top",
-      "lo": 2,
-      "hi": 5,
+      "lo": 1,
+      "hi": 3,
       "accept": [
-        "yellow"
+        "blue"
       ],
       "initial_state": "open"
     },
     {
-      "id": "g_right",
-      "side": "right",
-      "lo": 2,
-      "hi": 5,
+      "id": "g_top_r",
+      "side": "top",
+      "lo": 4,
+      "hi": 6,
       "accept": [
         "red"
       ],
       "initial_state": "open"
     },
     {
-      "id": "g_left",
-      "side": "left",
-      "lo": 2,
-      "hi": 5,
-      "accept": [
-        "purple"
-      ],
-      "initial_state": "locked",
-      "counter": {
-        "remaining": 2
-      }
-    },
-    {
       "id": "g_bot",
       "side": "bottom",
       "lo": 2,
-      "hi": 5,
+      "hi": 4,
       "accept": [
-        "green",
-        "blue"
+        "green"
       ],
-      "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "y1"
-      }
-    }
-  ],
-  "blockers": [
-    {
-      "id": "blk_top",
-      "cell": [
-        3,
-        1
-      ]
-    }
-  ],
-  "triggers": [
-    {
-      "id": "t_blk",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk_top"
-      }
+      "initial_state": "open"
     },
     {
-      "id": "t_c1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r2"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "g_left"
-      }
-    },
-    {
-      "id": "t_c2",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b1"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "g_left"
-      }
+      "id": "g_right",
+      "side": "right",
+      "lo": 1,
+      "hi": 3,
+      "accept": [
+        "purple"
+      ],
+      "initial_state": "open"
     }
   ],
+  "blockers": [],
+  "triggers": [],
   "goals": {
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 48
+    "par": 41
   }
 }
