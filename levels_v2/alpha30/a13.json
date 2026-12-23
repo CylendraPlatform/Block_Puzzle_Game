@@ -1,22 +1,55 @@
 {
   "schema_version": 2,
   "id": "a13",
-  "name": "Tide Counter",
+  "name": "Beacon Channel",
   "board": {
-    "cols": 6,
+    "cols": 7,
     "rows": 6,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        2,
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
         2
       ],
       [
         3,
-        4
+        3
       ]
     ]
   },
   "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
     {
       "id": "b1",
       "color": "blue",
@@ -24,27 +57,15 @@
         [
           0,
           0
-        ]
-      ],
-      "pos": [
-        3,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b2",
-      "color": "blue",
-      "cells": [
+        ],
         [
-          0,
+          1,
           0
         ]
       ],
       "pos": [
         4,
-        2
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -62,6 +83,26 @@
           0
         ],
         [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        5,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
           0,
           1
         ],
@@ -71,18 +112,22 @@
         ]
       ],
       "pos": [
-        0,
-        0
+        3,
+        4
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "r1",
+      "id": "r2",
       "color": "red",
       "cells": [
         [
           0,
+          0
+        ],
+        [
+          1,
           0
         ],
         [
@@ -91,15 +136,15 @@
         ]
       ],
       "pos": [
-        2,
-        0
+        1,
+        2
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "y1",
-      "color": "yellow",
+      "id": "b2",
+      "color": "blue",
       "cells": [
         [
           0,
@@ -118,15 +163,11 @@
       "reveal": "visible"
     },
     {
-      "id": "p1",
-      "color": "purple",
+      "id": "g2",
+      "color": "green",
       "cells": [
         [
           0,
-          0
-        ],
-        [
-          1,
           0
         ],
         [
@@ -136,14 +177,14 @@
       ],
       "pos": [
         0,
-        3
+        1
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "r2",
-      "color": "red",
+      "id": "y2",
+      "color": "yellow",
       "cells": [
         [
           0,
@@ -155,7 +196,7 @@
         ]
       ],
       "pos": [
-        3,
+        5,
         5
       ],
       "required": true,
@@ -164,10 +205,20 @@
   ],
   "gates": [
     {
+      "id": "gr",
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
       "id": "gb",
       "side": "left",
-      "lo": 3,
-      "hi": 4,
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -175,44 +226,21 @@
     },
     {
       "id": "gg",
-      "side": "bottom",
-      "lo": 4,
-      "hi": 5,
+      "side": "top",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "green"
-      ],
-      "initial_state": "locked",
-      "counter": {
-        "remaining": 2
-      }
-    },
-    {
-      "id": "gr",
-      "side": "top",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "red"
       ],
       "initial_state": "open"
     },
     {
       "id": "gy",
-      "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
@@ -221,31 +249,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 14,
-    "prompt": "Guide both blue buoys across the yard to drop the tide gate."
+    "par": 25
   },
-  "triggers": [
-    {
-      "id": "t1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b1"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "gg"
-      }
-    },
-    {
-      "id": "t2",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b2"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "gg"
-      }
-    }
-  ]
+  "blockers": [],
+  "triggers": []
 }

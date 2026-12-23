@@ -1,14 +1,19 @@
 {
   "schema_version": 2,
   "id": "a11",
-  "name": "Harbor Latch",
+  "name": "Harbor Lock",
   "board": {
     "cols": 6,
     "rows": 6,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        2,
-        2
+        0,
+        0
+      ],
+      [
+        5,
+        0
       ]
     ]
   },
@@ -28,7 +33,7 @@
       ],
       "pos": [
         2,
-        0
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -42,12 +47,12 @@
           0
         ],
         [
-          0,
-          1
+          1,
+          0
         ]
       ],
       "pos": [
-        1,
+        0,
         1
       ],
       "required": true,
@@ -62,7 +67,43 @@
           0
         ],
         [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        1,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
           1,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
           0
         ],
         [
@@ -78,8 +119,8 @@
       "reveal": "visible"
     },
     {
-      "id": "y1",
-      "color": "yellow",
+      "id": "g2",
+      "color": "green",
       "cells": [
         [
           0,
@@ -88,43 +129,39 @@
         [
           1,
           0
-        ]
-      ],
-      "pos": [
-        3,
-        4
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
+        ],
         [
-          0,
-          0
+          1,
+          1
         ]
       ],
       "pos": [
         0,
-        0
+        2
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "b2",
-      "color": "blue",
+      "id": "r3",
+      "color": "red",
       "cells": [
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        5,
-        5
+        2,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -134,8 +171,8 @@
     {
       "id": "gr",
       "side": "left",
-      "lo": 3,
-      "hi": 4,
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -150,38 +187,17 @@
         "blue"
       ],
       "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "r1"
+      "counter": {
+        "remaining": 1
       }
     },
     {
       "id": "gg",
       "side": "top",
-      "lo": 0,
-      "hi": 2,
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "green"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gy",
-      "side": "left",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "bottom",
-      "lo": 4,
-      "hi": 5,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
@@ -190,7 +206,20 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 12,
-    "prompt": "Route the red barge down to unlatch the blue harbor gate."
-  }
+    "par": 17
+  },
+  "blockers": [],
+  "triggers": [
+    {
+      "id": "t1",
+      "when": {
+        "event": "piece_exited",
+        "piece_id": "r1"
+      },
+      "effect": {
+        "type": "decrement_counter",
+        "gate_id": "gb"
+      }
+    }
+  ]
 }

@@ -942,101 +942,56 @@
   },
   {
     "id": "a11",
-    "name": "Harbor Latch",
+    "name": "Harbor Lock",
     "path": "res://levels_v2/alpha30/a11.json",
     "board": "6x6",
-    "playable_cells": 35,
-    "walls": 1,
-    "pieces": 6,
+    "playable_cells": 34,
+    "walls": 0,
+    "voids": 2,
+    "pieces": 7,
     "shape_diversity": 4,
-    "occupancy": 0.31,
-    "gates": 5,
+    "occupancy": 0.471,
+    "gates": 3,
     "init_exits": 0,
     "mechanics": [
-      "unlock_when"
+      "voids",
+      "locked_gate",
+      "triggers"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 16,
+    "verified_solution_steps": 17,
     "non_exit_moves": 10,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 809,
-    "ms": 163,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 1043,
+    "ms": 167,
     "witness": [
       [
         "move",
         "r1",
         "right",
-        3,
-        0
-      ],
-      [
-        "move",
-        "r1",
-        "down",
-        3,
-        3
+        4,
+        1
       ],
       [
         "move",
         "g1",
-        "down",
-        0,
+        "right",
+        2,
         4
       ],
       [
-        "exit",
-        "r1",
-        "gr"
-      ],
-      [
         "move",
-        "b2",
-        "up",
-        5,
-        3
-      ],
-      [
-        "exit",
-        "b2",
-        "gb"
-      ],
-      [
-        "move",
-        "p1",
-        "right",
-        5,
-        0
-      ],
-      [
-        "exit",
-        "p1",
-        "gp"
-      ],
-      [
-        "move",
-        "y1",
-        "up",
+        "r2",
+        "down",
         3,
-        0
-      ],
-      [
-        "exit",
-        "y1",
-        "gy"
+        4
       ],
       [
         "move",
-        "b1",
-        "up",
-        1,
-        0
-      ],
-      [
-        "move",
-        "b1",
+        "r3",
         "right",
-        2,
-        0
+        4,
+        2
       ],
       [
         "exit",
@@ -1045,58 +1000,133 @@
       ],
       [
         "move",
-        "b1",
+        "g2",
         "right",
-        3,
-        0
+        2,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        4,
+        2
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
       ],
       [
         "move",
         "b1",
         "down",
-        3,
+        0,
         2
       ],
       [
         "exit",
         "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        3,
+        3
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "up",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "b2",
         "gb"
       ]
     ]
   },
   {
     "id": "a12",
-    "name": "Double Latch",
+    "name": "Tidepool Crossing",
     "path": "res://levels_v2/alpha30/a12.json",
     "board": "6x6",
-    "playable_cells": 34,
-    "walls": 2,
+    "playable_cells": 33,
+    "walls": 0,
+    "voids": 3,
     "pieces": 7,
     "shape_diversity": 4,
-    "occupancy": 0.35,
-    "gates": 5,
+    "occupancy": 0.485,
+    "gates": 3,
     "init_exits": 0,
     "mechanics": [
-      "unlock_when"
+      "voids"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 17,
-    "non_exit_moves": 10,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 8900,
-    "ms": 912,
+    "verified_solution_steps": 24,
+    "non_exit_moves": 17,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 1248,
+    "ms": 155,
     "witness": [
       [
         "move",
-        "p1",
+        "b1",
         "right",
-        1,
+        4,
+        4
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        0,
         5
       ],
       [
+        "move",
+        "r3",
+        "right",
+        2,
+        3
+      ],
+      [
         "exit",
-        "r1",
+        "r3",
         "gr"
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        4,
+        3
       ],
       [
         "exit",
@@ -1105,22 +1135,88 @@
       ],
       [
         "move",
-        "r2",
-        "left",
+        "r1",
+        "down",
         0,
-        0
+        3
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        2,
+        3
       ],
       [
         "exit",
-        "r2",
+        "r1",
         "gr"
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        4,
+        0
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        4,
+        2
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        4,
+        1
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "r2",
+        "up",
+        2,
+        0
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        0,
+        1
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        4,
+        3
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        3
       ],
       [
         "move",
         "b2",
         "up",
-        3,
-        1
+        1,
+        2
       ],
       [
         "exit",
@@ -1129,136 +1225,94 @@
       ],
       [
         "move",
-        "y1",
+        "r2",
         "right",
+        3,
+        0
+      ],
+      [
+        "move",
+        "r2",
+        "down",
         3,
         3
       ],
       [
         "move",
-        "y1",
-        "down",
-        3,
-        5
-      ],
-      [
-        "exit",
-        "y1",
-        "gy"
-      ],
-      [
-        "move",
-        "p1",
-        "right",
-        2,
-        5
-      ],
-      [
-        "move",
-        "p1",
-        "up",
-        2,
-        1
-      ],
-      [
-        "exit",
-        "p1",
-        "gp"
-      ],
-      [
-        "move",
-        "g1",
+        "r2",
         "left",
         2,
         3
       ],
       [
-        "move",
-        "g1",
-        "up",
-        2,
-        1
-      ],
-      [
-        "move",
-        "g1",
-        "right",
-        3,
-        1
-      ],
-      [
         "exit",
-        "g1",
-        "gg"
+        "r2",
+        "gr"
       ]
     ]
   },
   {
     "id": "a13",
-    "name": "Tide Counter",
+    "name": "Beacon Channel",
     "path": "res://levels_v2/alpha30/a13.json",
-    "board": "6x6",
-    "playable_cells": 34,
-    "walls": 2,
-    "pieces": 7,
+    "board": "7x6",
+    "playable_cells": 38,
+    "walls": 0,
+    "voids": 4,
+    "pieces": 8,
     "shape_diversity": 5,
-    "occupancy": 0.44,
-    "gates": 5,
+    "occupancy": 0.526,
+    "gates": 4,
     "init_exits": 0,
     "mechanics": [
-      "counter"
+      "voids"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 17,
-    "non_exit_moves": 10,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 235,
-    "ms": 30,
+    "verified_solution_steps": 25,
+    "non_exit_moves": 17,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 996,
+    "ms": 153,
     "witness": [
       [
         "move",
         "b1",
-        "down",
+        "left",
         3,
-        3
-      ],
-      [
-        "move",
-        "p1",
-        "down",
-        0,
-        4
-      ],
-      [
-        "exit",
-        "b1",
-        "gb"
-      ],
-      [
-        "move",
-        "b2",
-        "down",
-        4,
-        3
-      ],
-      [
-        "exit",
-        "b2",
-        "gb"
+        1
       ],
       [
         "move",
         "g1",
-        "down",
-        0,
-        2
+        "up",
+        5,
+        1
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        5,
+        3
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        4,
+        4
       ],
       [
         "move",
         "r1",
-        "left",
-        1,
-        0
+        "right",
+        2,
+        4
       ],
       [
         "exit",
@@ -1266,30 +1320,101 @@
         "gr"
       ],
       [
+        "move",
+        "r2",
+        "down",
+        1,
+        3
+      ],
+      [
+        "move",
+        "g2",
+        "right",
+        2,
+        1
+      ],
+      [
         "exit",
-        "y1",
-        "gy"
+        "g2",
+        "gg"
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        1,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "move",
+        "r2",
+        "down",
+        1,
+        4
+      ],
+      [
+        "move",
+        "r2",
+        "right",
+        2,
+        4
+      ],
+      [
+        "exit",
+        "r2",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        0
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        1,
+        2
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        4,
+        1
       ],
       [
         "move",
         "g1",
         "up",
-        0,
-        0
-      ],
-      [
-        "move",
-        "g1",
-        "right",
         4,
         0
       ],
       [
         "move",
-        "r2",
+        "g1",
         "left",
         2,
-        5
+        0
       ],
       [
         "exit",
@@ -1298,62 +1423,59 @@
       ],
       [
         "move",
-        "p1",
+        "y1",
         "up",
-        0,
-        0
+        4,
+        2
       ],
       [
         "exit",
-        "p1",
-        "gp"
-      ],
-      [
-        "move",
-        "r2",
-        "left",
-        0,
-        5
-      ],
-      [
-        "exit",
-        "r2",
-        "gr"
+        "y1",
+        "gy"
       ]
     ]
   },
   {
     "id": "a14",
-    "name": "Breakwater",
+    "name": "Breakwater Basin",
     "path": "res://levels_v2/alpha30/a14.json",
-    "board": "7x7",
-    "playable_cells": 47,
-    "walls": 2,
+    "board": "6x7",
+    "playable_cells": 38,
+    "walls": 0,
+    "voids": 4,
     "pieces": 8,
-    "shape_diversity": 5,
-    "occupancy": 0.34,
-    "gates": 5,
-    "init_exits": 1,
+    "shape_diversity": 4,
+    "occupancy": 0.5,
+    "gates": 4,
+    "init_exits": 0,
     "mechanics": [
-      "counter",
-      "unlock_when"
+      "voids"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 16,
-    "non_exit_moves": 8,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 209,
-    "ms": 59,
+    "verified_solution_steps": 25,
+    "non_exit_moves": 17,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 2496,
+    "ms": 409,
     "witness": [
       [
-        "exit",
+        "move",
         "g1",
-        "gg"
+        "left",
+        0,
+        5
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        0,
+        3
       ],
       [
         "move",
         "r2",
-        "down",
+        "left",
         2,
         4
       ],
@@ -1364,22 +1486,67 @@
       ],
       [
         "move",
-        "b2",
+        "y1",
         "up",
-        4,
-        4
+        0,
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        1,
+        1
+      ],
+      [
+        "move",
+        "g1",
+        "up",
+        0,
+        2
       ],
       [
         "exit",
-        "p1",
-        "gp"
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        1,
+        5
       ],
       [
         "move",
         "g2",
         "left",
+        3,
+        5
+      ],
+      [
+        "exit",
+        "b1",
+        "gb"
+      ],
+      [
+        "exit",
+        "b2",
+        "gb"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
         4,
-        6
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "right",
+        2,
+        1
       ],
       [
         "exit",
@@ -1388,15 +1555,41 @@
       ],
       [
         "move",
-        "r1",
+        "y2",
+        "left",
+        0,
+        5
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        0,
+        1
+      ],
+      [
+        "move",
+        "y2",
         "right",
-        1,
-        0
+        2,
+        1
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
       ],
       [
         "move",
         "r1",
         "down",
+        4,
+        4
+      ],
+      [
+        "move",
+        "r1",
+        "left",
         1,
         4
       ],
@@ -1406,35 +1599,18 @@
         "gr"
       ],
       [
-        "exit",
-        "b1",
-        "gb"
-      ],
-      [
         "move",
-        "b2",
-        "up",
-        4,
-        3
-      ],
-      [
-        "move",
-        "b2",
+        "g2",
         "left",
         1,
-        3
-      ],
-      [
-        "exit",
-        "b2",
-        "gb"
+        5
       ],
       [
         "move",
         "g2",
         "up",
-        4,
-        1
+        1,
+        2
       ],
       [
         "exit",
@@ -1445,35 +1621,47 @@
   },
   {
     "id": "a15",
-    "name": "Driftwood Pier",
+    "name": "Seawall Nexus",
     "path": "res://levels_v2/alpha30/a15.json",
-    "board": "6x6",
-    "playable_cells": 35,
-    "walls": 1,
-    "pieces": 7,
-    "shape_diversity": 4,
-    "occupancy": 0.34,
-    "gates": 5,
-    "init_exits": 3,
+    "board": "7x7",
+    "playable_cells": 43,
+    "walls": 0,
+    "voids": 6,
+    "pieces": 10,
+    "shape_diversity": 5,
+    "occupancy": 0.488,
+    "gates": 4,
+    "init_exits": 0,
     "mechanics": [
-      "blocker"
+      "voids"
     ],
     "status": "SOLVED",
-    "verified_solution_steps": 10,
-    "non_exit_moves": 3,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 50,
-    "ms": 5,
+    "verified_solution_steps": 35,
+    "non_exit_moves": 25,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 4306,
+    "ms": 789,
     "witness": [
       [
-        "exit",
+        "move",
         "r1",
-        "gr"
+        "right",
+        2,
+        2
       ],
       [
-        "exit",
-        "y1",
-        "gy"
+        "move",
+        "r2",
+        "up",
+        0,
+        1
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        0,
+        3
       ],
       [
         "exit",
@@ -1481,21 +1669,37 @@
         "gb"
       ],
       [
-        "exit",
-        "g1",
-        "gg"
+        "move",
+        "b3",
+        "up",
+        1,
+        3
       ],
       [
         "exit",
-        "p1",
-        "gp"
+        "b3",
+        "gb"
       ],
       [
         "move",
         "r2",
+        "down",
+        0,
+        4
+      ],
+      [
+        "move",
+        "g2",
         "up",
+        3,
+        3
+      ],
+      [
+        "move",
+        "r2",
+        "right",
         2,
-        0
+        4
       ],
       [
         "exit",
@@ -1504,22 +1708,164 @@
       ],
       [
         "move",
-        "b2",
-        "up",
-        4,
+        "r1",
+        "left",
+        0,
         2
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        5
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        2,
+        5
+      ],
+      [
+        "exit",
+        "r1",
+        "gr"
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        0,
+        1
       ],
       [
         "move",
         "b2",
         "left",
+        2,
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        5,
+        2
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        3,
+        2
+      ],
+      [
+        "exit",
+        "y2",
+        "gy"
+      ],
+      [
+        "move",
+        "r3",
+        "down",
         0,
+        5
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        2,
+        5
+      ],
+      [
+        "exit",
+        "r3",
+        "gr"
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        1,
+        1
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        1,
         2
       ],
       [
         "exit",
         "b2",
         "gb"
+      ],
+      [
+        "move",
+        "g1",
+        "up",
+        4,
+        5
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        0,
+        5
+      ],
+      [
+        "move",
+        "g1",
+        "up",
+        0,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
+      ],
+      [
+        "move",
+        "g2",
+        "up",
+        3,
+        1
+      ],
+      [
+        "move",
+        "g2",
+        "right",
+        5,
+        1
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        5,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "gg"
       ]
     ]
   },

@@ -1,13 +1,34 @@
 {
   "schema_version": 2,
   "id": "a15",
-  "name": "Driftwood Pier",
+  "name": "Seawall Nexus",
   "board": {
-    "cols": 6,
-    "rows": 6,
-    "walls": [
+    "cols": 7,
+    "rows": 7,
+    "walls": [],
+    "voids": [
       [
-        1,
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
         3
       ]
     ]
@@ -20,31 +41,15 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
         1,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y1",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "pos": [
-        3,
-        1
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -64,7 +69,7 @@
       ],
       "pos": [
         0,
-        1
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -80,6 +85,26 @@
         [
           1,
           0
+        ]
+      ],
+      "pos": [
+        4,
+        6
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
         ],
         [
           0,
@@ -87,24 +112,32 @@
         ]
       ],
       "pos": [
-        4,
-        0
+        5,
+        1
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "p1",
-      "color": "purple",
+      "id": "r2",
+      "color": "red",
       "cells": [
         [
           0,
           0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
         0,
-        5
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -118,20 +151,80 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
         4,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        3,
         5
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "r2",
+      "id": "y2",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r3",
       "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b3",
+      "color": "blue",
       "cells": [
         [
           0,
@@ -139,8 +232,8 @@
         ]
       ],
       "pos": [
-        2,
-        4
+        1,
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -149,29 +242,19 @@
   "gates": [
     {
       "id": "gr",
-      "side": "left",
-      "lo": 0,
-      "hi": 0,
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
       "initial_state": "open"
     },
     {
-      "id": "gy",
-      "side": "bottom",
-      "lo": 3,
-      "hi": 3,
-      "accept": [
-        "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
       "id": "gb",
-      "side": "top",
-      "lo": 0,
-      "hi": 1,
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -180,20 +263,20 @@
     {
       "id": "gg",
       "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "green"
       ],
       "initial_state": "open"
     },
     {
-      "id": "gp",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "id": "gy",
+      "side": "top",
+      "lo": 3,
+      "hi": 4,
       "accept": [
-        "purple"
+        "yellow"
       ],
       "initial_state": "open"
     }
@@ -202,29 +285,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 14,
-    "prompt": "Clear the red skiff to remove the driftwood blocker."
+    "par": 35
   },
-  "blockers": [
-    {
-      "id": "blk1",
-      "cell": [
-        3,
-        4
-      ]
-    }
-  ],
-  "triggers": [
-    {
-      "id": "tb1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk1"
-      }
-    }
-  ]
+  "blockers": [],
+  "triggers": []
 }
