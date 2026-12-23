@@ -1,0 +1,1496 @@
+﻿=== PT-13B1 Regression Verification Log ===
+--- RUN test/test_rules.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_rules ==
+  PASS  L1 valid
+  PASS  L1 red exits right
+  PASS  L1 red slides 3 then exits (got 3)
+  PASS  L1 solvable
+  PASS  L2 red cannot exit while blue blocks
+  PASS  L2 red slides only 1 (got 1)
+  PASS  L2 solvable
+  PASS  L1 min-moves is 1
+  PASS  L2 min-moves is 2
+  PASS  mismatched-color level is unsolvable
+  PASS  empty board is won
+== done: 0 failure(s) ==
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_rules.gd : 0 (0.53s)
+--- RUN test/test_drag.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_drag ==
+  PASS  grab selects the block
+  PASS  drag slides block to the gate edge
+  PASS  pushing past edge flags exit
+  PASS  block exits gate and level is won
+  PASS  drag moves block right by 2
+  PASS  undo restores original position
+== done: 0 failure(s) ==
+EXIT test/test_drag.gd : 0 (1.01s)
+--- RUN test/test_services.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_services ==
+  PASS  autoloads present
+  PASS  analytics records when opted in
+  PASS  analytics ignores events when opted out
+  PASS  ads disabled by default (provider none)
+  PASS  debug simulation grants remove_ads
+  PASS  simulated grant is TEST_ONLY
+  PASS  remove_ads keeps ads disabled
+  PASS  coin pack adds coins
+== done: 0 failure(s) ==
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_services.gd : 0 (0.55s)
+--- RUN test/test_alpha30_preview.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_alpha30_preview ==
+  PASS  ALPHA30_PREVIEW catalog has 30 valid levels
+Godot_v4.7.2-stable_win64_console.exe : ERROR: GameLaunch: alpha30_preview requires DevAccess or 
+alpha30_preview_enabled
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: GameLaun...preview_enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] alpha30_preview (res://scripts/game/game_launch.gd:69)
+       [1] _initialize (res://test/test_alpha30_preview.gd:20)
+  PASS  alpha30_preview rejected when DevAccess=0 and alpha30_preview_enabled=false
+  PASS  hints_alpha30.json covers all 30 levels
+  PASS  GameLaunch.alpha30_preview(2) allowed
+  PASS  a03 opens on GameScreen via ALPHA30_PREVIEW
+  PASS  a03 keeps commercial wallet/assist bar hidden
+  PASS  a03 solves on GameScreen in 10 moves
+  PASS  GameLaunch.alpha30_preview(13) allowed
+  PASS  a14 opens on GameScreen via ALPHA30_PREVIEW
+  PASS  a14 keeps commercial wallet/assist bar hidden
+  PASS  a14 solves on GameScreen in 16 moves
+  PASS  GameLaunch.alpha30_preview(21) allowed
+  PASS  a22 opens on GameScreen via ALPHA30_PREVIEW
+  PASS  a22 keeps commercial wallet/assist bar hidden
+  PASS  a22 solves on GameScreen in 24 moves
+  PASS  GameLaunch.alpha30_preview(29) allowed
+  PASS  a30 opens on GameScreen via ALPHA30_PREVIEW
+  PASS  a30 keeps commercial wallet/assist bar hidden
+  PASS  a30 solves on GameScreen in 33 moves
+== done: 0 failure(s) ==
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_alpha30_preview.gd : 0 (1.93s)
+--- RUN test/test_pt06a_rv1_consistency.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt06a_rv1_consistency ==
+-- F01: Color Schedule Solver Equivalence --
+  PASS  Loaded 3 Python solver step traces
+  PASS  a25 schema valid in LevelValidator
+  PASS  a25 [init] legal_actions count (35 == 35)
+  PASS  a25 [init] legal_actions canonical set matches
+  PASS  a25 [init] piece r1 matches pos/active/revealed
+  PASS  a25 [init] piece b1 matches pos/active/revealed
+  PASS  a25 [init] piece g1 matches pos/active/revealed
+  PASS  a25 [init] piece y1 matches pos/active/revealed
+  PASS  a25 [init] piece p1 matches pos/active/revealed
+  PASS  a25 [init] piece r2 matches pos/active/revealed
+  PASS  a25 [init] piece b2 matches pos/active/revealed
+  PASS  a25 [init] piece g2 matches pos/active/revealed
+  PASS  a25 [init] gate grb mode/counter matches
+  PASS  a25 [init] gate grb color=red (expected red)
+  PASS  a25 [init] gate gg mode/counter matches
+  PASS  a25 [init] gate gy mode/counter matches
+  PASS  a25 [init] gate gp mode/counter matches
+  PASS  a25 step 0 (move r1 right 1,0) legal in PuzzleEngine
+  PASS  a25 [step_0] legal_actions count (34 == 34)
+  PASS  a25 [step_0] legal_actions canonical set matches
+  PASS  a25 [step_0] piece r1 matches pos/active/revealed
+  PASS  a25 [step_0] piece b1 matches pos/active/revealed
+  PASS  a25 [step_0] piece g1 matches pos/active/revealed
+  PASS  a25 [step_0] piece y1 matches pos/active/revealed
+  PASS  a25 [step_0] piece p1 matches pos/active/revealed
+  PASS  a25 [step_0] piece r2 matches pos/active/revealed
+  PASS  a25 [step_0] piece b2 matches pos/active/revealed
+  PASS  a25 [step_0] piece g2 matches pos/active/revealed
+  PASS  a25 [step_0] gate grb mode/counter matches
+  PASS  a25 [step_0] gate grb color=blue (expected blue)
+  PASS  a25 [step_0] gate gg mode/counter matches
+  PASS  a25 [step_0] gate gy mode/counter matches
+  PASS  a25 [step_0] gate gp mode/counter matches
+  PASS  a25 step 1 (exit b1 grb) legal in PuzzleEngine
+  PASS  a25 [step_1] legal_actions count (43 == 43)
+  PASS  a25 [step_1] legal_actions canonical set matches
+  PASS  a25 [step_1] piece r1 matches pos/active/revealed
+  PASS  a25 [step_1] piece b1 matches pos/active/revealed
+  PASS  a25 [step_1] piece g1 matches pos/active/revealed
+  PASS  a25 [step_1] piece y1 matches pos/active/revealed
+  PASS  a25 [step_1] piece p1 matches pos/active/revealed
+  PASS  a25 [step_1] piece r2 matches pos/active/revealed
+  PASS  a25 [step_1] piece b2 matches pos/active/revealed
+  PASS  a25 [step_1] piece g2 matches pos/active/revealed
+  PASS  a25 [step_1] gate grb mode/counter matches
+  PASS  a25 [step_1] gate grb color=red (expected red)
+  PASS  a25 [step_1] gate gg mode/counter matches
+  PASS  a25 [step_1] gate gy mode/counter matches
+  PASS  a25 [step_1] gate gp mode/counter matches
+  PASS  a25 step 2 (exit r1 grb) legal in PuzzleEngine
+  PASS  a25 [step_2] legal_actions count (37 == 37)
+  PASS  a25 [step_2] legal_actions canonical set matches
+  PASS  a25 [step_2] piece r1 matches pos/active/revealed
+  PASS  a25 [step_2] piece b1 matches pos/active/revealed
+  PASS  a25 [step_2] piece g1 matches pos/active/revealed
+  PASS  a25 [step_2] piece y1 matches pos/active/revealed
+  PASS  a25 [step_2] piece p1 matches pos/active/revealed
+  PASS  a25 [step_2] piece r2 matches pos/active/revealed
+  PASS  a25 [step_2] piece b2 matches pos/active/revealed
+  PASS  a25 [step_2] piece g2 matches pos/active/revealed
+  PASS  a25 [step_2] gate grb mode/counter matches
+  PASS  a25 [step_2] gate grb color=blue (expected blue)
+  PASS  a25 [step_2] gate gg mode/counter matches
+  PASS  a25 [step_2] gate gy mode/counter matches
+  PASS  a25 [step_2] gate gp mode/counter matches
+  PASS  a25 step 3 (exit p1 gp) legal in PuzzleEngine
+  PASS  a25 [step_3] legal_actions count (30 == 30)
+  PASS  a25 [step_3] legal_actions canonical set matches
+  PASS  a25 [step_3] piece r1 matches pos/active/revealed
+  PASS  a25 [step_3] piece b1 matches pos/active/revealed
+  PASS  a25 [step_3] piece g1 matches pos/active/revealed
+  PASS  a25 [step_3] piece y1 matches pos/active/revealed
+  PASS  a25 [step_3] piece p1 matches pos/active/revealed
+  PASS  a25 [step_3] piece r2 matches pos/active/revealed
+  PASS  a25 [step_3] piece b2 matches pos/active/revealed
+  PASS  a25 [step_3] piece g2 matches pos/active/revealed
+  PASS  a25 [step_3] gate grb mode/counter matches
+  PASS  a25 [step_3] gate grb color=red (expected red)
+  PASS  a25 [step_3] gate gg mode/counter matches
+  PASS  a25 [step_3] gate gy mode/counter matches
+  PASS  a25 [step_3] gate gp mode/counter matches
+  PASS  a25 step 4 (move g1 up 5,0) legal in PuzzleEngine
+  PASS  a25 [step_4] legal_actions count (41 == 41)
+  PASS  a25 [step_4] legal_actions canonical set matches
+  PASS  a25 [step_4] piece r1 matches pos/active/revealed
+  PASS  a25 [step_4] piece b1 matches pos/active/revealed
+  PASS  a25 [step_4] piece g1 matches pos/active/revealed
+  PASS  a25 [step_4] piece y1 matches pos/active/revealed
+  PASS  a25 [step_4] piece p1 matches pos/active/revealed
+  PASS  a25 [step_4] piece r2 matches pos/active/revealed
+  PASS  a25 [step_4] piece b2 matches pos/active/revealed
+  PASS  a25 [step_4] piece g2 matches pos/active/revealed
+  PASS  a25 [step_4] gate grb mode/counter matches
+  PASS  a25 [step_4] gate grb color=blue (expected blue)
+  PASS  a25 [step_4] gate gg mode/counter matches
+  PASS  a25 [step_4] gate gy mode/counter matches
+  PASS  a25 [step_4] gate gp mode/counter matches
+  PASS  a25 step 5 (exit g1 gg) legal in PuzzleEngine
+  PASS  a25 [step_5] legal_actions count (35 == 35)
+  PASS  a25 [step_5] legal_actions canonical set matches
+  PASS  a25 [step_5] piece r1 matches pos/active/revealed
+  PASS  a25 [step_5] piece b1 matches pos/active/revealed
+  PASS  a25 [step_5] piece g1 matches pos/active/revealed
+  PASS  a25 [step_5] piece y1 matches pos/active/revealed
+  PASS  a25 [step_5] piece p1 matches pos/active/revealed
+  PASS  a25 [step_5] piece r2 matches pos/active/revealed
+  PASS  a25 [step_5] piece b2 matches pos/active/revealed
+  PASS  a25 [step_5] piece g2 matches pos/active/revealed
+  PASS  a25 [step_5] gate grb mode/counter matches
+  PASS  a25 [step_5] gate grb color=red (expected red)
+  PASS  a25 [step_5] gate gg mode/counter matches
+  PASS  a25 [step_5] gate gy mode/counter matches
+  PASS  a25 [step_5] gate gp mode/counter matches
+  PASS  a25 step 6 (move g2 up 5,1) legal in PuzzleEngine
+  PASS  a25 [step_6] legal_actions count (36 == 36)
+  PASS  a25 [step_6] legal_actions canonical set matches
+  PASS  a25 [step_6] piece r1 matches pos/active/revealed
+  PASS  a25 [step_6] piece b1 matches pos/active/revealed
+  PASS  a25 [step_6] piece g1 matches pos/active/revealed
+  PASS  a25 [step_6] piece y1 matches pos/active/revealed
+  PASS  a25 [step_6] piece p1 matches pos/active/revealed
+  PASS  a25 [step_6] piece r2 matches pos/active/revealed
+  PASS  a25 [step_6] piece b2 matches pos/active/revealed
+  PASS  a25 [step_6] piece g2 matches pos/active/revealed
+  PASS  a25 [step_6] gate grb mode/counter matches
+  PASS  a25 [step_6] gate grb color=blue (expected blue)
+  PASS  a25 [step_6] gate gg mode/counter matches
+  PASS  a25 [step_6] gate gy mode/counter matches
+  PASS  a25 [step_6] gate gp mode/counter matches
+  PASS  a25 step 7 (exit g2 gg) legal in PuzzleEngine
+  PASS  a25 [step_7] legal_actions count (23 == 23)
+  PASS  a25 [step_7] legal_actions canonical set matches
+  PASS  a25 [step_7] piece r1 matches pos/active/revealed
+  PASS  a25 [step_7] piece b1 matches pos/active/revealed
+  PASS  a25 [step_7] piece g1 matches pos/active/revealed
+  PASS  a25 [step_7] piece y1 matches pos/active/revealed
+  PASS  a25 [step_7] piece p1 matches pos/active/revealed
+  PASS  a25 [step_7] piece r2 matches pos/active/revealed
+  PASS  a25 [step_7] piece b2 matches pos/active/revealed
+  PASS  a25 [step_7] piece g2 matches pos/active/revealed
+  PASS  a25 [step_7] gate grb mode/counter matches
+  PASS  a25 [step_7] gate grb color=red (expected red)
+  PASS  a25 [step_7] gate gg mode/counter matches
+  PASS  a25 [step_7] gate gy mode/counter matches
+  PASS  a25 [step_7] gate gp mode/counter matches
+  PASS  a25 step 8 (move y1 right 1,3) legal in PuzzleEngine
+  PASS  a25 [step_8] legal_actions count (19 == 19)
+  PASS  a25 [step_8] legal_actions canonical set matches
+  PASS  a25 [step_8] piece r1 matches pos/active/revealed
+  PASS  a25 [step_8] piece b1 matches pos/active/revealed
+  PASS  a25 [step_8] piece g1 matches pos/active/revealed
+  PASS  a25 [step_8] piece y1 matches pos/active/revealed
+  PASS  a25 [step_8] piece p1 matches pos/active/revealed
+  PASS  a25 [step_8] piece r2 matches pos/active/revealed
+  PASS  a25 [step_8] piece b2 matches pos/active/revealed
+  PASS  a25 [step_8] piece g2 matches pos/active/revealed
+  PASS  a25 [step_8] gate grb mode/counter matches
+  PASS  a25 [step_8] gate grb color=blue (expected blue)
+  PASS  a25 [step_8] gate gg mode/counter matches
+  PASS  a25 [step_8] gate gy mode/counter matches
+  PASS  a25 [step_8] gate gp mode/counter matches
+  PASS  a25 step 9 (move r2 up 6,1) legal in PuzzleEngine
+  PASS  a25 [step_9] legal_actions count (24 == 24)
+  PASS  a25 [step_9] legal_actions canonical set matches
+  PASS  a25 [step_9] piece r1 matches pos/active/revealed
+  PASS  a25 [step_9] piece b1 matches pos/active/revealed
+  PASS  a25 [step_9] piece g1 matches pos/active/revealed
+  PASS  a25 [step_9] piece y1 matches pos/active/revealed
+  PASS  a25 [step_9] piece p1 matches pos/active/revealed
+  PASS  a25 [step_9] piece r2 matches pos/active/revealed
+  PASS  a25 [step_9] piece b2 matches pos/active/revealed
+  PASS  a25 [step_9] piece g2 matches pos/active/revealed
+  PASS  a25 [step_9] gate grb mode/counter matches
+  PASS  a25 [step_9] gate grb color=red (expected red)
+  PASS  a25 [step_9] gate gg mode/counter matches
+  PASS  a25 [step_9] gate gy mode/counter matches
+  PASS  a25 [step_9] gate gp mode/counter matches
+  PASS  a25 step 10 (exit r2 grb) legal in PuzzleEngine
+  PASS  a25 [step_10] legal_actions count (11 == 11)
+  PASS  a25 [step_10] legal_actions canonical set matches
+  PASS  a25 [step_10] piece r1 matches pos/active/revealed
+  PASS  a25 [step_10] piece b1 matches pos/active/revealed
+  PASS  a25 [step_10] piece g1 matches pos/active/revealed
+  PASS  a25 [step_10] piece y1 matches pos/active/revealed
+  PASS  a25 [step_10] piece p1 matches pos/active/revealed
+  PASS  a25 [step_10] piece r2 matches pos/active/revealed
+  PASS  a25 [step_10] piece b2 matches pos/active/revealed
+  PASS  a25 [step_10] piece g2 matches pos/active/revealed
+  PASS  a25 [step_10] gate grb mode/counter matches
+  PASS  a25 [step_10] gate grb color=blue (expected blue)
+  PASS  a25 [step_10] gate gg mode/counter matches
+  PASS  a25 [step_10] gate gy mode/counter matches
+  PASS  a25 [step_10] gate gp mode/counter matches
+  PASS  a25 step 11 (move b2 right 5,5) legal in PuzzleEngine
+  PASS  a25 [step_11] legal_actions count (18 == 18)
+  PASS  a25 [step_11] legal_actions canonical set matches
+  PASS  a25 [step_11] piece r1 matches pos/active/revealed
+  PASS  a25 [step_11] piece b1 matches pos/active/revealed
+  PASS  a25 [step_11] piece g1 matches pos/active/revealed
+  PASS  a25 [step_11] piece y1 matches pos/active/revealed
+  PASS  a25 [step_11] piece p1 matches pos/active/revealed
+  PASS  a25 [step_11] piece r2 matches pos/active/revealed
+  PASS  a25 [step_11] piece b2 matches pos/active/revealed
+  PASS  a25 [step_11] piece g2 matches pos/active/revealed
+  PASS  a25 [step_11] gate grb mode/counter matches
+  PASS  a25 [step_11] gate grb color=red (expected red)
+  PASS  a25 [step_11] gate gg mode/counter matches
+  PASS  a25 [step_11] gate gy mode/counter matches
+  PASS  a25 [step_11] gate gp mode/counter matches
+  PASS  a25 step 12 (move b2 up 5,1) legal in PuzzleEngine
+  PASS  a25 [step_12] legal_actions count (19 == 19)
+  PASS  a25 [step_12] legal_actions canonical set matches
+  PASS  a25 [step_12] piece r1 matches pos/active/revealed
+  PASS  a25 [step_12] piece b1 matches pos/active/revealed
+  PASS  a25 [step_12] piece g1 matches pos/active/revealed
+  PASS  a25 [step_12] piece y1 matches pos/active/revealed
+  PASS  a25 [step_12] piece p1 matches pos/active/revealed
+  PASS  a25 [step_12] piece r2 matches pos/active/revealed
+  PASS  a25 [step_12] piece b2 matches pos/active/revealed
+  PASS  a25 [step_12] piece g2 matches pos/active/revealed
+  PASS  a25 [step_12] gate grb mode/counter matches
+  PASS  a25 [step_12] gate grb color=blue (expected blue)
+  PASS  a25 [step_12] gate gg mode/counter matches
+  PASS  a25 [step_12] gate gy mode/counter matches
+  PASS  a25 [step_12] gate gp mode/counter matches
+  PASS  a25 step 13 (exit b2 grb) legal in PuzzleEngine
+  PASS  a25 [step_13] legal_actions count (7 == 7)
+  PASS  a25 [step_13] legal_actions canonical set matches
+  PASS  a25 [step_13] piece r1 matches pos/active/revealed
+  PASS  a25 [step_13] piece b1 matches pos/active/revealed
+  PASS  a25 [step_13] piece g1 matches pos/active/revealed
+  PASS  a25 [step_13] piece y1 matches pos/active/revealed
+  PASS  a25 [step_13] piece p1 matches pos/active/revealed
+  PASS  a25 [step_13] piece r2 matches pos/active/revealed
+  PASS  a25 [step_13] piece b2 matches pos/active/revealed
+  PASS  a25 [step_13] piece g2 matches pos/active/revealed
+  PASS  a25 [step_13] gate grb mode/counter matches
+  PASS  a25 [step_13] gate grb color=red (expected red)
+  PASS  a25 [step_13] gate gg mode/counter matches
+  PASS  a25 [step_13] gate gy mode/counter matches
+  PASS  a25 [step_13] gate gp mode/counter matches
+  PASS  a25 step 14 (move y1 down 1,4) legal in PuzzleEngine
+  PASS  a25 [step_14] legal_actions count (8 == 8)
+  PASS  a25 [step_14] legal_actions canonical set matches
+  PASS  a25 [step_14] piece r1 matches pos/active/revealed
+  PASS  a25 [step_14] piece b1 matches pos/active/revealed
+  PASS  a25 [step_14] piece g1 matches pos/active/revealed
+  PASS  a25 [step_14] piece y1 matches pos/active/revealed
+  PASS  a25 [step_14] piece p1 matches pos/active/revealed
+  PASS  a25 [step_14] piece r2 matches pos/active/revealed
+  PASS  a25 [step_14] piece b2 matches pos/active/revealed
+  PASS  a25 [step_14] piece g2 matches pos/active/revealed
+  PASS  a25 [step_14] gate grb mode/counter matches
+  PASS  a25 [step_14] gate grb color=blue (expected blue)
+  PASS  a25 [step_14] gate gg mode/counter matches
+  PASS  a25 [step_14] gate gy mode/counter matches
+  PASS  a25 [step_14] gate gp mode/counter matches
+  PASS  a25 step 15 (exit y1 gy) legal in PuzzleEngine
+  PASS  a25 [step_15] legal_actions count (0 == 0)
+  PASS  a25 [step_15] legal_actions canonical set matches
+  PASS  a25 [step_15] piece r1 matches pos/active/revealed
+  PASS  a25 [step_15] piece b1 matches pos/active/revealed
+  PASS  a25 [step_15] piece g1 matches pos/active/revealed
+  PASS  a25 [step_15] piece y1 matches pos/active/revealed
+  PASS  a25 [step_15] piece p1 matches pos/active/revealed
+  PASS  a25 [step_15] piece r2 matches pos/active/revealed
+  PASS  a25 [step_15] piece b2 matches pos/active/revealed
+  PASS  a25 [step_15] piece g2 matches pos/active/revealed
+  PASS  a25 [step_15] gate grb mode/counter matches
+  PASS  a25 [step_15] gate grb color=red (expected red)
+  PASS  a25 [step_15] gate gg mode/counter matches
+  PASS  a25 [step_15] gate gy mode/counter matches
+  PASS  a25 [step_15] gate gp mode/counter matches
+  PASS  a25 reaches PuzzleEngine.is_won() at final step
+  PASS  a28 schema valid in LevelValidator
+  PASS  a28 [init] legal_actions count (27 == 27)
+  PASS  a28 [init] legal_actions canonical set matches
+  PASS  a28 [init] piece g1 matches pos/active/revealed
+  PASS  a28 [init] piece y1 matches pos/active/revealed
+  PASS  a28 [init] piece r1 matches pos/active/revealed
+  PASS  a28 [init] piece b1 matches pos/active/revealed
+  PASS  a28 [init] piece p1 matches pos/active/revealed
+  PASS  a28 [init] piece g2 matches pos/active/revealed
+  PASS  a28 [init] piece y2 matches pos/active/revealed
+  PASS  a28 [init] piece r2 matches pos/active/revealed
+  PASS  a28 [init] piece b2 matches pos/active/revealed
+  PASS  a28 [init] piece p2 matches pos/active/revealed
+  PASS  a28 [init] gate ggy mode/counter matches
+  PASS  a28 [init] gate ggy color=green (expected green)
+  PASS  a28 [init] gate gr mode/counter matches
+  PASS  a28 [init] gate gb mode/counter matches
+  PASS  a28 [init] gate gp mode/counter matches
+  PASS  a28 [init] blocker blk1 active=true
+  PASS  a28 step 0 (move g1 right 1,0) legal in PuzzleEngine
+  PASS  a28 [step_0] legal_actions count (27 == 27)
+  PASS  a28 [step_0] legal_actions canonical set matches
+  PASS  a28 [step_0] piece g1 matches pos/active/revealed
+  PASS  a28 [step_0] piece y1 matches pos/active/revealed
+  PASS  a28 [step_0] piece r1 matches pos/active/revealed
+  PASS  a28 [step_0] piece b1 matches pos/active/revealed
+  PASS  a28 [step_0] piece p1 matches pos/active/revealed
+  PASS  a28 [step_0] piece g2 matches pos/active/revealed
+  PASS  a28 [step_0] piece y2 matches pos/active/revealed
+  PASS  a28 [step_0] piece r2 matches pos/active/revealed
+  PASS  a28 [step_0] piece b2 matches pos/active/revealed
+  PASS  a28 [step_0] piece p2 matches pos/active/revealed
+  PASS  a28 [step_0] gate ggy mode/counter matches
+  PASS  a28 [step_0] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_0] gate gr mode/counter matches
+  PASS  a28 [step_0] gate gb mode/counter matches
+  PASS  a28 [step_0] gate gp mode/counter matches
+  PASS  a28 [step_0] blocker blk1 active=true
+  PASS  a28 step 1 (exit y1 ggy) legal in PuzzleEngine
+  PASS  a28 [step_1] legal_actions count (33 == 33)
+  PASS  a28 [step_1] legal_actions canonical set matches
+  PASS  a28 [step_1] piece g1 matches pos/active/revealed
+  PASS  a28 [step_1] piece y1 matches pos/active/revealed
+  PASS  a28 [step_1] piece r1 matches pos/active/revealed
+  PASS  a28 [step_1] piece b1 matches pos/active/revealed
+  PASS  a28 [step_1] piece p1 matches pos/active/revealed
+  PASS  a28 [step_1] piece g2 matches pos/active/revealed
+  PASS  a28 [step_1] piece y2 matches pos/active/revealed
+  PASS  a28 [step_1] piece r2 matches pos/active/revealed
+  PASS  a28 [step_1] piece b2 matches pos/active/revealed
+  PASS  a28 [step_1] piece p2 matches pos/active/revealed
+  PASS  a28 [step_1] gate ggy mode/counter matches
+  PASS  a28 [step_1] gate ggy color=green (expected green)
+  PASS  a28 [step_1] gate gr mode/counter matches
+  PASS  a28 [step_1] gate gb mode/counter matches
+  PASS  a28 [step_1] gate gp mode/counter matches
+  PASS  a28 [step_1] blocker blk1 active=true
+  PASS  a28 step 2 (move g1 left 0,0) legal in PuzzleEngine
+  PASS  a28 [step_2] legal_actions count (34 == 34)
+  PASS  a28 [step_2] legal_actions canonical set matches
+  PASS  a28 [step_2] piece g1 matches pos/active/revealed
+  PASS  a28 [step_2] piece y1 matches pos/active/revealed
+  PASS  a28 [step_2] piece r1 matches pos/active/revealed
+  PASS  a28 [step_2] piece b1 matches pos/active/revealed
+  PASS  a28 [step_2] piece p1 matches pos/active/revealed
+  PASS  a28 [step_2] piece g2 matches pos/active/revealed
+  PASS  a28 [step_2] piece y2 matches pos/active/revealed
+  PASS  a28 [step_2] piece r2 matches pos/active/revealed
+  PASS  a28 [step_2] piece b2 matches pos/active/revealed
+  PASS  a28 [step_2] piece p2 matches pos/active/revealed
+  PASS  a28 [step_2] gate ggy mode/counter matches
+  PASS  a28 [step_2] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_2] gate gr mode/counter matches
+  PASS  a28 [step_2] gate gb mode/counter matches
+  PASS  a28 [step_2] gate gp mode/counter matches
+  PASS  a28 [step_2] blocker blk1 active=true
+  PASS  a28 step 3 (move g1 right 2,0) legal in PuzzleEngine
+  PASS  a28 [step_3] legal_actions count (33 == 33)
+  PASS  a28 [step_3] legal_actions canonical set matches
+  PASS  a28 [step_3] piece g1 matches pos/active/revealed
+  PASS  a28 [step_3] piece y1 matches pos/active/revealed
+  PASS  a28 [step_3] piece r1 matches pos/active/revealed
+  PASS  a28 [step_3] piece b1 matches pos/active/revealed
+  PASS  a28 [step_3] piece p1 matches pos/active/revealed
+  PASS  a28 [step_3] piece g2 matches pos/active/revealed
+  PASS  a28 [step_3] piece y2 matches pos/active/revealed
+  PASS  a28 [step_3] piece r2 matches pos/active/revealed
+  PASS  a28 [step_3] piece b2 matches pos/active/revealed
+  PASS  a28 [step_3] piece p2 matches pos/active/revealed
+  PASS  a28 [step_3] gate ggy mode/counter matches
+  PASS  a28 [step_3] gate ggy color=green (expected green)
+  PASS  a28 [step_3] gate gr mode/counter matches
+  PASS  a28 [step_3] gate gb mode/counter matches
+  PASS  a28 [step_3] gate gp mode/counter matches
+  PASS  a28 [step_3] blocker blk1 active=true
+  PASS  a28 step 4 (exit g1 ggy) legal in PuzzleEngine
+  PASS  a28 [step_4] legal_actions count (34 == 34)
+  PASS  a28 [step_4] legal_actions canonical set matches
+  PASS  a28 [step_4] piece g1 matches pos/active/revealed
+  PASS  a28 [step_4] piece y1 matches pos/active/revealed
+  PASS  a28 [step_4] piece r1 matches pos/active/revealed
+  PASS  a28 [step_4] piece b1 matches pos/active/revealed
+  PASS  a28 [step_4] piece p1 matches pos/active/revealed
+  PASS  a28 [step_4] piece g2 matches pos/active/revealed
+  PASS  a28 [step_4] piece y2 matches pos/active/revealed
+  PASS  a28 [step_4] piece r2 matches pos/active/revealed
+  PASS  a28 [step_4] piece b2 matches pos/active/revealed
+  PASS  a28 [step_4] piece p2 matches pos/active/revealed
+  PASS  a28 [step_4] gate ggy mode/counter matches
+  PASS  a28 [step_4] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_4] gate gr mode/counter matches
+  PASS  a28 [step_4] gate gb mode/counter matches
+  PASS  a28 [step_4] gate gp mode/counter matches
+  PASS  a28 [step_4] blocker blk1 active=false
+  PASS  a28 step 5 (exit r1 gr) legal in PuzzleEngine
+  PASS  a28 [step_5] legal_actions count (29 == 29)
+  PASS  a28 [step_5] legal_actions canonical set matches
+  PASS  a28 [step_5] piece g1 matches pos/active/revealed
+  PASS  a28 [step_5] piece y1 matches pos/active/revealed
+  PASS  a28 [step_5] piece r1 matches pos/active/revealed
+  PASS  a28 [step_5] piece b1 matches pos/active/revealed
+  PASS  a28 [step_5] piece p1 matches pos/active/revealed
+  PASS  a28 [step_5] piece g2 matches pos/active/revealed
+  PASS  a28 [step_5] piece y2 matches pos/active/revealed
+  PASS  a28 [step_5] piece r2 matches pos/active/revealed
+  PASS  a28 [step_5] piece b2 matches pos/active/revealed
+  PASS  a28 [step_5] piece p2 matches pos/active/revealed
+  PASS  a28 [step_5] gate ggy mode/counter matches
+  PASS  a28 [step_5] gate ggy color=green (expected green)
+  PASS  a28 [step_5] gate gr mode/counter matches
+  PASS  a28 [step_5] gate gb mode/counter matches
+  PASS  a28 [step_5] gate gp mode/counter matches
+  PASS  a28 [step_5] blocker blk1 active=false
+  PASS  a28 step 6 (move b2 up 4,5) legal in PuzzleEngine
+  PASS  a28 [step_6] legal_actions count (35 == 35)
+  PASS  a28 [step_6] legal_actions canonical set matches
+  PASS  a28 [step_6] piece g1 matches pos/active/revealed
+  PASS  a28 [step_6] piece y1 matches pos/active/revealed
+  PASS  a28 [step_6] piece r1 matches pos/active/revealed
+  PASS  a28 [step_6] piece b1 matches pos/active/revealed
+  PASS  a28 [step_6] piece p1 matches pos/active/revealed
+  PASS  a28 [step_6] piece g2 matches pos/active/revealed
+  PASS  a28 [step_6] piece y2 matches pos/active/revealed
+  PASS  a28 [step_6] piece r2 matches pos/active/revealed
+  PASS  a28 [step_6] piece b2 matches pos/active/revealed
+  PASS  a28 [step_6] piece p2 matches pos/active/revealed
+  PASS  a28 [step_6] gate ggy mode/counter matches
+  PASS  a28 [step_6] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_6] gate gr mode/counter matches
+  PASS  a28 [step_6] gate gb mode/counter matches
+  PASS  a28 [step_6] gate gp mode/counter matches
+  PASS  a28 [step_6] blocker blk1 active=false
+  PASS  a28 step 7 (exit b2 gb) legal in PuzzleEngine
+  PASS  a28 [step_7] legal_actions count (30 == 30)
+  PASS  a28 [step_7] legal_actions canonical set matches
+  PASS  a28 [step_7] piece g1 matches pos/active/revealed
+  PASS  a28 [step_7] piece y1 matches pos/active/revealed
+  PASS  a28 [step_7] piece r1 matches pos/active/revealed
+  PASS  a28 [step_7] piece b1 matches pos/active/revealed
+  PASS  a28 [step_7] piece p1 matches pos/active/revealed
+  PASS  a28 [step_7] piece g2 matches pos/active/revealed
+  PASS  a28 [step_7] piece y2 matches pos/active/revealed
+  PASS  a28 [step_7] piece r2 matches pos/active/revealed
+  PASS  a28 [step_7] piece b2 matches pos/active/revealed
+  PASS  a28 [step_7] piece p2 matches pos/active/revealed
+  PASS  a28 [step_7] gate ggy mode/counter matches
+  PASS  a28 [step_7] gate ggy color=green (expected green)
+  PASS  a28 [step_7] gate gr mode/counter matches
+  PASS  a28 [step_7] gate gb mode/counter matches
+  PASS  a28 [step_7] gate gp mode/counter matches
+  PASS  a28 [step_7] blocker blk1 active=false
+  PASS  a28 step 8 (move p2 left 3,6) legal in PuzzleEngine
+  PASS  a28 [step_8] legal_actions count (27 == 27)
+  PASS  a28 [step_8] legal_actions canonical set matches
+  PASS  a28 [step_8] piece g1 matches pos/active/revealed
+  PASS  a28 [step_8] piece y1 matches pos/active/revealed
+  PASS  a28 [step_8] piece r1 matches pos/active/revealed
+  PASS  a28 [step_8] piece b1 matches pos/active/revealed
+  PASS  a28 [step_8] piece p1 matches pos/active/revealed
+  PASS  a28 [step_8] piece g2 matches pos/active/revealed
+  PASS  a28 [step_8] piece y2 matches pos/active/revealed
+  PASS  a28 [step_8] piece r2 matches pos/active/revealed
+  PASS  a28 [step_8] piece b2 matches pos/active/revealed
+  PASS  a28 [step_8] piece p2 matches pos/active/revealed
+  PASS  a28 [step_8] gate ggy mode/counter matches
+  PASS  a28 [step_8] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_8] gate gr mode/counter matches
+  PASS  a28 [step_8] gate gb mode/counter matches
+  PASS  a28 [step_8] gate gp mode/counter matches
+  PASS  a28 [step_8] blocker blk1 active=false
+  PASS  a28 step 9 (exit p2 gp) legal in PuzzleEngine
+  PASS  a28 [step_9] legal_actions count (25 == 25)
+  PASS  a28 [step_9] legal_actions canonical set matches
+  PASS  a28 [step_9] piece g1 matches pos/active/revealed
+  PASS  a28 [step_9] piece y1 matches pos/active/revealed
+  PASS  a28 [step_9] piece r1 matches pos/active/revealed
+  PASS  a28 [step_9] piece b1 matches pos/active/revealed
+  PASS  a28 [step_9] piece p1 matches pos/active/revealed
+  PASS  a28 [step_9] piece g2 matches pos/active/revealed
+  PASS  a28 [step_9] piece y2 matches pos/active/revealed
+  PASS  a28 [step_9] piece r2 matches pos/active/revealed
+  PASS  a28 [step_9] piece b2 matches pos/active/revealed
+  PASS  a28 [step_9] piece p2 matches pos/active/revealed
+  PASS  a28 [step_9] gate ggy mode/counter matches
+  PASS  a28 [step_9] gate ggy color=green (expected green)
+  PASS  a28 [step_9] gate gr mode/counter matches
+  PASS  a28 [step_9] gate gb mode/counter matches
+  PASS  a28 [step_9] gate gp mode/counter matches
+  PASS  a28 [step_9] blocker blk1 active=false
+  PASS  a28 step 10 (move p1 left 2,3) legal in PuzzleEngine
+  PASS  a28 [step_10] legal_actions count (25 == 25)
+  PASS  a28 [step_10] legal_actions canonical set matches
+  PASS  a28 [step_10] piece g1 matches pos/active/revealed
+  PASS  a28 [step_10] piece y1 matches pos/active/revealed
+  PASS  a28 [step_10] piece r1 matches pos/active/revealed
+  PASS  a28 [step_10] piece b1 matches pos/active/revealed
+  PASS  a28 [step_10] piece p1 matches pos/active/revealed
+  PASS  a28 [step_10] piece g2 matches pos/active/revealed
+  PASS  a28 [step_10] piece y2 matches pos/active/revealed
+  PASS  a28 [step_10] piece r2 matches pos/active/revealed
+  PASS  a28 [step_10] piece b2 matches pos/active/revealed
+  PASS  a28 [step_10] piece p2 matches pos/active/revealed
+  PASS  a28 [step_10] gate ggy mode/counter matches
+  PASS  a28 [step_10] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_10] gate gr mode/counter matches
+  PASS  a28 [step_10] gate gb mode/counter matches
+  PASS  a28 [step_10] gate gp mode/counter matches
+  PASS  a28 [step_10] blocker blk1 active=false
+  PASS  a28 step 11 (move g2 left 3,3) legal in PuzzleEngine
+  PASS  a28 [step_11] legal_actions count (21 == 21)
+  PASS  a28 [step_11] legal_actions canonical set matches
+  PASS  a28 [step_11] piece g1 matches pos/active/revealed
+  PASS  a28 [step_11] piece y1 matches pos/active/revealed
+  PASS  a28 [step_11] piece r1 matches pos/active/revealed
+  PASS  a28 [step_11] piece b1 matches pos/active/revealed
+  PASS  a28 [step_11] piece p1 matches pos/active/revealed
+  PASS  a28 [step_11] piece g2 matches pos/active/revealed
+  PASS  a28 [step_11] piece y2 matches pos/active/revealed
+  PASS  a28 [step_11] piece r2 matches pos/active/revealed
+  PASS  a28 [step_11] piece b2 matches pos/active/revealed
+  PASS  a28 [step_11] piece p2 matches pos/active/revealed
+  PASS  a28 [step_11] gate ggy mode/counter matches
+  PASS  a28 [step_11] gate ggy color=green (expected green)
+  PASS  a28 [step_11] gate gr mode/counter matches
+  PASS  a28 [step_11] gate gb mode/counter matches
+  PASS  a28 [step_11] gate gp mode/counter matches
+  PASS  a28 [step_11] blocker blk1 active=false
+  PASS  a28 step 12 (exit g2 ggy) legal in PuzzleEngine
+  PASS  a28 [step_12] legal_actions count (17 == 17)
+  PASS  a28 [step_12] legal_actions canonical set matches
+  PASS  a28 [step_12] piece g1 matches pos/active/revealed
+  PASS  a28 [step_12] piece y1 matches pos/active/revealed
+  PASS  a28 [step_12] piece r1 matches pos/active/revealed
+  PASS  a28 [step_12] piece b1 matches pos/active/revealed
+  PASS  a28 [step_12] piece p1 matches pos/active/revealed
+  PASS  a28 [step_12] piece g2 matches pos/active/revealed
+  PASS  a28 [step_12] piece y2 matches pos/active/revealed
+  PASS  a28 [step_12] piece r2 matches pos/active/revealed
+  PASS  a28 [step_12] piece b2 matches pos/active/revealed
+  PASS  a28 [step_12] piece p2 matches pos/active/revealed
+  PASS  a28 [step_12] gate ggy mode/counter matches
+  PASS  a28 [step_12] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_12] gate gr mode/counter matches
+  PASS  a28 [step_12] gate gb mode/counter matches
+  PASS  a28 [step_12] gate gp mode/counter matches
+  PASS  a28 [step_12] blocker blk1 active=false
+  PASS  a28 step 13 (move y2 left 0,5) legal in PuzzleEngine
+  PASS  a28 [step_13] legal_actions count (18 == 18)
+  PASS  a28 [step_13] legal_actions canonical set matches
+  PASS  a28 [step_13] piece g1 matches pos/active/revealed
+  PASS  a28 [step_13] piece y1 matches pos/active/revealed
+  PASS  a28 [step_13] piece r1 matches pos/active/revealed
+  PASS  a28 [step_13] piece b1 matches pos/active/revealed
+  PASS  a28 [step_13] piece p1 matches pos/active/revealed
+  PASS  a28 [step_13] piece g2 matches pos/active/revealed
+  PASS  a28 [step_13] piece y2 matches pos/active/revealed
+  PASS  a28 [step_13] piece r2 matches pos/active/revealed
+  PASS  a28 [step_13] piece b2 matches pos/active/revealed
+  PASS  a28 [step_13] piece p2 matches pos/active/revealed
+  PASS  a28 [step_13] gate ggy mode/counter matches
+  PASS  a28 [step_13] gate ggy color=green (expected green)
+  PASS  a28 [step_13] gate gr mode/counter matches
+  PASS  a28 [step_13] gate gb mode/counter matches
+  PASS  a28 [step_13] gate gp mode/counter matches
+  PASS  a28 [step_13] blocker blk1 active=false
+  PASS  a28 step 14 (exit p1 gp) legal in PuzzleEngine
+  PASS  a28 [step_14] legal_actions count (12 == 12)
+  PASS  a28 [step_14] legal_actions canonical set matches
+  PASS  a28 [step_14] piece g1 matches pos/active/revealed
+  PASS  a28 [step_14] piece y1 matches pos/active/revealed
+  PASS  a28 [step_14] piece r1 matches pos/active/revealed
+  PASS  a28 [step_14] piece b1 matches pos/active/revealed
+  PASS  a28 [step_14] piece p1 matches pos/active/revealed
+  PASS  a28 [step_14] piece g2 matches pos/active/revealed
+  PASS  a28 [step_14] piece y2 matches pos/active/revealed
+  PASS  a28 [step_14] piece r2 matches pos/active/revealed
+  PASS  a28 [step_14] piece b2 matches pos/active/revealed
+  PASS  a28 [step_14] piece p2 matches pos/active/revealed
+  PASS  a28 [step_14] gate ggy mode/counter matches
+  PASS  a28 [step_14] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_14] gate gr mode/counter matches
+  PASS  a28 [step_14] gate gb mode/counter matches
+  PASS  a28 [step_14] gate gp mode/counter matches
+  PASS  a28 [step_14] blocker blk1 active=false
+  PASS  a28 step 15 (move b1 right 4,3) legal in PuzzleEngine
+  PASS  a28 [step_15] legal_actions count (16 == 16)
+  PASS  a28 [step_15] legal_actions canonical set matches
+  PASS  a28 [step_15] piece g1 matches pos/active/revealed
+  PASS  a28 [step_15] piece y1 matches pos/active/revealed
+  PASS  a28 [step_15] piece r1 matches pos/active/revealed
+  PASS  a28 [step_15] piece b1 matches pos/active/revealed
+  PASS  a28 [step_15] piece p1 matches pos/active/revealed
+  PASS  a28 [step_15] piece g2 matches pos/active/revealed
+  PASS  a28 [step_15] piece y2 matches pos/active/revealed
+  PASS  a28 [step_15] piece r2 matches pos/active/revealed
+  PASS  a28 [step_15] piece b2 matches pos/active/revealed
+  PASS  a28 [step_15] piece p2 matches pos/active/revealed
+  PASS  a28 [step_15] gate ggy mode/counter matches
+  PASS  a28 [step_15] gate ggy color=green (expected green)
+  PASS  a28 [step_15] gate gr mode/counter matches
+  PASS  a28 [step_15] gate gb mode/counter matches
+  PASS  a28 [step_15] gate gp mode/counter matches
+  PASS  a28 [step_15] blocker blk1 active=false
+  PASS  a28 step 16 (move b1 down 4,4) legal in PuzzleEngine
+  PASS  a28 [step_16] legal_actions count (13 == 13)
+  PASS  a28 [step_16] legal_actions canonical set matches
+  PASS  a28 [step_16] piece g1 matches pos/active/revealed
+  PASS  a28 [step_16] piece y1 matches pos/active/revealed
+  PASS  a28 [step_16] piece r1 matches pos/active/revealed
+  PASS  a28 [step_16] piece b1 matches pos/active/revealed
+  PASS  a28 [step_16] piece p1 matches pos/active/revealed
+  PASS  a28 [step_16] piece g2 matches pos/active/revealed
+  PASS  a28 [step_16] piece y2 matches pos/active/revealed
+  PASS  a28 [step_16] piece r2 matches pos/active/revealed
+  PASS  a28 [step_16] piece b2 matches pos/active/revealed
+  PASS  a28 [step_16] piece p2 matches pos/active/revealed
+  PASS  a28 [step_16] gate ggy mode/counter matches
+  PASS  a28 [step_16] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_16] gate gr mode/counter matches
+  PASS  a28 [step_16] gate gb mode/counter matches
+  PASS  a28 [step_16] gate gp mode/counter matches
+  PASS  a28 [step_16] blocker blk1 active=false
+  PASS  a28 step 17 (exit b1 gb) legal in PuzzleEngine
+  PASS  a28 [step_17] legal_actions count (9 == 9)
+  PASS  a28 [step_17] legal_actions canonical set matches
+  PASS  a28 [step_17] piece g1 matches pos/active/revealed
+  PASS  a28 [step_17] piece y1 matches pos/active/revealed
+  PASS  a28 [step_17] piece r1 matches pos/active/revealed
+  PASS  a28 [step_17] piece b1 matches pos/active/revealed
+  PASS  a28 [step_17] piece p1 matches pos/active/revealed
+  PASS  a28 [step_17] piece g2 matches pos/active/revealed
+  PASS  a28 [step_17] piece y2 matches pos/active/revealed
+  PASS  a28 [step_17] piece r2 matches pos/active/revealed
+  PASS  a28 [step_17] piece b2 matches pos/active/revealed
+  PASS  a28 [step_17] piece p2 matches pos/active/revealed
+  PASS  a28 [step_17] gate ggy mode/counter matches
+  PASS  a28 [step_17] gate ggy color=green (expected green)
+  PASS  a28 [step_17] gate gr mode/counter matches
+  PASS  a28 [step_17] gate gb mode/counter matches
+  PASS  a28 [step_17] gate gp mode/counter matches
+  PASS  a28 [step_17] blocker blk1 active=false
+  PASS  a28 step 18 (move y2 right 1,5) legal in PuzzleEngine
+  PASS  a28 [step_18] legal_actions count (16 == 16)
+  PASS  a28 [step_18] legal_actions canonical set matches
+  PASS  a28 [step_18] piece g1 matches pos/active/revealed
+  PASS  a28 [step_18] piece y1 matches pos/active/revealed
+  PASS  a28 [step_18] piece r1 matches pos/active/revealed
+  PASS  a28 [step_18] piece b1 matches pos/active/revealed
+  PASS  a28 [step_18] piece p1 matches pos/active/revealed
+  PASS  a28 [step_18] piece g2 matches pos/active/revealed
+  PASS  a28 [step_18] piece y2 matches pos/active/revealed
+  PASS  a28 [step_18] piece r2 matches pos/active/revealed
+  PASS  a28 [step_18] piece b2 matches pos/active/revealed
+  PASS  a28 [step_18] piece p2 matches pos/active/revealed
+  PASS  a28 [step_18] gate ggy mode/counter matches
+  PASS  a28 [step_18] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_18] gate gr mode/counter matches
+  PASS  a28 [step_18] gate gb mode/counter matches
+  PASS  a28 [step_18] gate gp mode/counter matches
+  PASS  a28 [step_18] blocker blk1 active=false
+  PASS  a28 step 19 (move r2 up 0,1) legal in PuzzleEngine
+  PASS  a28 [step_19] legal_actions count (17 == 17)
+  PASS  a28 [step_19] legal_actions canonical set matches
+  PASS  a28 [step_19] piece g1 matches pos/active/revealed
+  PASS  a28 [step_19] piece y1 matches pos/active/revealed
+  PASS  a28 [step_19] piece r1 matches pos/active/revealed
+  PASS  a28 [step_19] piece b1 matches pos/active/revealed
+  PASS  a28 [step_19] piece p1 matches pos/active/revealed
+  PASS  a28 [step_19] piece g2 matches pos/active/revealed
+  PASS  a28 [step_19] piece y2 matches pos/active/revealed
+  PASS  a28 [step_19] piece r2 matches pos/active/revealed
+  PASS  a28 [step_19] piece b2 matches pos/active/revealed
+  PASS  a28 [step_19] piece p2 matches pos/active/revealed
+  PASS  a28 [step_19] gate ggy mode/counter matches
+  PASS  a28 [step_19] gate ggy color=green (expected green)
+  PASS  a28 [step_19] gate gr mode/counter matches
+  PASS  a28 [step_19] gate gb mode/counter matches
+  PASS  a28 [step_19] gate gp mode/counter matches
+  PASS  a28 [step_19] blocker blk1 active=false
+  PASS  a28 step 20 (exit r2 gr) legal in PuzzleEngine
+  PASS  a28 [step_20] legal_actions count (4 == 4)
+  PASS  a28 [step_20] legal_actions canonical set matches
+  PASS  a28 [step_20] piece g1 matches pos/active/revealed
+  PASS  a28 [step_20] piece y1 matches pos/active/revealed
+  PASS  a28 [step_20] piece r1 matches pos/active/revealed
+  PASS  a28 [step_20] piece b1 matches pos/active/revealed
+  PASS  a28 [step_20] piece p1 matches pos/active/revealed
+  PASS  a28 [step_20] piece g2 matches pos/active/revealed
+  PASS  a28 [step_20] piece y2 matches pos/active/revealed
+  PASS  a28 [step_20] piece r2 matches pos/active/revealed
+  PASS  a28 [step_20] piece b2 matches pos/active/revealed
+  PASS  a28 [step_20] piece p2 matches pos/active/revealed
+  PASS  a28 [step_20] gate ggy mode/counter matches
+  PASS  a28 [step_20] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_20] gate gr mode/counter matches
+  PASS  a28 [step_20] gate gb mode/counter matches
+  PASS  a28 [step_20] gate gp mode/counter matches
+  PASS  a28 [step_20] blocker blk1 active=false
+  PASS  a28 step 21 (move y2 up 1,4) legal in PuzzleEngine
+  PASS  a28 [step_21] legal_actions count (8 == 8)
+  PASS  a28 [step_21] legal_actions canonical set matches
+  PASS  a28 [step_21] piece g1 matches pos/active/revealed
+  PASS  a28 [step_21] piece y1 matches pos/active/revealed
+  PASS  a28 [step_21] piece r1 matches pos/active/revealed
+  PASS  a28 [step_21] piece b1 matches pos/active/revealed
+  PASS  a28 [step_21] piece p1 matches pos/active/revealed
+  PASS  a28 [step_21] piece g2 matches pos/active/revealed
+  PASS  a28 [step_21] piece y2 matches pos/active/revealed
+  PASS  a28 [step_21] piece r2 matches pos/active/revealed
+  PASS  a28 [step_21] piece b2 matches pos/active/revealed
+  PASS  a28 [step_21] piece p2 matches pos/active/revealed
+  PASS  a28 [step_21] gate ggy mode/counter matches
+  PASS  a28 [step_21] gate ggy color=green (expected green)
+  PASS  a28 [step_21] gate gr mode/counter matches
+  PASS  a28 [step_21] gate gb mode/counter matches
+  PASS  a28 [step_21] gate gp mode/counter matches
+  PASS  a28 [step_21] blocker blk1 active=false
+  PASS  a28 step 22 (move y2 right 2,4) legal in PuzzleEngine
+  PASS  a28 [step_22] legal_actions count (10 == 10)
+  PASS  a28 [step_22] legal_actions canonical set matches
+  PASS  a28 [step_22] piece g1 matches pos/active/revealed
+  PASS  a28 [step_22] piece y1 matches pos/active/revealed
+  PASS  a28 [step_22] piece r1 matches pos/active/revealed
+  PASS  a28 [step_22] piece b1 matches pos/active/revealed
+  PASS  a28 [step_22] piece p1 matches pos/active/revealed
+  PASS  a28 [step_22] piece g2 matches pos/active/revealed
+  PASS  a28 [step_22] piece y2 matches pos/active/revealed
+  PASS  a28 [step_22] piece r2 matches pos/active/revealed
+  PASS  a28 [step_22] piece b2 matches pos/active/revealed
+  PASS  a28 [step_22] piece p2 matches pos/active/revealed
+  PASS  a28 [step_22] gate ggy mode/counter matches
+  PASS  a28 [step_22] gate ggy color=yellow (expected yellow)
+  PASS  a28 [step_22] gate gr mode/counter matches
+  PASS  a28 [step_22] gate gb mode/counter matches
+  PASS  a28 [step_22] gate gp mode/counter matches
+  PASS  a28 [step_22] blocker blk1 active=false
+  PASS  a28 step 23 (exit y2 ggy) legal in PuzzleEngine
+  PASS  a28 [step_23] legal_actions count (0 == 0)
+  PASS  a28 [step_23] legal_actions canonical set matches
+  PASS  a28 [step_23] piece g1 matches pos/active/revealed
+  PASS  a28 [step_23] piece y1 matches pos/active/revealed
+  PASS  a28 [step_23] piece r1 matches pos/active/revealed
+  PASS  a28 [step_23] piece b1 matches pos/active/revealed
+  PASS  a28 [step_23] piece p1 matches pos/active/revealed
+  PASS  a28 [step_23] piece g2 matches pos/active/revealed
+  PASS  a28 [step_23] piece y2 matches pos/active/revealed
+  PASS  a28 [step_23] piece r2 matches pos/active/revealed
+  PASS  a28 [step_23] piece b2 matches pos/active/revealed
+  PASS  a28 [step_23] piece p2 matches pos/active/revealed
+  PASS  a28 [step_23] gate ggy mode/counter matches
+  PASS  a28 [step_23] gate ggy color=green (expected green)
+  PASS  a28 [step_23] gate gr mode/counter matches
+  PASS  a28 [step_23] gate gb mode/counter matches
+  PASS  a28 [step_23] gate gp mode/counter matches
+  PASS  a28 [step_23] blocker blk1 active=false
+  PASS  a28 reaches PuzzleEngine.is_won() at final step
+  PASS  rv1_cyc3_equiv schema valid in LevelValidator
+  PASS  rv1_cyc3_equiv [init] legal_actions count (21 == 21)
+  PASS  rv1_cyc3_equiv [init] legal_actions canonical set matches
+  PASS  rv1_cyc3_equiv [init] piece r1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [init] piece g1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [init] piece b1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [init] piece y1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [init] gate gcyc mode/counter matches
+  PASS  rv1_cyc3_equiv [init] gate gcyc color=red (expected red)
+  PASS  rv1_cyc3_equiv [init] gate gy mode/counter matches
+  PASS  rv1_cyc3_equiv [init] blocker blk1 active=true
+  PASS  rv1_cyc3_equiv step 0 (exit r1 gcyc) legal in PuzzleEngine
+  PASS  rv1_cyc3_equiv [step_0] legal_actions count (20 == 20)
+  PASS  rv1_cyc3_equiv [step_0] legal_actions canonical set matches
+  PASS  rv1_cyc3_equiv [step_0] piece r1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_0] piece g1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_0] piece b1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_0] piece y1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_0] gate gcyc mode/counter matches
+  PASS  rv1_cyc3_equiv [step_0] gate gcyc color=green (expected green)
+  PASS  rv1_cyc3_equiv [step_0] gate gy mode/counter matches
+  PASS  rv1_cyc3_equiv [step_0] blocker blk1 active=true
+  PASS  rv1_cyc3_equiv step 1 (exit g1 gcyc) legal in PuzzleEngine
+  PASS  rv1_cyc3_equiv [step_1] legal_actions count (18 == 18)
+  PASS  rv1_cyc3_equiv [step_1] legal_actions canonical set matches
+  PASS  rv1_cyc3_equiv [step_1] piece r1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_1] piece g1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_1] piece b1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_1] piece y1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_1] gate gcyc mode/counter matches
+  PASS  rv1_cyc3_equiv [step_1] gate gcyc color=blue (expected blue)
+  PASS  rv1_cyc3_equiv [step_1] gate gy mode/counter matches
+  PASS  rv1_cyc3_equiv [step_1] blocker blk1 active=false
+  PASS  rv1_cyc3_equiv step 2 (exit b1 gcyc) legal in PuzzleEngine
+  PASS  rv1_cyc3_equiv [step_2] legal_actions count (9 == 9)
+  PASS  rv1_cyc3_equiv [step_2] legal_actions canonical set matches
+  PASS  rv1_cyc3_equiv [step_2] piece r1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_2] piece g1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_2] piece b1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_2] piece y1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_2] gate gcyc mode/counter matches
+  PASS  rv1_cyc3_equiv [step_2] gate gcyc color=red (expected red)
+  PASS  rv1_cyc3_equiv [step_2] gate gy mode/counter matches
+  PASS  rv1_cyc3_equiv [step_2] blocker blk1 active=false
+  PASS  rv1_cyc3_equiv step 3 (exit y1 gy) legal in PuzzleEngine
+  PASS  rv1_cyc3_equiv [step_3] legal_actions count (0 == 0)
+  PASS  rv1_cyc3_equiv [step_3] legal_actions canonical set matches
+  PASS  rv1_cyc3_equiv [step_3] piece r1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_3] piece g1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_3] piece b1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_3] piece y1 matches pos/active/revealed
+  PASS  rv1_cyc3_equiv [step_3] gate gcyc mode/counter matches
+  PASS  rv1_cyc3_equiv [step_3] gate gcyc color=green (expected green)
+  PASS  rv1_cyc3_equiv [step_3] gate gy mode/counter matches
+  PASS  rv1_cyc3_equiv [step_3] blocker blk1 active=false
+  PASS  rv1_cyc3_equiv reaches PuzzleEngine.is_won() at final step
+  PASS  Repeated cycle step 0 gate color == red
+  PASS  Repeated cycle move 0 accepted
+  PASS  Repeated cycle step 1 gate color == green
+  PASS  Repeated cycle move 1 accepted
+  PASS  Repeated cycle step 2 gate color == blue
+  PASS  Repeated cycle move 2 accepted
+  PASS  Repeated cycle step 3 gate color == red
+  PASS  Repeated cycle move 3 accepted
+  PASS  Repeated cycle step 4 gate color == green
+  PASS  Repeated cycle move 4 accepted
+  PASS  Repeated cycle step 5 gate color == blue
+  PASS  Repeated cycle move 5 accepted
+-- F02: Move-Budget Fairness (a19 & a30) --
+  PASS  a19 configured as soft move_budget=14, hard_fail=false
+  PASS  a30 configured as soft time=150s + move_budget=42, hard_fail=false
+  PASS  a19 ChallengeSession runs in soft move_budget mode
+  PASS  a19 at 14 moves wins with 3 stars
+  PASS  a19 exceeding budget (17/14) still wins (soft budget)
+  PASS  a19 exceeding budget caps stars at 2 and reports optional miss
+  PASS  a30 exceeding budget (45/42) still wins with 2-star cap
+  PASS  a19 2-star soft-miss win persists cleanly
+  PASS  a20 unlocks immediately after a19 2-star soft-miss win (OI-4)
+  PASS  Economy credits 2-star reward first and 3rd-star delta on replay within budget
+== done: 0 failure(s) ==
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_pt06a_rv1_consistency.gd : 0 (1.05s)
+--- RUN test/test_pt06b_progression_economy.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt06b_progression_economy ==
+  PASS  Commercial catalog has 30 levels and 3 chapters
+  PASS  a01 playable initially
+  PASS  a02 locked initially
+  PASS  a01 level file exists at res://levels_v2/alpha30/a01.json
+  PASS  a01 unlocked in sequence
+  PASS  a01 completion saved (3 stars)
+  PASS  a01 first clear credits coins (+25)
+  PASS  a01 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a01 unlocks a02 (even after optional challenge miss)
+  PASS  a02 level file exists at res://levels_v2/alpha30/a02.json
+  PASS  a02 unlocked in sequence
+  PASS  a02 completion saved (3 stars)
+  PASS  a02 first clear credits coins (+25)
+  PASS  a02 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a02 unlocks a03 (even after optional challenge miss)
+  PASS  a03 level file exists at res://levels_v2/alpha30/a03.json
+  PASS  a03 unlocked in sequence
+  PASS  a03 completion saved (3 stars)
+  PASS  a03 first clear credits coins (+25)
+  PASS  a03 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a03 unlocks a04 (even after optional challenge miss)
+  PASS  a04 level file exists at res://levels_v2/alpha30/a04.json
+  PASS  a04 unlocked in sequence
+  PASS  a04 completion saved (3 stars)
+  PASS  a04 first clear credits coins (+25)
+  PASS  a04 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a04 unlocks a05 (even after optional challenge miss)
+  PASS  a05 level file exists at res://levels_v2/alpha30/a05.json
+  PASS  a05 unlocked in sequence
+  PASS  a05 completion saved (3 stars)
+  PASS  a05 first clear credits coins (+25)
+  PASS  a05 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a05 unlocks a06 (even after optional challenge miss)
+  PASS  a06 level file exists at res://levels_v2/alpha30/a06.json
+  PASS  a06 unlocked in sequence
+  PASS  a06 completion saved (3 stars)
+  PASS  a06 first clear credits coins (+25)
+  PASS  a06 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a06 unlocks a07 (even after optional challenge miss)
+  PASS  a07 level file exists at res://levels_v2/alpha30/a07.json
+  PASS  a07 unlocked in sequence
+  PASS  a07 completion saved (3 stars)
+  PASS  a07 first clear credits coins (+25)
+  PASS  a07 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a07 unlocks a08 (even after optional challenge miss)
+  PASS  a08 level file exists at res://levels_v2/alpha30/a08.json
+  PASS  a08 unlocked in sequence
+  PASS  a08 completion saved (3 stars)
+  PASS  a08 first clear credits coins (+25)
+  PASS  a08 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a08 unlocks a09 (even after optional challenge miss)
+  PASS  a09 level file exists at res://levels_v2/alpha30/a09.json
+  PASS  a09 unlocked in sequence
+  PASS  a09 completion saved (3 stars)
+  PASS  a09 first clear credits coins (+25)
+  PASS  a09 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a09 unlocks a10 (even after optional challenge miss)
+  PASS  a10 level file exists at res://levels_v2/alpha30/a10.json
+  PASS  a10 unlocked in sequence
+  PASS  a10 completion saved (2 stars)
+  PASS  a10 first clear credits coins (+15)
+  PASS  a10 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a10 unlocks a11 (even after optional challenge miss)
+  PASS  a11 level file exists at res://levels_v2/alpha30/a11.json
+  PASS  a11 unlocked in sequence
+  PASS  a11 completion saved (3 stars)
+  PASS  a11 first clear credits coins (+25)
+  PASS  a11 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a11 unlocks a12 (even after optional challenge miss)
+  PASS  a12 level file exists at res://levels_v2/alpha30/a12.json
+  PASS  a12 unlocked in sequence
+  PASS  a12 completion saved (3 stars)
+  PASS  a12 first clear credits coins (+25)
+  PASS  a12 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a12 unlocks a13 (even after optional challenge miss)
+  PASS  a13 level file exists at res://levels_v2/alpha30/a13.json
+  PASS  a13 unlocked in sequence
+  PASS  a13 completion saved (3 stars)
+  PASS  a13 first clear credits coins (+25)
+  PASS  a13 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a13 unlocks a14 (even after optional challenge miss)
+  PASS  a14 level file exists at res://levels_v2/alpha30/a14.json
+  PASS  a14 unlocked in sequence
+  PASS  a14 completion saved (3 stars)
+  PASS  a14 first clear credits coins (+25)
+  PASS  a14 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a14 unlocks a15 (even after optional challenge miss)
+  PASS  a15 level file exists at res://levels_v2/alpha30/a15.json
+  PASS  a15 unlocked in sequence
+  PASS  a15 completion saved (3 stars)
+  PASS  a15 first clear credits coins (+25)
+  PASS  a15 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a15 unlocks a16 (even after optional challenge miss)
+  PASS  a16 level file exists at res://levels_v2/alpha30/a16.json
+  PASS  a16 unlocked in sequence
+  PASS  a16 completion saved (3 stars)
+  PASS  a16 first clear credits coins (+25)
+  PASS  a16 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a16 unlocks a17 (even after optional challenge miss)
+  PASS  a17 level file exists at res://levels_v2/alpha30/a17.json
+  PASS  a17 unlocked in sequence
+  PASS  a17 completion saved (3 stars)
+  PASS  a17 first clear credits coins (+25)
+  PASS  a17 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a17 unlocks a18 (even after optional challenge miss)
+  PASS  a18 level file exists at res://levels_v2/alpha30/a18.json
+  PASS  a18 unlocked in sequence
+  PASS  a18 completion saved (3 stars)
+  PASS  a18 first clear credits coins (+25)
+  PASS  a18 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a18 unlocks a19 (even after optional challenge miss)
+  PASS  a19 level file exists at res://levels_v2/alpha30/a19.json
+  PASS  a19 unlocked in sequence
+  PASS  a19 completion saved (2 stars)
+  PASS  a19 first clear credits coins (+15)
+  PASS  a19 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a19 unlocks a20 (even after optional challenge miss)
+  PASS  a20 level file exists at res://levels_v2/alpha30/a20.json
+  PASS  a20 unlocked in sequence
+  PASS  a20 completion saved (2 stars)
+  PASS  a20 first clear credits coins (+15)
+  PASS  a20 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a20 unlocks a21 (even after optional challenge miss)
+  PASS  a21 level file exists at res://levels_v2/alpha30/a21.json
+  PASS  a21 unlocked in sequence
+  PASS  a21 completion saved (3 stars)
+  PASS  a21 first clear credits coins (+25)
+  PASS  a21 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a21 unlocks a22 (even after optional challenge miss)
+  PASS  a22 level file exists at res://levels_v2/alpha30/a22.json
+  PASS  a22 unlocked in sequence
+  PASS  a22 completion saved (3 stars)
+  PASS  a22 first clear credits coins (+25)
+  PASS  a22 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a22 unlocks a23 (even after optional challenge miss)
+  PASS  a23 level file exists at res://levels_v2/alpha30/a23.json
+  PASS  a23 unlocked in sequence
+  PASS  a23 completion saved (3 stars)
+  PASS  a23 first clear credits coins (+25)
+  PASS  a23 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a23 unlocks a24 (even after optional challenge miss)
+  PASS  a24 level file exists at res://levels_v2/alpha30/a24.json
+  PASS  a24 unlocked in sequence
+  PASS  a24 completion saved (3 stars)
+  PASS  a24 first clear credits coins (+25)
+  PASS  a24 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a24 unlocks a25 (even after optional challenge miss)
+  PASS  a25 level file exists at res://levels_v2/alpha30/a25.json
+  PASS  a25 unlocked in sequence
+  PASS  a25 completion saved (3 stars)
+  PASS  a25 first clear credits coins (+25)
+  PASS  a25 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a25 unlocks a26 (even after optional challenge miss)
+  PASS  a26 level file exists at res://levels_v2/alpha30/a26.json
+  PASS  a26 unlocked in sequence
+  PASS  a26 completion saved (3 stars)
+  PASS  a26 first clear credits coins (+25)
+  PASS  a26 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a26 unlocks a27 (even after optional challenge miss)
+  PASS  a27 level file exists at res://levels_v2/alpha30/a27.json
+  PASS  a27 unlocked in sequence
+  PASS  a27 completion saved (3 stars)
+  PASS  a27 first clear credits coins (+25)
+  PASS  a27 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a27 unlocks a28 (even after optional challenge miss)
+  PASS  a28 level file exists at res://levels_v2/alpha30/a28.json
+  PASS  a28 unlocked in sequence
+  PASS  a28 completion saved (3 stars)
+  PASS  a28 first clear credits coins (+25)
+  PASS  a28 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a28 unlocks a29 (even after optional challenge miss)
+  PASS  a29 level file exists at res://levels_v2/alpha30/a29.json
+  PASS  a29 unlocked in sequence
+  PASS  a29 completion saved (3 stars)
+  PASS  a29 first clear credits coins (+25)
+  PASS  a29 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a29 unlocks a30 (even after optional challenge miss)
+  PASS  a30 level file exists at res://levels_v2/alpha30/a30.json
+  PASS  a30 unlocked in sequence
+  PASS  a30 completion saved (2 stars)
+  PASS  a30 first clear credits coins (+15)
+  PASS  a30 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a19 upgrade 2->3 stars credits 3rd-star delta
+  PASS  a19 replay at 3 stars pays 0 delta
+  PASS  Hint debits exactly 30 coins (new balance=790)
+  PASS  Reloaded EconomyStore preserves balance (790 == 790)
+  PASS  Reloaded ProgressStore preserves stars
+  PASS  Reloaded ProgressStore preserves unlocked count (30 >= 30)
+  PASS  DevAccess.enabled() is false when hide_dev_routes=true
+  PASS  GameRoute.is_commercial_enabled() is true
+Godot_v4.7.2-stable_win64_console.exe : ERROR: GameLaunch: alpha30_preview requires DevAccess or 
+alpha30_preview_enabled
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: GameLaun...preview_enabled:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] alpha30_preview (res://scripts/game/game_launch.gd:69)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:94)
+  PASS  alpha30_preview blocked when DevAccess off
+ERROR: GameLaunch: depth_pilot requires DevAccess or depth_pilot_enabled
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] depth_pilot (res://scripts/game/game_launch.gd:80)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:95)
+  PASS  depth_pilot blocked when DevAccess off
+ERROR: GameLaunch: gate_proto requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] gate_proto (res://scripts/game/game_launch.gd:32)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:96)
+  PASS  gate_proto blocked when DevAccess off
+ERROR: GameLaunch: chapter1 requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] chapter1 (res://scripts/game/game_launch.gd:42)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:97)
+  PASS  chapter1 blocked when DevAccess off
+ERROR: GameLaunch: advanced_qa requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] advanced_qa (res://scripts/game/game_launch.gd:52)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:98)
+  PASS  advanced_qa blocked when DevAccess off
+ERROR: GameLaunch: challenge_qa requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] challenge_qa (res://scripts/game/game_launch.gd:90)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:99)
+  PASS  challenge_qa blocked when DevAccess off
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_pt06b_progression_economy.gd : 0 (1.96s)
+--- RUN test/test_pt07_levels.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt07_levels ==
+  PASS  witnesses_pt07.json has 3 entries
+  PASS  hints_pt07.json rules_version matches
+  PASS  a31 schema valid (voids supported)
+  PASS  a31 BoardSkin rebuilds cleanly (bad=0, fallback=0)
+  PASS  a31 has non-empty irregular voids (6 cells)
+  PASS  a31 rejects moving piece onto void cell [4.0, 0.0]
+  PASS  a31 initial state HintService READY
+  PASS  a31 replays all 31 moves + hints to win in PuzzleEngine
+  PASS  a32 schema valid (voids supported)
+  PASS  a32 BoardSkin rebuilds cleanly (bad=0, fallback=0)
+  PASS  a32 has non-empty irregular voids (6 cells)
+  PASS  a32 rejects moving piece onto void cell [0.0, 0.0]
+  PASS  a32 initial state HintService READY
+  PASS  a32 replays all 38 moves + hints to win in PuzzleEngine
+  PASS  a33 schema valid (voids supported)
+  PASS  a33 BoardSkin rebuilds cleanly (bad=0, fallback=0)
+  PASS  a33 has non-empty irregular voids (7 cells)
+  PASS  a33 rejects moving piece onto void cell [0.0, 0.0]
+  PASS  a33 initial state HintService READY
+  PASS  a33 replays all 41 moves + hints to win in PuzzleEngine
+  PASS  LevelValidator rejects out-of-bounds void
+  PASS  pt07_proto_enabled=false keeps exact 30 Alpha-30 levels
+  PASS  pt07_proto_enabled=true adds Levels 31-33 cleanly
+  PASS  a31 saves stars & credits non-duplicating coins
+  PASS  a32 saves stars & credits non-duplicating coins
+  PASS  a33 saves stars & credits non-duplicating coins
+== done: 0 failure(s) ==
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_pt07_levels.gd : 0 (1.26s)
+--- RUN test/test_pt08_campaign.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt08_campaign ==
+  PASS  witnesses_pt08.json has 27 entries (a34-a60)
+  PASS  hints_pt08.json rules_version matches
+  PASS  a34 schema valid
+  PASS  a34 BoardSkin clean (bad=0 fallback=0)
+  PASS  a34 has 0 immediate start exits
+  PASS  a34 initial HintService READY
+  PASS  a34 replays all 49 moves + hints to win
+  PASS  a35 schema valid
+  PASS  a35 BoardSkin clean (bad=0 fallback=0)
+  PASS  a35 has 0 immediate start exits
+  PASS  a35 initial HintService READY
+  PASS  a35 replays all 63 moves + hints to win
+  PASS  a36 schema valid
+  PASS  a36 BoardSkin clean (bad=0 fallback=0)
+  PASS  a36 has 0 immediate start exits
+  PASS  a36 initial HintService READY
+  PASS  a36 replays all 56 moves + hints to win
+  PASS  a37 schema valid
+  PASS  a37 BoardSkin clean (bad=0 fallback=0)
+  PASS  a37 has 0 immediate start exits
+  PASS  a37 initial HintService READY
+  PASS  a37 replays all 48 moves + hints to win
+  PASS  a38 schema valid
+  PASS  a38 BoardSkin clean (bad=0 fallback=0)
+  PASS  a38 has 0 immediate start exits
+  PASS  a38 initial HintService READY
+  PASS  a38 replays all 53 moves + hints to win
+  PASS  a39 schema valid
+  PASS  a39 BoardSkin clean (bad=0 fallback=0)
+  PASS  a39 has 0 immediate start exits
+  PASS  a39 initial HintService READY
+  PASS  a39 replays all 61 moves + hints to win
+  PASS  a40 schema valid
+  PASS  a40 BoardSkin clean (bad=0 fallback=0)
+  PASS  a40 has 0 immediate start exits
+  PASS  a40 initial HintService READY
+  PASS  a40 replays all 50 moves + hints to win
+  PASS  a41 schema valid
+  PASS  a41 BoardSkin clean (bad=0 fallback=0)
+  PASS  a41 has 0 immediate start exits
+  PASS  a41 initial HintService READY
+  PASS  a41 replays all 51 moves + hints to win
+  PASS  a42 schema valid
+  PASS  a42 BoardSkin clean (bad=0 fallback=0)
+  PASS  a42 has 0 immediate start exits
+  PASS  a42 initial HintService READY
+  PASS  a42 replays all 53 moves + hints to win
+  PASS  a43 schema valid
+  PASS  a43 BoardSkin clean (bad=0 fallback=0)
+  PASS  a43 has 0 immediate start exits
+  PASS  a43 initial HintService READY
+  PASS  a43 replays all 57 moves + hints to win
+  PASS  a44 schema valid
+  PASS  a44 BoardSkin clean (bad=0 fallback=0)
+  PASS  a44 has 0 immediate start exits
+  PASS  a44 initial HintService READY
+  PASS  a44 replays all 57 moves + hints to win
+  PASS  a45 schema valid
+  PASS  a45 BoardSkin clean (bad=0 fallback=0)
+  PASS  a45 has 0 immediate start exits
+  PASS  a45 initial HintService READY
+  PASS  a45 replays all 68 moves + hints to win
+  PASS  a46 schema valid
+  PASS  a46 BoardSkin clean (bad=0 fallback=0)
+  PASS  a46 has 0 immediate start exits
+  PASS  a46 initial HintService READY
+  PASS  a46 replays all 45 moves + hints to win
+  PASS  a47 schema valid
+  PASS  a47 BoardSkin clean (bad=0 fallback=0)
+  PASS  a47 has 0 immediate start exits
+  PASS  a47 initial HintService READY
+  PASS  a47 replays all 55 moves + hints to win
+  PASS  a48 schema valid
+  PASS  a48 BoardSkin clean (bad=0 fallback=0)
+  PASS  a48 has 0 immediate start exits
+  PASS  a48 initial HintService READY
+  PASS  a48 replays all 57 moves + hints to win
+  PASS  a49 schema valid
+  PASS  a49 BoardSkin clean (bad=0 fallback=0)
+  PASS  a49 has 0 immediate start exits
+  PASS  a49 initial HintService READY
+  PASS  a49 replays all 43 moves + hints to win
+  PASS  a50 schema valid
+  PASS  a50 BoardSkin clean (bad=0 fallback=0)
+  PASS  a50 has 0 immediate start exits
+  PASS  a50 initial HintService READY
+  PASS  a50 replays all 55 moves + hints to win
+  PASS  a51 schema valid
+  PASS  a51 BoardSkin clean (bad=0 fallback=0)
+  PASS  a51 has 0 immediate start exits
+  PASS  a51 initial HintService READY
+  PASS  a51 replays all 38 moves + hints to win
+  PASS  a52 schema valid
+  PASS  a52 BoardSkin clean (bad=0 fallback=0)
+  PASS  a52 has 0 immediate start exits
+  PASS  a52 initial HintService READY
+  PASS  a52 replays all 54 moves + hints to win
+  PASS  a53 schema valid
+  PASS  a53 BoardSkin clean (bad=0 fallback=0)
+  PASS  a53 has 0 immediate start exits
+  PASS  a53 initial HintService READY
+  PASS  a53 replays all 60 moves + hints to win
+  PASS  a54 schema valid
+  PASS  a54 BoardSkin clean (bad=0 fallback=0)
+  PASS  a54 has 0 immediate start exits
+  PASS  a54 initial HintService READY
+  PASS  a54 replays all 64 moves + hints to win
+  PASS  a55 schema valid
+  PASS  a55 BoardSkin clean (bad=0 fallback=0)
+  PASS  a55 has 0 immediate start exits
+  PASS  a55 initial HintService READY
+  PASS  a55 replays all 68 moves + hints to win
+  PASS  a56 schema valid
+  PASS  a56 BoardSkin clean (bad=0 fallback=0)
+  PASS  a56 has 0 immediate start exits
+  PASS  a56 initial HintService READY
+  PASS  a56 replays all 46 moves + hints to win
+  PASS  a57 schema valid
+  PASS  a57 BoardSkin clean (bad=0 fallback=0)
+  PASS  a57 has 0 immediate start exits
+  PASS  a57 initial HintService READY
+  PASS  a57 replays all 56 moves + hints to win
+  PASS  a58 schema valid
+  PASS  a58 BoardSkin clean (bad=0 fallback=0)
+  PASS  a58 has 0 immediate start exits
+  PASS  a58 initial HintService READY
+  PASS  a58 replays all 62 moves + hints to win
+  PASS  a59 schema valid
+  PASS  a59 BoardSkin clean (bad=0 fallback=0)
+  PASS  a59 has 0 immediate start exits
+  PASS  a59 initial HintService READY
+  PASS  a59 replays all 65 moves + hints to win
+  PASS  a60 schema valid
+  PASS  a60 BoardSkin clean (bad=0 fallback=0)
+  PASS  a60 has 0 immediate start exits
+  PASS  a60 initial HintService READY
+  PASS  a60 replays all 49 moves + hints to win
+  PASS  pt08_campaign_enabled=false preserves 30 Alpha-30 levels
+  PASS  pt08_campaign_enabled=true has 0 catalog diagnostics (got [])
+  PASS  pt08_campaign_enabled=true builds 6 worlds, 60 levels
+  PASS  a34 locked initially
+  PASS  a01 unlocked sequentially
+  PASS  a30 unlocked sequentially
+  PASS  a31 unlocked sequentially
+  PASS  a33 unlocked sequentially
+  PASS  a34 unlocked sequentially
+  PASS  a34 first completion awards coins (25)
+  PASS  a34 replay does not duplicate coins
+  PASS  a40 unlocked sequentially
+  PASS  a41 unlocked sequentially
+  PASS  a50 unlocked sequentially
+  PASS  a51 unlocked sequentially
+  PASS  a60 unlocked after a59 completion
+  PASS  PT-08 progress saves cleanly
+  PASS  a60 completion and stars persist across reload
+ALL test_pt08_campaign PASSED
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:23 char:12
++     $out = & $godot --headless --path $proj --script ("res://" + $t)  ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/test_pt08_campaign.gd : 0 (9.49s)
+--- RUN test/test_pt12b1_campaign_map.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt12b1_campaign_map ==
+  PASS  Switched to World 4 (idx 3)
+  PASS  World 4 concise title fits pill (Bottleneck Mastery)
+  PASS  World title label has autowrap enabled
+  PASS  Fresh CampaignMap restores World 4 (idx 3) after level return
+== done: 0 failure(s) ==
+EXIT test/test_pt12b1_campaign_map.gd : 0 (1.01s)
+--- RUN test/test_pt05db_responsive.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt05db_responsive ==
+  PASS  320x690 MainMenu matches viewport
+  PASS  320x690 CampaignMap World 1 visible
+  PASS  320x690 Standard a01 board=(243.2x243.2) cell=48.6px
+  MEASURED 320x690 | board=243.2x243.2 | frame=288.0x288.0 | cell=48.6px
+  PASS  320x690 Cue max radius >= 24.0 for mobile readability
+  PASS  320x690 Concise counter formatting
+  PASS  360x800 MainMenu matches viewport
+  PASS  360x800 CampaignMap World 1 visible
+  PASS  360x800 Standard a01 board=(277.0x277.0) cell=55.4px
+  MEASURED 360x800 | board=277.0x277.0 | frame=328.0x328.0 | cell=55.4px
+  PASS  360x800 Cue max radius >= 24.0 for mobile readability
+  PASS  360x800 Concise counter formatting
+  PASS  393x873 MainMenu matches viewport
+  PASS  393x873 CampaignMap World 1 visible
+  PASS  393x873 Standard a01 board=(304.9x304.9) cell=61.0px
+  MEASURED 393x873 | board=304.9x304.9 | frame=361.0x361.0 | cell=61.0px
+  PASS  393x873 Cue max radius >= 24.0 for mobile readability
+  PASS  393x873 Concise counter formatting
+  PASS  412x915 MainMenu matches viewport
+  PASS  412x915 CampaignMap World 1 visible
+  PASS  412x915 Standard a01 board=(320.9x320.9) cell=64.2px
+  MEASURED 412x915 | board=320.9x320.9 | frame=380.0x380.0 | cell=64.2px
+  PASS  412x915 Cue max radius >= 24.0 for mobile readability
+  PASS  412x915 Concise counter formatting
+  PASS  320x690 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=3 box_y=152.0 cap=151.8)
+  PASS  360x800 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=3 box_y=176.0 cap=176.0)
+  PASS  393x873 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=3 box_y=193.0 cap=192.1)
+  PASS  412x915 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=3 box_y=202.0 cap=201.3)
+== done: 0 failure(s) ==
+EXIT test/test_pt05db_responsive.gd : 0 (3.79s)
+--- RUN test/test_classic_equivalence.gd ---
+EXIT test/test_classic_equivalence.gd : INCOMPLETE (timed out >190s; terminated cleanly)
+--- RUN test/validate_all.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== validated 100 levels, 0 failure(s) ==
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:8 char:8
++ $out = & $godot --headless --path $proj --script "res://test/validate ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT test/validate_all.gd : 0 (40.57s)
+--- RUN tools/verify_pt13b1.gd ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== verify_pt13b1 ==
+  PASS  a21: schema OK, BoardSkin OK, 23-step PuzzleEngine replay OK, 23 hint states
+  PASS  a22: schema OK, BoardSkin OK, 24-step PuzzleEngine replay OK, 24 hint states
+  PASS  a23: schema OK, BoardSkin OK, 34-step PuzzleEngine replay OK, 34 hint states
+  PASS  a24: schema OK, BoardSkin OK, 39-step PuzzleEngine replay OK, 39 hint states
+  PASS  a25: schema OK, BoardSkin OK, 38-step PuzzleEngine replay OK, 38 hint states
+Updated res://data/hints_alpha30.json for a21-a25
+Godot_v4.7.2-stable_win64_console.exe : WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for 
+details).
+At line:6 char:8
++ $out = & $godot --headless --path $proj --script "res://tools/verify_ ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: 2 Obje...` for details).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT tools/verify_pt13b1.gd : 0 (1.2s)

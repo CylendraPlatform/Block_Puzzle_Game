@@ -5,14 +5,31 @@
   "board": {
     "cols": 7,
     "rows": 7,
-    "walls": [
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        6
+      ],
       [
         2,
-        2
+        3
       ],
       [
         4,
-        2
+        3
       ]
     ]
   },
@@ -26,13 +43,13 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        0,
-        0
+        1,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -46,13 +63,13 @@
           0
         ],
         [
-          0,
-          1
+          1,
+          0
         ]
       ],
       "pos": [
-        3,
-        0
+        4,
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -68,15 +85,11 @@
         [
           1,
           0
-        ],
-        [
-          0,
-          1
         ]
       ],
       "pos": [
-        5,
-        2
+        0,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -90,40 +103,16 @@
           0
         ],
         [
-          1,
-          0
-        ],
-        [
           0,
-          1
-        ],
-        [
-          1,
           1
         ]
       ],
       "pos": [
         0,
-        3
+        4
       ],
       "required": true,
       "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        3,
-        3
-      ],
-      "required": true,
-      "reveal": "hidden"
     },
     {
       "id": "r2",
@@ -132,11 +121,19 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
-        6,
-        4
+        5,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -152,11 +149,15 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        1,
-        5
+        3,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -168,10 +169,94 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
-        5,
+        1,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y2",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r3",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b3",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        4,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g3",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        3,
         6
       ],
       "required": true,
@@ -180,25 +265,30 @@
   ],
   "gates": [
     {
-      "id": "grb",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "id": "gr",
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
       "accept": [
-        "red",
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "gb",
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
         "blue"
       ],
-      "initial_state": "open",
-      "color_schedule": [
-        "red",
-        "blue"
-      ]
+      "initial_state": "open"
     },
     {
       "id": "gg",
-      "side": "left",
-      "lo": 0,
-      "hi": 2,
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "green"
       ],
@@ -206,47 +296,21 @@
     },
     {
       "id": "gy",
-      "side": "right",
-      "lo": 4,
-      "hi": 5,
+      "side": "top",
+      "lo": 3,
+      "hi": 4,
       "accept": [
         "yellow"
-      ],
-      "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "r1"
-      }
-    },
-    {
-      "id": "gp",
-      "side": "bottom",
-      "lo": 3,
-      "hi": 3,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
   ],
+  "blockers": [],
+  "triggers": [],
   "goals": {
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 18,
-    "prompt": "Time your exits with the red/blue color-switching gate."
-  },
-  "triggers": [
-    {
-      "id": "trv",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b1"
-      },
-      "effect": {
-        "type": "reveal_piece",
-        "piece_id": "p1"
-      }
-    }
-  ]
+    "par": 38
+  }
 }

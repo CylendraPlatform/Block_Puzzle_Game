@@ -4,15 +4,28 @@
   "name": "Starlight Vault",
   "board": {
     "cols": 7,
-    "rows": 7,
-    "walls": [
+    "rows": 6,
+    "walls": [],
+    "voids": [
       [
-        2,
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        3,
         2
       ],
       [
-        4,
-        4
+        3,
+        3
+      ],
+      [
+        0,
+        5
       ]
     ]
   },
@@ -26,16 +39,16 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ],
         [
-          0,
+          1,
           1
         ]
       ],
       "pos": [
-        0,
+        1,
         0
       ],
       "required": true,
@@ -50,13 +63,13 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        3,
-        0
+        1,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -70,13 +83,17 @@
           0
         ],
         [
-          0,
+          1,
+          0
+        ],
+        [
+          1,
           1
         ]
       ],
       "pos": [
-        6,
-        0
+        4,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -92,38 +109,14 @@
         [
           1,
           0
-        ],
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
         ]
       ],
       "pos": [
-        0,
-        3
+        2,
+        0
       ],
       "required": true,
       "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        3,
-        3
-      ],
-      "required": true,
-      "reveal": "hidden"
     },
     {
       "id": "r2",
@@ -139,7 +132,7 @@
         ]
       ],
       "pos": [
-        4,
+        0,
         2
       ],
       "required": true,
@@ -152,10 +145,14 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
-        2,
+        1,
         5
       ],
       "required": true,
@@ -168,15 +165,11 @@
         [
           0,
           0
-        ],
-        [
-          1,
-          0
         ]
       ],
       "pos": [
-        4,
-        6
+        3,
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -188,18 +181,26 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
-        6,
-        4
+        4,
+        0
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "p2",
-      "color": "purple",
+      "id": "r3",
+      "color": "red",
       "cells": [
         [
           0,
@@ -207,8 +208,8 @@
         ]
       ],
       "pos": [
-        0,
-        6
+        4,
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -217,9 +218,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "top",
-      "lo": 0,
-      "hi": 1,
+      "side": "bottom",
+      "lo": 1,
+      "hi": 2,
       "accept": [
         "red"
       ],
@@ -228,22 +229,18 @@
     {
       "id": "gb",
       "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "lo": 1,
+      "hi": 2,
       "accept": [
         "blue"
       ],
-      "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "r1"
-      }
+      "initial_state": "open"
     },
     {
       "id": "gg",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "side": "top",
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "green"
       ],
@@ -251,63 +248,21 @@
     },
     {
       "id": "gy",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 3,
+      "hi": 4,
       "accept": [
         "yellow"
       ],
       "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "bottom",
-      "lo": 3,
-      "hi": 3,
-      "accept": [
-        "purple"
-      ],
-      "initial_state": "open"
     }
   ],
+  "blockers": [],
+  "triggers": [],
   "goals": {
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 22,
-    "prompt": "Unlatch the starlight vault to reveal the hidden core."
-  },
-  "blockers": [
-    {
-      "id": "blk1",
-      "cell": [
-        3,
-        5
-      ]
-    }
-  ],
-  "triggers": [
-    {
-      "id": "trv",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "g1"
-      },
-      "effect": {
-        "type": "reveal_piece",
-        "piece_id": "p1"
-      }
-    },
-    {
-      "id": "tb1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk1"
-      }
-    }
-  ]
+    "par": 24
+  }
 }

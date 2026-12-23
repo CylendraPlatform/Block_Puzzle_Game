@@ -1,0 +1,19 @@
+﻿--------- beginning of main
+12-23 23:40:08.378  2645  2716 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-23 23:40:08.570  2645  2716 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-23 23:40:13.611  2645  2716 I godot   : 
+12-23 23:40:45.327  3328  3367 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-23 23:40:45.396  3328  3367 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-23 23:40:46.559  3328  3367 I godot   : 
+12-23 23:41:17.369  3751  3836 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-23 23:41:17.450  3751  3836 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-23 23:41:18.434  3751  3836 I godot   : 
+12-23 23:41:44.097  4146  4184 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-23 23:41:44.173  4146  4184 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-23 23:41:45.200  4146  4184 I godot   : 
+12-23 23:42:09.187  4549  4633 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-23 23:42:09.268  4549  4633 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-23 23:42:10.492  4549  4633 I godot   : 
+12-23 23:42:34.000  5446  5668 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-23 23:42:34.081  5446  5668 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-23 23:42:35.212  5446  5668 I godot   : 
