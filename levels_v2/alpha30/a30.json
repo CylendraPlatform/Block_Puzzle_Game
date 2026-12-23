@@ -1,30 +1,31 @@
 {
   "schema_version": 2,
   "id": "a30",
-  "name": "Observatory Zenith",
+  "name": "Observatory Core",
   "board": {
-    "cols": 7,
-    "rows": 7,
-    "walls": [
+    "cols": 6,
+    "rows": 6,
+    "walls": [],
+    "voids": [
       [
         0,
         0
       ],
       [
-        6,
+        5,
         0
       ],
       [
-        3,
-        3
-      ],
-      [
         0,
-        6
+        5
       ],
       [
-        6,
-        6
+        5,
+        5
+      ],
+      [
+        2,
+        2
       ]
     ]
   },
@@ -38,45 +39,13 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
         1,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "r2",
-      "color": "red",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        4,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "r3",
-      "color": "red",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        0,
-        5
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -90,13 +59,53 @@
           0
         ],
         [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        3,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
           0,
           1
         ]
       ],
       "pos": [
         0,
-        1
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -112,30 +121,14 @@
         [
           1,
           0
-        ]
-      ],
-      "pos": [
-        1,
-        4
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "g1",
-      "color": "green",
-      "cells": [
-        [
-          0,
-          0
         ],
         [
           1,
-          0
+          1
         ]
       ],
       "pos": [
-        2,
+        0,
         1
       ],
       "required": true,
@@ -148,34 +141,26 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
-        4,
+        3,
         3
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "g_hid",
-      "color": "green",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        5,
-        5
-      ],
-      "required": true,
-      "reveal": "hidden"
-    },
-    {
-      "id": "y1",
-      "color": "yellow",
+      "id": "r3",
+      "color": "red",
       "cells": [
         [
           0,
@@ -184,67 +169,15 @@
         [
           0,
           1
-        ]
-      ],
-      "pos": [
-        5,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y2",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
         ],
         [
           1,
-          0
+          1
         ]
       ],
       "pos": [
         4,
-        4
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        1,
         2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p2",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        2,
-        6
       ],
       "required": true,
       "reveal": "visible"
@@ -256,11 +189,71 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g3",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        1,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r4",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b4",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
         3,
-        0
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -268,8 +261,8 @@
   ],
   "gates": [
     {
-      "id": "red_right",
-      "side": "right",
+      "id": "gr",
+      "side": "bottom",
       "lo": 2,
       "hi": 3,
       "accept": [
@@ -278,49 +271,22 @@
       "initial_state": "open"
     },
     {
-      "id": "blue_top",
-      "side": "top",
+      "id": "gb",
+      "side": "left",
       "lo": 2,
       "hi": 3,
       "accept": [
         "blue"
       ],
-      "initial_state": "locked",
-      "counter": {
-        "remaining": 3
-      }
+      "initial_state": "open"
     },
     {
-      "id": "green_left",
-      "side": "left",
+      "id": "gg",
+      "side": "right",
       "lo": 2,
       "hi": 3,
       "accept": [
         "green"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "yellow_bottom",
-      "side": "bottom",
-      "lo": 1,
-      "hi": 2,
-      "accept": [
-        "yellow"
-      ],
-      "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "b1"
-      }
-    },
-    {
-      "id": "purple_bottom",
-      "side": "bottom",
-      "lo": 4,
-      "hi": 5,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
@@ -329,91 +295,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 36,
-    "prompt": "Alpha finale: three red keys, twin blockers, lock, and hidden core."
+    "par": 36
   },
-  "blockers": [
-    {
-      "id": "blk_1",
-      "cell": [
-        3,
-        2
-      ]
-    },
-    {
-      "id": "blk_2",
-      "cell": [
-        4,
-        5
-      ]
-    }
-  ],
-  "triggers": [
-    {
-      "id": "tr_r1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r1"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "blue_top"
-      }
-    },
-    {
-      "id": "tr_r2",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r2"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "blue_top"
-      }
-    },
-    {
-      "id": "tr_r3",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r3"
-      },
-      "effect": {
-        "type": "decrement_counter",
-        "gate_id": "blue_top"
-      }
-    },
-    {
-      "id": "tr_blk1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "p1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk_1"
-      }
-    },
-    {
-      "id": "tr_blk2",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "y1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk_2"
-      }
-    },
-    {
-      "id": "tr_rev",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b2"
-      },
-      "effect": {
-        "type": "reveal_piece",
-        "piece_id": "g_hid"
-      }
-    }
-  ]
+  "blockers": [],
+  "triggers": []
 }
