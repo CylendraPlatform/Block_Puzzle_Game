@@ -1,18 +1,31 @@
 {
   "schema_version": 2,
   "id": "a16",
-  "name": "Twin Reefs",
+  "name": "Lighthouse Pier",
   "board": {
-    "cols": 7,
+    "cols": 6,
     "rows": 7,
-    "walls": [
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        0
+      ],
       [
         2,
         2
       ],
       [
-        4,
+        3,
         4
+      ],
+      [
+        5,
+        6
       ]
     ]
   },
@@ -31,8 +44,8 @@
         ]
       ],
       "pos": [
-        0,
-        0
+        4,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -46,68 +59,8 @@
           0
         ],
         [
-          0,
-          1
-        ]
-      ],
-      "pos": [
-        6,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "g1",
-      "color": "green",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        3,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y1",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
           1,
           0
-        ]
-      ],
-      "pos": [
-        0,
-        3
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ],
-        [
-          0,
-          1
         ],
         [
           1,
@@ -122,24 +75,48 @@
       "reveal": "visible"
     },
     {
-      "id": "r2",
-      "color": "red",
+      "id": "g1",
+      "color": "green",
       "cells": [
         [
           0,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        5,
+        4,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        3,
         2
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "b2",
-      "color": "blue",
+      "id": "r2",
+      "color": "red",
       "cells": [
         [
           0,
@@ -152,7 +129,23 @@
       ],
       "pos": [
         4,
-        6
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -164,11 +157,15 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        0,
-        6
+        3,
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -180,11 +177,35 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
         ]
       ],
       "pos": [
-        6,
-        5
+        1,
+        6
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r3",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        3,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -193,9 +214,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -203,9 +224,9 @@
     },
     {
       "id": "gb",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -214,8 +235,8 @@
     {
       "id": "gg",
       "side": "top",
-      "lo": 3,
-      "hi": 4,
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "green"
       ],
@@ -223,21 +244,11 @@
     },
     {
       "id": "gy",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 3,
+      "hi": 4,
       "accept": [
         "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "right",
-      "lo": 4,
-      "hi": 5,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
@@ -246,47 +257,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 20,
-    "prompt": "Haul away both reef blockers to open the channel."
+    "par": 29
   },
-  "blockers": [
-    {
-      "id": "blk1",
-      "cell": [
-        3,
-        3
-      ]
-    },
-    {
-      "id": "blk2",
-      "cell": [
-        5,
-        4
-      ]
-    }
-  ],
-  "triggers": [
-    {
-      "id": "tb1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "r1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk1"
-      }
-    },
-    {
-      "id": "tb2",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b1"
-      },
-      "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk2"
-      }
-    }
-  ]
+  "blockers": [],
+  "triggers": []
 }

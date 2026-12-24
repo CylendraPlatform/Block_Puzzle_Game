@@ -1,34 +1,35 @@
 {
   "schema_version": 2,
   "id": "a17",
-  "name": "Foggy Hold",
+  "name": "Coral Gate",
   "board": {
-    "cols": 6,
+    "cols": 7,
     "rows": 6,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        1,
-        1
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
       ]
     ]
   },
   "pieces": [
-    {
-      "id": "b1",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        0,
-        2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
     {
       "id": "r1",
       "color": "red",
@@ -43,7 +44,31 @@
         ]
       ],
       "pos": [
-        2,
+        0,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        3,
         0
       ],
       "required": true,
@@ -52,22 +77,6 @@
     {
       "id": "g1",
       "color": "green",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        3,
-        3
-      ],
-      "required": true,
-      "reveal": "hidden"
-    },
-    {
-      "id": "y1",
-      "color": "yellow",
       "cells": [
         [
           0,
@@ -86,8 +95,8 @@
       "reveal": "visible"
     },
     {
-      "id": "p1",
-      "color": "purple",
+      "id": "y1",
+      "color": "yellow",
       "cells": [
         [
           0,
@@ -99,24 +108,8 @@
         ]
       ],
       "pos": [
-        0,
-        5
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b2",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        4,
-        5
+        5,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -128,11 +121,103 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
         2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        1,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y2",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        0,
         2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r3",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -140,29 +225,29 @@
   ],
   "gates": [
     {
-      "id": "gb",
-      "side": "top",
-      "lo": 0,
-      "hi": 0,
-      "accept": [
-        "blue"
-      ],
-      "initial_state": "open"
-    },
-    {
       "id": "gr",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
       "initial_state": "open"
     },
     {
+      "id": "gb",
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
       "id": "gg",
-      "side": "bottom",
-      "lo": 3,
+      "side": "top",
+      "lo": 2,
       "hi": 3,
       "accept": [
         "green"
@@ -171,62 +256,35 @@
     },
     {
       "id": "gy",
-      "side": "left",
-      "lo": 2,
-      "hi": 3,
+      "side": "bottom",
+      "lo": 3,
+      "hi": 4,
       "accept": [
         "yellow"
       ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "right",
-      "lo": 4,
-      "hi": 5,
-      "accept": [
-        "purple"
-      ],
-      "initial_state": "open"
+      "initial_state": "locked",
+      "counter": {
+        "remaining": 1
+      }
     }
   ],
   "goals": {
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 15,
-    "prompt": "Reveal the hidden crate in the fog and clear its lane."
+    "par": 32
   },
-  "blockers": [
-    {
-      "id": "blk1",
-      "cell": [
-        3,
-        4
-      ]
-    }
-  ],
+  "blockers": [],
   "triggers": [
     {
-      "id": "tr1",
-      "when": {
-        "event": "piece_exited",
-        "piece_id": "b1"
-      },
-      "effect": {
-        "type": "reveal_piece",
-        "piece_id": "g1"
-      }
-    },
-    {
-      "id": "tb1",
+      "id": "t1",
       "when": {
         "event": "piece_exited",
         "piece_id": "r1"
       },
       "effect": {
-        "type": "remove_blocker",
-        "blocker_id": "blk1"
+        "type": "decrement_counter",
+        "gate_id": "gy"
       }
     }
   ]

@@ -1,18 +1,23 @@
 {
   "schema_version": 2,
   "id": "a19",
-  "name": "Calm Mooring",
+  "name": "Siren Passage",
   "board": {
-    "cols": 6,
+    "cols": 5,
     "rows": 6,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        1,
-        1
+        0,
+        0
       ],
       [
         4,
-        4
+        0
+      ],
+      [
+        2,
+        3
       ]
     ]
   },
@@ -28,11 +33,15 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        2,
-        0
+        1,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -52,7 +61,7 @@
       ],
       "pos": [
         0,
-        2
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -72,39 +81,27 @@
       ],
       "pos": [
         2,
-        2
+        0
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "y1",
-      "color": "yellow",
+      "id": "r2",
+      "color": "red",
       "cells": [
         [
           0,
+          0
+        ],
+        [
+          1,
           0
         ]
       ],
       "pos": [
         3,
-        5
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        5,
-        0
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -116,11 +113,43 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        0,
-        5
+        1,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        3,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -129,9 +158,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -140,44 +169,20 @@
     {
       "id": "gb",
       "side": "right",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "blue"
-      ],
-      "initial_state": "locked",
-      "unlock_when": {
-        "type": "piece_exited",
-        "piece_id": "r1"
-      }
-    },
-    {
-      "id": "gg",
-      "side": "left",
-      "lo": 4,
-      "hi": 5,
-      "accept": [
-        "green"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gy",
-      "side": "top",
       "lo": 2,
       "hi": 3,
       "accept": [
-        "yellow"
+        "blue"
       ],
       "initial_state": "open"
     },
     {
-      "id": "gp",
-      "side": "left",
-      "lo": 0,
-      "hi": 0,
+      "id": "gg",
+      "side": "top",
+      "lo": 1,
+      "hi": 2,
       "accept": [
-        "purple"
+        "green"
       ],
       "initial_state": "open"
     }
@@ -186,7 +191,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 12,
-    "prompt": "Thread the mooring within the 14-move budget."
-  }
+    "par": 14
+  },
+  "blockers": [],
+  "triggers": []
 }

@@ -1,0 +1,7 @@
+﻿--------- beginning of main
+12-24 21:22:24.228 26038 26103 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-24 21:22:24.353 26038 26103 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-24 21:22:28.326 26038 26103 I godot   : 
+12-24 21:23:24.830 27095 27141 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+12-24 21:23:24.916 27095 27141 I godot   : Vulkan 1.1.177 - Forward Mobile - Using Device #0: ARM - Mali-G72
+12-24 21:23:25.953 27095 27141 I godot   : 
