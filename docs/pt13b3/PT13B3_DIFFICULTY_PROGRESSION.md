@@ -18,7 +18,7 @@
 
 ## 2. Liberation Milestones (`PT13B3_METRICS.json`)
 
-| Level | Initial Free / Moves | After 1st Exit | After 25% Exited | After 50% Exited | After 75% Exited |
+| Level | Initial Free / Moves | After 1st Exit | ~25% Exited (`round(0.25*N)`) | ~50% Exited (`round(0.50*N)`) | ~75% Exited (`round(0.75*N)`) |
 |---|---|---|---|---|---|
 | **a11** | `18` / `11` | `20` / `13` (`6` pcs) | `23` / `16` (`5` pcs) | `28` / `18` (`3` pcs) | `30` / `13` (`2` pcs) |
 | **a12** | `17` / `14` | `20` / `18` (`6` pcs) | `22` / `15` (`5` pcs) | `27` / `18` (`3` pcs) | `29` / `10` (`2` pcs) |
