@@ -1,16 +1,57 @@
 {
   "schema_version": 2,
   "id": "a02",
-  "name": "Two-Way Lane",
+  "name": "Color Match",
   "board": {
     "cols": 5,
     "rows": 5,
-    "walls": []
+    "walls": [],
+    "voids": []
   },
   "pieces": [
     {
       "id": "r1",
       "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        1,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
       "cells": [
         [
           0,
@@ -26,44 +67,8 @@
         ]
       ],
       "pos": [
-        0,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b1",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "pos": [
         2,
-        0
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "g1",
-      "color": "green",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        2,
-        3
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -72,9 +77,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
+      "side": "left",
+      "lo": 1,
+      "hi": 2,
       "accept": [
         "red"
       ],
@@ -82,9 +87,9 @@
     },
     {
       "id": "gb",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -92,9 +97,9 @@
     },
     {
       "id": "gg",
-      "side": "left",
-      "lo": 3,
-      "hi": 4,
+      "side": "top",
+      "lo": 1,
+      "hi": 2,
       "accept": [
         "green"
       ],
@@ -104,8 +109,9 @@
   "goals": {
     "all_required_pieces_exited": true
   },
+  "blockers": [],
+  "triggers": [],
   "authored_metrics": {
-    "par": 6,
-    "prompt": "Clear the center lane so each shape can pass."
+    "par": 4
   }
 }

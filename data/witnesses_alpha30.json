@@ -6,78 +6,57 @@
     "board": "5x5",
     "playable_cells": 25,
     "walls": 0,
+    "voids": 0,
     "pieces": 2,
     "shape_diversity": 2,
     "occupancy": 0.16,
     "gates": 2,
-    "init_exits": 0,
+    "init_exits": 2,
     "mechanics": [],
     "status": "SOLVED",
-    "verified_solution_steps": 4,
-    "non_exit_moves": 2,
+    "verified_solution_steps": 2,
+    "non_exit_moves": 0,
     "optimality_status": "PROVEN_OPTIMAL",
-    "explored": 399,
-    "ms": 24,
+    "explored": 3,
+    "ms": 0,
     "witness": [
       [
-        "move",
-        "b1",
-        "right",
-        2,
-        3
-      ],
-      [
-        "move",
+        "exit",
         "r1",
-        "down",
-        1,
-        2
+        "gr"
       ],
       [
         "exit",
         "b1",
         "gb"
-      ],
-      [
-        "exit",
-        "r1",
-        "gr"
       ]
     ]
   },
   {
     "id": "a02",
-    "name": "Two-Way Lane",
+    "name": "Color Match",
     "path": "res://levels_v2/alpha30/a02.json",
     "board": "5x5",
     "playable_cells": 25,
     "walls": 0,
+    "voids": 0,
     "pieces": 3,
     "shape_diversity": 3,
-    "occupancy": 0.24,
+    "occupancy": 0.28,
     "gates": 3,
-    "init_exits": 1,
+    "init_exits": 2,
     "mechanics": [],
     "status": "SOLVED",
-    "verified_solution_steps": 5,
-    "non_exit_moves": 2,
+    "verified_solution_steps": 4,
+    "non_exit_moves": 1,
     "optimality_status": "PROVEN_OPTIMAL",
-    "explored": 4559,
-    "ms": 353,
+    "explored": 6,
+    "ms": 0,
     "witness": [
       [
-        "move",
-        "b1",
-        "down",
-        2,
-        1
-      ],
-      [
-        "move",
-        "b1",
-        "left",
-        1,
-        1
+        "exit",
+        "r1",
+        "gr"
       ],
       [
         "exit",
@@ -85,9 +64,11 @@
         "gb"
       ],
       [
-        "exit",
-        "r1",
-        "gr"
+        "move",
+        "g1",
+        "left",
+        1,
+        1
       ],
       [
         "exit",
@@ -98,29 +79,32 @@
   },
   {
     "id": "a03",
-    "name": "Pillar Bend",
+    "name": "Clear the Lane",
     "path": "res://levels_v2/alpha30/a03.json",
     "board": "5x5",
     "playable_cells": 24,
-    "walls": 1,
+    "walls": 0,
+    "voids": 1,
     "pieces": 4,
     "shape_diversity": 4,
-    "occupancy": 0.33,
-    "gates": 4,
+    "occupancy": 0.333,
+    "gates": 3,
     "init_exits": 0,
-    "mechanics": [],
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 10,
-    "non_exit_moves": 6,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 395,
-    "ms": 33,
+    "verified_solution_steps": 8,
+    "non_exit_moves": 4,
+    "optimality_status": "PROVEN_OPTIMAL",
+    "explored": 114,
+    "ms": 9,
     "witness": [
       [
         "move",
-        "r1",
-        "down",
-        0,
+        "b1",
+        "right",
+        2,
         2
       ],
       [
@@ -131,23 +115,9 @@
       [
         "move",
         "g1",
-        "right",
+        "down",
         3,
         3
-      ],
-      [
-        "move",
-        "y1",
-        "up",
-        4,
-        1
-      ],
-      [
-        "move",
-        "y1",
-        "left",
-        2,
-        1
       ],
       [
         "exit",
@@ -158,8 +128,8 @@
         "move",
         "r1",
         "down",
-        0,
-        3
+        2,
+        2
       ],
       [
         "exit",
@@ -168,69 +138,53 @@
       ],
       [
         "move",
-        "y1",
-        "left",
+        "r2",
+        "up",
         1,
-        1
+        3
       ],
       [
         "exit",
-        "y1",
-        "gy"
+        "r2",
+        "gr"
       ]
     ]
   },
   {
     "id": "a04",
-    "name": "Corner Swap",
+    "name": "Open Harbor",
     "path": "res://levels_v2/alpha30/a04.json",
-    "board": "5x5",
-    "playable_cells": 23,
-    "walls": 2,
+    "board": "6x5",
+    "playable_cells": 28,
+    "walls": 0,
+    "voids": 2,
     "pieces": 4,
-    "shape_diversity": 3,
-    "occupancy": 0.3,
+    "shape_diversity": 4,
+    "occupancy": 0.357,
     "gates": 4,
     "init_exits": 0,
-    "mechanics": [],
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 12,
-    "non_exit_moves": 8,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 1414,
-    "ms": 118,
+    "verified_solution_steps": 9,
+    "non_exit_moves": 5,
+    "optimality_status": "PROVEN_OPTIMAL",
+    "explored": 405,
+    "ms": 48,
     "witness": [
       [
         "move",
-        "y1",
-        "right",
-        1,
-        4
-      ],
-      [
-        "move",
-        "r1",
-        "down",
-        0,
-        3
-      ],
-      [
-        "move",
-        "g1",
+        "b1",
         "left",
-        0,
-        2
-      ],
-      [
-        "exit",
-        "g1",
-        "gg"
+        2,
+        1
       ],
       [
         "move",
         "y1",
         "up",
-        1,
+        3,
         2
       ],
       [
@@ -240,9 +194,9 @@
       ],
       [
         "move",
-        "r1",
+        "g1",
         "right",
-        2,
+        3,
         3
       ],
       [
@@ -253,76 +207,89 @@
         2
       ],
       [
-        "move",
-        "b1",
-        "left",
-        0,
-        2
-      ],
-      [
         "exit",
         "b1",
         "gb"
       ],
       [
-        "move",
-        "r1",
-        "up",
-        2,
-        0
-      ],
-      [
         "exit",
         "r1",
         "gr"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        2,
+        3
+      ],
+      [
+        "exit",
+        "g1",
+        "gg"
       ]
     ]
   },
   {
     "id": "a05",
-    "name": "Boxed In",
+    "name": "Sunlit Gate",
     "path": "res://levels_v2/alpha30/a05.json",
     "board": "6x6",
-    "playable_cells": 35,
-    "walls": 1,
+    "playable_cells": 34,
+    "walls": 0,
+    "voids": 2,
     "pieces": 5,
-    "shape_diversity": 5,
-    "occupancy": 0.34,
-    "gates": 5,
+    "shape_diversity": 4,
+    "occupancy": 0.353,
+    "gates": 4,
     "init_exits": 0,
-    "mechanics": [],
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
     "verified_solution_steps": 11,
     "non_exit_moves": 6,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
-    "explored": 173,
-    "ms": 34,
+    "optimality_status": "PROVEN_OPTIMAL",
+    "explored": 421,
+    "ms": 52,
     "witness": [
       [
         "move",
-        "p1",
-        "right",
-        3,
-        4
-      ],
-      [
-        "move",
-        "p1",
+        "b1",
         "up",
-        3,
+        1,
         1
       ],
       [
         "exit",
-        "p1",
-        "gp"
+        "b1",
+        "gb"
       ],
       [
         "move",
         "r1",
-        "down",
+        "left",
         0,
-        4
+        1
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        4,
+        3
+      ],
+      [
+        "exit",
+        "y1",
+        "gy"
+      ],
+      [
+        "move",
+        "r1",
+        "right",
+        2,
+        1
       ],
       [
         "exit",
@@ -331,39 +298,27 @@
       ],
       [
         "move",
-        "b1",
+        "r2",
         "left",
-        1,
-        0
+        3,
+        1
       ],
       [
         "exit",
-        "b1",
-        "gb"
-      ],
-      [
-        "exit",
-        "g1",
-        "gg"
+        "r2",
+        "gr"
       ],
       [
         "move",
-        "y1",
+        "g1",
         "up",
         4,
         1
       ],
       [
-        "move",
-        "y1",
-        "left",
-        0,
-        1
-      ],
-      [
         "exit",
-        "y1",
-        "gy"
+        "g1",
+        "gg"
       ]
     ]
   },

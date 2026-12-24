@@ -1,14 +1,15 @@
 {
   "schema_version": 2,
   "id": "a03",
-  "name": "Pillar Bend",
+  "name": "Clear the Lane",
   "board": {
     "cols": 5,
     "rows": 5,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        2,
-        2
+        0,
+        0
       ]
     ]
   },
@@ -27,7 +28,7 @@
         ]
       ],
       "pos": [
-        0,
+        2,
         1
       ],
       "required": true,
@@ -47,8 +48,8 @@
         ]
       ],
       "pos": [
-        2,
-        0
+        1,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -62,8 +63,8 @@
           0
         ],
         [
-          0,
-          1
+          1,
+          0
         ],
         [
           1,
@@ -71,15 +72,15 @@
         ]
       ],
       "pos": [
-        0,
-        3
+        3,
+        2
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "y1",
-      "color": "yellow",
+      "id": "r2",
+      "color": "red",
       "cells": [
         [
           0,
@@ -87,8 +88,8 @@
         ]
       ],
       "pos": [
-        4,
-        2
+        1,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -97,9 +98,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "right",
-      "lo": 3,
-      "hi": 4,
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -107,9 +108,9 @@
     },
     {
       "id": "gb",
-      "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -117,21 +118,11 @@
     },
     {
       "id": "gg",
-      "side": "top",
+      "side": "right",
       "lo": 3,
       "hi": 4,
       "accept": [
         "green"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gy",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "yellow"
       ],
       "initial_state": "open"
     }
@@ -139,8 +130,9 @@
   "goals": {
     "all_required_pieces_exited": true
   },
+  "blockers": [],
+  "triggers": [],
   "authored_metrics": {
-    "par": 8,
-    "prompt": "Route around the center pillar."
+    "par": 8
   }
 }
