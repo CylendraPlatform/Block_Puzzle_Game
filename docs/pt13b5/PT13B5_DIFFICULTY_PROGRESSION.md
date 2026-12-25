@@ -18,7 +18,7 @@
 
 ## 2. Boundary Transition `a05 → a06` and Continuity Through `a15`
 
-- **`a05 → a06`:** `a05` (`6x6`, `2` voids, `0.353` occ, `22` free cells, `13` init moves, `0` init exits, `11` steps) transitions cleanly into unchanged `a06` (`6x6`, `2` walls, `0.382` occ, `21` free cells, `14` init moves, `0` init exits, `13` steps), eliminating the prior `a05–a06` identical `6x6 B+L+R+R+T` duplication.
+- **`a05 → a06`:** *(Proposed structural bridge awaiting human playtesting)* `a05` (`6x6`, `2` voids, `0.353` occ, `22` free cells, `13` initial slides, `0` init exits, `11` steps, 1st exit at step `2`) steps into unchanged `a06` (`6x6`, `2` walls, `0.382` occ, `21` free cells, `14` init moves, `0` init exits, `13` `optimality_unknown` steps, 1st exit at step `5`, introducing a 5th color/gate and square piece), while eliminating the prior `a05–a06` identical `6x6 B+L+R+R+T` duplication.
 - **World 1 (`a06`–`a10`) → World 2 (`a11`–`a15`):** `a06`–`a10` remain unchanged (`0.324`–`0.500` occ, `13`–`17` steps), handing off to redesigned `a11`–`a15` (`0.471`–`0.526` occ, `17`–`35` steps).
 
 ---

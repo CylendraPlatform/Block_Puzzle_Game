@@ -17,12 +17,14 @@
 
 ---
 
-## 2. Opening Fairness Classification (`max_states = 15,000` bounded Python search per initial move, summarized in `PT13B5_METRICS.json`)
+## 2. Opening Fairness Classification (`max_states = 15,000` bounded Python search per initial slide, summarized in `PT13B5_METRICS.json`)
 
-| Level | Total Initial Legal Moves | `VIABLE` | `PROVEN_UNSOLVABLE` | `UNKNOWN` | Fairness Assessment |
+*(Note: `init_moves` in `PT13B5_METRICS.json` counts non-exit slide moves; `a01` and `a02` also have `2` immediate exit actions each, giving `11` and `12` total initial legal actions, all `100%` viable per independent Codex verification.)*
+
+| Level | Initial Slide Moves (+ Init Exits) | `VIABLE` Slides | `PROVEN_UNSOLVABLE` | `UNKNOWN` | Fairness Assessment |
 |---|---:|---:|---:|---:|---|
-| **a01** | `9` | `9` | `0` | `0` | All 9 opening moves remain solvable (`0` move-1 traps) |
-| **a02** | `10` | `10` | `0` | `0` | All 10 opening moves remain solvable (`0` move-1 traps) |
-| **a03** | `14` | `14` | `0` | `0` | All 14 opening moves remain solvable (`0` move-1 traps) |
-| **a04** | `10` | `10` | `0` | `0` | All 10 opening moves remain solvable (`0` move-1 traps) |
-| **a05** | `13` | `13` | `0` | `0` | All 13 opening moves remain solvable (`0` move-1 traps) |
+| **a01** | `9` (`+2` = `11` total) | `9` | `0` | `0` | All 9 slides + 2 exits remain solvable (`0` move-1 traps) |
+| **a02** | `10` (`+2` = `12` total) | `10` | `0` | `0` | All 10 slides + 2 exits remain solvable (`0` move-1 traps) |
+| **a03** | `14` (`+0`) | `14` | `0` | `0` | All 14 opening moves remain solvable (`0` move-1 traps) |
+| **a04** | `10` (`+0`) | `10` | `0` | `0` | All 10 opening moves remain solvable (`0` move-1 traps) |
+| **a05** | `13` (`+0`) | `13` | `0` | `0` | All 13 opening moves remain solvable (`0` move-1 traps) |

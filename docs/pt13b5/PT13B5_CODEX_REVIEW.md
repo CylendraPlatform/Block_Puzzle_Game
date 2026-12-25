@@ -1,25 +1,24 @@
-# PT-13B5 Independent Codex Review
+# PT-13B5 Independent Codex Review (Closeout)
 
 **Reviewer:** Codex (`codex exec --sandbox read-only -C D:\Block_Puzzle_Game_PT13B5`)  
-**Session ID:** `01a2a969-bd4d-7650-853c-d1cc98cd8ae1`  
-**Status:** **BLOCKED / INCOMPLETE (Codex CLI Usage Limit)**
+**Session ID:** `01a2aca7-edd4-7731-ad96-cc22f88649d8`  
+**Overall Verdict:** `PASS WITH FINDINGS` (**0 Critical, 0 High** — cleared for PT-13B6)
 
 ---
 
-## 1. Execution Outcome
+## 1. Independent Verification Summary
 
-During the independent read-only Codex review, `codex exec` inspected the `PT-13B5` worktree, save/hint scripts, and `m31_logcat.txt` (`46,714` tokens used) before terminating with `exit 1`:
-
-```text
-ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Dec 25th, 2026 12:39 AM.
-```
-
-Because the Codex review did not complete its structured findings output, **independent Codex sign-off remains PENDING** until the Codex CLI quota resets (`Dec 25th, 2026 12:39 AM`).
+- **Scope & Protected Files:** `31` changed files confined to `a01`–`a05`, `witnesses_alpha30.json`, `hints_alpha30.json`, `tools/verify_pt13b5.gd`, and `docs/pt13b5/`; `60/60` protected hashes match (`a06`–`a60` untouched).
+- **Godot `--check` Rerun by Codex:** `verify_pt13b5.gd -- --check` exited `0`, passing schema, `BoardSkin`, 5 winning replays (`2, 4, 8, 9, 11` steps), and all `34` stored hint entries.
 
 ---
 
-## 2. Automated Local Verification Completed in Lieu of Codex Sign-Off
+## 2. Medium & Low Findings Dispositions
 
-- **Scope:** Tracked modifications limited strictly to `levels_v2/alpha30/a01.json`–`a05.json`, `data/witnesses_alpha30.json` (`a01`–`a05` entries), and `data/hints_alpha30.json` (`a01`–`a05` entries).
-- **Protected Files:** `60/60` SHA-256 hashes verified unchanged against `PROTECTED_BASE_HASHES.txt`.
-- **Godot Verification:** `12/12` executed Godot suites (`verify_pt13b5.gd -- --check` + 11 regression suites) exited `0` (`PT13B5_TEST_RESULTS.log`).
+| Severity | Finding | Disposition |
+|---|---|---|
+| **Critical / High** | None found. | **Cleared for PT-13B6.** |
+| **Medium** | `PT13B5_METRICS.json` counted non-exit slides (`9`, `10`) rather than total legal actions including `2` immediate exits (`11`, `12` on `a01`, `a02`). | **Addressed:** Clarified slide-only vs total legal actions (`11`, `12`) in `PT13B5_SOLVER_HINT_EVIDENCE.md`; `100%` viability holds. |
+| **Medium** | `PT13B5_ONBOARDING_ASSESSMENT.md` stated "`r1` blocks `b1`" on `a03`, whereas the witness moves `b1` right to `(2,2)` and exits it first. | **Addressed:** Updated `PT13B5_ONBOARDING_ASSESSMENT.md` to match the verified `a03` witness. |
+| **Low** | `a05 → a06` should be labeled a proposed structural bridge awaiting playtesting (`a06` adds 5th color/gate, walls, square piece, 1st exit at step `5`). | **Addressed:** Updated `PT13B5_DIFFICULTY_PROGRESSION.md`. |
+| **Low** | `verify_pt13b5.gd --check` omitted `rules_version` check (verified matching at runtime). | **Noted:** `verify_pt13b6.gd --check` will assert `rules_version == HintService.RULES_VERSION`. |

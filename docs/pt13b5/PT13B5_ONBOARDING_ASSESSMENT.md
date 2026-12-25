@@ -10,7 +10,7 @@
 |---|---|---:|---:|---|---|
 | **a01** | Dragging a block to its matching-color gate | `2` | `2` | `9 / 9` (`100%`) | Zero ambiguity; player can exit either `r1` or `b1` immediately. |
 | **a02** | Matching 3 colors across `L+R+T` gates | `2` | `4` | `10 / 10` (`100%`) | Reinforces color/direction matching with `1` non-exit slide. |
-| **a03** | Clearing an obstructing piece (`r1` blocks `b1`) | `0` | `8` | `14 / 14` (`100%`) | Introduces first non-exit dependency (`2` steps to 1st exit) with zero traps. |
+| **a03** | Aligning `b1` to its gate and clearing space for `g1`/`r1`/`r2` | `0` | `8` | `14 / 14` (`100%` slides) | Introduces `0` immediate exits (`2` steps to 1st exit: `b1` slides right and exits, then `g1`/`r1`/`r2` clear) with zero traps. |
 | **a04** | Clearing space for larger `L`-pieces (`6x5`) | `0` | `9` | `10 / 10` (`100%`) | Teaches progressive space liberation (`3` steps to 1st exit). |
 | **a05** | Combining 4 colors, 2 voids, and 5 pieces (`6x6`) | `0` | `11` | `13 / 13` (`100%`) | Bridges into `a06` (`6x6`, `0.382` occ, `13` steps, `0` init exits). |
 
