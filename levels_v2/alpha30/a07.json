@@ -1,17 +1,22 @@
 {
   "schema_version": 2,
   "id": "a07",
-  "name": "Zigzag Bench",
+  "name": "Tide Gate",
   "board": {
-    "cols": 6,
+    "cols": 7,
     "rows": 6,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        1,
-        2
+        0,
+        0
       ],
       [
-        4,
+        6,
+        0
+      ],
+      [
+        3,
         3
       ]
     ]
@@ -35,8 +40,8 @@
         ]
       ],
       "pos": [
-        0,
-        0
+        4,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -52,11 +57,15 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        2,
-        0
+        0,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -75,8 +84,8 @@
         ]
       ],
       "pos": [
-        5,
-        0
+        2,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -91,28 +100,8 @@
         ]
       ],
       "pos": [
-        2,
-        2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        0,
-        5
+        1,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -124,11 +113,59 @@
         [
           0,
           0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
         5,
-        5
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -137,7 +174,7 @@
   "gates": [
     {
       "id": "gr",
-      "side": "right",
+      "side": "left",
       "lo": 1,
       "hi": 2,
       "accept": [
@@ -147,9 +184,9 @@
     },
     {
       "id": "gb",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "top",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -157,9 +194,9 @@
     },
     {
       "id": "gg",
-      "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "green"
       ],
@@ -167,21 +204,11 @@
     },
     {
       "id": "gy",
-      "side": "top",
-      "lo": 3,
-      "hi": 4,
-      "accept": [
-        "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "right",
+      "side": "bottom",
       "lo": 4,
       "hi": 5,
       "accept": [
-        "purple"
+        "yellow"
       ],
       "initial_state": "open"
     }
@@ -190,7 +217,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 12,
-    "prompt": "Thread pieces through the zigzag corridor."
-  }
+    "par": 17
+  },
+  "blockers": [],
+  "triggers": []
 }

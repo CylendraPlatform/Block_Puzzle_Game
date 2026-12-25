@@ -1,18 +1,31 @@
 {
   "schema_version": 2,
   "id": "a09",
-  "name": "Tight Corner",
+  "name": "Channel Lock",
   "board": {
-    "cols": 6,
-    "rows": 6,
-    "walls": [
+    "cols": 7,
+    "rows": 7,
+    "walls": [],
+    "voids": [
       [
-        1,
-        1
+        0,
+        0
       ],
       [
-        4,
-        4
+        6,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        3,
+        3
       ]
     ]
   },
@@ -30,17 +43,13 @@
           0
         ],
         [
-          0,
-          1
-        ],
-        [
           1,
           1
         ]
       ],
       "pos": [
-        2,
-        0
+        3,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -54,16 +63,12 @@
           0
         ],
         [
-          1,
-          0
-        ],
-        [
           0,
           1
         ]
       ],
       "pos": [
-        0,
+        5,
         2
       ],
       "required": true,
@@ -83,8 +88,8 @@
         ]
       ],
       "pos": [
-        4,
-        0
+        3,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -98,29 +103,17 @@
           0
         ],
         [
+          1,
+          0
+        ],
+        [
           0,
           1
         ]
       ],
       "pos": [
-        5,
-        2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "p1",
-      "color": "purple",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
         2,
-        3
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -132,11 +125,39 @@
         [
           0,
           0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
         0,
-        5
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        6,
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -155,8 +176,28 @@
         ]
       ],
       "pos": [
-        2,
-        5
+        5,
+        1
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y2",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        1,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -165,9 +206,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -175,7 +216,7 @@
     },
     {
       "id": "gb",
-      "side": "right",
+      "side": "bottom",
       "lo": 2,
       "hi": 3,
       "accept": [
@@ -186,8 +227,8 @@
     {
       "id": "gg",
       "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "lo": 3,
+      "hi": 4,
       "accept": [
         "green"
       ],
@@ -196,20 +237,10 @@
     {
       "id": "gy",
       "side": "top",
-      "lo": 0,
-      "hi": 1,
+      "lo": 3,
+      "hi": 4,
       "accept": [
         "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
@@ -218,7 +249,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 15,
-    "prompt": "Rotate pieces around the tight corner pillars."
-  }
+    "par": 22
+  },
+  "blockers": [],
+  "triggers": []
 }

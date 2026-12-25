@@ -1,18 +1,19 @@
 {
   "schema_version": 2,
   "id": "a06",
-  "name": "Twin Doors",
+  "name": "Harbor Crossing",
   "board": {
     "cols": 6,
     "rows": 6,
-    "walls": [
+    "walls": [],
+    "voids": [
       [
-        2,
-        2
+        0,
+        0
       ],
       [
-        3,
-        3
+        5,
+        5
       ]
     ]
   },
@@ -28,19 +29,11 @@
         [
           1,
           0
-        ],
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
         ]
       ],
       "pos": [
         0,
-        0
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -52,15 +45,11 @@
         [
           0,
           0
-        ],
-        [
-          0,
-          1
         ]
       ],
       "pos": [
-        2,
-        0
+        4,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -76,11 +65,15 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        3,
-        0
+        0,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -103,15 +96,15 @@
         ]
       ],
       "pos": [
-        4,
-        2
+        2,
+        4
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "p1",
-      "color": "purple",
+      "id": "r2",
+      "color": "red",
       "cells": [
         [
           0,
@@ -120,11 +113,39 @@
         [
           1,
           0
+        ],
+        [
+          1,
+          1
         ]
       ],
       "pos": [
-        0,
-        4
+        4,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -133,9 +154,9 @@
   "gates": [
     {
       "id": "gr",
-      "side": "right",
-      "lo": 4,
-      "hi": 5,
+      "side": "bottom",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -143,9 +164,9 @@
     },
     {
       "id": "gb",
-      "side": "bottom",
-      "lo": 0,
-      "hi": 1,
+      "side": "left",
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -153,9 +174,9 @@
     },
     {
       "id": "gg",
-      "side": "left",
-      "lo": 0,
-      "hi": 1,
+      "side": "right",
+      "lo": 1,
+      "hi": 2,
       "accept": [
         "green"
       ],
@@ -164,20 +185,10 @@
     {
       "id": "gy",
       "side": "top",
-      "lo": 0,
-      "hi": 1,
+      "lo": 2,
+      "hi": 3,
       "accept": [
         "yellow"
-      ],
-      "initial_state": "open"
-    },
-    {
-      "id": "gp",
-      "side": "right",
-      "lo": 0,
-      "hi": 1,
-      "accept": [
-        "purple"
       ],
       "initial_state": "open"
     }
@@ -186,7 +197,8 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 12,
-    "prompt": "Clear the twin-pillar yard so the square can cross."
-  }
+    "par": 13
+  },
+  "blockers": [],
+  "triggers": []
 }

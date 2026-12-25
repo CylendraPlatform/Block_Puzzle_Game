@@ -1,0 +1,252 @@
+{
+  "a06": {
+    "board": "6x6",
+    "playable_cells": 34,
+    "occupied_cells": 15,
+    "occupancy": 0.441,
+    "free_cells": 19,
+    "voids": 2,
+    "pieces": 6,
+    "colors": 4,
+    "gates": 4,
+    "gate_sides": "B+L+R+T",
+    "init_moves": 14,
+    "init_exits": 0,
+    "first_exit_step": 4,
+    "witness_steps": 13,
+    "non_exit_moves": 7,
+    "openings": {
+      "total": 14,
+      "VIABLE": 14,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    },
+    "milestones": {
+      "initial": {
+        "free_cells": 19,
+        "legal_moves": 14,
+        "remaining_pieces": 6
+      },
+      "after_1st_exit": {
+        "free_cells": 22,
+        "legal_moves": 18,
+        "remaining_pieces": 5
+      },
+      "after_25pct": {
+        "free_cells": 23,
+        "legal_moves": 16,
+        "remaining_pieces": 4
+      },
+      "after_50pct": {
+        "free_cells": 26,
+        "legal_moves": 13,
+        "remaining_pieces": 3
+      },
+      "after_75pct": {
+        "free_cells": 29,
+        "legal_moves": 13,
+        "remaining_pieces": 2
+      }
+    }
+  },
+  "a07": {
+    "board": "7x6",
+    "playable_cells": 39,
+    "occupied_cells": 16,
+    "occupancy": 0.41,
+    "free_cells": 23,
+    "voids": 3,
+    "pieces": 7,
+    "colors": 4,
+    "gates": 4,
+    "gate_sides": "B+L+R+T",
+    "init_moves": 15,
+    "init_exits": 0,
+    "first_exit_step": 4,
+    "witness_steps": 17,
+    "non_exit_moves": 10,
+    "openings": {
+      "total": 15,
+      "VIABLE": 15,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    },
+    "milestones": {
+      "initial": {
+        "free_cells": 23,
+        "legal_moves": 15,
+        "remaining_pieces": 7
+      },
+      "after_1st_exit": {
+        "free_cells": 26,
+        "legal_moves": 21,
+        "remaining_pieces": 6
+      },
+      "after_25pct": {
+        "free_cells": 28,
+        "legal_moves": 22,
+        "remaining_pieces": 5
+      },
+      "after_50pct": {
+        "free_cells": 34,
+        "legal_moves": 20,
+        "remaining_pieces": 3
+      },
+      "after_75pct": {
+        "free_cells": 36,
+        "legal_moves": 15,
+        "remaining_pieces": 2
+      }
+    }
+  },
+  "a08": {
+    "board": "6x7",
+    "playable_cells": 38,
+    "occupied_cells": 18,
+    "occupancy": 0.474,
+    "free_cells": 20,
+    "voids": 4,
+    "pieces": 7,
+    "colors": 4,
+    "gates": 4,
+    "gate_sides": "B+L+R+T",
+    "init_moves": 19,
+    "init_exits": 0,
+    "first_exit_step": 3,
+    "witness_steps": 20,
+    "non_exit_moves": 13,
+    "openings": {
+      "total": 19,
+      "VIABLE": 19,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    },
+    "milestones": {
+      "initial": {
+        "free_cells": 20,
+        "legal_moves": 19,
+        "remaining_pieces": 7
+      },
+      "after_1st_exit": {
+        "free_cells": 23,
+        "legal_moves": 27,
+        "remaining_pieces": 6
+      },
+      "after_25pct": {
+        "free_cells": 25,
+        "legal_moves": 22,
+        "remaining_pieces": 5
+      },
+      "after_50pct": {
+        "free_cells": 30,
+        "legal_moves": 8,
+        "remaining_pieces": 3
+      },
+      "after_75pct": {
+        "free_cells": 33,
+        "legal_moves": 8,
+        "remaining_pieces": 2
+      }
+    }
+  },
+  "a09": {
+    "board": "7x7",
+    "playable_cells": 44,
+    "occupied_cells": 19,
+    "occupancy": 0.432,
+    "free_cells": 25,
+    "voids": 5,
+    "pieces": 8,
+    "colors": 4,
+    "gates": 4,
+    "gate_sides": "B+L+R+T",
+    "init_moves": 14,
+    "init_exits": 0,
+    "first_exit_step": 3,
+    "witness_steps": 22,
+    "non_exit_moves": 14,
+    "openings": {
+      "total": 14,
+      "VIABLE": 14,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    },
+    "milestones": {
+      "initial": {
+        "free_cells": 25,
+        "legal_moves": 14,
+        "remaining_pieces": 8
+      },
+      "after_1st_exit": {
+        "free_cells": 27,
+        "legal_moves": 14,
+        "remaining_pieces": 7
+      },
+      "after_25pct": {
+        "free_cells": 30,
+        "legal_moves": 18,
+        "remaining_pieces": 6
+      },
+      "after_50pct": {
+        "free_cells": 35,
+        "legal_moves": 23,
+        "remaining_pieces": 4
+      },
+      "after_75pct": {
+        "free_cells": 39,
+        "legal_moves": 9,
+        "remaining_pieces": 2
+      }
+    }
+  },
+  "a10": {
+    "board": "6x6",
+    "playable_cells": 33,
+    "occupied_cells": 15,
+    "occupancy": 0.455,
+    "free_cells": 18,
+    "voids": 3,
+    "pieces": 7,
+    "colors": 4,
+    "gates": 4,
+    "gate_sides": "B+L+R+T",
+    "init_moves": 20,
+    "init_exits": 0,
+    "first_exit_step": 4,
+    "witness_steps": 22,
+    "non_exit_moves": 15,
+    "openings": {
+      "total": 20,
+      "VIABLE": 20,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    },
+    "milestones": {
+      "initial": {
+        "free_cells": 18,
+        "legal_moves": 20,
+        "remaining_pieces": 7
+      },
+      "after_1st_exit": {
+        "free_cells": 19,
+        "legal_moves": 16,
+        "remaining_pieces": 6
+      },
+      "after_25pct": {
+        "free_cells": 22,
+        "legal_moves": 11,
+        "remaining_pieces": 5
+      },
+      "after_50pct": {
+        "free_cells": 26,
+        "legal_moves": 9,
+        "remaining_pieces": 3
+      },
+      "after_75pct": {
+        "free_cells": 28,
+        "legal_moves": 11,
+        "remaining_pieces": 2
+      }
+    }
+  }
+}
