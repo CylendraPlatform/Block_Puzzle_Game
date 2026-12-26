@@ -276,7 +276,7 @@ static func _default_commercial_chapters() -> Array:
 			"title": str(w["title"]),
 			"levels": lvls,
 		})
-	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)):
+	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review"):
 		var pt08_worlds := [
 			{"id": "ch-04-bottlenecks", "order": out.size(), "title": "World 4 — Bottleneck Mastery (31–40)", "nums": range(31, 41)},
 			{"id": "ch-05-interdependent", "order": out.size() + 1, "title": "World 5 — Interdependent Reasoning (41–50)", "nums": range(41, 51)},

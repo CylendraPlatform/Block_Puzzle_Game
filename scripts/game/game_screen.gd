@@ -572,7 +572,7 @@ func _on_hint() -> void:
 		return
 	if _hint_table.is_empty():
 		_hint_table = HintService.load_table()
-		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false))
+		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review")
 		if (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) or pt08_on) and FileAccess.file_exists("res://data/hints_pt07.json"):
 			var pt07_tbl := HintService.load_table("res://data/hints_pt07.json")
 			var lv_map: Dictionary = _hint_table.get("levels", {})

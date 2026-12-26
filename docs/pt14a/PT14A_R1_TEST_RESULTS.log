@@ -1,0 +1,623 @@
+﻿=== PT-14A-R1 TEST RESULTS 2026-12-26T10:50:11.5541978+03:00 ===
+
+--- SUITE: test_pt14a_r1_review_build ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt14a_r1_review_build ==
+  PASS  Default gameplay/engine remains legacy
+  PASS  Default gameplay/commercial_campaign remains false
+  PASS  Default gameplay/pt08_campaign_enabled remains false
+  PASS  MainMenu Campaign button routes to CampaignMap
+  PASS  CampaignMap exposes 6 worlds (got 6)
+  PASS  CampaignMap exposes 60 levels total (got 60)
+  PASS  Fresh store: a01 unlocked
+  PASS  Fresh store: a02 locked (normal unlock rules preserved)
+  PASS  Fresh store: a31 locked (normal unlock rules preserved)
+  PASS  CampaignMap _on_level_pressed(a31) routes to GameScreen
+  PASS  GameScreen loaded a31 cleanly
+  PASS  CampaignMap _on_level_pressed(a37) routes to GameScreen
+  PASS  GameScreen loaded a37 cleanly
+  PASS  CampaignMap _on_level_pressed(a39) routes to GameScreen
+  PASS  GameScreen loaded a39 cleanly
+  PASS  CampaignMap _on_level_pressed(a40) routes to GameScreen
+  PASS  GameScreen loaded a40 cleanly
+  PASS  CampaignMap _on_level_pressed(a45) routes to GameScreen
+  PASS  GameScreen loaded a45 cleanly
+  PASS  CampaignMap _on_level_pressed(a48) routes to GameScreen
+  PASS  GameScreen loaded a48 cleanly
+  PASS  CampaignMap _on_level_pressed(a50) routes to GameScreen
+  PASS  GameScreen loaded a50 cleanly
+  PASS  CampaignMap _on_level_pressed(a60) routes to GameScreen
+  PASS  GameScreen loaded a60 cleanly
+test_pt14a_r1_review_build failures=0
+EXIT_CODE: 0
+
+--- SUITE: verify_pt14a_check ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== verify_pt14a (check_only=true) ==
+  PASS  a37: schema OK, BoardSkin OK, 37-step PuzzleEngine replay OK, 37 hint states
+  PASS  a39: schema OK, BoardSkin OK, 39-step PuzzleEngine replay OK, 39 hint states
+  PASS  a40: schema OK, BoardSkin OK, 38-step PuzzleEngine replay OK, 38 hint states
+  PASS  a45: schema OK, BoardSkin OK, 37-step PuzzleEngine replay OK, 37 hint states
+  PASS  a48: schema OK, BoardSkin OK, 38-step PuzzleEngine replay OK, 38 hint states
+  PASS  a50: schema OK, BoardSkin OK, 36-step PuzzleEngine replay OK, 36 hint states
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: test_pt06b_progression_economy ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt06b_progression_economy ==
+  PASS  Commercial catalog has 30 levels and 3 chapters
+  PASS  a01 playable initially
+  PASS  a02 locked initially
+  PASS  a01 level file exists at res://levels_v2/alpha30/a01.json
+  PASS  a01 unlocked in sequence
+  PASS  a01 completion saved (3 stars)
+  PASS  a01 first clear credits coins (+25)
+  PASS  a01 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a01 unlocks a02 (even after optional challenge miss)
+  PASS  a02 level file exists at res://levels_v2/alpha30/a02.json
+  PASS  a02 unlocked in sequence
+  PASS  a02 completion saved (3 stars)
+  PASS  a02 first clear credits coins (+25)
+  PASS  a02 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a02 unlocks a03 (even after optional challenge miss)
+  PASS  a03 level file exists at res://levels_v2/alpha30/a03.json
+  PASS  a03 unlocked in sequence
+  PASS  a03 completion saved (3 stars)
+  PASS  a03 first clear credits coins (+25)
+  PASS  a03 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a03 unlocks a04 (even after optional challenge miss)
+  PASS  a04 level file exists at res://levels_v2/alpha30/a04.json
+  PASS  a04 unlocked in sequence
+  PASS  a04 completion saved (3 stars)
+  PASS  a04 first clear credits coins (+25)
+  PASS  a04 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a04 unlocks a05 (even after optional challenge miss)
+  PASS  a05 level file exists at res://levels_v2/alpha30/a05.json
+  PASS  a05 unlocked in sequence
+  PASS  a05 completion saved (3 stars)
+  PASS  a05 first clear credits coins (+25)
+  PASS  a05 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a05 unlocks a06 (even after optional challenge miss)
+  PASS  a06 level file exists at res://levels_v2/alpha30/a06.json
+  PASS  a06 unlocked in sequence
+  PASS  a06 completion saved (3 stars)
+  PASS  a06 first clear credits coins (+25)
+  PASS  a06 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a06 unlocks a07 (even after optional challenge miss)
+  PASS  a07 level file exists at res://levels_v2/alpha30/a07.json
+  PASS  a07 unlocked in sequence
+  PASS  a07 completion saved (3 stars)
+  PASS  a07 first clear credits coins (+25)
+  PASS  a07 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a07 unlocks a08 (even after optional challenge miss)
+  PASS  a08 level file exists at res://levels_v2/alpha30/a08.json
+  PASS  a08 unlocked in sequence
+  PASS  a08 completion saved (3 stars)
+  PASS  a08 first clear credits coins (+25)
+  PASS  a08 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a08 unlocks a09 (even after optional challenge miss)
+  PASS  a09 level file exists at res://levels_v2/alpha30/a09.json
+  PASS  a09 unlocked in sequence
+  PASS  a09 completion saved (3 stars)
+  PASS  a09 first clear credits coins (+25)
+  PASS  a09 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a09 unlocks a10 (even after optional challenge miss)
+  PASS  a10 level file exists at res://levels_v2/alpha30/a10.json
+  PASS  a10 unlocked in sequence
+  PASS  a10 completion saved (2 stars)
+  PASS  a10 first clear credits coins (+15)
+  PASS  a10 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a10 unlocks a11 (even after optional challenge miss)
+  PASS  a11 level file exists at res://levels_v2/alpha30/a11.json
+  PASS  a11 unlocked in sequence
+  PASS  a11 completion saved (3 stars)
+  PASS  a11 first clear credits coins (+25)
+  PASS  a11 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a11 unlocks a12 (even after optional challenge miss)
+  PASS  a12 level file exists at res://levels_v2/alpha30/a12.json
+  PASS  a12 unlocked in sequence
+  PASS  a12 completion saved (3 stars)
+  PASS  a12 first clear credits coins (+25)
+  PASS  a12 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a12 unlocks a13 (even after optional challenge miss)
+  PASS  a13 level file exists at res://levels_v2/alpha30/a13.json
+  PASS  a13 unlocked in sequence
+  PASS  a13 completion saved (3 stars)
+  PASS  a13 first clear credits coins (+25)
+  PASS  a13 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a13 unlocks a14 (even after optional challenge miss)
+  PASS  a14 level file exists at res://levels_v2/alpha30/a14.json
+  PASS  a14 unlocked in sequence
+  PASS  a14 completion saved (3 stars)
+  PASS  a14 first clear credits coins (+25)
+  PASS  a14 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a14 unlocks a15 (even after optional challenge miss)
+  PASS  a15 level file exists at res://levels_v2/alpha30/a15.json
+  PASS  a15 unlocked in sequence
+  PASS  a15 completion saved (3 stars)
+  PASS  a15 first clear credits coins (+25)
+  PASS  a15 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a15 unlocks a16 (even after optional challenge miss)
+  PASS  a16 level file exists at res://levels_v2/alpha30/a16.json
+  PASS  a16 unlocked in sequence
+  PASS  a16 completion saved (3 stars)
+  PASS  a16 first clear credits coins (+25)
+  PASS  a16 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a16 unlocks a17 (even after optional challenge miss)
+  PASS  a17 level file exists at res://levels_v2/alpha30/a17.json
+  PASS  a17 unlocked in sequence
+  PASS  a17 completion saved (3 stars)
+  PASS  a17 first clear credits coins (+25)
+  PASS  a17 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a17 unlocks a18 (even after optional challenge miss)
+  PASS  a18 level file exists at res://levels_v2/alpha30/a18.json
+  PASS  a18 unlocked in sequence
+  PASS  a18 completion saved (3 stars)
+  PASS  a18 first clear credits coins (+25)
+  PASS  a18 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a18 unlocks a19 (even after optional challenge miss)
+  PASS  a19 level file exists at res://levels_v2/alpha30/a19.json
+  PASS  a19 unlocked in sequence
+  PASS  a19 completion saved (2 stars)
+  PASS  a19 first clear credits coins (+15)
+  PASS  a19 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a19 unlocks a20 (even after optional challenge miss)
+  PASS  a20 level file exists at res://levels_v2/alpha30/a20.json
+  PASS  a20 unlocked in sequence
+  PASS  a20 completion saved (2 stars)
+  PASS  a20 first clear credits coins (+15)
+  PASS  a20 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a20 unlocks a21 (even after optional challenge miss)
+  PASS  a21 level file exists at res://levels_v2/alpha30/a21.json
+  PASS  a21 unlocked in sequence
+  PASS  a21 completion saved (3 stars)
+  PASS  a21 first clear credits coins (+25)
+  PASS  a21 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a21 unlocks a22 (even after optional challenge miss)
+  PASS  a22 level file exists at res://levels_v2/alpha30/a22.json
+  PASS  a22 unlocked in sequence
+  PASS  a22 completion saved (3 stars)
+  PASS  a22 first clear credits coins (+25)
+  PASS  a22 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a22 unlocks a23 (even after optional challenge miss)
+  PASS  a23 level file exists at res://levels_v2/alpha30/a23.json
+  PASS  a23 unlocked in sequence
+  PASS  a23 completion saved (3 stars)
+  PASS  a23 first clear credits coins (+25)
+  PASS  a23 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a23 unlocks a24 (even after optional challenge miss)
+  PASS  a24 level file exists at res://levels_v2/alpha30/a24.json
+  PASS  a24 unlocked in sequence
+  PASS  a24 completion saved (3 stars)
+  PASS  a24 first clear credits coins (+25)
+  PASS  a24 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a24 unlocks a25 (even after optional challenge miss)
+  PASS  a25 level file exists at res://levels_v2/alpha30/a25.json
+  PASS  a25 unlocked in sequence
+  PASS  a25 completion saved (3 stars)
+  PASS  a25 first clear credits coins (+25)
+  PASS  a25 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a25 unlocks a26 (even after optional challenge miss)
+  PASS  a26 level file exists at res://levels_v2/alpha30/a26.json
+  PASS  a26 unlocked in sequence
+  PASS  a26 completion saved (3 stars)
+  PASS  a26 first clear credits coins (+25)
+  PASS  a26 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a26 unlocks a27 (even after optional challenge miss)
+  PASS  a27 level file exists at res://levels_v2/alpha30/a27.json
+  PASS  a27 unlocked in sequence
+  PASS  a27 completion saved (3 stars)
+  PASS  a27 first clear credits coins (+25)
+  PASS  a27 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a27 unlocks a28 (even after optional challenge miss)
+  PASS  a28 level file exists at res://levels_v2/alpha30/a28.json
+  PASS  a28 unlocked in sequence
+  PASS  a28 completion saved (3 stars)
+  PASS  a28 first clear credits coins (+25)
+  PASS  a28 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a28 unlocks a29 (even after optional challenge miss)
+  PASS  a29 level file exists at res://levels_v2/alpha30/a29.json
+  PASS  a29 unlocked in sequence
+  PASS  a29 completion saved (3 stars)
+  PASS  a29 first clear credits coins (+25)
+  PASS  a29 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a29 unlocks a30 (even after optional challenge miss)
+  PASS  a30 level file exists at res://levels_v2/alpha30/a30.json
+  PASS  a30 unlocked in sequence
+  PASS  a30 completion saved (2 stars)
+  PASS  a30 first clear credits coins (+15)
+  PASS  a30 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a19 upgrade 2->3 stars credits 3rd-star delta
+  PASS  a19 replay at 3 stars pays 0 delta
+  PASS  Hint debits exactly 30 coins (new balance=790)
+  PASS  Reloaded EconomyStore preserves balance (790 == 790)
+  PASS  Reloaded ProgressStore preserves stars
+  PASS  Reloaded ProgressStore preserves unlocked count (30 >= 30)
+  PASS  DevAccess.enabled() is false when hide_dev_routes=true
+  PASS  GameRoute.is_commercial_enabled() is true
+ERROR: GameLaunch: alpha30_preview requires DevAccess or alpha30_preview_enabled
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] alpha30_preview (res://scripts/game/game_launch.gd:69)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:94)
+ERROR: GameLaunch: depth_pilot requires DevAccess or depth_pilot_enabled
+   at: push_error (core/variant/variant_utility.cpp:1023)
+  PASS  alpha30_preview blocked when DevAccess off
+   GDScript backtrace (most recent call first):
+       [0] depth_pilot (res://scripts/game/game_launch.gd:80)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:95)
+  PASS  depth_pilot blocked when DevAccess off
+ERROR: GameLaunch: gate_proto requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] gate_proto (res://scripts/game/game_launch.gd:32)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:96)
+  PASS  gate_proto blocked when DevAccess off
+ERROR: GameLaunch: chapter1 requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] chapter1 (res://scripts/game/game_launch.gd:42)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:97)
+ERROR: GameLaunch: advanced_qa requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+  PASS  chapter1 blocked when DevAccess off
+   GDScript backtrace (most recent call first):
+       [0] advanced_qa (res://scripts/game/game_launch.gd:52)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:98)
+  PASS  advanced_qa blocked when DevAccess off
+ERROR: GameLaunch: challenge_qa requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] challenge_qa (res://scripts/game/game_launch.gd:90)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:99)
+  PASS  challenge_qa blocked when DevAccess off
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: test_pt07_levels ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt07_levels ==
+  PASS  witnesses_pt07.json has 3 entries
+  PASS  hints_pt07.json rules_version matches
+  PASS  a31 schema valid (voids supported)
+  PASS  a31 BoardSkin rebuilds cleanly (bad=0, fallback=0)
+  PASS  a31 has non-empty irregular voids (6 cells)
+  PASS  a31 rejects moving piece onto void cell [4.0, 0.0]
+  PASS  a31 initial state HintService READY
+  PASS  a31 replays all 31 moves + hints to win in PuzzleEngine
+  PASS  a32 schema valid (voids supported)
+  PASS  a32 BoardSkin rebuilds cleanly (bad=0, fallback=0)
+  PASS  a32 has non-empty irregular voids (6 cells)
+  PASS  a32 rejects moving piece onto void cell [0.0, 0.0]
+  PASS  a32 initial state HintService READY
+  PASS  a32 replays all 38 moves + hints to win in PuzzleEngine
+  PASS  a33 schema valid (voids supported)
+  PASS  a33 BoardSkin rebuilds cleanly (bad=0, fallback=0)
+  PASS  a33 has non-empty irregular voids (7 cells)
+  PASS  a33 rejects moving piece onto void cell [0.0, 0.0]
+  PASS  a33 initial state HintService READY
+  PASS  a33 replays all 41 moves + hints to win in PuzzleEngine
+  PASS  LevelValidator rejects out-of-bounds void
+  PASS  pt07_proto_enabled=false keeps exact 30 Alpha-30 levels
+  PASS  pt07_proto_enabled=true adds Levels 31-33 cleanly
+  PASS  a31 saves stars & credits non-duplicating coins
+  PASS  a32 saves stars & credits non-duplicating coins
+  PASS  a33 saves stars & credits non-duplicating coins
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: test_pt08_campaign ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt08_campaign ==
+  PASS  witnesses_pt08.json has 27 entries (a34-a60)
+  PASS  hints_pt08.json rules_version matches
+  PASS  a34 schema valid
+  PASS  a34 BoardSkin clean (bad=0 fallback=0)
+  PASS  a34 has 0 immediate start exits
+  PASS  a34 initial HintService READY
+  PASS  a34 replays all 49 moves + hints to win
+  PASS  a35 schema valid
+  PASS  a35 BoardSkin clean (bad=0 fallback=0)
+  PASS  a35 has 0 immediate start exits
+  PASS  a35 initial HintService READY
+  PASS  a35 replays all 63 moves + hints to win
+  PASS  a36 schema valid
+  PASS  a36 BoardSkin clean (bad=0 fallback=0)
+  PASS  a36 has 0 immediate start exits
+  PASS  a36 initial HintService READY
+  PASS  a36 replays all 56 moves + hints to win
+  PASS  a37 schema valid
+  PASS  a37 BoardSkin clean (bad=0 fallback=0)
+  PASS  a37 has 0 immediate start exits
+  PASS  a37 initial HintService READY
+  PASS  a37 replays all 37 moves + hints to win
+  PASS  a38 schema valid
+  PASS  a38 BoardSkin clean (bad=0 fallback=0)
+  PASS  a38 has 0 immediate start exits
+  PASS  a38 initial HintService READY
+  PASS  a38 replays all 53 moves + hints to win
+  PASS  a39 schema valid
+  PASS  a39 BoardSkin clean (bad=0 fallback=0)
+  PASS  a39 has 0 immediate start exits
+  PASS  a39 initial HintService READY
+  PASS  a39 replays all 39 moves + hints to win
+  PASS  a40 schema valid
+  PASS  a40 BoardSkin clean (bad=0 fallback=0)
+  PASS  a40 has 0 immediate start exits
+  PASS  a40 initial HintService READY
+  PASS  a40 replays all 38 moves + hints to win
+  PASS  a41 schema valid
+  PASS  a41 BoardSkin clean (bad=0 fallback=0)
+  PASS  a41 has 0 immediate start exits
+  PASS  a41 initial HintService READY
+  PASS  a41 replays all 51 moves + hints to win
+  PASS  a42 schema valid
+  PASS  a42 BoardSkin clean (bad=0 fallback=0)
+  PASS  a42 has 0 immediate start exits
+  PASS  a42 initial HintService READY
+  PASS  a42 replays all 53 moves + hints to win
+  PASS  a43 schema valid
+  PASS  a43 BoardSkin clean (bad=0 fallback=0)
+  PASS  a43 has 0 immediate start exits
+  PASS  a43 initial HintService READY
+  PASS  a43 replays all 57 moves + hints to win
+  PASS  a44 schema valid
+  PASS  a44 BoardSkin clean (bad=0 fallback=0)
+  PASS  a44 has 0 immediate start exits
+  PASS  a44 initial HintService READY
+  PASS  a44 replays all 57 moves + hints to win
+  PASS  a45 schema valid
+  PASS  a45 BoardSkin clean (bad=0 fallback=0)
+  PASS  a45 has 0 immediate start exits
+  PASS  a45 initial HintService READY
+  PASS  a45 replays all 37 moves + hints to win
+  PASS  a46 schema valid
+  PASS  a46 BoardSkin clean (bad=0 fallback=0)
+  PASS  a46 has 0 immediate start exits
+  PASS  a46 initial HintService READY
+  PASS  a46 replays all 45 moves + hints to win
+  PASS  a47 schema valid
+  PASS  a47 BoardSkin clean (bad=0 fallback=0)
+  PASS  a47 has 0 immediate start exits
+  PASS  a47 initial HintService READY
+  PASS  a47 replays all 55 moves + hints to win
+  PASS  a48 schema valid
+  PASS  a48 BoardSkin clean (bad=0 fallback=0)
+  PASS  a48 has 0 immediate start exits
+  PASS  a48 initial HintService READY
+  PASS  a48 replays all 38 moves + hints to win
+  PASS  a49 schema valid
+  PASS  a49 BoardSkin clean (bad=0 fallback=0)
+  PASS  a49 has 0 immediate start exits
+  PASS  a49 initial HintService READY
+  PASS  a49 replays all 43 moves + hints to win
+  PASS  a50 schema valid
+  PASS  a50 BoardSkin clean (bad=0 fallback=0)
+  PASS  a50 has 0 immediate start exits
+  PASS  a50 initial HintService READY
+  PASS  a50 replays all 36 moves + hints to win
+  PASS  a51 schema valid
+  PASS  a51 BoardSkin clean (bad=0 fallback=0)
+  PASS  a51 has 0 immediate start exits
+  PASS  a51 initial HintService READY
+  PASS  a51 replays all 38 moves + hints to win
+  PASS  a52 schema valid
+  PASS  a52 BoardSkin clean (bad=0 fallback=0)
+  PASS  a52 has 0 immediate start exits
+  PASS  a52 initial HintService READY
+  PASS  a52 replays all 54 moves + hints to win
+  PASS  a53 schema valid
+  PASS  a53 BoardSkin clean (bad=0 fallback=0)
+  PASS  a53 has 0 immediate start exits
+  PASS  a53 initial HintService READY
+  PASS  a53 replays all 60 moves + hints to win
+  PASS  a54 schema valid
+  PASS  a54 BoardSkin clean (bad=0 fallback=0)
+  PASS  a54 has 0 immediate start exits
+  PASS  a54 initial HintService READY
+  PASS  a54 replays all 64 moves + hints to win
+  PASS  a55 schema valid
+  PASS  a55 BoardSkin clean (bad=0 fallback=0)
+  PASS  a55 has 0 immediate start exits
+  PASS  a55 initial HintService READY
+  PASS  a55 replays all 68 moves + hints to win
+  PASS  a56 schema valid
+  PASS  a56 BoardSkin clean (bad=0 fallback=0)
+  PASS  a56 has 0 immediate start exits
+  PASS  a56 initial HintService READY
+  PASS  a56 replays all 46 moves + hints to win
+  PASS  a57 schema valid
+  PASS  a57 BoardSkin clean (bad=0 fallback=0)
+  PASS  a57 has 0 immediate start exits
+  PASS  a57 initial HintService READY
+  PASS  a57 replays all 56 moves + hints to win
+  PASS  a58 schema valid
+  PASS  a58 BoardSkin clean (bad=0 fallback=0)
+  PASS  a58 has 0 immediate start exits
+  PASS  a58 initial HintService READY
+  PASS  a58 replays all 62 moves + hints to win
+  PASS  a59 schema valid
+  PASS  a59 BoardSkin clean (bad=0 fallback=0)
+  PASS  a59 has 0 immediate start exits
+  PASS  a59 initial HintService READY
+  PASS  a59 replays all 65 moves + hints to win
+  PASS  a60 schema valid
+  PASS  a60 BoardSkin clean (bad=0 fallback=0)
+  PASS  a60 has 0 immediate start exits
+  PASS  a60 initial HintService READY
+  PASS  a60 replays all 49 moves + hints to win
+  PASS  pt08_campaign_enabled=false preserves 30 Alpha-30 levels
+  PASS  pt08_campaign_enabled=true has 0 catalog diagnostics (got [])
+  PASS  pt08_campaign_enabled=true builds 6 worlds, 60 levels
+  PASS  a34 locked initially
+  PASS  a01 unlocked sequentially
+  PASS  a30 unlocked sequentially
+  PASS  a31 unlocked sequentially
+  PASS  a33 unlocked sequentially
+  PASS  a34 unlocked sequentially
+  PASS  a34 first completion awards coins (25)
+  PASS  a34 replay does not duplicate coins
+  PASS  a40 unlocked sequentially
+  PASS  a41 unlocked sequentially
+  PASS  a50 unlocked sequentially
+  PASS  a51 unlocked sequentially
+  PASS  a60 unlocked after a59 completion
+  PASS  PT-08 progress saves cleanly
+  PASS  a60 completion and stars persist across reload
+ALL test_pt08_campaign PASSED
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: test_pt12b1_campaign_map ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt12b1_campaign_map ==
+  PASS  Switched to World 4 (idx 3)
+  PASS  World 4 concise title fits pill (Bottleneck Mastery)
+  PASS  World title label has autowrap enabled
+  PASS  Fresh CampaignMap restores World 4 (idx 3) after level return
+== done: 0 failure(s) ==
+EXIT_CODE: 0
+
+--- SUITE: test_pt05db_responsive ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt05db_responsive ==
+  PASS  320x690 MainMenu matches viewport
+  PASS  320x690 CampaignMap World 1 visible
+  PASS  320x690 Standard a01 board=(243.2x243.2) cell=48.6px
+  MEASURED 320x690 | board=243.2x243.2 | frame=288.0x288.0 | cell=48.6px
+  PASS  320x690 Cue max radius >= 24.0 for mobile readability
+  PASS  320x690 Concise counter formatting
+  PASS  360x800 MainMenu matches viewport
+  PASS  360x800 CampaignMap World 1 visible
+  PASS  360x800 Standard a01 board=(277.0x277.0) cell=55.4px
+  MEASURED 360x800 | board=277.0x277.0 | frame=328.0x328.0 | cell=55.4px
+  PASS  360x800 Cue max radius >= 24.0 for mobile readability
+  PASS  360x800 Concise counter formatting
+  PASS  393x873 MainMenu matches viewport
+  PASS  393x873 CampaignMap World 1 visible
+  PASS  393x873 Standard a01 board=(304.9x304.9) cell=61.0px
+  MEASURED 393x873 | board=304.9x304.9 | frame=361.0x361.0 | cell=61.0px
+  PASS  393x873 Cue max radius >= 24.0 for mobile readability
+  PASS  393x873 Concise counter formatting
+  PASS  412x915 MainMenu matches viewport
+  PASS  412x915 CampaignMap World 1 visible
+  PASS  412x915 Standard a01 board=(320.9x320.9) cell=64.2px
+  MEASURED 412x915 | board=320.9x320.9 | frame=380.0x380.0 | cell=64.2px
+  PASS  412x915 Cue max radius >= 24.0 for mobile readability
+  PASS  412x915 Concise counter formatting
+  PASS  320x690 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=114.0 cap=151.8)
+WARNING: BoardSkin: outline of piece b2 failed at cell 41.41 px; drawn cell by cell
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _add_piece (res://scripts/presentation/board_skin.gd:477)
+       [1] _build_pieces (res://scripts/presentation/board_skin.gd:464)
+       [2] rebuild (res://scripts/presentation/board_skin.gd:182)
+       [3] _layout (res://scripts/game/board_view_v2.gd:652)
+       [4] _draw (res://scripts/game/board_view_v2.gd:838)
+  PASS  360x800 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=130.0 cap=176.0)
+  PASS  393x873 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=136.0 cap=192.1)
+  PASS  412x915 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=146.0 cap=201.3)
+== done: 0 failure(s) ==
+EXIT_CODE: 0
+
+--- SUITE: test_services ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_services ==
+  PASS  autoloads present
+  PASS  analytics records when opted in
+  PASS  analytics ignores events when opted out
+  PASS  ads disabled by default (provider none)
+  PASS  debug simulation grants remove_ads
+  PASS  simulated grant is TEST_ONLY
+  PASS  remove_ads keeps ads disabled
+  PASS  coin pack adds coins
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: test_rules ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_rules ==
+  PASS  L1 valid
+  PASS  L1 red exits right
+  PASS  L1 red slides 3 then exits (got 3)
+  PASS  L1 solvable
+  PASS  L2 red cannot exit while blue blocks
+  PASS  L2 red slides only 1 (got 1)
+  PASS  L2 solvable
+  PASS  L1 min-moves is 1
+  PASS  L2 min-moves is 2
+  PASS  mismatched-color level is unsolvable
+  PASS  empty board is won
+== done: 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: validate_all ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== validated 100 levels, 0 failure(s) ==
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+EXIT_CODE: 0
+
+--- SUITE: test_classic_equivalence (bounded 120s) ---
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROW legacy-1 compared=87 bfs=20 path=1 walk_steps=66 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-2 compared=574 bfs=370 path=2 walk_steps=202 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-3 compared=473 bfs=288 path=2 walk_steps=183 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-4 compared=591 bfs=370 path=2 walk_steps=219 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-5 compared=572 bfs=376 path=2 walk_steps=194 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-6 compared=758 bfs=400 path=3 walk_steps=355 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-7 compared=731 bfs=400 path=3 walk_steps=328 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-8 compared=391 bfs=191 path=2 walk_steps=198 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-9 compared=294 bfs=120 path=2 walk_steps=172 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-10 compared=570 bfs=390 path=3 walk_steps=177 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-11 compared=627 bfs=341 path=3 walk_steps=283 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-12 compared=662 bfs=373 path=3 walk_steps=286 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-13 compared=620 bfs=400 path=3 walk_steps=217 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-14 compared=725 bfs=400 path=4 walk_steps=321 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-15 compared=580 bfs=276 path=3 walk_steps=301 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-16 compared=548 bfs=359 path=3 walk_steps=186 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-17 compared=643 bfs=400 path=3 walk_steps=240 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-18 compared=736 bfs=400 path=3 walk_steps=333 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-19 compared=695 bfs=400 path=3 walk_steps=292 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-20 compared=631 bfs=400 path=3 walk_steps=228 pass_through=0 par_path_needs_pass_through=false
+  legacy-21 path: legacy solution step 2 is a pass-through exit
+ROW legacy-21 compared=754 bfs=400 path=3 walk_steps=351 pass_through=37 par_path_needs_pass_through=true
+ROW legacy-22 compared=597 bfs=325 path=3 walk_steps=269 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-23 compared=676 bfs=400 path=3 walk_steps=273 pass_through=0 par_path_needs_pass_through=false
+EXIT_CODE: TIMEOUT_120S (INCOMPLETE)
