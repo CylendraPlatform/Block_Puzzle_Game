@@ -3,8 +3,8 @@
   "id": "a45",
   "name": "Harmonic Bastion",
   "board": {
-    "cols": 7,
-    "rows": 7,
+    "cols": 8,
+    "rows": 8,
     "walls": [],
     "voids": [
       [
@@ -12,28 +12,60 @@
         0
       ],
       [
-        6,
+        1,
         0
       ],
       [
         0,
-        6
+        1
       ],
       [
-        6,
-        6
+        7,
+        7
+      ],
+      [
+        2,
+        3
       ],
       [
         3,
         3
       ],
       [
-        3,
+        2,
         4
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        5
       ]
     ]
   },
   "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        6
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
     {
       "id": "b1",
       "color": "blue",
@@ -43,17 +75,13 @@
           0
         ],
         [
-          1,
-          0
-        ],
-        [
-          2,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        3,
-        2
+        4,
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -67,17 +95,13 @@
           0
         ],
         [
-          1,
-          0
-        ],
-        [
-          2,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        1,
-        5
+        3,
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -93,21 +117,29 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
         3,
-        6
+        1
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "r1",
+      "id": "r2",
       "color": "red",
       "cells": [
         [
           0,
+          0
+        ],
+        [
+          1,
           0
         ],
         [
@@ -116,8 +148,32 @@
         ]
       ],
       "pos": [
-        6,
-        3
+        2,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        3,
+        4
       ],
       "required": true,
       "reveal": "visible"
@@ -136,8 +192,8 @@
         ]
       ],
       "pos": [
-        4,
-        0
+        6,
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -151,39 +207,23 @@
           0
         ],
         [
+          0,
+          1
+        ],
+        [
           1,
-          0
+          1
         ]
       ],
       "pos": [
-        1,
+        6,
         0
       ],
       "required": true,
       "reveal": "visible"
     },
     {
-      "id": "b2",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        0,
-        4
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "r2",
+      "id": "r3",
       "color": "red",
       "cells": [
         [
@@ -191,13 +231,33 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        1,
-        3
+        6,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b3",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        6
       ],
       "required": true,
       "reveal": "visible"
@@ -215,192 +275,8 @@
           1
         ],
         [
-          0,
-          2
-        ]
-      ],
-      "pos": [
-        5,
-        3
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b3",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
           1,
-          0
-        ]
-      ],
-      "pos": [
-        1,
-        2
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "r3",
-      "color": "red",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        0,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "g3",
-      "color": "green",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        3,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "r4",
-      "color": "red",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
           1
-        ]
-      ],
-      "pos": [
-        4,
-        3
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y4",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        2,
-        4
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "g4",
-      "color": "green",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "pos": [
-        1,
-        6
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b4",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        4,
-        5
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "b5",
-      "color": "blue",
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "pos": [
-        6,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "y5",
-      "color": "yellow",
-      "cells": [
-        [
-          0,
-          0
-        ]
-      ],
-      "pos": [
-        2,
-        1
-      ],
-      "required": true,
-      "reveal": "visible"
-    },
-    {
-      "id": "r5",
-      "color": "red",
-      "cells": [
-        [
-          0,
-          0
         ]
       ],
       "pos": [
@@ -415,8 +291,8 @@
     {
       "id": "g_top",
       "side": "top",
-      "lo": 2,
-      "hi": 4,
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "red"
       ],
@@ -426,7 +302,7 @@
       "id": "g_bot",
       "side": "bottom",
       "lo": 2,
-      "hi": 4,
+      "hi": 3,
       "accept": [
         "blue"
       ],
@@ -435,8 +311,8 @@
     {
       "id": "g_left",
       "side": "left",
-      "lo": 2,
-      "hi": 4,
+      "lo": 4,
+      "hi": 5,
       "accept": [
         "yellow"
       ],
@@ -445,7 +321,7 @@
     {
       "id": "g_right",
       "side": "right",
-      "lo": 2,
+      "lo": 3,
       "hi": 4,
       "accept": [
         "green"
@@ -453,12 +329,12 @@
       "initial_state": "open"
     }
   ],
-  "blockers": [],
-  "triggers": [],
   "goals": {
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 68
-  }
+    "par": 37
+  },
+  "blockers": [],
+  "triggers": []
 }

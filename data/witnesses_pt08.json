@@ -1105,268 +1105,225 @@
     "id": "a37",
     "name": "Dual Pocket",
     "path": "res://levels_v2/pt08/a37.json",
+    "board": "7x7",
+    "playable_cells": 41,
+    "walls": 0,
+    "voids": 8,
+    "pieces": 10,
+    "shape_diversity": 4,
+    "occupancy": 0.537,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 48,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "verified_solution_steps": 37,
+    "non_exit_moves": 27,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 3536,
+    "ms": 681,
     "witness": [
       [
         "move",
-        "r1",
-        "right",
-        1,
-        1
-      ],
-      [
-        "move",
-        "b4",
+        "g3",
         "up",
         0,
-        1
+        3
       ],
       [
         "exit",
-        "g6",
-        "g_left"
-      ],
-      [
-        "move",
-        "g2",
-        "up",
-        0,
-        4
-      ],
-      [
-        "exit",
-        "g2",
+        "g3",
         "g_left"
       ],
       [
         "move",
         "r2",
-        "left",
+        "up",
         1,
-        4
+        5
       ],
       [
         "move",
-        "r4",
+        "b2",
         "left",
-        0,
-        3
+        1,
+        6
       ],
       [
         "exit",
-        "b5",
+        "b2",
         "g_bot"
       ],
       [
         "move",
-        "b3",
-        "left",
-        2,
-        4
+        "g2",
+        "right",
+        5,
+        1
       ],
       [
         "move",
-        "b3",
-        "up",
-        2,
-        3
-      ],
-      [
-        "move",
-        "b2",
-        "left",
-        2,
-        4
-      ],
-      [
-        "move",
-        "r5",
-        "up",
-        4,
-        4
+        "r1",
+        "right",
+        3,
+        0
       ],
       [
         "exit",
-        "r5",
+        "r1",
+        "g_top"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        3,
+        1
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        5,
+        1
+      ],
+      [
+        "exit",
+        "y1",
         "g_right"
       ],
       [
         "move",
-        "b2",
+        "g2",
         "right",
         5,
-        4
+        1
       ],
       [
         "move",
-        "g3",
+        "r3",
         "up",
+        1,
+        1
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        3,
+        1
+      ],
+      [
+        "exit",
+        "r3",
+        "g_top"
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        1,
+        1
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        1,
+        3
+      ],
+      [
+        "exit",
+        "g2",
+        "g_left"
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        3,
+        0
+      ],
+      [
+        "move",
+        "y2",
+        "right",
+        5,
+        0
+      ],
+      [
+        "move",
+        "y2",
+        "down",
+        5,
+        1
+      ],
+      [
+        "exit",
+        "y2",
+        "g_right"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
         3,
         4
       ],
       [
         "move",
-        "g3",
-        "right",
-        4,
-        4
-      ],
-      [
-        "exit",
-        "b3",
-        "g_bot"
-      ],
-      [
-        "move",
-        "r2",
-        "left",
-        0,
-        4
-      ],
-      [
-        "move",
-        "g3",
-        "left",
-        1,
-        4
-      ],
-      [
-        "move",
-        "b2",
-        "left",
+        "g1",
+        "up",
         3,
-        4
-      ],
-      [
-        "exit",
-        "b2",
-        "g_bot"
-      ],
-      [
-        "move",
-        "g1",
-        "down",
-        5,
-        5
-      ],
-      [
-        "move",
-        "g4",
-        "down",
-        4,
-        4
-      ],
-      [
-        "exit",
-        "r4",
-        "g_right"
-      ],
-      [
-        "move",
-        "r2",
-        "down",
-        0,
-        5
-      ],
-      [
-        "move",
-        "g3",
-        "up",
-        1,
-        3
-      ],
-      [
-        "exit",
-        "g3",
-        "g_left"
-      ],
-      [
-        "move",
-        "g4",
-        "up",
-        4,
-        3
-      ],
-      [
-        "exit",
-        "g4",
-        "g_left"
-      ],
-      [
-        "move",
-        "g1",
-        "up",
-        5,
-        4
-      ],
-      [
-        "exit",
-        "g1",
-        "g_left"
-      ],
-      [
-        "move",
-        "r1",
-        "down",
-        1,
-        3
-      ],
-      [
-        "exit",
-        "r1",
-        "g_right"
-      ],
-      [
-        "move",
-        "r2",
-        "up",
-        0,
-        3
-      ],
-      [
-        "exit",
-        "r2",
-        "g_right"
-      ],
-      [
-        "move",
-        "b4",
-        "right",
-        2,
-        1
-      ],
-      [
-        "exit",
-        "b4",
-        "g_bot"
-      ],
-      [
-        "move",
-        "g5",
-        "up",
-        6,
-        4
-      ],
-      [
-        "exit",
-        "g5",
-        "g_left"
-      ],
-      [
-        "move",
-        "b1",
-        "down",
-        6,
         2
+      ],
+      [
+        "move",
+        "g1",
+        "left",
+        1,
+        2
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        1,
+        3
+      ],
+      [
+        "exit",
+        "g1",
+        "g_left"
       ],
       [
         "move",
         "b1",
         "left",
         4,
-        2
+        3
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        4,
+        5
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        0,
+        5
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        2,
+        5
       ],
       [
         "exit",
@@ -1375,41 +1332,36 @@
       ],
       [
         "move",
-        "r3",
-        "left",
-        0,
-        1
-      ],
-      [
-        "move",
-        "r3",
-        "down",
+        "r2",
+        "up",
         0,
         3
       ],
       [
-        "exit",
-        "r3",
-        "g_right"
-      ],
-      [
         "move",
-        "b6",
-        "down",
+        "r2",
+        "right",
         1,
         3
       ],
       [
         "move",
-        "b6",
+        "r2",
+        "up",
+        1,
+        1
+      ],
+      [
+        "move",
+        "r2",
         "right",
-        2,
-        3
+        3,
+        1
       ],
       [
         "exit",
-        "b6",
-        "g_bot"
+        "r2",
+        "g_top"
       ]
     ]
   },
@@ -1762,132 +1714,147 @@
     "id": "a39",
     "name": "Relay Pillars",
     "path": "res://levels_v2/pt08/a39.json",
+    "board": "7x8",
+    "playable_cells": 48,
+    "walls": 0,
+    "voids": 8,
+    "pieces": 11,
+    "shape_diversity": 6,
+    "occupancy": 0.5,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 61,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "verified_solution_steps": 39,
+    "non_exit_moves": 28,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 2580,
+    "ms": 532,
     "witness": [
       [
         "move",
-        "g1",
+        "r1",
         "up",
         4,
-        1
-      ],
-      [
-        "move",
-        "b2",
-        "up",
-        5,
-        3
-      ],
-      [
-        "move",
-        "r3",
-        "up",
-        4,
-        3
-      ],
-      [
-        "exit",
-        "g4",
-        "g_right_l"
-      ],
-      [
-        "move",
-        "y1",
-        "right",
-        2,
-        4
-      ],
-      [
-        "move",
-        "y3",
-        "down",
-        1,
-        3
-      ],
-      [
-        "move",
-        "r4",
-        "right",
-        1,
         2
       ],
       [
         "move",
         "r1",
-        "up",
-        0,
-        1
+        "left",
+        3,
+        2
       ],
       [
         "exit",
-        "y3",
-        "g_left"
+        "r1",
+        "g_top"
       ],
       [
         "move",
         "y1",
         "left",
-        1,
-        4
+        4,
+        1
       ],
       [
         "move",
         "y1",
         "up",
-        1,
-        3
+        4,
+        0
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        3,
+        2
       ],
       [
         "exit",
-        "y1",
-        "g_left"
+        "r2",
+        "g_top"
       ],
       [
         "move",
         "g2",
+        "right",
+        3,
+        0
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        3,
+        2
+      ],
+      [
+        "exit",
+        "g2",
+        "g_right"
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        4,
+        3
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        3,
+        1
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        3,
+        2
+      ],
+      [
+        "exit",
+        "g1",
+        "g_right"
+      ],
+      [
+        "move",
+        "y3",
         "up",
         2,
         5
       ],
       [
-        "exit",
-        "g2",
-        "g_right_l"
-      ],
-      [
         "move",
-        "r1",
-        "down",
-        0,
-        3
-      ],
-      [
-        "move",
-        "r4",
-        "left",
-        0,
-        2
-      ],
-      [
-        "move",
-        "g5",
+        "b1",
         "right",
-        2,
+        1,
+        5
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        1,
         6
       ],
       [
         "exit",
-        "b4",
-        "g_bot"
+        "y3",
+        "g_left"
       ],
       [
         "move",
         "b1",
-        "left",
-        1,
-        0
+        "right",
+        3,
+        6
       ],
       [
         "exit",
@@ -1896,264 +1863,126 @@
       ],
       [
         "move",
-        "b5",
-        "left",
-        1,
-        2
-      ],
-      [
-        "exit",
-        "b5",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b3",
-        "left",
-        1,
-        1
-      ],
-      [
-        "exit",
-        "b3",
-        "g_bot"
-      ],
-      [
-        "move",
-        "r4",
-        "up",
+        "y2",
+        "down",
         0,
-        1
-      ],
-      [
-        "move",
-        "y5",
-        "up",
-        3,
-        2
+        4
       ],
       [
         "exit",
-        "y5",
+        "y2",
         "g_left"
-      ],
-      [
-        "move",
-        "y4",
-        "left",
-        2,
-        0
-      ],
-      [
-        "move",
-        "y4",
-        "down",
-        2,
-        2
-      ],
-      [
-        "exit",
-        "y4",
-        "g_left"
-      ],
-      [
-        "move",
-        "g1",
-        "left",
-        2,
-        1
-      ],
-      [
-        "move",
-        "g3",
-        "left",
-        3,
-        1
-      ],
-      [
-        "move",
-        "r3",
-        "up",
-        4,
-        1
-      ],
-      [
-        "exit",
-        "r3",
-        "g_right_u"
-      ],
-      [
-        "move",
-        "g1",
-        "left",
-        1,
-        1
-      ],
-      [
-        "move",
-        "g1",
-        "down",
-        1,
-        2
-      ],
-      [
-        "move",
-        "g3",
-        "down",
-        3,
-        2
-      ],
-      [
-        "exit",
-        "r4",
-        "g_right_u"
       ],
       [
         "move",
         "b2",
+        "down",
+        1,
+        5
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        3,
+        5
+      ],
+      [
+        "exit",
+        "b2",
+        "g_bot"
+      ],
+      [
+        "move",
+        "r3",
+        "down",
+        2,
+        5
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        1,
+        3
+      ],
+      [
+        "move",
+        "y1",
+        "down",
+        1,
+        4
+      ],
+      [
+        "exit",
+        "y1",
+        "g_left"
+      ],
+      [
+        "move",
+        "r3",
         "up",
-        5,
-        2
+        2,
+        4
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        3,
+        4
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        3,
+        1
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        2,
+        1
+      ],
+      [
+        "exit",
+        "r3",
+        "g_top"
+      ],
+      [
+        "move",
+        "g3",
+        "left",
+        2,
+        6
+      ],
+      [
+        "move",
+        "g3",
+        "up",
+        2,
+        3
       ],
       [
         "move",
         "g3",
         "right",
-        4,
-        2
+        3,
+        3
       ],
       [
         "move",
         "g3",
-        "down",
-        4,
-        4
-      ],
-      [
-        "exit",
-        "g3",
-        "g_right_l"
-      ],
-      [
-        "move",
-        "r1",
         "up",
-        0,
-        1
-      ],
-      [
-        "move",
-        "g1",
-        "down",
-        1,
-        3
-      ],
-      [
-        "move",
-        "b2",
-        "down",
-        5,
-        3
-      ],
-      [
-        "exit",
-        "r1",
-        "g_right_u"
-      ],
-      [
-        "move",
-        "r2",
-        "up",
-        0,
-        1
-      ],
-      [
-        "exit",
-        "r2",
-        "g_right_u"
-      ],
-      [
-        "move",
-        "g1",
-        "left",
-        0,
-        3
-      ],
-      [
-        "move",
-        "b2",
-        "up",
-        5,
-        1
-      ],
-      [
-        "move",
-        "b2",
-        "left",
-        1,
-        1
-      ],
-      [
-        "exit",
-        "b2",
-        "g_bot"
-      ],
-      [
-        "move",
-        "y2",
-        "up",
-        4,
-        3
-      ],
-      [
-        "move",
-        "g5",
-        "up",
-        2,
-        5
-      ],
-      [
-        "exit",
-        "g5",
-        "g_right_l"
-      ],
-      [
-        "move",
-        "g1",
-        "down",
-        0,
-        5
-      ],
-      [
-        "exit",
-        "g1",
-        "g_right_l"
-      ],
-      [
-        "move",
-        "y2",
-        "up",
-        4,
-        1
-      ],
-      [
-        "move",
-        "y2",
-        "left",
-        1,
-        1
-      ],
-      [
-        "move",
-        "y2",
-        "down",
-        1,
+        3,
         2
       ],
       [
         "exit",
-        "y2",
-        "g_left"
+        "g3",
+        "g_right"
       ]
     ]
   },
@@ -2161,325 +1990,268 @@
     "id": "a40",
     "name": "Citadel Gatehouse",
     "path": "res://levels_v2/pt08/a40.json",
+    "board": "8x7",
+    "playable_cells": 46,
+    "walls": 0,
+    "voids": 10,
+    "pieces": 11,
+    "shape_diversity": 5,
+    "occupancy": 0.543,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 50,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "verified_solution_steps": 38,
+    "non_exit_moves": 27,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 1761,
+    "ms": 337,
     "witness": [
       [
         "move",
-        "g1",
-        "up",
+        "r2",
+        "down",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "r2",
+        "g_left_l"
+      ],
+      [
+        "move",
+        "r1",
+        "left",
         1,
         1
       ],
       [
         "move",
-        "y3",
-        "right",
-        2,
-        4
-      ],
-      [
-        "move",
-        "g4",
-        "right",
-        1,
-        4
-      ],
-      [
-        "move",
-        "g4",
+        "r1",
         "up",
+        1,
+        0
+      ],
+      [
+        "exit",
+        "y3",
+        "g_left_u"
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        1,
+        1
+      ],
+      [
+        "move",
+        "r1",
+        "left",
+        0,
+        1
+      ],
+      [
+        "move",
+        "r1",
+        "down",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "r1",
+        "g_left_l"
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        6,
+        2
+      ],
+      [
+        "move",
+        "g3",
+        "left",
+        1,
+        6
+      ],
+      [
+        "move",
+        "g3",
+        "up",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "g3",
+        "g_right_u"
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "g2",
+        "left",
+        1,
+        2
+      ],
+      [
+        "move",
+        "g2",
+        "down",
         1,
         3
       ],
       [
         "exit",
-        "y3",
-        "g_left"
+        "y2",
+        "g_left_u"
       ],
       [
         "move",
-        "y2",
-        "up",
-        1,
-        4
-      ],
-      [
-        "exit",
-        "y2",
-        "g_left"
-      ],
-      [
-        "move",
-        "r1",
+        "b1",
         "left",
-        2,
-        5
-      ],
-      [
-        "move",
-        "b2",
-        "up",
-        5,
-        2
-      ],
-      [
-        "move",
-        "r3",
-        "down",
         4,
-        5
-      ],
-      [
-        "exit",
-        "y4",
-        "g_left"
-      ],
-      [
-        "move",
-        "g4",
-        "down",
-        1,
-        4
-      ],
-      [
-        "exit",
-        "g4",
-        "g_right"
+        2
       ],
       [
         "move",
         "b1",
         "down",
         4,
-        2
+        3
       ],
       [
         "move",
-        "r4",
-        "left",
-        4,
+        "g2",
+        "up",
+        1,
         1
       ],
       [
         "exit",
-        "r4",
-        "g_top"
+        "g2",
+        "g_right_u"
       ],
       [
         "move",
-        "r1",
+        "g1",
+        "left",
+        1,
+        4
+      ],
+      [
+        "move",
+        "g1",
         "up",
+        1,
+        1
+      ],
+      [
+        "exit",
+        "g1",
+        "g_right_u"
+      ],
+      [
+        "move",
+        "b1",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        7,
+        3
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        7,
+        4
+      ],
+      [
+        "exit",
+        "b2",
+        "g_right_l"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        5,
+        3
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        2,
+        3
+      ],
+      [
+        "move",
+        "r3",
+        "down",
         2,
         4
       ],
       [
-        "move",
-        "r3",
-        "left",
-        3,
-        5
-      ],
-      [
-        "exit",
-        "b1",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b2",
-        "left",
-        4,
-        2
-      ],
-      [
-        "exit",
-        "b2",
-        "g_bot"
-      ],
-      [
-        "move",
-        "r2",
-        "left",
-        4,
-        2
-      ],
-      [
-        "exit",
-        "r2",
-        "g_top"
-      ],
-      [
-        "move",
-        "r3",
-        "right",
-        4,
-        5
-      ],
-      [
         "exit",
         "r3",
-        "g_top"
+        "g_left_l"
       ],
       [
         "move",
-        "b3",
-        "right",
-        4,
-        2
-      ],
-      [
-        "exit",
-        "b3",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b4",
-        "right",
-        4,
+        "y1",
+        "up",
+        6,
         1
       ],
       [
-        "exit",
-        "b4",
-        "g_bot"
-      ],
-      [
         "move",
-        "r5",
-        "left",
-        4,
-        5
-      ],
-      [
-        "exit",
-        "r5",
-        "g_top"
-      ],
-      [
-        "move",
-        "g1",
+        "b1",
         "down",
-        1,
-        4
-      ],
-      [
-        "move",
-        "r1",
-        "right",
-        5,
-        4
-      ],
-      [
-        "move",
-        "g1",
-        "right",
         4,
-        4
-      ],
-      [
-        "move",
-        "g1",
-        "up",
-        4,
-        2
-      ],
-      [
-        "exit",
-        "g1",
-        "g_right"
-      ],
-      [
-        "move",
-        "g3",
-        "right",
-        1,
-        2
-      ],
-      [
-        "move",
-        "g3",
-        "down",
-        1,
-        4
+        3
       ],
       [
         "exit",
         "y1",
-        "g_left"
+        "g_left_u"
       ],
       [
         "move",
-        "g3",
+        "b1",
         "right",
-        4,
+        5,
+        3
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        5,
         4
       ],
       [
-        "move",
-        "g3",
-        "up",
-        4,
-        2
-      ],
-      [
         "exit",
-        "g3",
-        "g_right"
-      ],
-      [
-        "move",
-        "g2",
-        "down",
-        2,
-        1
-      ],
-      [
-        "move",
-        "g2",
-        "right",
-        4,
-        1
-      ],
-      [
-        "move",
-        "g2",
-        "down",
-        4,
-        2
-      ],
-      [
-        "exit",
-        "g2",
-        "g_right"
-      ],
-      [
-        "move",
-        "r1",
-        "left",
-        4,
-        4
-      ],
-      [
-        "move",
-        "r1",
-        "up",
-        4,
-        1
-      ],
-      [
-        "move",
-        "r1",
-        "left",
-        3,
-        1
-      ],
-      [
-        "exit",
-        "r1",
-        "g_top"
+        "b1",
+        "g_right_l"
       ]
     ]
   },
@@ -3913,153 +3685,140 @@
     "id": "a45",
     "name": "Harmonic Bastion",
     "path": "res://levels_v2/pt08/a45.json",
+    "board": "8x8",
+    "playable_cells": 55,
+    "walls": 0,
+    "voids": 9,
+    "pieces": 11,
+    "shape_diversity": 4,
+    "occupancy": 0.491,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 68,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "verified_solution_steps": 37,
+    "non_exit_moves": 26,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 1256,
+    "ms": 291,
     "witness": [
       [
         "move",
-        "y1",
-        "left",
-        0,
-        5
-      ],
-      [
-        "move",
-        "g1",
-        "right",
-        4,
-        6
-      ],
-      [
-        "move",
-        "b4",
-        "left",
-        3,
-        5
-      ],
-      [
-        "exit",
-        "b4",
-        "g_bot"
-      ],
-      [
-        "move",
-        "y1",
-        "right",
-        2,
-        5
-      ],
-      [
-        "move",
-        "b2",
+        "y3",
         "down",
         0,
-        5
+        4
       ],
       [
         "exit",
-        "y4",
+        "y3",
         "g_left"
       ],
       [
         "move",
-        "r2",
-        "down",
+        "r1",
+        "left",
+        1,
+        6
+      ],
+      [
+        "move",
+        "r1",
+        "up",
         1,
         4
       ],
       [
         "move",
         "b3",
+        "right",
+        2,
+        6
+      ],
+      [
+        "exit",
+        "b3",
+        "g_bot"
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        0,
+        6
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        0,
+        4
+      ],
+      [
+        "exit",
+        "y1",
+        "g_left"
+      ],
+      [
+        "move",
+        "b1",
         "down",
+        4,
+        6
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        3,
+        6
+      ],
+      [
+        "exit",
+        "b1",
+        "g_bot"
+      ],
+      [
+        "move",
+        "b2",
+        "down",
+        3,
+        5
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        2,
+        5
+      ],
+      [
+        "exit",
+        "b2",
+        "g_bot"
+      ],
+      [
+        "move",
+        "r1",
+        "up",
         1,
         3
       ],
       [
         "move",
-        "y5",
-        "down",
-        2,
-        2
-      ],
-      [
-        "exit",
-        "y5",
-        "g_left"
-      ],
-      [
-        "move",
-        "b1",
+        "y2",
         "left",
-        0,
-        2
+        3,
+        6
       ],
       [
         "move",
         "y2",
-        "left",
-        3,
-        0
-      ],
-      [
-        "move",
-        "g3",
-        "down",
-        3,
-        2
-      ],
-      [
-        "move",
-        "b5",
-        "left",
-        5,
-        1
-      ],
-      [
-        "move",
-        "b5",
         "up",
-        5,
-        0
-      ],
-      [
-        "exit",
-        "g3",
-        "g_right"
-      ],
-      [
-        "move",
-        "y2",
-        "down",
         3,
-        1
-      ],
-      [
-        "move",
-        "y2",
-        "left",
-        2,
-        1
-      ],
-      [
-        "exit",
-        "r4",
-        "g_top"
-      ],
-      [
-        "move",
-        "b1",
-        "right",
-        4,
-        2
-      ],
-      [
-        "move",
-        "y2",
-        "down",
-        2,
-        2
+        5
       ],
       [
         "exit",
@@ -4069,9 +3828,35 @@
       [
         "move",
         "r3",
-        "right",
-        3,
-        1
+        "down",
+        6,
+        5
+      ],
+      [
+        "move",
+        "g2",
+        "down",
+        6,
+        3
+      ],
+      [
+        "exit",
+        "g2",
+        "g_right"
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        6,
+        0
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        5,
+        0
       ],
       [
         "exit",
@@ -4080,280 +3865,81 @@
       ],
       [
         "move",
-        "r5",
-        "up",
-        0,
-        2
-      ],
-      [
-        "move",
-        "r5",
-        "right",
-        3,
-        2
-      ],
-      [
-        "exit",
-        "r5",
-        "g_top"
-      ],
-      [
-        "move",
-        "b1",
-        "left",
-        0,
-        2
-      ],
-      [
-        "move",
-        "g2",
-        "right",
-        3,
-        0
-      ],
-      [
-        "move",
-        "g2",
+        "r1",
         "down",
-        3,
-        2
+        1,
+        6
       ],
       [
-        "exit",
-        "g2",
-        "g_right"
+        "move",
+        "r1",
+        "right",
+        6,
+        6
       ],
       [
         "move",
         "r1",
         "up",
         6,
-        1
-      ],
-      [
-        "move",
-        "b5",
-        "left",
-        3,
         0
       ],
       [
         "move",
         "r1",
         "left",
-        4,
-        1
-      ],
-      [
-        "exit",
-        "r1",
-        "g_top"
-      ],
-      [
-        "move",
-        "y3",
-        "up",
         5,
         0
       ],
       [
-        "move",
-        "y1",
-        "right",
-        4,
-        5
-      ],
-      [
-        "move",
-        "y1",
-        "up",
-        4,
-        3
+        "exit",
+        "r1",
+        "g_top"
       ],
       [
         "move",
         "g1",
-        "up",
-        4,
-        4
-      ],
-      [
-        "exit",
-        "g1",
-        "g_right"
-      ],
-      [
-        "move",
-        "b2",
-        "right",
-        3,
-        5
-      ],
-      [
-        "exit",
-        "b2",
-        "g_bot"
-      ],
-      [
-        "move",
-        "g4",
         "right",
         4,
-        6
-      ],
-      [
-        "move",
-        "g4",
-        "up",
-        4,
-        4
-      ],
-      [
-        "exit",
-        "g4",
-        "g_right"
-      ],
-      [
-        "move",
-        "y1",
-        "down",
-        4,
-        5
-      ],
-      [
-        "move",
-        "y1",
-        "left",
-        1,
-        5
-      ],
-      [
-        "move",
-        "b5",
-        "right",
-        4,
-        0
-      ],
-      [
-        "exit",
-        "b5",
-        "g_bot"
-      ],
-      [
-        "move",
-        "y1",
-        "right",
-        3,
-        5
-      ],
-      [
-        "move",
-        "r2",
-        "down",
-        1,
-        6
-      ],
-      [
-        "move",
-        "y1",
-        "left",
-        0,
-        5
-      ],
-      [
-        "move",
-        "y1",
-        "up",
-        0,
-        4
-      ],
-      [
-        "exit",
-        "y1",
-        "g_left"
-      ],
-      [
-        "move",
-        "b3",
-        "down",
-        1,
-        5
-      ],
-      [
-        "move",
-        "b3",
-        "right",
-        3,
-        5
-      ],
-      [
-        "exit",
-        "b3",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b1",
-        "up",
-        0,
         1
       ],
       [
         "move",
-        "r2",
+        "g1",
         "up",
-        1,
-        2
+        4,
+        0
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        6,
+        0
+      ],
+      [
+        "move",
+        "g1",
+        "down",
+        6,
+        3
+      ],
+      [
+        "exit",
+        "g1",
+        "g_right"
       ],
       [
         "move",
         "r2",
         "right",
-        3,
-        2
+        4,
+        0
       ],
       [
         "exit",
         "r2",
         "g_top"
-      ],
-      [
-        "move",
-        "b1",
-        "down",
-        0,
-        5
-      ],
-      [
-        "move",
-        "b1",
-        "right",
-        2,
-        5
-      ],
-      [
-        "exit",
-        "b1",
-        "g_bot"
-      ],
-      [
-        "move",
-        "y3",
-        "left",
-        2,
-        0
-      ],
-      [
-        "move",
-        "y3",
-        "down",
-        2,
-        2
-      ],
-      [
-        "exit",
-        "y3",
-        "g_left"
       ]
     ]
   },
@@ -5017,163 +4603,31 @@
     "id": "a48",
     "name": "Cascade Lock",
     "path": "res://levels_v2/pt08/a48.json",
+    "board": "7x8",
+    "playable_cells": 50,
+    "walls": 0,
+    "voids": 6,
+    "pieces": 11,
+    "shape_diversity": 5,
+    "occupancy": 0.46,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 57,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "verified_solution_steps": 38,
+    "non_exit_moves": 27,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 3716,
+    "ms": 981,
     "witness": [
       [
         "move",
-        "b1",
-        "down",
-        2,
-        1
-      ],
-      [
-        "move",
-        "g1",
-        "down",
-        1,
-        2
-      ],
-      [
-        "move",
-        "y3",
+        "g2",
         "right",
-        1,
-        0
-      ],
-      [
-        "exit",
-        "r1",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "y5",
-        "left",
-        0,
-        4
-      ],
-      [
-        "move",
-        "y5",
-        "up",
-        0,
-        3
-      ],
-      [
-        "exit",
-        "y5",
-        "g_left"
-      ],
-      [
-        "move",
-        "g1",
-        "down",
-        1,
-        3
-      ],
-      [
-        "move",
-        "y3",
-        "left",
-        0,
-        0
-      ],
-      [
-        "move",
-        "y3",
-        "down",
-        0,
-        2
-      ],
-      [
-        "exit",
-        "y3",
-        "g_left"
-      ],
-      [
-        "move",
-        "b1",
-        "up",
-        2,
-        0
-      ],
-      [
-        "move",
-        "b1",
-        "left",
-        0,
-        0
-      ],
-      [
-        "move",
-        "r5",
-        "left",
-        1,
-        2
-      ],
-      [
-        "exit",
-        "r5",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "b1",
-        "down",
-        0,
-        3
-      ],
-      [
-        "exit",
-        "y2",
-        "g_left"
-      ],
-      [
-        "move",
-        "y4",
-        "up",
-        5,
-        2
-      ],
-      [
-        "exit",
-        "y4",
-        "g_left"
-      ],
-      [
-        "move",
-        "r4",
-        "up",
-        6,
-        2
-      ],
-      [
-        "move",
-        "r4",
-        "left",
-        2,
-        2
-      ],
-      [
-        "exit",
-        "r4",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "b5",
-        "down",
-        5,
-        2
-      ],
-      [
-        "move",
-        "b5",
-        "left",
         4,
-        2
+        0
       ],
       [
         "exit",
@@ -5182,67 +4636,36 @@
       ],
       [
         "move",
-        "g4",
-        "left",
-        5,
-        4
-      ],
-      [
-        "exit",
-        "g4",
-        "g_top_r"
-      ],
-      [
-        "move",
-        "g5",
-        "right",
-        5,
-        3
-      ],
-      [
-        "exit",
-        "g5",
-        "g_top_r"
-      ],
-      [
-        "move",
-        "g1",
-        "up",
-        1,
-        2
-      ],
-      [
-        "move",
-        "b5",
-        "right",
-        6,
-        2
-      ],
-      [
-        "move",
-        "g1",
-        "right",
-        5,
-        2
-      ],
-      [
-        "exit",
-        "g1",
-        "g_top_r"
-      ],
-      [
-        "move",
         "b1",
         "up",
-        0,
-        1
+        5,
+        4
       ],
       [
         "move",
-        "g3",
+        "y1",
+        "up",
+        5,
+        5
+      ],
+      [
+        "exit",
+        "y1",
+        "g_right"
+      ],
+      [
+        "move",
+        "b2",
         "left",
         0,
-        4
+        2
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        1,
+        2
       ],
       [
         "exit",
@@ -5252,9 +4675,68 @@
       [
         "move",
         "b1",
+        "left",
+        4,
+        4
+      ],
+      [
+        "move",
+        "y2",
+        "down",
+        6,
+        5
+      ],
+      [
+        "exit",
+        "y2",
+        "g_right"
+      ],
+      [
+        "move",
+        "r1",
         "right",
+        5,
+        6
+      ],
+      [
+        "move",
+        "b3",
+        "down",
+        3,
+        7
+      ],
+      [
+        "move",
+        "b3",
+        "left",
         1,
-        1
+        7
+      ],
+      [
+        "exit",
+        "b3",
+        "g_bot"
+      ],
+      [
+        "move",
+        "r1",
+        "left",
+        2,
+        6
+      ],
+      [
+        "move",
+        "b1",
+        "down",
+        4,
+        7
+      ],
+      [
+        "move",
+        "b1",
+        "left",
+        1,
+        7
       ],
       [
         "exit",
@@ -5263,78 +4745,94 @@
       ],
       [
         "move",
-        "b3",
-        "left",
-        1,
-        4
-      ],
-      [
-        "exit",
-        "b3",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b5",
-        "left",
-        2,
-        2
-      ],
-      [
-        "exit",
-        "b5",
-        "g_bot"
-      ],
-      [
-        "move",
-        "y1",
-        "left",
-        5,
-        0
-      ],
-      [
-        "move",
-        "y1",
-        "down",
-        5,
-        2
-      ],
-      [
-        "exit",
-        "y1",
-        "g_left"
-      ],
-      [
-        "move",
-        "g3",
-        "up",
-        0,
-        3
-      ],
-      [
-        "move",
-        "g3",
+        "r1",
         "right",
         5,
-        3
+        6
+      ],
+      [
+        "move",
+        "r1",
+        "up",
+        5,
+        2
+      ],
+      [
+        "move",
+        "r1",
+        "left",
+        1,
+        2
       ],
       [
         "exit",
-        "g3",
+        "r1",
+        "g_top_l"
+      ],
+      [
+        "move",
+        "b2",
+        "right",
+        5,
+        2
+      ],
+      [
+        "move",
+        "g1",
+        "up",
+        0,
+        1
+      ],
+      [
+        "move",
+        "g1",
+        "right",
+        4,
+        1
+      ],
+      [
+        "exit",
+        "g1",
         "g_top_r"
       ],
       [
         "move",
-        "r3",
+        "b2",
         "down",
-        7,
-        2
+        5,
+        6
+      ],
+      [
+        "move",
+        "b2",
+        "left",
+        2,
+        6
+      ],
+      [
+        "exit",
+        "b2",
+        "g_bot"
       ],
       [
         "move",
         "r3",
         "left",
-        2,
+        0,
+        4
+      ],
+      [
+        "move",
+        "r3",
+        "up",
+        0,
+        2
+      ],
+      [
+        "move",
+        "r3",
+        "right",
+        1,
         2
       ],
       [
@@ -5344,41 +4842,29 @@
       ],
       [
         "move",
-        "b4",
-        "up",
-        6,
-        4
+        "g3",
+        "left",
+        0,
+        5
       ],
       [
         "move",
-        "b4",
-        "left",
-        1,
-        4
+        "g3",
+        "up",
+        0,
+        1
+      ],
+      [
+        "move",
+        "g3",
+        "right",
+        4,
+        1
       ],
       [
         "exit",
-        "b4",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b2",
-        "up",
-        5,
-        4
-      ],
-      [
-        "move",
-        "b2",
-        "left",
-        1,
-        4
-      ],
-      [
-        "exit",
-        "b2",
-        "g_bot"
+        "g3",
+        "g_top_r"
       ]
     ]
   },
@@ -5661,288 +5147,80 @@
     "id": "a50",
     "name": "Observatory Crown",
     "path": "res://levels_v2/pt08/a50.json",
+    "board": "8x8",
+    "playable_cells": 52,
+    "walls": 0,
+    "voids": 12,
+    "pieces": 11,
+    "shape_diversity": 5,
+    "occupancy": 0.442,
+    "gates": 4,
+    "init_exits": 0,
+    "mechanics": [
+      "voids"
+    ],
     "status": "SOLVED",
-    "verified_solution_steps": 55,
-    "optimality_status": "BOUNDED_WITNESS_OPTIMALITY_UNKNOWN",
+    "verified_solution_steps": 36,
+    "non_exit_moves": 25,
+    "optimality_status": "BOUNDED_SUBOPTIMAL",
+    "explored": 3593,
+    "ms": 1039,
     "witness": [
       [
         "move",
-        "b4",
-        "up",
-        5,
-        0
-      ],
-      [
-        "move",
-        "b4",
-        "right",
-        6,
-        0
-      ],
-      [
-        "move",
-        "b2",
-        "right",
-        5,
-        0
-      ],
-      [
-        "move",
-        "g4",
-        "right",
-        4,
-        0
-      ],
-      [
-        "move",
-        "y4",
-        "right",
-        3,
-        1
-      ],
-      [
-        "move",
-        "y2",
-        "right",
-        2,
-        0
-      ],
-      [
-        "exit",
-        "r4",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "r3",
-        "right",
-        1,
-        1
-      ],
-      [
-        "exit",
-        "r3",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "g1",
-        "up",
-        1,
+        "r1",
+        "down",
+        0,
         3
       ],
       [
         "move",
-        "g2",
-        "left",
-        1,
-        5
-      ],
-      [
-        "exit",
-        "b3",
-        "g_bot"
-      ],
-      [
-        "move",
-        "g1",
-        "up",
-        1,
-        1
-      ],
-      [
-        "move",
-        "g1",
-        "left",
-        0,
-        1
-      ],
-      [
-        "move",
-        "r2",
-        "left",
-        1,
-        2
-      ],
-      [
-        "exit",
-        "r2",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "y2",
-        "left",
-        1,
-        0
-      ],
-      [
-        "move",
         "y3",
-        "left",
-        4,
-        4
-      ],
-      [
-        "move",
-        "g4",
-        "left",
-        3,
-        0
-      ],
-      [
-        "move",
-        "y4",
-        "left",
-        2,
-        1
-      ],
-      [
-        "exit",
-        "y3",
-        "g_top_r"
-      ],
-      [
-        "move",
-        "b2",
-        "left",
-        4,
-        0
-      ],
-      [
-        "exit",
-        "b2",
-        "g_bot"
-      ],
-      [
-        "move",
-        "b4",
-        "left",
-        4,
-        0
-      ],
-      [
-        "exit",
-        "b4",
-        "g_bot"
-      ],
-      [
-        "move",
-        "y4",
-        "right",
-        4,
-        1
-      ],
-      [
-        "exit",
-        "y4",
-        "g_top_r"
-      ],
-      [
-        "move",
-        "g3",
         "down",
-        5,
-        4
-      ],
-      [
-        "move",
-        "b1",
-        "left",
-        4,
-        1
-      ],
-      [
-        "exit",
-        "b1",
-        "g_bot"
-      ],
-      [
-        "move",
-        "g3",
-        "up",
-        5,
+        0,
         2
       ],
       [
         "exit",
-        "g3",
-        "g_right"
+        "y3",
+        "g_left"
       ],
       [
         "move",
         "y1",
+        "left",
+        3,
+        7
+      ],
+      [
+        "move",
+        "b1",
         "right",
-        4,
+        5,
         6
       ],
       [
         "exit",
-        "y1",
-        "g_top_r"
+        "b1",
+        "g_bot"
       ],
       [
         "move",
-        "g4",
-        "right",
-        4,
-        0
-      ],
-      [
-        "move",
-        "g4",
-        "down",
-        4,
-        2
-      ],
-      [
-        "exit",
-        "g4",
-        "g_right"
-      ],
-      [
-        "move",
-        "y2",
-        "right",
-        4,
-        0
-      ],
-      [
-        "exit",
-        "y2",
-        "g_top_r"
-      ],
-      [
-        "move",
-        "r1",
-        "up",
-        6,
-        0
-      ],
-      [
-        "move",
-        "r1",
+        "b2",
         "left",
-        3,
-        0
-      ],
-      [
-        "exit",
-        "r1",
-        "g_top_l"
-      ],
-      [
-        "move",
-        "g2",
-        "right",
-        4,
+        5,
         5
       ],
       [
+        "exit",
+        "b2",
+        "g_bot"
+      ],
+      [
         "move",
         "g2",
-        "up",
-        4,
+        "down",
+        7,
         4
       ],
       [
@@ -5953,30 +5231,61 @@
       [
         "move",
         "g1",
-        "right",
+        "left",
+        2,
+        0
+      ],
+      [
+        "move",
+        "r3",
+        "left",
+        3,
+        0
+      ],
+      [
+        "exit",
+        "r3",
+        "g_top"
+      ],
+      [
+        "move",
+        "g1",
+        "left",
         1,
+        0
+      ],
+      [
+        "move",
+        "r2",
+        "left",
+        3,
         1
       ],
       [
-        "move",
-        "g1",
-        "up",
-        1,
-        0
+        "exit",
+        "r2",
+        "g_top"
       ],
       [
         "move",
         "g1",
         "right",
-        4,
+        6,
         0
+      ],
+      [
+        "move",
+        "y2",
+        "down",
+        6,
+        6
       ],
       [
         "move",
         "g1",
         "down",
-        4,
-        2
+        6,
+        4
       ],
       [
         "exit",
@@ -5985,35 +5294,106 @@
       ],
       [
         "move",
-        "g5",
+        "r1",
         "right",
         1,
         3
       ],
       [
         "move",
-        "g5",
+        "r1",
         "up",
         1,
         0
       ],
       [
         "move",
-        "g5",
+        "r1",
         "right",
-        4,
+        3,
         0
       ],
       [
+        "exit",
+        "r1",
+        "g_top"
+      ],
+      [
         "move",
-        "g5",
-        "down",
-        4,
+        "y1",
+        "up",
+        3,
+        6
+      ],
+      [
+        "move",
+        "y1",
+        "left",
+        0,
+        6
+      ],
+      [
+        "move",
+        "y1",
+        "up",
+        0,
+        3
+      ],
+      [
+        "exit",
+        "y1",
+        "g_left"
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        6,
+        5
+      ],
+      [
+        "move",
+        "y2",
+        "left",
+        0,
+        5
+      ],
+      [
+        "move",
+        "y2",
+        "up",
+        0,
         2
       ],
       [
         "exit",
-        "g5",
+        "y2",
+        "g_left"
+      ],
+      [
+        "move",
+        "g3",
+        "up",
+        4,
+        1
+      ],
+      [
+        "move",
+        "g3",
+        "left",
+        1,
+        1
+      ],
+      [
+        "move",
+        "g3",
+        "down",
+        1,
+        5
+      ],
+      [
+        "exit",
+        "g3",
         "g_right"
       ]
     ]
