@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROW legacy-1 compared=87 bfs=20 path=1 walk_steps=66 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-2 compared=574 bfs=370 path=2 walk_steps=202 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-3 compared=473 bfs=288 path=2 walk_steps=183 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-4 compared=591 bfs=370 path=2 walk_steps=219 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-5 compared=572 bfs=376 path=2 walk_steps=194 pass_through=0 par_path_needs_pass_through=false

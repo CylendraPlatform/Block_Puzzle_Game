@@ -406,6 +406,8 @@ func _on_reload_storage() -> void:
 	refresh()
 
 func _is_diag_level_open(lid: String) -> bool:
+	if OS.has_feature("pt15d_review") and lid in ["a71", "a72", "a73", "a74", "a75"]:
+		return true
 	if bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and lid in ["a31", "a32", "a33"]:
 		return true
 	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))):

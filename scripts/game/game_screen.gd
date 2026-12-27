@@ -183,7 +183,7 @@ func _open_commercial(req_id: String) -> void:
 		_title.text = "Level unavailable"
 		return
 	var store := _store()
-	var pt07_open := (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and req_id in ["a31", "a32", "a33"]) or (bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))) and req_id.begins_with("a") and req_id.substr(1).to_int() >= 31 and req_id.substr(1).to_int() <= 60)
+	var pt07_open := (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and req_id in ["a31", "a32", "a33"]) or (bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))) and req_id.begins_with("a") and req_id.substr(1).to_int() >= 31 and req_id.substr(1).to_int() <= 60) or (OS.has_feature("pt15d_review") and req_id in ["a71", "a72", "a73", "a74", "a75"])
 	if store == null or (not pt07_open and not CampaignProgress.is_level_playable(store, _campaign, _chapters, req_id)):
 		_session = null
 		_title.text = "Level is locked"
@@ -572,9 +572,10 @@ func _on_hint() -> void:
 		return
 	if _hint_table.is_empty():
 		_hint_table = HintService.load_table()
-		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review")
-		var pt15a_on := bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review")
-		var pt15c_on := bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review")
+		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review")
+		var pt15a_on := bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review")
+		var pt15c_on := bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review")
+		var pt15d_on := bool(ProjectSettings.get_setting("gameplay/pt15d_review_enabled", false)) or OS.has_feature("pt15d_review")
 		if (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) or pt08_on) and FileAccess.file_exists("res://data/hints_pt07.json"):
 			var pt07_tbl := HintService.load_table("res://data/hints_pt07.json")
 			var lv_map: Dictionary = _hint_table.get("levels", {})
@@ -599,6 +600,12 @@ func _on_hint() -> void:
 			for k in (pt15c_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map3c[k] = pt15c_tbl["levels"][k]
 			_hint_table["levels"] = lv_map3c
+		if pt15d_on and FileAccess.file_exists("res://data/hints_pt15d.json"):
+			var pt15d_tbl := HintService.load_table("res://data/hints_pt15d.json")
+			var lv_map3d: Dictionary = _hint_table.get("levels", {})
+			for k in (pt15d_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map3d[k] = pt15d_tbl["levels"][k]
+			_hint_table["levels"] = lv_map3d
 		if (bool(ProjectSettings.get_setting("gameplay/pt15b_lab_enabled", false)) or OS.has_feature("pt15b_lab")) and FileAccess.file_exists("res://data/hints_pt15b.json"):
 			var pt15b_tbl := HintService.load_table("res://data/hints_pt15b.json")
 			var lv_map4: Dictionary = _hint_table.get("levels", {})
