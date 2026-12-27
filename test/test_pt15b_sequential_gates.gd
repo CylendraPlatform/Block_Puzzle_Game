@@ -35,6 +35,13 @@ func _run() -> void:
 	_ok(not _is_open(sess.state, "g_yellow"), "Start: g_yellow locked")
 
 	# 2. Replay witness step-by-step and verify HintService + exact 1-gate-per-color unlock
+	var color_totals := {}
+	for p in (defn["pieces"] as Array):
+		var c := str(p["color"])
+		color_totals[c] = int(color_totals.get(c, 0)) + 1
+	var red_total := int(color_totals.get("red", 0))
+	var blue_total := int(color_totals.get("blue", 0))
+	var green_total := int(color_totals.get("green", 0))
 	var red_exits := 0
 	var blue_exits := 0
 	var green_exits := 0
@@ -61,30 +68,31 @@ func _run() -> void:
 					break
 			if pcol == "red":
 				red_exits += 1
-				if red_exits < 3:
-					_ok(not _is_open(sess.state, "g_blue"), "Partial red exit (%d/3) keeps g_blue locked" % red_exits)
-				elif red_exits == 3:
-					_ok(_is_open(sess.state, "g_blue"), "Full red completion (3/3) unlocks g_blue")
+				if red_exits < red_total:
+					_ok(not _is_open(sess.state, "g_blue"), "Partial red exit (%d/%d) keeps g_blue locked" % [red_exits, red_total])
+				elif red_exits == red_total:
+					_ok(_is_open(sess.state, "g_blue"), "Full red completion (%d/%d) unlocks g_blue" % [red_exits, red_total])
 					_ok(not _is_open(sess.state, "g_green") and not _is_open(sess.state, "g_yellow"), "Only 1 gate (g_blue) unlocked on red completion")
 					if not tested_undo:
 						tested_undo = true
 						var u: bool = sess.undo()
 						_ok(u, "Undo after red completion succeeds")
-						_ok(not _is_open(sess.state, "g_blue") and int(sess.state.event_counters.get("red", 0)) == 2, "Undo re-locks g_blue and restores red=2")
+						_ok(not _is_open(sess.state, "g_blue") and int(sess.state.event_counters.get("red", 0)) == red_total - 1,
+							"Undo re-locks g_blue and restores red=%d" % (red_total - 1))
 						var re: Dictionary = sess.commit(act)
-						_ok(bool(re.get("ok", false)) and _is_open(sess.state, "g_blue"), "Re-applying 3rd red exit re-unlocks g_blue")
+						_ok(bool(re.get("ok", false)) and _is_open(sess.state, "g_blue"), "Re-applying final red exit re-unlocks g_blue")
 			elif pcol == "blue":
 				blue_exits += 1
-				if blue_exits < 3:
-					_ok(not _is_open(sess.state, "g_green"), "Partial blue exit (%d/3) keeps g_green locked" % blue_exits)
-				elif blue_exits == 3:
-					_ok(_is_open(sess.state, "g_green") and not _is_open(sess.state, "g_yellow"), "Full blue completion (3/3) unlocks only g_green")
+				if blue_exits < blue_total:
+					_ok(not _is_open(sess.state, "g_green"), "Partial blue exit (%d/%d) keeps g_green locked" % [blue_exits, blue_total])
+				elif blue_exits == blue_total:
+					_ok(_is_open(sess.state, "g_green") and not _is_open(sess.state, "g_yellow"), "Full blue completion (%d/%d) unlocks only g_green" % [blue_exits, blue_total])
 			elif pcol == "green":
 				green_exits += 1
-				if green_exits < 2:
-					_ok(not _is_open(sess.state, "g_yellow"), "Partial green exit (%d/2) keeps g_yellow locked" % green_exits)
-				elif green_exits == 2:
-					_ok(_is_open(sess.state, "g_yellow"), "Full green completion (2/2) unlocks g_yellow")
+				if green_exits < green_total:
+					_ok(not _is_open(sess.state, "g_yellow"), "Partial green exit (%d/%d) keeps g_yellow locked" % [green_exits, green_total])
+				elif green_exits == green_total:
+					_ok(_is_open(sess.state, "g_yellow"), "Full green completion (%d/%d) unlocks g_yellow" % [green_exits, green_total])
 
 	_ok(sess.is_won(), "p15b_01 reaches won state")
 

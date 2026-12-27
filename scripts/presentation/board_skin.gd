@@ -230,9 +230,20 @@ func _build_base(definition: Dictionary, g: BoardGeometry, outer: PackedVector2A
 			var rect := Rect2(g.cell_px(coord), Vector2(c, c)).grow(-inset)
 			var tile := rounded_rect(rect, c * t.cell_radius)
 			if walls.has(coord):
-				_poly(_base_ops, tile, [t.wall])
+				var w_rect := rect.grow(inset * 0.35)
+				var w_tile := rounded_rect(w_rect, c * (t.cell_radius * 0.85))
+				_poly(_base_ops, w_tile, vgrad(w_tile, w_rect.position.y, w_rect.end.y, Color(0.54, 0.59, 0.68, 1.0), Color(0.32, 0.36, 0.44, 1.0)))
 				if stone_tex != null:
-					_tex_rect(_base_ops, stone_tex, rect, Color(0.90, 0.88, 0.85, 0.78))
+					_tex_rect(_base_ops, stone_tex, w_rect, Color(0.95, 0.96, 1.0, 0.55))
+				var wb := clampf(c * 0.06, 2.0, 4.0)
+				_line(_base_ops, w_rect.position + Vector2(wb * 0.5, wb * 0.5), Vector2(w_rect.end.x - wb * 0.5, w_rect.position.y + wb * 0.5), Color(0.92, 0.95, 1.0, 0.85), wb)
+				_line(_base_ops, w_rect.position + Vector2(wb * 0.5, wb * 0.5), Vector2(w_rect.position.x + wb * 0.5, w_rect.end.y - wb * 0.5), Color(0.92, 0.95, 1.0, 0.85), wb)
+				_line(_base_ops, Vector2(w_rect.position.x + wb * 0.5, w_rect.end.y - wb * 0.5), w_rect.end - Vector2(wb * 0.5, wb * 0.5), Color(0.10, 0.12, 0.18, 0.85), wb)
+				_line(_base_ops, Vector2(w_rect.end.x - wb * 0.5, w_rect.position.y + wb * 0.5), w_rect.end - Vector2(wb * 0.5, wb * 0.5), Color(0.10, 0.12, 0.18, 0.85), wb)
+				var x_pad := c * 0.24
+				var x_w := clampf(c * 0.05, 1.8, 3.2)
+				_line(_base_ops, w_rect.position + Vector2(x_pad, x_pad), w_rect.end - Vector2(x_pad, x_pad), Color(0.94, 0.96, 1.0, 0.50), x_w)
+				_line(_base_ops, Vector2(w_rect.end.x - x_pad, w_rect.position.y + x_pad), Vector2(w_rect.position.x + x_pad, w_rect.end.y - x_pad), Color(0.94, 0.96, 1.0, 0.50), x_w)
 				continue
 			_poly(_base_ops, tile, vgrad(tile, rect.position.y, rect.end.y, t.cell_hi, t.cell))
 			if floor_tex != null:

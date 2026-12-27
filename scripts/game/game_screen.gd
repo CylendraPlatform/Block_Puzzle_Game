@@ -751,6 +751,11 @@ func _open_custom() -> void:
 	_start(defn)
 	if pt09_tok != null:
 		_title.text = "%s • %s" % [str(defn.get("name", "PT-09 Prototype")), pt09_tok.display_name]
+	elif Settings and Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")):
+		_board.set_skin(BoardSkin.new(ThemeRegistry.resolve("a61")))
+		_title.text = str(defn.get("name", "PT-15B Gate Proto"))
+		if _title_sub != null:
+			_title_sub.text = "Sequential Color Gates"
 	else:
 		_title.text = "Custom Level"
 	if Settings and ((Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return"))) or (Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return"))) or (Settings.has_meta("pt11_lab_return") and bool(Settings.get_meta("pt11_lab_return"))) or (Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")))):

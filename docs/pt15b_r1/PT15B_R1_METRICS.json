@@ -1,0 +1,47 @@
+{
+  "id": "p15b_01",
+  "board": "7x7",
+  "playable_cells": 43,
+  "occupied_cells": 35,
+  "occupancy": 0.814,
+  "free_cells": 8,
+  "walls": [
+    [
+      2,
+      2
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "voids": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      6,
+      6
+    ]
+  ],
+  "pieces": 14,
+  "color_sequence": [
+    "red (4) -> g_blue",
+    "blue (4) -> g_green",
+    "green (3) -> g_yellow",
+    "yellow (3)"
+  ],
+  "init_exits": 0,
+  "first_exit_step": 5,
+  "witness_steps": 51,
+  "non_exit_moves": 37
+}
