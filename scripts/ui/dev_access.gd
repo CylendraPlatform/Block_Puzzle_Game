@@ -8,7 +8,7 @@ extends RefCounted
 static var force := -1
 
 static func enabled() -> bool:
-	if bool(ProjectSettings.get_setting("gameplay/hide_dev_routes", false)) or OS.has_feature("player_diag") or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15b_lab"):
+	if bool(ProjectSettings.get_setting("gameplay/hide_dev_routes", false)) or OS.has_feature("player_diag") or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15b_lab") or OS.has_feature("pt15c_review"):
 		return false
 	if force == 0:
 		return false

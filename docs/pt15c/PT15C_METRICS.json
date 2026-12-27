@@ -1,0 +1,148 @@
+[
+  {
+    "id": "a66",
+    "board": "7x7",
+    "playable_cells": 43,
+    "occupied_cells": 35,
+    "occupancy": 0.814,
+    "free_cells": 8,
+    "pieces": 14,
+    "gate_order": [
+      "red",
+      "blue",
+      "green",
+      "yellow"
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 6,
+    "min_first_exit_bfs": {
+      "proven_min": 5,
+      "explored": 34
+    },
+    "opening_classification": {
+      "VIABLE": 4,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0,
+      "total": 4
+    },
+    "witness_steps": 45,
+    "non_exit_moves": 31
+  },
+  {
+    "id": "a67",
+    "board": "7x7",
+    "playable_cells": 43,
+    "occupied_cells": 35,
+    "occupancy": 0.814,
+    "free_cells": 8,
+    "pieces": 15,
+    "gate_order": [
+      "blue",
+      "red",
+      "green",
+      "yellow"
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 6,
+    "min_first_exit_bfs": {
+      "proven_min": 4,
+      "explored": 78
+    },
+    "opening_classification": {
+      "VIABLE": 5,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0,
+      "total": 5
+    },
+    "witness_steps": 55,
+    "non_exit_moves": 40
+  },
+  {
+    "id": "a68",
+    "board": "8x8",
+    "playable_cells": 58,
+    "occupied_cells": 48,
+    "occupancy": 0.828,
+    "free_cells": 10,
+    "pieces": 18,
+    "gate_order": [
+      "green",
+      "yellow",
+      "red",
+      "blue"
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 21,
+    "min_first_exit_bfs": {
+      "proven_min": 4,
+      "explored": 143
+    },
+    "opening_classification": {
+      "VIABLE": 0,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 6,
+      "total": 6
+    },
+    "witness_steps": 287,
+    "non_exit_moves": 269
+  },
+  {
+    "id": "a69",
+    "board": "8x8",
+    "playable_cells": 58,
+    "occupied_cells": 47,
+    "occupancy": 0.81,
+    "free_cells": 11,
+    "pieces": 18,
+    "gate_order": [
+      "yellow",
+      "blue",
+      "red",
+      "green"
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 18,
+    "min_first_exit_bfs": {
+      "proven_min": 4,
+      "explored": 99
+    },
+    "opening_classification": {
+      "VIABLE": 6,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0,
+      "total": 6
+    },
+    "witness_steps": 193,
+    "non_exit_moves": 175
+  },
+  {
+    "id": "a70",
+    "board": "8x8",
+    "playable_cells": 58,
+    "occupied_cells": 47,
+    "occupancy": 0.81,
+    "free_cells": 11,
+    "pieces": 18,
+    "gate_order": [
+      "red",
+      "green",
+      "yellow",
+      "blue"
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 7,
+    "min_first_exit_bfs": {
+      "proven_min": null,
+      "bound_depth": 5,
+      "explored": 86
+    },
+    "opening_classification": {
+      "VIABLE": 5,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0,
+      "total": 5
+    },
+    "witness_steps": 48,
+    "non_exit_moves": 30
+  }
+]

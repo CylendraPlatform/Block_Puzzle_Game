@@ -30,6 +30,7 @@ const ALPHA30_DIR := "res://levels_v2/alpha30/"
 const PT07_DIR := "res://levels_v2/pt07/"
 const PT08_DIR := "res://levels_v2/pt08/"
 const PT15A_DIR := "res://levels_v2/pt15a/"
+const PT15C_DIR := "res://levels_v2/pt15c/"
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -277,7 +278,7 @@ static func _default_commercial_chapters() -> Array:
 			"title": str(w["title"]),
 			"levels": lvls,
 		})
-	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot"):
+	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review"):
 		var pt08_worlds := [
 			{"id": "ch-04-bottlenecks", "order": out.size(), "title": "World 4 — Bottleneck Mastery (31–40)", "nums": range(31, 41)},
 			{"id": "ch-05-interdependent", "order": out.size() + 1, "title": "World 5 — Interdependent Reasoning (41–50)", "nums": range(41, 51)},
@@ -307,7 +308,7 @@ static func _default_commercial_chapters() -> Array:
 				"title": str(pw["title"]),
 				"levels": w_lvls,
 			})
-		if bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot"):
+		if bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review"):
 			var pt15a_lvls: Array = []
 			for n in range(61, 66):
 				var lv := {
@@ -324,6 +325,21 @@ static func _default_commercial_chapters() -> Array:
 				"title": "World 7 — Advanced Pilot (61–65)",
 				"levels": pt15a_lvls,
 			})
+			if bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review"):
+				var pt15c_lvls: Array = []
+				for n in range(66, 71):
+					var lv := {
+						"id": "a%02d" % n,
+						"path": PT15C_DIR + ("a%02d.json" % n),
+						"mandatory": true,
+					}
+					pt15c_lvls.append(lv)
+				out.append({
+					"id": "ch-08-sequential-gates",
+					"order": out.size(),
+					"title": "World 8 — Sequential Gates (66–70)",
+					"levels": pt15c_lvls,
+				})
 	elif bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)):
 		var pt07_lvls: Array = []
 		for n in [31, 32, 33]:
