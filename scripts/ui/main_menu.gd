@@ -185,6 +185,20 @@ func _build() -> void:
 			lab11_btn.custom_minimum_size = Vector2(292.0 * s, 44.0 * s)
 			lab11_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			hero_col.add_child(lab11_btn)
+		if bool(ProjectSettings.get_setting("gameplay/pt15b_lab_enabled", false)) or OS.has_feature("pt15b_lab"):
+			var lab15b_btn := UIKit.button("PT-15B Gate Proto", func() -> void:
+				var raw: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://levels_v2/pt15b/p15b_01.json"))
+				if raw is Dictionary and Settings:
+					Settings.custom_level = raw
+					Settings.set_meta("pt15b_lab_return", true)
+					Settings.set_meta("pt11_lab_return", false)
+					Settings.set_meta("pt10_lab_return", false)
+					Settings.set_meta("pt09_lab_return", false)
+					GameRoute.go(get_tree(), GameRoute.V2_SCENE))
+			BSDesign.style_secondary_btn(lab15b_btn, 15, s)
+			lab15b_btn.custom_minimum_size = Vector2(292.0 * s, 44.0 * s)
+			lab15b_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			hero_col.add_child(lab15b_btn)
 		return
 
 	var center := CenterContainer.new()

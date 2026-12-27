@@ -592,6 +592,12 @@ func _on_hint() -> void:
 			for k in (pt15a_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map3[k] = pt15a_tbl["levels"][k]
 			_hint_table["levels"] = lv_map3
+		if (bool(ProjectSettings.get_setting("gameplay/pt15b_lab_enabled", false)) or OS.has_feature("pt15b_lab")) and FileAccess.file_exists("res://data/hints_pt15b.json"):
+			var pt15b_tbl := HintService.load_table("res://data/hints_pt15b.json")
+			var lv_map4: Dictionary = _hint_table.get("levels", {})
+			for k in (pt15b_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map4[k] = pt15b_tbl["levels"][k]
+			_hint_table["levels"] = lv_map4
 		if lid.begins_with("p09_") and FileAccess.file_exists("res://data/hints_pt09.json"):
 			var pt09_tbl := HintService.load_table("res://data/hints_pt09.json")
 			var lv_map3: Dictionary = _hint_table.get("levels", {})
@@ -747,8 +753,8 @@ func _open_custom() -> void:
 		_title.text = "%s • %s" % [str(defn.get("name", "PT-09 Prototype")), pt09_tok.display_name]
 	else:
 		_title.text = "Custom Level"
-	if Settings and ((Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return"))) or (Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return"))) or (Settings.has_meta("pt11_lab_return") and bool(Settings.get_meta("pt11_lab_return")))):
-		_next.text = "Back to Lab"
+	if Settings and ((Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return"))) or (Settings.has_meta("pt10_lab_return") and bool(Settings.get_meta("pt10_lab_return"))) or (Settings.has_meta("pt11_lab_return") and bool(Settings.get_meta("pt11_lab_return"))) or (Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")))):
+		_next.text = "Back to Menu" if Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")) else "Back to Lab"
 
 func _start(definition: Dictionary) -> void:
 	_release_reserved_boosters()
@@ -1317,6 +1323,9 @@ func _on_next() -> void:
 		elif Settings and Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return")):
 			back_scene = GameRoute.PT09_LAB_SCENE
 			Settings.set_meta("pt09_lab_return", false)
+		elif Settings and Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")):
+			back_scene = GameRoute.MENU_SCENE
+			Settings.set_meta("pt15b_lab_return", false)
 		Settings.custom_level = null
 		GameRoute.go(get_tree(), back_scene)
 		return
@@ -1365,6 +1374,9 @@ func _on_levels() -> void:
 	if _custom and Settings and Settings.has_meta("pt09_lab_return") and bool(Settings.get_meta("pt09_lab_return")):
 		_leave(GameRoute.PT09_LAB_SCENE)
 		return
+	if _custom and Settings and Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")):
+		_leave(GameRoute.MENU_SCENE)
+		return
 	var targets := {
 		CampaignCatalog.CLASSIC: GameRoute.LEVELS_SCENE,
 		CampaignCatalog.CHAPTER1: GameRoute.CHAPTER1_SCENE,
@@ -1379,6 +1391,8 @@ func _leave(path: String) -> void:
 	if not _abandoned_unsaved:
 		_retry_pending_save()
 	if Settings:
+		if Settings.has_meta("pt15b_lab_return") and bool(Settings.get_meta("pt15b_lab_return")):
+			Settings.set_meta("pt15b_lab_return", false)
 		Settings.custom_level = null
 	GameRoute.go(get_tree(), path)
 

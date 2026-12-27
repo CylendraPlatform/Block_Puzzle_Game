@@ -1,0 +1,19 @@
+{
+  "id": "p15b_01",
+  "board": "7x7",
+  "playable_cells": 44,
+  "occupied_cells": 20,
+  "occupancy": 0.455,
+  "free_cells": 24,
+  "pieces": 10,
+  "color_sequence": [
+    "red (3) -> g_blue",
+    "blue (3) -> g_green",
+    "green (2) -> g_yellow",
+    "yellow (2)"
+  ],
+  "init_exits": 0,
+  "first_exit_step": 4,
+  "witness_steps": 38,
+  "non_exit_moves": 28
+}
