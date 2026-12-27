@@ -29,6 +29,7 @@ const DEPTH_PILOT_FILES := ["dp_01.json", "dp_02.json", "dp_03.json"]
 const ALPHA30_DIR := "res://levels_v2/alpha30/"
 const PT07_DIR := "res://levels_v2/pt07/"
 const PT08_DIR := "res://levels_v2/pt08/"
+const PT15A_DIR := "res://levels_v2/pt15a/"
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -276,7 +277,7 @@ static func _default_commercial_chapters() -> Array:
 			"title": str(w["title"]),
 			"levels": lvls,
 		})
-	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review"):
+	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot"):
 		var pt08_worlds := [
 			{"id": "ch-04-bottlenecks", "order": out.size(), "title": "World 4 — Bottleneck Mastery (31–40)", "nums": range(31, 41)},
 			{"id": "ch-05-interdependent", "order": out.size() + 1, "title": "World 5 — Interdependent Reasoning (41–50)", "nums": range(41, 51)},
@@ -305,6 +306,23 @@ static func _default_commercial_chapters() -> Array:
 				"order": int(pw["order"]),
 				"title": str(pw["title"]),
 				"levels": w_lvls,
+			})
+		if bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot"):
+			var pt15a_lvls: Array = []
+			for n in range(61, 66):
+				var lv := {
+					"id": "a%02d" % n,
+					"path": PT15A_DIR + ("a%02d.json" % n),
+					"mandatory": true,
+				}
+				if n == 65:
+					lv["challenge"] = {"move_budget": 76, "hard_fail": false, "mandatory": true}
+				pt15a_lvls.append(lv)
+			out.append({
+				"id": "ch-07-advanced-pilot",
+				"order": out.size(),
+				"title": "World 7 — Advanced Pilot (61–65)",
+				"levels": pt15a_lvls,
 			})
 	elif bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)):
 		var pt07_lvls: Array = []

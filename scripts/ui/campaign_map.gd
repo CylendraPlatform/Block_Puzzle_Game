@@ -15,6 +15,7 @@ const WORLD_NAMES := [
 	"Bottleneck Mastery",
 	"Interdependent Paths",
 	"Multi-Step Mastery",
+	"Advanced Pilot",
 ]
 
 static var _sticky_world_idx: int = -1

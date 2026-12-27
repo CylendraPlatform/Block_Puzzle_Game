@@ -1,0 +1,400 @@
+{
+  "schema_version": 2,
+  "id": "a64",
+  "name": "Sunken Crucible",
+  "board": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        3,
+        4
+      ]
+    ]
+  },
+  "pieces": [
+    {
+      "id": "r1",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        7
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b1",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        2,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y1",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        4,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g1",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r2",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        3,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b2",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pos": [
+        4,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y2",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        1,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g2",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        3,
+        7
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r3",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        6
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b3",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        6,
+        5
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y3",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        0,
+        2
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "g3",
+      "color": "green",
+      "cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "pos": [
+        2,
+        3
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "r4",
+      "color": "red",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        5,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "b4",
+      "color": "blue",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pos": [
+        0,
+        4
+      ],
+      "required": true,
+      "reveal": "visible"
+    },
+    {
+      "id": "y4",
+      "color": "yellow",
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pos": [
+        3,
+        0
+      ],
+      "required": true,
+      "reveal": "visible"
+    }
+  ],
+  "gates": [
+    {
+      "id": "g_top",
+      "side": "top",
+      "lo": 4,
+      "hi": 6,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_bot",
+      "side": "bottom",
+      "lo": 2,
+      "hi": 4,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_left",
+      "side": "left",
+      "lo": 3,
+      "hi": 5,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_right",
+      "side": "right",
+      "lo": 3,
+      "hi": 5,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    }
+  ],
+  "goals": {
+    "all_required_pieces_exited": true
+  },
+  "authored_metrics": {
+    "par": 45
+  },
+  "blockers": [],
+  "triggers": []
+}

@@ -572,7 +572,8 @@ func _on_hint() -> void:
 		return
 	if _hint_table.is_empty():
 		_hint_table = HintService.load_table()
-		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review")
+		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot")
+		var pt15a_on := bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot")
 		if (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) or pt08_on) and FileAccess.file_exists("res://data/hints_pt07.json"):
 			var pt07_tbl := HintService.load_table("res://data/hints_pt07.json")
 			var lv_map: Dictionary = _hint_table.get("levels", {})
@@ -585,6 +586,12 @@ func _on_hint() -> void:
 			for k in (pt08_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map2[k] = pt08_tbl["levels"][k]
 			_hint_table["levels"] = lv_map2
+		if pt15a_on and FileAccess.file_exists("res://data/hints_pt15a.json"):
+			var pt15a_tbl := HintService.load_table("res://data/hints_pt15a.json")
+			var lv_map3: Dictionary = _hint_table.get("levels", {})
+			for k in (pt15a_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map3[k] = pt15a_tbl["levels"][k]
+			_hint_table["levels"] = lv_map3
 		if lid.begins_with("p09_") and FileAccess.file_exists("res://data/hints_pt09.json"):
 			var pt09_tbl := HintService.load_table("res://data/hints_pt09.json")
 			var lv_map3: Dictionary = _hint_table.get("levels", {})

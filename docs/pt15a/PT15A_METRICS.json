@@ -1,0 +1,394 @@
+{
+  "a61": {
+    "board": "7x7",
+    "playable_cells": 43,
+    "occupied_cells": 28,
+    "occupancy": 0.651,
+    "free_cells": 15,
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "pieces": 13,
+    "colors": 4,
+    "gates": [
+      [
+        "top",
+        2,
+        4,
+        "red",
+        "open"
+      ],
+      [
+        "bottom",
+        3,
+        5,
+        "blue",
+        "open"
+      ],
+      [
+        "left",
+        1,
+        3,
+        "yellow",
+        "open"
+      ],
+      [
+        "right",
+        4,
+        6,
+        "green",
+        "open"
+      ]
+    ],
+    "init_slides": 13,
+    "init_exits": 0,
+    "first_exit_step": 4,
+    "witness_steps": 48,
+    "non_exit_moves": 35,
+    "openings": {
+      "total": 13,
+      "VIABLE": 13,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    }
+  },
+  "a62": {
+    "board": "7x8",
+    "playable_cells": 50,
+    "occupied_cells": 33,
+    "occupancy": 0.66,
+    "free_cells": 17,
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "pieces": 14,
+    "colors": 4,
+    "gates": [
+      [
+        "top",
+        3,
+        5,
+        "red",
+        "open"
+      ],
+      [
+        "left",
+        5,
+        7,
+        "yellow",
+        "open"
+      ],
+      [
+        "right",
+        1,
+        3,
+        "green",
+        "open"
+      ],
+      [
+        "bottom",
+        2,
+        4,
+        "blue",
+        "open"
+      ]
+    ],
+    "init_slides": 11,
+    "init_exits": 0,
+    "first_exit_step": 4,
+    "witness_steps": 48,
+    "non_exit_moves": 34,
+    "openings": {
+      "total": 11,
+      "VIABLE": 11,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    }
+  },
+  "a63": {
+    "board": "8x7",
+    "playable_cells": 50,
+    "occupied_cells": 28,
+    "occupancy": 0.56,
+    "free_cells": 22,
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "pieces": 14,
+    "colors": 4,
+    "gates": [
+      [
+        "top",
+        2,
+        4,
+        "red",
+        "open"
+      ],
+      [
+        "bottom",
+        4,
+        6,
+        "blue",
+        "open"
+      ],
+      [
+        "left",
+        2,
+        4,
+        "yellow",
+        "open"
+      ],
+      [
+        "right",
+        3,
+        5,
+        "green",
+        "locked"
+      ]
+    ],
+    "init_slides": 16,
+    "init_exits": 0,
+    "first_exit_step": 4,
+    "witness_steps": 38,
+    "non_exit_moves": 24,
+    "openings": {
+      "total": 16,
+      "VIABLE": 16,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    }
+  },
+  "a64": {
+    "board": "8x8",
+    "playable_cells": 57,
+    "occupied_cells": 32,
+    "occupancy": 0.561,
+    "free_cells": 25,
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "pieces": 15,
+    "colors": 4,
+    "gates": [
+      [
+        "top",
+        4,
+        6,
+        "red",
+        "open"
+      ],
+      [
+        "bottom",
+        2,
+        4,
+        "blue",
+        "open"
+      ],
+      [
+        "left",
+        3,
+        5,
+        "yellow",
+        "open"
+      ],
+      [
+        "right",
+        3,
+        5,
+        "green",
+        "open"
+      ]
+    ],
+    "init_slides": 23,
+    "init_exits": 0,
+    "first_exit_step": 3,
+    "witness_steps": 45,
+    "non_exit_moves": 30,
+    "openings": {
+      "total": 23,
+      "VIABLE": 23,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0
+    }
+  },
+  "a65": {
+    "board": "8x8",
+    "playable_cells": 56,
+    "occupied_cells": 35,
+    "occupancy": 0.625,
+    "free_cells": 21,
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "pieces": 16,
+    "colors": 4,
+    "gates": [
+      [
+        "top",
+        1,
+        3,
+        "red",
+        "open"
+      ],
+      [
+        "top",
+        5,
+        7,
+        "yellow",
+        "open"
+      ],
+      [
+        "bottom",
+        3,
+        5,
+        "blue",
+        "open"
+      ],
+      [
+        "right",
+        2,
+        4,
+        "green",
+        "open"
+      ]
+    ],
+    "init_slides": 19,
+    "init_exits": 0,
+    "first_exit_step": 3,
+    "witness_steps": 54,
+    "non_exit_moves": 38,
+    "openings": {
+      "total": 19,
+      "VIABLE": 17,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 2
+    }
+  }
+}
