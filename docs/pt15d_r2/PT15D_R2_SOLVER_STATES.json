@@ -1,0 +1,101 @@
+{
+  "a71": {
+    "reveals": [
+      {
+        "explored": 0,
+        "revealed": [
+          "b2"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 28
+      }
+    ],
+    "start": {
+      "explored": 0,
+      "status": "UNKNOWN_CAP_REACHED"
+    }
+  },
+  "a72": {
+    "reveals": [
+      {
+        "explored": 0,
+        "revealed": [
+          "g2",
+          "y3"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 72
+      }
+    ],
+    "start": {
+      "explored": 0,
+      "status": "UNKNOWN_CAP_REACHED"
+    }
+  },
+  "a73": {
+    "reveals": [
+      {
+        "explored": 0,
+        "revealed": [
+          "r2"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 68
+      },
+      {
+        "explored": 0,
+        "revealed": [
+          "y2"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 104
+      }
+    ],
+    "start": {
+      "explored": 0,
+      "status": "UNKNOWN_CAP_REACHED"
+    }
+  },
+  "a74": {
+    "reveals": [
+      {
+        "explored": 0,
+        "revealed": [
+          "b3",
+          "g2"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 119
+      }
+    ],
+    "start": {
+      "explored": 0,
+      "status": "UNKNOWN_CAP_REACHED"
+    }
+  },
+  "a75": {
+    "reveals": [
+      {
+        "explored": 0,
+        "revealed": [
+          "y3"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 69
+      },
+      {
+        "explored": 0,
+        "revealed": [
+          "b2",
+          "g3"
+        ],
+        "status": "UNKNOWN_CAP_REACHED",
+        "step": 150
+      }
+    ],
+    "start": {
+      "explored": 0,
+      "status": "UNKNOWN_CAP_REACHED"
+    }
+  }
+}

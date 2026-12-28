@@ -52,8 +52,7 @@
         0,
         1
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "r2",
@@ -72,8 +71,7 @@
         1,
         2
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "r3",
@@ -92,8 +90,7 @@
         3,
         1
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "r4",
@@ -112,8 +109,7 @@
         1,
         1
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b1",
@@ -136,8 +132,7 @@
         1,
         5
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b2",
@@ -161,7 +156,7 @@
         4
       ],
       "required": true,
-      "reveal": "visible"
+      "reveal": "hidden_color"
     },
     {
       "id": "b3",
@@ -184,8 +179,7 @@
         3,
         5
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b4",
@@ -208,8 +202,7 @@
         5,
         5
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "g1",
@@ -228,8 +221,7 @@
         3,
         2
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "g2",
@@ -248,8 +240,7 @@
         6,
         2
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "g3",
@@ -268,8 +259,7 @@
         2,
         2
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "y1",
@@ -292,8 +282,7 @@
         5,
         0
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "y2",
@@ -316,8 +305,7 @@
         0,
         3
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "y3",
@@ -340,8 +328,7 @@
         1,
         0
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     }
   ],
   "gates": [
@@ -408,5 +395,18 @@
     "par": 153
   },
   "blockers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "tr_reveal_b2",
+      "when": {
+        "event": "color_exits_at_least",
+        "color": "red",
+        "count": 4
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "b2"
+      }
+    }
+  ]
 }

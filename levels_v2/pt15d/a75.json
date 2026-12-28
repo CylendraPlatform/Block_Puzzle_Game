@@ -56,8 +56,7 @@
         5,
         0
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "r2",
@@ -76,8 +75,7 @@
         4,
         5
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "r3",
@@ -96,8 +94,7 @@
         3,
         2
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "r4",
@@ -116,8 +113,7 @@
         4,
         1
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "y1",
@@ -136,8 +132,7 @@
         6,
         4
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "y2",
@@ -156,8 +151,7 @@
         0,
         5
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "y3",
@@ -177,7 +171,7 @@
         3
       ],
       "required": true,
-      "reveal": "visible"
+      "reveal": "hidden_color"
     },
     {
       "id": "y4",
@@ -196,8 +190,7 @@
         0,
         4
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b1",
@@ -220,8 +213,7 @@
         5,
         5
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b2",
@@ -245,7 +237,7 @@
         5
       ],
       "required": true,
-      "reveal": "visible"
+      "reveal": "hidden_color"
     },
     {
       "id": "b3",
@@ -268,8 +260,7 @@
         2,
         0
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b4",
@@ -292,8 +283,7 @@
         2,
         4
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "b5",
@@ -316,8 +306,7 @@
         1,
         0
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "g1",
@@ -340,8 +329,7 @@
         3,
         6
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "g2",
@@ -364,8 +352,7 @@
         3,
         0
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     },
     {
       "id": "g3",
@@ -389,7 +376,7 @@
         1
       ],
       "required": true,
-      "reveal": "visible"
+      "reveal": "hidden_color"
     },
     {
       "id": "g4",
@@ -412,8 +399,7 @@
         7,
         1
       ],
-      "required": true,
-      "reveal": "visible"
+      "required": true
     }
   ],
   "gates": [
@@ -480,5 +466,60 @@
     "par": 245
   },
   "blockers": [],
-  "triggers": []
+  "triggers": [
+    {
+      "id": "tr_reveal_y3",
+      "when": {
+        "event": "color_exits_at_least",
+        "color": "red",
+        "count": 4
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "y3"
+      }
+    },
+    {
+      "id": "tr_reveal_b2",
+      "when": {
+        "all": [
+          {
+            "event": "color_exits_at_least",
+            "color": "red",
+            "count": 4
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "yellow",
+            "count": 4
+          }
+        ]
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "b2"
+      }
+    },
+    {
+      "id": "tr_reveal_g3",
+      "when": {
+        "all": [
+          {
+            "event": "color_exits_at_least",
+            "color": "red",
+            "count": 4
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "yellow",
+            "count": 4
+          }
+        ]
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "g3"
+      }
+    }
+  ]
 }

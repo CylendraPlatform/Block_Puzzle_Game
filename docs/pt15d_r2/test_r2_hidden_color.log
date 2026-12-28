@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  PASS  a71: hidden=["b2"] reveals=1 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a72: hidden=["g2", "y3"] reveals=2 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a73: hidden=["r2", "y2"] reveals=2 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a74: hidden=["b3", "g2"] reveals=2 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a75: hidden=["y3", "b2", "g3"] reveals=3 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }

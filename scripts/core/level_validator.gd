@@ -7,7 +7,7 @@ extends RefCounted
 const COLORS := ["red", "blue", "green", "yellow", "orange", "purple"]
 const SIDES := ["left", "right", "top", "bottom"]
 const GATE_STATES := ["open", "locked"]
-const REVEALS := ["visible", "hidden"]
+const REVEALS := ["visible", "hidden", "hidden_color"]
 const CONDITION_EVENTS := ["piece_exited", "color_exits_at_least"]
 const EFFECT_TYPES := ["reveal_piece", "unlock_gate", "decrement_counter", "remove_blocker"]
 const TOP_LEVEL := ["schema_version", "id", "name", "chapter", "board", "rules", "pieces", "gates", "triggers", "blockers", "goals", "authored_metrics", "legacy_index"]
@@ -197,7 +197,7 @@ static func _check_piece(piece, index: int, cols: int, rows: int, ids: Dictionar
 		diags.append(_diag("INVALID_COLOR", path + ".color", "Color '%s' is not a logical color." % piece["color"]))
 	if piece.has("reveal"):
 		if typeof(piece["reveal"]) != TYPE_STRING or not REVEALS.has(piece["reveal"]):
-			diags.append(_diag("INVALID_TYPE", path + ".reveal", "reveal must be visible or hidden."))
+			diags.append(_diag("INVALID_TYPE", path + ".reveal", "reveal must be visible, hidden, or hidden_color."))
 	if piece.has("required") and typeof(piece["required"]) != TYPE_BOOL:
 		diags.append(_diag("INVALID_TYPE", path + ".required", "required must be a boolean."))
 	var origin_ok := false

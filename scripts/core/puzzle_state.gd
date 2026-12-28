@@ -30,7 +30,7 @@ static func from_definition(definition: Dictionary) -> PuzzleState:
 		state.pieces[id] = {
 			"pos": Vector2i(int(px), int(py)),
 			"active": true,
-			"revealed": str(piece.get("reveal", "visible")) != "hidden",
+			"revealed": str(piece.get("reveal", "visible")) == "visible",
 		}
 	for gate in definition.get("gates", []):
 		if typeof(gate) != TYPE_DICTIONARY:

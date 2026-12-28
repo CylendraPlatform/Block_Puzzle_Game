@@ -33,7 +33,9 @@ static func transition(state: PuzzleState, action: PuzzleAction, definition: Dic
 	if typeof(piece.get("active", null)) != TYPE_BOOL or not piece["active"]:
 		return _reject("ILLEGAL_ACTION", "Piece '%s' is inactive." % action.piece_id)
 	if not bool(piece.get("revealed", true)):
-		return _reject("ILLEGAL_ACTION", "Piece '%s' is hidden and cannot move." % action.piece_id)
+		var reveal_kind := _piece_reveal(definition, action.piece_id)
+		if reveal_kind != "hidden_color" or action.kind == PuzzleAction.EXIT:
+			return _reject("ILLEGAL_ACTION", "Piece '%s' is hidden and cannot %s." % [action.piece_id, "exit" if reveal_kind == "hidden_color" else "move"])
 	var matched: PuzzleAction = action if context != null and context.owns(action, state_key) else null
 	if matched == null:
 		var legal := legal_actions(definition, state, action.piece_id, context)
@@ -61,7 +63,7 @@ static func legal_actions(definition: Dictionary, state: PuzzleState, piece_id: 
 			continue
 		if typeof(state.pieces[id].get("active", null)) != TYPE_BOOL or not state.pieces[id]["active"]:
 			continue
-		if not bool(state.pieces[id].get("revealed", true)):
+		if not bool(state.pieces[id].get("revealed", true)) and str(geometry[id].get("reveal", "visible")) != "hidden_color":
 			continue
 		_actions_for_piece(definition, state, geometry, id, actions, context)
 	actions.sort_custom(func(left, right):
@@ -199,6 +201,12 @@ static func is_simple(definition: Dictionary) -> bool:
 			return false
 	return true
 
+static func _piece_reveal(definition: Dictionary, piece_id: String) -> String:
+	for piece in definition.get("pieces", []):
+		if typeof(piece) == TYPE_DICTIONARY and str(piece.get("id", "")) == piece_id:
+			return str(piece.get("reveal", "visible"))
+	return "visible"
+
 static func _piece_color(definition: Dictionary, piece_id: String) -> String:
 	for piece in definition.get("pieces", []):
 		if typeof(piece) == TYPE_DICTIONARY and str(piece.get("id", "")) == piece_id:
@@ -215,6 +223,8 @@ static func _actions_for_piece(definition: Dictionary, state: PuzzleState, geome
 		for landing in slide["landings"]:
 			actions.append(PuzzleAction.move(id, dir, landing))
 		if not bool(slide["boundary"]):
+			continue
+		if not bool(state.pieces[id].get("revealed", true)):
 			continue
 		var gates: Array = _matching_gates(definition, state, geometry[id]["color"], dir, slide["pos"], offsets)
 		if gates.size() != 1:
@@ -388,8 +398,8 @@ static func _state_problem(definition: Dictionary, state: PuzzleState, context: 
 			return "position"
 		if typeof(piece.get("active", null)) != TYPE_BOOL or typeof(piece.get("revealed", null)) != TYPE_BOOL:
 			return "piece-flags"
-		# A visible piece must stay revealed; a hidden piece may be revealed or not.
-		if str(geometry[id]["reveal"]) != "hidden" and not bool(piece["revealed"]):
+		# A visible piece must stay revealed; a hidden or hidden_color piece may be revealed or not.
+		if str(geometry[id]["reveal"]) == "visible" and not bool(piece["revealed"]):
 			return "reveal"
 		var origin: Vector2i = piece["pos"]
 		for offset in geometry[id]["offsets"]:

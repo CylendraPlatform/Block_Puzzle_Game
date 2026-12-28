@@ -712,9 +712,11 @@ func _sync_piece_sprites() -> void:
 		if not state.pieces.has(id) or not bool(state.pieces[id]["active"]):
 			sprite.visible = false
 			continue
-		if flags.pieces.has(id) and not bool(flags.pieces[id].get("revealed", true)):
+		var is_obscured := flags.pieces.has(id) and not bool(flags.pieces[id].get("revealed", true))
+		if is_obscured and str(_cached_geo.get(id, {}).get("reveal", "visible")) != "hidden_color":
 			sprite.visible = false
 			continue
+		sprite.obscured = is_obscured
 		var dragged: bool = _dragging and id == _drag_id
 		var base: Vector2 = _visual.get(id, _px(state.pieces[id]["pos"]))
 		if dragged:
@@ -905,11 +907,12 @@ func _draw_dynamic() -> void:
 		if not state.pieces.has(id) or not bool(state.pieces[id]["active"]):
 			continue
 		var origin: Vector2i = state.pieces[id]["pos"]
-		# A hidden piece occupies its cells but shows no colour until revealed.
+		# A hidden piece occupies its cells without a shape; a hidden_color piece shows its shape in neutral slate until revealed.
 		if flags.pieces.has(id) and not bool(flags.pieces[id].get("revealed", true)):
-			for offset in geometry[id]["offsets"]:
-				_draw_hidden(origin + offset)
-			continue
+			if str(geometry[id].get("reveal", "visible")) != "hidden_color":
+				for offset in geometry[id]["offsets"]:
+					_draw_hidden(origin + offset)
+				continue
 		if skin != null:
 			continue   # skinned: piece sprites draw the pieces (_sync_piece_sprites)
 		var base := _px(origin)
@@ -1680,8 +1683,8 @@ func _piece_at(cell: Vector2i) -> String:
 	for id in geometry.keys():
 		if not bool(state.pieces[id]["active"]):
 			continue
-		# A hidden piece cannot be grabbed until it is revealed (engine also rejects it).
-		if not bool(state.pieces[id].get("revealed", true)):
+		# A hidden piece cannot be grabbed until revealed; a hidden_color piece can slide on the board while its color is hidden.
+		if not bool(state.pieces[id].get("revealed", true)) and str(geometry[id].get("reveal", "visible")) != "hidden_color":
 			continue
 		var origin: Vector2i = state.pieces[id]["pos"]
 		for offset in geometry[id]["offsets"]:

@@ -90,8 +90,13 @@ static func notes(definition: Dictionary, state: PuzzleState) -> PackedStringArr
 		if text != "":
 			out.append(text)
 	var markers := piece_markers(definition)
+	var hidden_color_groups := {}
+	var hidden_color_order: Array = []
 	for piece in definition.get("pieces", []):
-		if typeof(piece) != TYPE_DICTIONARY or str(piece.get("reveal", "visible")) != "hidden":
+		if typeof(piece) != TYPE_DICTIONARY:
+			continue
+		var rev := str(piece.get("reveal", "visible"))
+		if rev != "hidden" and rev != "hidden_color":
 			continue
 		var pid := str(piece.get("id", ""))
 		if not state.pieces.has(pid) or bool(state.pieces[pid]["revealed"]) or not bool(state.pieces[pid]["active"]):
@@ -102,10 +107,24 @@ static func notes(definition: Dictionary, state: PuzzleState) -> PackedStringArr
 				continue
 			if str(trigger["effect"].get("type", "")) == "reveal_piece" and str(trigger["effect"].get("piece_id", "")) == pid:
 				conds.append(_cond_text(definition, trigger.get("when", {}), state, markers))
-		if conds.is_empty():
-			out.append("Hidden block: nothing in this level reveals it.")
+		var cond_key := " or ".join(conds)
+		if rev == "hidden_color":
+			if not hidden_color_groups.has(cond_key):
+				hidden_color_groups[cond_key] = 0
+				hidden_color_order.append(cond_key)
+			hidden_color_groups[cond_key] = int(hidden_color_groups[cond_key]) + 1
 		else:
-			out.append("Hidden block appears when %s." % " or ".join(conds))
+			if conds.is_empty():
+				out.append("Hidden block: nothing in this level reveals it.")
+			else:
+				out.append("Hidden block appears when %s." % cond_key)
+	for cond_key in hidden_color_order:
+		var count := int(hidden_color_groups[cond_key])
+		var subj := "1 hidden-color block reveals" if count == 1 else "%d hidden-color blocks reveal" % count
+		if str(cond_key) == "":
+			out.append("%s: nothing in this level reveals it." % subj)
+		else:
+			out.append("%s when %s." % [subj, cond_key])
 	return out
 
 ## Number shown on each piece a condition names (piece_exited), 1..n in sorted id order, so the

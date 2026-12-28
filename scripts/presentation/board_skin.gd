@@ -51,6 +51,9 @@ var _base_ops: Array[Dictionary] = []
 var _lip_ops: Array[Dictionary] = []
 var _piece_ops := {}
 var _piece_lifted_ops := {}
+var _piece_hidden_ops := {}
+var _piece_hidden_lifted_ops := {}
+var _piece_hidden_anchors := {}
 var _piece_bodies := {}
 var _tex_cache := {}
 ## One record per opening: its gate, geometry, and prebuilt ops per look (door_key).
@@ -71,11 +74,16 @@ class PieceSprite extends Node2D:
 			if value != lifted:
 				lifted = value
 				queue_redraw()
+	var obscured := false:
+		set(value):
+			if value != obscured:
+				obscured = value
+				queue_redraw()
 	var draws := 0
 	func _draw() -> void:
 		draws += 1
 		if skin != null:
-			skin.draw_piece(self, piece_id, lifted)
+			skin.draw_piece(self, piece_id, lifted, obscured)
 
 ## A node that replays one of the skin's layers.
 class Layer extends Node2D:
@@ -90,7 +98,23 @@ class Layer extends Node2D:
 func draw_layer(item: CanvasItem, is_lip: bool) -> void:
 	_replay(item, _lip_ops if is_lip else _base_ops)
 
-func draw_piece(item: CanvasItem, piece_id: String, lifted: bool) -> void:
+func draw_piece(item: CanvasItem, piece_id: String, lifted: bool, obscured: bool = false) -> void:
+	if obscured:
+		var htable := _piece_hidden_lifted_ops if lifted else _piece_hidden_ops
+		if htable.has(piece_id):
+			_replay(item, htable[piece_id])
+		if _piece_hidden_anchors.has(piece_id):
+			var info: Dictionary = _piece_hidden_anchors[piece_id]
+			var centre: Vector2 = info["centre"]
+			var cell_px: float = float(info["cell"])
+			var font := ThemeDB.fallback_font
+			var fs := maxi(12, int(cell_px * 0.48))
+			var sz := font.get_string_size("?", HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+			var asc := font.get_ascent(fs)
+			var pos := centre + Vector2(-sz.x * 0.5, asc * 0.36)
+			item.draw_string(font, pos + Vector2(1.5, 1.5), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.05, 0.07, 0.12, 0.75))
+			item.draw_string(font, pos, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.98, 0.99, 1.0, 0.96))
+		return
 	var table := _piece_lifted_ops if lifted else _piece_ops
 	if table.has(piece_id):
 		_replay(item, table[piece_id])
@@ -460,6 +484,9 @@ func _build_lip(g: BoardGeometry, outer: PackedVector2Array) -> void:
 func _build_pieces(definition: Dictionary, c: float) -> void:
 	_piece_ops.clear()
 	_piece_lifted_ops.clear()
+	_piece_hidden_ops.clear()
+	_piece_hidden_lifted_ops.clear()
+	_piece_hidden_anchors.clear()
 	_piece_bodies.clear()
 	for piece in definition.get("pieces", []):
 		if typeof(piece) != TYPE_DICTIONARY:
@@ -472,17 +499,22 @@ func _build_pieces(definition: Dictionary, c: float) -> void:
 		if id == "" or cells.is_empty():
 			continue
 		var body := piece_outline(cells, c, c * tokens.piece_inset, c * tokens.piece_radius)
-		_add_piece(id, cells, str(piece.get("color", "")), c, body)
+		_add_piece(id, cells, str(piece.get("color", "")), c, body, str(piece.get("reveal", "visible")) == "hidden_color")
 
 ## Records one piece's rest and lifted drawing. If its outline is unusable (empty, degenerate or
 ## not triangulable) the piece is still drawn, cell by cell, so it can never disappear.
-func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float, body: PackedVector2Array) -> void:
+func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float, body: PackedVector2Array, with_hidden_color: bool = false) -> void:
 	var rest: Array[Dictionary] = []
 	var lifted: Array[Dictionary] = []
+	var hrest: Array[Dictionary] = []
+	var hlifted: Array[Dictionary] = []
 	if is_drawable(body) and covers_cells(body, cells, c):
 		_piece_bodies[id] = body
 		_build_piece(rest, body, cells, color_name, c, 1.0)
 		_build_piece(lifted, body, cells, color_name, c, tokens.lift_shadow)
+		if with_hidden_color:
+			_build_piece(hrest, body, cells, color_name, c, 1.0, true)
+			_build_piece(hlifted, body, cells, color_name, c, tokens.lift_shadow, true)
 	else:
 		fallback_shapes += 1
 		push_warning("BoardSkin: outline of piece %s failed at cell %.2f px; drawn cell by cell" % [id, c])
@@ -492,8 +524,16 @@ func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float
 		_piece_bodies[id] = rect_poly(box)
 		_build_cell_piece(rest, cells, color_name, c, 1.0)
 		_build_cell_piece(lifted, cells, color_name, c, tokens.lift_shadow)
+		if with_hidden_color:
+			_build_cell_piece(hrest, cells, color_name, c, 1.0, true)
+			_build_cell_piece(hlifted, cells, color_name, c, tokens.lift_shadow, true)
 	_piece_ops[id] = rest
 	_piece_lifted_ops[id] = lifted
+	if with_hidden_color:
+		_piece_hidden_ops[id] = hrest
+		_piece_hidden_lifted_ops[id] = hlifted
+		var anchor := _anchor_cell(cells)
+		_piece_hidden_anchors[id] = {"centre": (Vector2(anchor) + Vector2(0.5, 0.5)) * c, "cell": c}
 
 ## A shape the renderer can fill: at least a triangle with real area that triangulates.
 static func is_drawable(poly: PackedVector2Array) -> bool:
@@ -509,9 +549,24 @@ static func covers_cells(poly: PackedVector2Array, cells: Array[Vector2i], c: fl
 
 ## Safe fallback look: each cell as its own inset rectangle (inset only on free sides, so the
 ## cells still meet), with a contact shadow, a side face and a flat top. No polygon union.
-func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float) -> void:
+static func _anchor_cell(cells: Array[Vector2i]) -> Vector2i:
+	var anchor := cells[0]
+	var best := -1
+	var sorted_cells := cells.duplicate()
+	sorted_cells.sort()
+	for cell in sorted_cells:
+		var n := 0
+		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			if cells.has(cell + d):
+				n += 1
+		if n > best:
+			best = n
+			anchor = cell
+	return anchor
+
+func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float, hidden_mode: bool = false) -> void:
 	var t := tokens
-	var col := t.piece_color(color_name)
+	var col := Color(0.34, 0.38, 0.46) if hidden_mode else t.piece_color(color_name)
 	var h := c * t.piece_thickness
 	var inset := c * t.piece_inset
 	var occupied := {}
@@ -535,9 +590,9 @@ func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_nam
 ## One extruded enamel piece: ambient and contact shadow, side face, top face with a vertical
 ## gradient, a soft sheen, a bevel, a specular lip on its upward edges and an embossed glyph.
 ## `shadow_scale` grows the shadow offset and blur (1.5 while the piece is dragged).
-func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float) -> void:
+func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float, hidden_mode: bool = false) -> void:
 	var t := tokens
-	var col := t.piece_color(color_name)
+	var col := Color(0.34, 0.38, 0.46) if hidden_mode else t.piece_color(color_name)
 	var h := c * t.piece_thickness
 	var top := INF
 	var bottom := -INF
@@ -564,7 +619,7 @@ func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array
 		_poly(ops, part, [Color(0, 0, 0, 0.12)])
 	# Top face.
 	_poly(ops, body, vgrad(body, top, bottom, col.lerp(Color.WHITE, 0.20), col.lerp(Color.BLACK, 0.05)))
-	var unit_tex := _tex("res://assets/art08/board/unit_%s.png" % color_name)
+	var unit_tex := null if hidden_mode else _tex("res://assets/art08/board/unit_%s.png" % color_name)
 	if unit_tex != null:
 		for cell in cells:
 			var cr := Rect2(Vector2(cell) * c, Vector2(c, c)).grow(-c * 0.14)
@@ -579,25 +634,15 @@ func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array
 	_bevel_into(ops, body, c * 0.05, Color(1, 1, 1, 0.60), Color(col.lerp(Color.BLACK, 0.45), 0.45))
 	for inset in Geometry2D.offset_polygon(body, -c * 0.035, Geometry2D.JOIN_ROUND):
 		_edges_facing(ops, inset, Vector2.UP, c * 0.035, Color(1, 1, 1, 0.55))
-	# Embossed glyph on the cell with the most neighbours.
-	var anchor := cells[0]
-	var best := -1
-	var sorted_cells := cells.duplicate()
-	sorted_cells.sort()
-	for cell in sorted_cells:
-		var n := 0
-		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			if cells.has(cell + d):
-				n += 1
-		if n > best:
-			best = n
-			anchor = cell
-	var centre := (Vector2(anchor) + Vector2(0.5, 0.5)) * c
-	var r := c * 0.13
-	var e := maxf(1.0, c * 0.012)
-	var kind := ThemeTokens.glyph_for(color_name)
-	_poly(ops, glyph(kind, centre + Vector2(e, e), r), [Color(col.lerp(Color.BLACK, 0.35), 0.45)])
-	_poly(ops, glyph(kind, centre - Vector2(e, e) * 0.5, r), [Color(col.lerp(Color.WHITE, 0.45), 0.55)])
+	# Embossed glyph on the cell with the most neighbours (skipped when color is hidden; "?" is drawn live).
+	if not hidden_mode:
+		var anchor := _anchor_cell(cells)
+		var centre := (Vector2(anchor) + Vector2(0.5, 0.5)) * c
+		var r := c * 0.13
+		var e := maxf(1.0, c * 0.012)
+		var kind := ThemeTokens.glyph_for(color_name)
+		_poly(ops, glyph(kind, centre + Vector2(e, e), r), [Color(col.lerp(Color.BLACK, 0.35), 0.45)])
+		_poly(ops, glyph(kind, centre - Vector2(e, e) * 0.5, r), [Color(col.lerp(Color.WHITE, 0.45), 0.55)])
 
 ## The outline of a piece's top face in piece coordinates: each cell inset only on sides
 ## without a neighbour (so joins are seamless), then convex corners rounded by `radius` and

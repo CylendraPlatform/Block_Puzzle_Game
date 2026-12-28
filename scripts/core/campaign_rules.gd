@@ -51,7 +51,7 @@ static func solver_reveals(definition: Dictionary, max_states: int = 500000) -> 
 				return out
 			state = applied["next_state"]
 	for piece in definition.get("pieces", []):
-		if typeof(piece) != TYPE_DICTIONARY or str(piece.get("reveal", "visible")) != "hidden":
+		if typeof(piece) != TYPE_DICTIONARY or not (str(piece.get("reveal", "visible")) in ["hidden", "hidden_color"]):
 			continue
 		var pid := str(piece.get("id", ""))
 		var shown := state.pieces.has(pid) and bool(state.pieces[pid]["revealed"])
@@ -64,7 +64,7 @@ static func _hidden_pieces(definition: Dictionary, diags: Array) -> void:
 		return
 	for i in pieces.size():
 		var piece = pieces[i]
-		if typeof(piece) != TYPE_DICTIONARY or str(piece.get("reveal", "visible")) != "hidden":
+		if typeof(piece) != TYPE_DICTIONARY or not (str(piece.get("reveal", "visible")) in ["hidden", "hidden_color"]):
 			continue
 		var pid := str(piece.get("id", ""))
 		if not usable_reveal(definition, pid):
@@ -111,7 +111,7 @@ static func _possible(definition: Dictionary, node: Variant, waiting: Array) -> 
 static func _can_exit(definition: Dictionary, piece: Dictionary, waiting: Array) -> bool:
 	if piece.is_empty() or str(piece.get("id", "")) in waiting:
 		return false
-	return str(piece.get("reveal", "visible")) != "hidden" or usable_reveal(definition, str(piece["id"]), waiting)
+	return not (str(piece.get("reveal", "visible")) in ["hidden", "hidden_color"]) or usable_reveal(definition, str(piece["id"]), waiting)
 
 static func _piece(definition: Dictionary, pid: String) -> Dictionary:
 	for piece in definition.get("pieces", []):
