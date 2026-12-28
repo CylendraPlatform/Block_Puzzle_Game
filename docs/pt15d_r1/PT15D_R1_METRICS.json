@@ -1,0 +1,462 @@
+[
+  {
+    "id": "a71",
+    "board": "7x7",
+    "playable_cells": 43,
+    "occupied_cells": 35,
+    "occupancy": 0.814,
+    "free_cells": 8,
+    "pieces": 14,
+    "gates": [
+      {
+        "id": "g_red",
+        "side": "top",
+        "lo": 1,
+        "hi": 3,
+        "capacity": 2
+      },
+      {
+        "id": "g_blue",
+        "side": "right",
+        "lo": 4,
+        "hi": 6,
+        "capacity": 2
+      },
+      {
+        "id": "g_green",
+        "side": "bottom",
+        "lo": 1,
+        "hi": 2,
+        "capacity": 1
+      },
+      {
+        "id": "g_yellow",
+        "side": "left",
+        "lo": 1,
+        "hi": 3,
+        "capacity": 2
+      }
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 7,
+    "min_first_exit_bfs": {
+      "proven_min": 6,
+      "explored": 21
+    },
+    "opening_classification": {
+      "VIABLE": 4,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0,
+      "total": 4
+    },
+    "stage_difficulty": {
+      "after_stage_1": {
+        "unlocked_gate": "g_blue",
+        "step_index": 28,
+        "remaining_pieces": 10,
+        "min_moves_to_next_exit": {
+          "proven_min": 4,
+          "explored": 421
+        }
+      },
+      "after_stage_2": {
+        "unlocked_gate": "g_green",
+        "step_index": 99,
+        "remaining_pieces": 6,
+        "min_moves_to_next_exit": {
+          "proven_min": 3,
+          "explored": 507
+        }
+      },
+      "after_stage_3": {
+        "unlocked_gate": "g_yellow",
+        "step_index": 134,
+        "remaining_pieces": 3,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 59
+        }
+      }
+    },
+    "branching": {
+      "sampled_states": 250,
+      "avg_branching": 6.18,
+      "bfs_discovered": 518
+    },
+    "staging": {
+      "init_free_cells": 8,
+      "cells_traversed_by_2plus_pieces": 38
+    },
+    "witness_steps": 153,
+    "non_exit_moves": 139,
+    "astar_status": "UNKNOWN"
+  },
+  {
+    "id": "a72",
+    "board": "8x8",
+    "playable_cells": 57,
+    "occupied_cells": 45,
+    "occupancy": 0.789,
+    "free_cells": 12,
+    "pieces": 18,
+    "gates": [
+      {
+        "id": "g_blue",
+        "side": "top",
+        "lo": 1,
+        "hi": 4,
+        "capacity": 3
+      },
+      {
+        "id": "g_green",
+        "side": "right",
+        "lo": 2,
+        "hi": 3,
+        "capacity": 1
+      },
+      {
+        "id": "g_yellow",
+        "side": "left",
+        "lo": 4,
+        "hi": 7,
+        "capacity": 3
+      },
+      {
+        "id": "g_red",
+        "side": "top",
+        "lo": 5,
+        "hi": 7,
+        "capacity": 2
+      }
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 26,
+    "min_first_exit_bfs": {
+      "proven_min": 4,
+      "explored": 536
+    },
+    "opening_classification": {
+      "VIABLE": 10,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 0,
+      "total": 10
+    },
+    "stage_difficulty": {
+      "after_stage_1": {
+        "unlocked_gate": "g_green",
+        "step_index": 72,
+        "remaining_pieces": 14,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 28
+        }
+      },
+      "after_stage_2": {
+        "unlocked_gate": "g_yellow",
+        "step_index": 117,
+        "remaining_pieces": 10,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 74
+        }
+      },
+      "after_stage_3": {
+        "unlocked_gate": "g_red",
+        "step_index": 176,
+        "remaining_pieces": 5,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 267
+        }
+      }
+    },
+    "branching": {
+      "sampled_states": 250,
+      "avg_branching": 11.04,
+      "bfs_discovered": 740
+    },
+    "staging": {
+      "init_free_cells": 12,
+      "cells_traversed_by_2plus_pieces": 50
+    },
+    "witness_steps": 218,
+    "non_exit_moves": 200,
+    "astar_status": "UNKNOWN"
+  },
+  {
+    "id": "a73",
+    "board": "8x8",
+    "playable_cells": 57,
+    "occupied_cells": 43,
+    "occupancy": 0.754,
+    "free_cells": 14,
+    "pieces": 17,
+    "gates": [
+      {
+        "id": "g_green",
+        "side": "bottom",
+        "lo": 1,
+        "hi": 4,
+        "capacity": 3
+      },
+      {
+        "id": "g_red",
+        "side": "top",
+        "lo": 4,
+        "hi": 5,
+        "capacity": 1
+      },
+      {
+        "id": "g_yellow",
+        "side": "right",
+        "lo": 4,
+        "hi": 7,
+        "capacity": 3
+      },
+      {
+        "id": "g_blue",
+        "side": "right",
+        "lo": 1,
+        "hi": 3,
+        "capacity": 2
+      }
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 30,
+    "min_first_exit_bfs": {
+      "proven_min": 4,
+      "explored": 500
+    },
+    "opening_classification": {
+      "VIABLE": 0,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 11,
+      "total": 11
+    },
+    "stage_difficulty": {
+      "after_stage_1": {
+        "unlocked_gate": "g_red",
+        "step_index": 68,
+        "remaining_pieces": 12,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 20
+        }
+      },
+      "after_stage_2": {
+        "unlocked_gate": "g_yellow",
+        "step_index": 104,
+        "remaining_pieces": 8,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 99
+        }
+      },
+      "after_stage_3": {
+        "unlocked_gate": "g_blue",
+        "step_index": 161,
+        "remaining_pieces": 4,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 92
+        }
+      }
+    },
+    "branching": {
+      "sampled_states": 250,
+      "avg_branching": 10.48,
+      "bfs_discovered": 570
+    },
+    "staging": {
+      "init_free_cells": 14,
+      "cells_traversed_by_2plus_pieces": 43
+    },
+    "witness_steps": 188,
+    "non_exit_moves": 171,
+    "astar_status": "UNKNOWN"
+  },
+  {
+    "id": "a74",
+    "board": "8x8",
+    "playable_cells": 57,
+    "occupied_cells": 43,
+    "occupancy": 0.754,
+    "free_cells": 14,
+    "pieces": 17,
+    "gates": [
+      {
+        "id": "g_yellow",
+        "side": "left",
+        "lo": 1,
+        "hi": 4,
+        "capacity": 3
+      },
+      {
+        "id": "g_red",
+        "side": "left",
+        "lo": 5,
+        "hi": 6,
+        "capacity": 1
+      },
+      {
+        "id": "g_blue",
+        "side": "bottom",
+        "lo": 4,
+        "hi": 7,
+        "capacity": 3
+      },
+      {
+        "id": "g_green",
+        "side": "top",
+        "lo": 1,
+        "hi": 3,
+        "capacity": 2
+      }
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 31,
+    "min_first_exit_bfs": {
+      "proven_min": 4,
+      "explored": 2701
+    },
+    "opening_classification": {
+      "VIABLE": 1,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 19,
+      "total": 20
+    },
+    "stage_difficulty": {
+      "after_stage_1": {
+        "unlocked_gate": "g_red",
+        "step_index": 63,
+        "remaining_pieces": 13,
+        "min_moves_to_next_exit": {
+          "proven_min": 3,
+          "explored": 1450
+        }
+      },
+      "after_stage_2": {
+        "unlocked_gate": "g_blue",
+        "step_index": 119,
+        "remaining_pieces": 9,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 145
+        }
+      },
+      "after_stage_3": {
+        "unlocked_gate": "g_green",
+        "step_index": 171,
+        "remaining_pieces": 4,
+        "min_moves_to_next_exit": {
+          "proven_min": 1,
+          "explored": 13
+        }
+      }
+    },
+    "branching": {
+      "sampled_states": 250,
+      "avg_branching": 17.84,
+      "bfs_discovered": 1506
+    },
+    "staging": {
+      "init_free_cells": 14,
+      "cells_traversed_by_2plus_pieces": 47
+    },
+    "witness_steps": 199,
+    "non_exit_moves": 182,
+    "astar_status": "UNKNOWN"
+  },
+  {
+    "id": "a75",
+    "board": "8x8",
+    "playable_cells": 57,
+    "occupied_cells": 43,
+    "occupancy": 0.754,
+    "free_cells": 14,
+    "pieces": 17,
+    "gates": [
+      {
+        "id": "g_red",
+        "side": "top",
+        "lo": 4,
+        "hi": 6,
+        "capacity": 2
+      },
+      {
+        "id": "g_yellow",
+        "side": "left",
+        "lo": 4,
+        "hi": 5,
+        "capacity": 1
+      },
+      {
+        "id": "g_blue",
+        "side": "bottom",
+        "lo": 1,
+        "hi": 4,
+        "capacity": 3
+      },
+      {
+        "id": "g_green",
+        "side": "right",
+        "lo": 2,
+        "hi": 5,
+        "capacity": 3
+      }
+    ],
+    "init_exits": 0,
+    "first_exit_witness": 31,
+    "min_first_exit_bfs": {
+      "proven_min": 6,
+      "explored": 1801
+    },
+    "opening_classification": {
+      "VIABLE": 0,
+      "PROVEN_UNSOLVABLE": 0,
+      "UNKNOWN": 10,
+      "total": 10
+    },
+    "stage_difficulty": {
+      "after_stage_1": {
+        "unlocked_gate": "g_yellow",
+        "step_index": 69,
+        "remaining_pieces": 13,
+        "min_moves_to_next_exit": {
+          "proven_min": 3,
+          "explored": 1111
+        }
+      },
+      "after_stage_2": {
+        "unlocked_gate": "g_blue",
+        "step_index": 150,
+        "remaining_pieces": 9,
+        "min_moves_to_next_exit": {
+          "proven_min": 2,
+          "explored": 105
+        }
+      },
+      "after_stage_3": {
+        "unlocked_gate": "g_green",
+        "step_index": 202,
+        "remaining_pieces": 4,
+        "min_moves_to_next_exit": {
+          "proven_min": 3,
+          "explored": 842
+        }
+      }
+    },
+    "branching": {
+      "sampled_states": 250,
+      "avg_branching": 9.06,
+      "bfs_discovered": 638
+    },
+    "staging": {
+      "init_free_cells": 14,
+      "cells_traversed_by_2plus_pieces": 49
+    },
+    "witness_steps": 245,
+    "non_exit_moves": 228,
+    "astar_status": "UNKNOWN"
+  }
+]

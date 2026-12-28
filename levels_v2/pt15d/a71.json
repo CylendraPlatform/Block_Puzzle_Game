@@ -44,12 +44,12 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "pos": [
-        1,
+        0,
         1
       ],
       "required": true,
@@ -69,8 +69,8 @@
         ]
       ],
       "pos": [
-        0,
-        1
+        1,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -89,8 +89,8 @@
         ]
       ],
       "pos": [
-        1,
-        2
+        3,
+        1
       ],
       "required": true,
       "reveal": "visible"
@@ -109,7 +109,7 @@
         ]
       ],
       "pos": [
-        4,
+        1,
         1
       ],
       "required": true,
@@ -124,16 +124,16 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ],
         [
-          2,
-          0
+          1,
+          1
         ]
       ],
       "pos": [
-        4,
+        1,
         5
       ],
       "required": true,
@@ -174,11 +174,15 @@
         [
           1,
           0
+        ],
+        [
+          0,
+          1
         ]
       ],
       "pos": [
-        4,
-        3
+        3,
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -192,13 +196,17 @@
           0
         ],
         [
+          1,
+          0
+        ],
+        [
           0,
           1
         ]
       ],
       "pos": [
-        6,
-        1
+        5,
+        5
       ],
       "required": true,
       "reveal": "visible"
@@ -214,15 +222,11 @@
         [
           0,
           1
-        ],
-        [
-          1,
-          1
         ]
       ],
       "pos": [
         3,
-        5
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -238,14 +242,10 @@
         [
           0,
           1
-        ],
-        [
-          0,
-          2
         ]
       ],
       "pos": [
-        3,
+        6,
         2
       ],
       "required": true,
@@ -262,15 +262,11 @@
         [
           0,
           1
-        ],
-        [
-          1,
-          1
         ]
       ],
       "pos": [
-        1,
-        5
+        2,
+        2
       ],
       "required": true,
       "reveal": "visible"
@@ -284,17 +280,17 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ],
         [
-          2,
-          0
+          1,
+          1
         ]
       ],
       "pos": [
-        0,
-        3
+        5,
+        0
       ],
       "required": true,
       "reveal": "visible"
@@ -308,17 +304,17 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ],
         [
-          0,
+          1,
           1
         ]
       ],
       "pos": [
         0,
-        4
+        3
       ],
       "required": true,
       "reveal": "visible"
@@ -341,7 +337,7 @@
         ]
       ],
       "pos": [
-        2,
+        1,
         0
       ],
       "required": true,
@@ -352,8 +348,8 @@
     {
       "id": "g_red",
       "side": "top",
-      "lo": 2,
-      "hi": 4,
+      "lo": 1,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -362,8 +358,8 @@
     {
       "id": "g_blue",
       "side": "right",
-      "lo": 2,
-      "hi": 4,
+      "lo": 4,
+      "hi": 6,
       "accept": [
         "blue"
       ],
@@ -377,8 +373,8 @@
     {
       "id": "g_green",
       "side": "bottom",
-      "lo": 2,
-      "hi": 4,
+      "lo": 1,
+      "hi": 2,
       "accept": [
         "green"
       ],
@@ -392,8 +388,8 @@
     {
       "id": "g_yellow",
       "side": "left",
-      "lo": 2,
-      "hi": 4,
+      "lo": 1,
+      "hi": 3,
       "accept": [
         "yellow"
       ],
@@ -409,7 +405,7 @@
     "all_required_pieces_exited": true
   },
   "authored_metrics": {
-    "par": 38
+    "par": 153
   },
   "blockers": [],
   "triggers": []
