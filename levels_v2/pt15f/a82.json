@@ -1,0 +1,444 @@
+{
+  "schema_version": 2,
+  "id": "a82",
+  "name": "Mystery Conduit",
+  "chapter": 11,
+  "board": {
+    "cols": 7,
+    "rows": 7,
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  "rules": {
+    "rotation": false,
+    "timer_seconds": null
+  },
+  "pieces": [
+    {
+      "id": "b1",
+      "pos": [
+        3,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b2",
+      "pos": [
+        1,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b3",
+      "pos": [
+        3,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b4",
+      "pos": [
+        4,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b5",
+      "pos": [
+        2,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "r1",
+      "pos": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r2",
+      "pos": [
+        2,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "r3",
+      "pos": [
+        4,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r4",
+      "pos": [
+        5,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "y1",
+      "pos": [
+        1,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y2",
+      "pos": [
+        4,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "y3",
+      "pos": [
+        6,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y4",
+      "pos": [
+        3,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y5",
+      "pos": [
+        2,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "r5",
+      "pos": [
+        1,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    }
+  ],
+  "spawners": [
+    {
+      "id": "sp1",
+      "pos": [
+        3,
+        2
+      ],
+      "queue": [
+        {
+          "id": "sp1_1",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "color": "blue"
+        },
+        {
+          "id": "sp1_2",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "red"
+        },
+        {
+          "id": "sp1_3",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "color": "yellow"
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "g_blue",
+      "side": "bottom",
+      "lo": 1,
+      "hi": 3,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_red",
+      "side": "left",
+      "lo": 1,
+      "hi": 2,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "blue",
+        "count": 6
+      }
+    },
+    {
+      "id": "g_yellow",
+      "side": "top",
+      "lo": 3,
+      "hi": 5,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "red",
+        "count": 6
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tr_r2",
+      "when": {
+        "event": "color_exits_at_least",
+        "color": "blue",
+        "count": 6
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "r2"
+      }
+    },
+    {
+      "id": "tr_y2",
+      "when": {
+        "event": "color_exits_at_least",
+        "color": "blue",
+        "count": 6
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "y2"
+      }
+    }
+  ],
+  "blockers": [],
+  "authored_metrics": {
+    "par": 72
+  }
+}
