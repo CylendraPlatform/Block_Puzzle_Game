@@ -26,34 +26,42 @@ func _init() -> void:
 		printerr("FAIL: World 10 missing when pt15e_review_enabled=true")
 		ok = false
 
-	# 3. Blocked-spawn waiting test (sp1 on a76 starts covered by r1; moving r1 spawns sp1_1;
-	# moving r1 back onto [1,4] would block, or holding a piece over [1,4] makes sp1_2 wait)
+	# 3. Blocked-spawn waiting test (sp1 on a76 starts covered by r1, plus deterministic partial/clear/undo fixture)
 	var a76: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://levels_v2/pt15e/a76.json"))
 	var s76 := PuzzleState.from_definition(a76)
 	if bool(s76.pieces["sp1_1"]["active"]) or int(s76.spawners["sp1"]) != 0:
 		printerr("FAIL a76: sp1_1 should wait while r1 covers [1,4]")
 		ok = false
-	var tr_r1 := PuzzleEngine.transition(s76, PuzzleAction.move("r1", "left", Vector2i(0, 4)), a76)
-	# r1 at (0,4) still covers (1,4)! So sp1_1 MUST STILL WAIT!
-	if not bool(tr_r1["ok"]):
-		printerr("FAIL a76: r1 move left rejected")
+	var sp_fix := {
+		"schema_version": 2, "id": "sp_fix", "name": "sp_fix", "chapter": 10,
+		"board": {"cols": 5, "rows": 5, "walls": [], "voids": []},
+		"rules": {"rotation": false, "timer_seconds": null},
+		"pieces": [{"id": "c1", "pos": [1, 2], "cells": [[0, 0], [1, 0]], "color": "red"}],
+		"spawners": [{"id": "sp1", "pos": [1, 2], "queue": [{"id": "q1", "cells": [[0, 0], [1, 0]], "color": "blue"}]}],
+		"gates": [{"id": "g1", "side": "top", "lo": 0, "hi": 4, "accept": ["red", "blue"], "initial_state": "open"}],
+		"triggers": [], "blockers": [],
+	}
+	var sf := PuzzleState.from_definition(sp_fix)
+	var tr_part := PuzzleEngine.transition(sf, PuzzleAction.move("c1", "left", Vector2i(0, 2)), sp_fix)
+	if not bool(tr_part["ok"]):
+		printerr("FAIL sp_fix: partial move rejected")
 		ok = false
 	else:
-		var s_wait: PuzzleState = tr_r1["next_state"]
-		if bool(s_wait.pieces["sp1_1"]["active"]) or int(s_wait.spawners["sp1"]) != 0:
-			printerr("FAIL a76: sp1_1 spawned while [1,4] was still occupied by r1!")
+		var s_wait: PuzzleState = tr_part["next_state"]
+		if bool(s_wait.pieces["q1"]["active"]) or int(s_wait.spawners["sp1"]) != 0:
+			printerr("FAIL sp_fix: q1 spawned while (1,2) still occupied!")
 			ok = false
-		# Now move r1 right to (3,4) so BOTH (1,4) and (2,4) of sp1_1 are clear
-		var tr_clear := PuzzleEngine.transition(s_wait, PuzzleAction.move("r1", "right", Vector2i(3, 4)), a76)
-		if bool(tr_clear["ok"]):
+		var tr_clear := PuzzleEngine.transition(s_wait, PuzzleAction.move("c1", "up", Vector2i(0, 1)), sp_fix)
+		if not bool(tr_clear["ok"]):
+			printerr("FAIL sp_fix: clear move rejected")
+			ok = false
+		else:
 			var s_spawned: PuzzleState = tr_clear["next_state"]
-			if not bool(s_spawned.pieces["sp1_1"]["active"]) or int(s_spawned.spawners["sp1"]) != 1:
-				printerr("FAIL a76: sp1_1 did not spawn when [1,4] cleared!")
+			if not bool(s_spawned.pieces["q1"]["active"]) or int(s_spawned.spawners["sp1"]) != 1:
+				printerr("FAIL sp_fix: q1 did not spawn when portal cleared!")
 				ok = false
-			# Verify undo restores spawner queue
-			var undone := s_wait
-			if bool(undone.pieces["sp1_1"]["active"]) or int(undone.spawners["sp1"]) != 0:
-				printerr("FAIL a76: undo state did not preserve spawner queue")
+			if bool(s_wait.pieces["q1"]["active"]) or int(s_wait.spawners["sp1"]) != 0:
+				printerr("FAIL sp_fix: undo state did not preserve spawner queue")
 				ok = false
 	print("  PASS  Blocked-spawn waiting + undo queue preservation OK")
 

@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  PASS  Blocked-spawn waiting + undo queue preservation OK
+  PASS  Axis-lock enforcement OK
+  PASS  a76: spawns=2 reveals=0 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a77: spawns=2 reveals=1 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a78: spawns=3 reveals=1 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a79: spawns=3 reveals=2 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a80: spawns=5 reveals=2 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }

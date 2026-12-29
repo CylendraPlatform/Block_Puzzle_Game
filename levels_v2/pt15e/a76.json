@@ -171,6 +171,168 @@
         ]
       ],
       "color": "green"
+    },
+    {
+      "id": "d_r8",
+      "pos": [
+        0,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "d_b9",
+      "pos": [
+        6,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "d_g10",
+      "pos": [
+        4,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "d_r11",
+      "pos": [
+        1,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "d_b12",
+      "pos": [
+        2,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "d_g13",
+      "pos": [
+        3,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "d_r14",
+      "pos": [
+        2,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "d_b15",
+      "pos": [
+        6,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "d_g16",
+      "pos": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
     }
   ],
   "spawners": [
@@ -237,7 +399,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "red",
-        "count": 3
+        "count": 6
       }
     },
     {
@@ -252,13 +414,13 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "blue",
-        "count": 3
+        "count": 6
       }
     }
   ],
   "triggers": [],
   "blockers": [],
   "authored_metrics": {
-    "par": 25
+    "par": 47
   }
 }

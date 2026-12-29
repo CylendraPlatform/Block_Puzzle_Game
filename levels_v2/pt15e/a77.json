@@ -172,6 +172,150 @@
       ],
       "color": "yellow",
       "reveal": "hidden_color"
+    },
+    {
+      "id": "b4",
+      "pos": [
+        1,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b5",
+      "pos": [
+        1,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "r3",
+      "pos": [
+        5,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r4",
+      "pos": [
+        3,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r5",
+      "pos": [
+        0,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "y3",
+      "pos": [
+        6,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y4",
+      "pos": [
+        4,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y5",
+      "pos": [
+        6,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
     }
   ],
   "spawners": [
@@ -238,7 +382,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "blue",
-        "count": 3
+        "count": 5
       }
     },
     {
@@ -253,7 +397,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "red",
-        "count": 3
+        "count": 6
       }
     }
   ],
@@ -263,7 +407,7 @@
       "when": {
         "event": "color_exits_at_least",
         "color": "blue",
-        "count": 3
+        "count": 5
       },
       "effect": {
         "type": "reveal_piece",
@@ -273,6 +417,6 @@
   ],
   "blockers": [],
   "authored_metrics": {
-    "par": 10
+    "par": 28
   }
 }

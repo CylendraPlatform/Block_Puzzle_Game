@@ -245,6 +245,150 @@
       ],
       "color": "green",
       "reveal": "hidden_color"
+    },
+    {
+      "id": "r4",
+      "pos": [
+        2,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r5",
+      "pos": [
+        3,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "y4",
+      "pos": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y5",
+      "pos": [
+        0,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "b3",
+      "pos": [
+        1,
+        7
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b4",
+      "pos": [
+        7,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "g4",
+      "pos": [
+        7,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g5",
+      "pos": [
+        5,
+        7
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green"
     }
   ],
   "spawners": [
@@ -363,7 +507,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "red",
-        "count": 4
+        "count": 6
       }
     },
     {
@@ -378,7 +522,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "yellow",
-        "count": 4
+        "count": 6
       }
     },
     {
@@ -393,7 +537,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "blue",
-        "count": 4
+        "count": 6
       }
     }
   ],
@@ -403,7 +547,7 @@
       "when": {
         "event": "color_exits_at_least",
         "color": "red",
-        "count": 4
+        "count": 6
       },
       "effect": {
         "type": "reveal_piece",
@@ -417,12 +561,12 @@
           {
             "event": "color_exits_at_least",
             "color": "red",
-            "count": 4
+            "count": 6
           },
           {
             "event": "color_exits_at_least",
             "color": "yellow",
-            "count": 4
+            "count": 6
           }
         ]
       },
@@ -434,6 +578,6 @@
   ],
   "blockers": [],
   "authored_metrics": {
-    "par": 44
+    "par": 65
   }
 }
