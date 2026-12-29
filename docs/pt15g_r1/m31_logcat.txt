@@ -1,0 +1,219 @@
+﻿--------- beginning of main
+12-30 01:11:13.306  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:13.307  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:13.307  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:13.308  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:13.368  6587  6587 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:screencap -p /sdcard/m31_a86.png'
+12-30 01:11:13.388  4492 26209 I keystore2: keystore2::watchdog: Watchdog thread idle -> terminating. Have a great day.
+12-30 01:11:13.411  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.461  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.495  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.508  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:13.508  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:13.508  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:13.508  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:13.509  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:13.512  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.545  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.579  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.595  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.614 27037 27037 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-30 01:11:13.616  5501  6087 I EDMNativeHelperService: isScreenCaptureEnabled
+--------- beginning of system
+12-30 01:11:13.618  5501  6087 D RestrictionPolicy: isScreenCaptureEnabled : ret=true userId=0
+12-30 01:11:13.629  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.642  7804 21082 W MediaProvider: isAppCloneUserPair for user 0: false
+12-30 01:11:13.645  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.656  2500 22843 I MtpStorageManager: Got inotify added event for : bTMxX2E4Ni5wbmc=
+12-30 01:11:13.674 27037 27040 D hw-ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-30 01:11:13.677  4253  4253 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 01:11:13.678 27037 27040 I Gralloc4: mapper 4.x is not supported
+12-30 01:11:13.679  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.680  4253  4253 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device VINTF manifest.
+12-30 01:11:13.683 27037 27040 W Gralloc3: mapper 3.x is not supported
+12-30 01:11:13.696  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.700 27037 27040 I gralloc : Arm Module v1.0
+12-30 01:11:13.708  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:13.708  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:13.708  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:13.708  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:13.710  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:13.729  5120  5120 I SurfaceFlinger: SFWD update time=447518753509217
+12-30 01:11:13.729  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.745  2500  2518 W ExifInterface: Invalid image: ExifInterface got an unsupported image format file(ExifInterface supports JPEG and some RAW image formats only) or a corrupted JPEG file to ExifInterface.
+12-30 01:11:13.745  2500  2518 W ExifInterface: java.io.IOException: Encountered corrupt PNG file.
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.media.ExifInterface.getPngAttributes(ExifInterface.java:3432)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.media.ExifInterface.loadAttributes(ExifInterface.java:2009)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1641)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.media.ExifInterface.<init>(ExifInterface.java:1592)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.scan.MediaParser.getDateTimeOriginal(MediaParser.java:428)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.scan.MediaParser.computeDateMetadata(MediaParser.java:410)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.sync.MediaSync.upsert(MediaSync.java:434)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.sync.MediaSync.loadInternal(MediaSync.java:394)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.sync.MediaSync.load(MediaSync.java:335)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.sync.MediaSync.access$200(MediaSync.java:88)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at com.samsung.android.providers.media.sync.MediaSync$SyncTask.run(MediaSync.java:486)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.os.Looper.loopOnce(Looper.java:226)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.os.Looper.loop(Looper.java:313)
+12-30 01:11:13.745  2500  2518 W ExifInterface: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-30 01:11:13.746  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.762  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.796  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.830  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.863  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.867  2500 27042 D LocationService: Begin: com.samsung.intent.action.UPDATE_LOCATION
+12-30 01:11:13.879  2500  2518 D MediaSync: loaded: 218ms, 2
+12-30 01:11:13.879  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.885  2461  2493 I b       : [#CMH#] Task com.samsung.cmh.core.r.e@1cfd6df is submitted
+12-30 01:11:13.886  2500  2531 D MediaParser: scanItem: 1
+12-30 01:11:13.888  2500 27042 D LocationManager: delete null addr: 0
+12-30 01:11:13.909  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:13.909  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:13.909  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:13.909  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:13.909  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:13.913  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.914  2500 27042 W GeoCoder: list size is zero
+12-30 01:11:13.916  2500 27042 E LocationManager: Can't get address
+12-30 01:11:13.917  2500 27042 D LocationManager: LocationTask: 48ms
+12-30 01:11:13.917  2500 27042 D LocationService: End: com.samsung.intent.action.UPDATE_LOCATION
+12-30 01:11:13.929  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.934  2461 27025 I e       : [#CMH#] No of Row (SEC MP :  987, Max Id : 2147484861) (CMH : 987, Max Id : 2147484861) - Time :16
+12-30 01:11:13.946  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.963  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.972  2461 27025 I e       : [#CMH#] MP time stamp :  1798582273879, CMH time stamp : 1798582271227
+12-30 01:11:13.979  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:13.988  2461 27025 I e       : [#CMH#] Update Cursor Count :  1
+12-30 01:11:13.996  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.002  2461 27025 I e       : [#CMH#] Update ITEM :  1
+12-30 01:11:14.013  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.029  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.039  2461 27025 I d       : [#CMH#] Location Count MP :  9, CMH : 9
+12-30 01:11:14.039  2461 27025 I b       : [#CMH#] afterExecute FutureTask
+12-30 01:11:14.040  2461 27025 I f       : [#CMH#] New Task for wait content sync job 
+12-30 01:11:14.040  2461 27025 I b       : [#CMH#] Task com.samsung.cmh.core.r.e@1cfd6df is submitted
+12-30 01:11:14.063  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.080  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.086  2461 27025 I e       : [#CMH#] No of Row (SEC MP :  987, Max Id : 2147484861) (CMH : 987, Max Id : 2147484861) - Time :26
+12-30 01:11:14.097  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.110  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:14.110  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:14.111  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:14.111  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:14.112  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:14.122  2461 27025 I e       : [#CMH#] MP time stamp :  1798582273879, CMH time stamp : 1798582273879
+12-30 01:11:14.122  2461 27025 I e       : [#CMH#] Update ITEM :  0
+12-30 01:11:14.129  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.137  2461 27025 I b       : [#CMH#] afterExecute FutureTask
+12-30 01:11:14.138  2461 27025 I f       : [#CMH#] Alive Privacy Ignored Policy Called:  false
+12-30 01:11:14.138  2461  2489 I f       : [#CMH#] POI Feature is False 
+12-30 01:11:14.146  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.163  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.180  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.180 26908 26908 I SCS@AiSearch user 0: (ObserverWorker::AOSP_MP) [main] entering in startWork():  
+12-30 01:11:14.181 26908 26908 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) [main] entering in onChange():  
+12-30 01:11:14.181 26908 27030 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) [pool-11-thread-1] entering in collectChanges():  
+12-30 01:11:14.196  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.201  5501  5516 D PackageManager: setEnabledSetting : userId = 0 packageName = com.samsung.android.scs cmp = androidx.work.impl.background.systemalarm.RescheduleReceiver newState = 1 callingPackage = 10070/com.samsung.android.scs
+12-30 01:11:14.213  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.222 26908 27030 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) fetchInternal values : maxSyncId: 1000001115 indexCount: 101 sourceCount: 101
+12-30 01:11:14.230  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.246  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.261 26908 27030 I SCS@AiSearch user 0: (IndexManager) [pool-11-thread-1] entering in addIndex():  
+12-30 01:11:14.263  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.266 26908 27030 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) fetch: fetching took  61 ms
+12-30 01:11:14.267 26908 27030 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) fetchChanges: applied 0 items
+12-30 01:11:14.267 26908 27030 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) Collect finished. Result: true
+12-30 01:11:14.268 26908 26955 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ac4fdff2-66d5-45fb-9e30-fd72fc59bac5, tags={ com.sec.android.app.myfiles, com.samsung.android.scs.ai.search.data.collector.ObserverWorker } ]
+12-30 01:11:14.276 26908 27030 I SCS@AiSearch user 0: (BaseCollector::AOSP_MP) enqueue ObserverWorker name: com.sec.android.app.myfiles, policy: APPEND_OR_REPLACE
+12-30 01:11:14.281  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.305  5501  5553 D PowerManagerService: UserActivityStateListenerState: 0
+12-30 01:11:14.311  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:14.311  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:14.312  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:14.312  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:14.313  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:14.313  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.330  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.342  5501  5515 D PackageManager: setEnabledSetting : userId = 0 packageName = com.samsung.android.scs cmp = androidx.work.impl.background.systemalarm.RescheduleReceiver newState = 1 callingPackage = 10070/com.samsung.android.scs
+12-30 01:11:14.347  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.380  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.397  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.414  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.430  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.447  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.464  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.480  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.497  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.512  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:14.512  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:14.513  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:14.513  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:14.513  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:14.514  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.547  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.564  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.581  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.597  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.614  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.631  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.635 25937 25937 W Finsky  : [2] STU: Failed to get storage stats for package 'com.google.mainline.primary.libs' (1601: Error getting stats: android.content.pm.PackageManager.NameNotFoundException)
+12-30 01:11:14.647  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.664  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.681  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.698  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.713  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:14.713  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:14.713  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:14.713  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:14.714  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.715  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:14.731  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.748  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.764  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.764 27046 27046 D ProcessState: Binder ioctl to enable oneway spam detection failed: Invalid argument
+12-30 01:11:14.781  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.781  7804  7804 I MediaServiceV2: Creating work for intent Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/m31_a86.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:11:14.782  7804  7804 I MediaServiceV2: Work enqueued for intent: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/m31_a86.png flg=0x1400010 cmp=com.google.android.providers.media.module/com.android.providers.media.MediaServiceV2 }
+12-30 01:11:14.798  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.803  2500 22843 I MtpStorageManager: Got inotify CLOSE_WRITE event for : bTMxX2E4Ni5wbmc=
+12-30 01:11:14.804  2500 22843 D MtpStorageManager: sendObjectInfoChanged: id=3723,size=893350
+12-30 01:11:14.810  7804  8028 D WM-SystemJobScheduler: Scheduling work ID ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a (com.android.providers.media.MediaServiceV2), Job ID 3095
+12-30 01:11:14.815  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.817  7804  8028 D WM-GreedyScheduler: Ignoring {WorkSpec: 1bcfdb8d-d199-42d0-ac33-69334c2840a8}. Requires device idle.
+12-30 01:11:14.817  7804  8028 D WM-GreedyScheduler: Starting work for ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a
+12-30 01:11:14.820  7804  7804 D WM-SystemJobService: onStartJob for WorkGenerationalId(workSpecId=ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a, generation=0)
+12-30 01:11:14.821  7804  8028 D WM-Processor: Processor: processing WorkGenerationalId(workSpecId=ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a, generation=0)
+12-30 01:11:14.822  7804  8028 D WM-Processor: Work WorkGenerationalId(workSpecId=ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a, generation=0) is already enqueued for processing
+12-30 01:11:14.830  7804  7804 D WM-WorkerWrapper: Starting work for com.android.providers.media.MediaServiceV2
+12-30 01:11:14.832  7804 27050 I MediaServiceV2: Work initiated for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:11:14.848  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.853  7804 27050 D GainmapUtils: PNG: Reached IEND chunk. No Gainmap found.
+12-30 01:11:14.865  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.872  7804 27050 I MediaServiceV2: Work ended for action [ android.intent.action.MEDIA_SCANNER_SCAN_FILE ]
+12-30 01:11:14.876  7804  8312 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a, class=com.android.providers.media.MediaServiceV2, tags={ com.android.providers.media.MediaServiceV2 } ]
+12-30 01:11:14.879  6587  6587 I adbd    : adbd service requested 'sync:'
+12-30 01:11:14.882  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.885  7804  7804 D WM-Processor: Processor ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a executed; reschedule = false
+12-30 01:11:14.885  7804  7804 D WM-SystemJobService: ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a executed on JobScheduler
+12-30 01:11:14.913  7804  8312 D WM-GreedyScheduler: Cancelling work ID ff9128a8-0e75-4d3e-a67f-ae39cdf0c32a
+12-30 01:11:14.914  5501 11672 D MotionRecognitionService: values = 50.0
+12-30 01:11:14.914  5501 11672 D MotionRecognitionService: onReceive lux: 50.0  action: 
+12-30 01:11:14.914  5501 11672 D MotionRecognitionService: Inject brightness form Cam 50.0
+12-30 01:11:14.914  5501 11672 D MotionRecognitionService: Inject calibrated lux
+12-30 01:11:14.915  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.916  5091  5091 I SensorsHub: AutoBrightnessSensor::injectSensorData: camLux 50
+12-30 01:11:14.928  7804  8312 D WM-GreedyScheduler: Ignoring {WorkSpec: 1bcfdb8d-d199-42d0-ac33-69334c2840a8}. Requires device idle.
+12-30 01:11:14.932  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.942  7804  8312 D WM-SystemJobScheduler: Scheduling work ID fe236979-7eff-4dda-8440-cc9987db281c (com.android.providers.media.photopicker.sync.ProactiveSyncWorker), Job ID 3096
+12-30 01:11:14.943 26908 27031 I SCS@AiSearch user 0: (BaseCollector::GALLERY) doesDataKeepChanging: postpone count: 0 - source count: very first = 987, previous = 987, current = 987
+12-30 01:11:14.943 26908 27031 I SCS@AiSearch user 0: (BaseCollector::GALLERY) [pool-12-thread-1] entering in collectChanges():  
+12-30 01:11:14.952  5501  7950 V SamsungAlarmManager: setLocked to kernel - W:448198508 / NW:447693537, now=447658994
+12-30 01:11:14.952  5501  7950 D SamsungAlarmManager: setInexact (T:3/F:0/AC:false) 20261230T011140 now=447658994 - CU:1000/CP:5501/L:a28158d:*job.delay*
+12-30 01:11:14.952  5501  7950 V SamsungAlarmManager: setLocked to kernel - W:448198508 / NW:447693537, now=447658994
+12-30 01:11:14.954  7804  8312 D WM-GreedyScheduler: Ignoring {WorkSpec: 1bcfdb8d-d199-42d0-ac33-69334c2840a8}. Requires device idle.
+12-30 01:11:14.965  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER
+12-30 01:11:14.967  6587  6587 I adbd    : adbd service requested 'shell,v2,TERM=dumb:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-t' '200''
+12-30 01:11:14.981  5120  5120 E SurfaceFlinger: Attempt to update InputPolicyFlags without permission ACCESS_SURFACE_FLINGER

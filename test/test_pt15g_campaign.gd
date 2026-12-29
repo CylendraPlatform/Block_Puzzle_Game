@@ -67,20 +67,20 @@ func _init() -> void:
 				ok = false
 	print("  PASS  Blocked-spawn waiting + undo queue preservation OK")
 
-	# 4. Axis-lock enforcement across engine & legal_actions (a86 y4=h, g1=v)
-	var a86: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://levels_v2/pt15g/a86.json"))
-	var s86 := PuzzleState.from_definition(a86)
-	var rej_v := PuzzleEngine.transition(s86, PuzzleAction.move("y4", "down", Vector2i(4, 3)), a86)
+	# 4. Axis-lock enforcement across engine & legal_actions (a88 g2=h, b3=v)
+	var a88: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://levels_v2/pt15g/a88.json"))
+	var s88 := PuzzleState.from_definition(a88)
+	var rej_v := PuzzleEngine.transition(s88, PuzzleAction.move("g2", "up", Vector2i(1, 3)), a88)
 	if bool(rej_v["ok"]):
-		printerr("FAIL a86: horizontal-only y4 allowed vertical move")
+		printerr("FAIL a88: horizontal-only g2 allowed vertical move")
 		ok = false
-	for la in PuzzleEngine.legal_actions(a86, s86, "y4"):
+	for la in PuzzleEngine.legal_actions(a88, s88, "g2"):
 		if la.direction in ["up", "down"]:
-			printerr("FAIL a86: legal_actions returned vertical move for horizontal-only y4")
+			printerr("FAIL a88: legal_actions returned vertical move for horizontal-only g2")
 			ok = false
-	var rej_h := PuzzleEngine.transition(s86, PuzzleAction.move("g1", "right", Vector2i(2, 0)), a86)
+	var rej_h := PuzzleEngine.transition(s88, PuzzleAction.move("b3", "left", Vector2i(3, 5)), a88)
 	if bool(rej_h["ok"]):
-		printerr("FAIL a86: vertical-only g1 allowed horizontal move")
+		printerr("FAIL a88: vertical-only b3 allowed horizontal move")
 		ok = false
 	print("  PASS  Axis-lock enforcement OK")
 

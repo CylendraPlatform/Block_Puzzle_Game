@@ -114,7 +114,7 @@
           0
         ]
       ],
-      "color": "green"
+      "color": "blue"
     },
     {
       "id": "g5",
@@ -187,7 +187,7 @@
           0
         ]
       ],
-      "color": "blue"
+      "color": "green"
     },
     {
       "id": "b4",
@@ -608,6 +608,6 @@
   ],
   "blockers": [],
   "authored_metrics": {
-    "par": 48
+    "par": 63
   }
 }

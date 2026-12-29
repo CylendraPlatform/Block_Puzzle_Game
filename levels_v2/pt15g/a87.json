@@ -95,8 +95,7 @@
           1
         ]
       ],
-      "color": "blue",
-      "axis": "h"
+      "color": "yellow"
     },
     {
       "id": "b4",
@@ -227,8 +226,7 @@
           0
         ]
       ],
-      "color": "yellow",
-      "axis": "v"
+      "color": "blue"
     },
     {
       "id": "y2",
@@ -544,6 +542,6 @@
   "triggers": [],
   "blockers": [],
   "authored_metrics": {
-    "par": 51
+    "par": 55
   }
 }

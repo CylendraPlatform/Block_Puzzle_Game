@@ -73,8 +73,7 @@
           0
         ]
       ],
-      "color": "red",
-      "axis": "v"
+      "color": "red"
     },
     {
       "id": "r3",
@@ -128,7 +127,7 @@
           0
         ]
       ],
-      "color": "red"
+      "color": "yellow"
     },
     {
       "id": "y1",
@@ -146,8 +145,7 @@
           1
         ]
       ],
-      "color": "yellow",
-      "axis": "h"
+      "color": "yellow"
     },
     {
       "id": "y2",
@@ -202,7 +200,7 @@
           0
         ]
       ],
-      "color": "yellow"
+      "color": "red"
     },
     {
       "id": "y5",
@@ -220,8 +218,7 @@
           1
         ]
       ],
-      "color": "yellow",
-      "axis": "h"
+      "color": "yellow"
     },
     {
       "id": "g1",
@@ -416,9 +413,9 @@
   "gates": [
     {
       "id": "g_red",
-      "side": "top",
-      "lo": 2,
-      "hi": 5,
+      "side": "right",
+      "lo": 1,
+      "hi": 3,
       "accept": [
         "red"
       ],
@@ -426,9 +423,9 @@
     },
     {
       "id": "g_yellow",
-      "side": "right",
-      "lo": 1,
-      "hi": 3,
+      "side": "top",
+      "lo": 2,
+      "hi": 5,
       "accept": [
         "yellow"
       ],
@@ -533,6 +530,6 @@
   ],
   "blockers": [],
   "authored_metrics": {
-    "par": 35
+    "par": 48
   }
 }
