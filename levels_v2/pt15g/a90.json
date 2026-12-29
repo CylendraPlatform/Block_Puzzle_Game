@@ -1,0 +1,613 @@
+{
+  "schema_version": 2,
+  "id": "a90",
+  "name": "Grand Crucible",
+  "chapter": 12,
+  "board": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        5,
+        4
+      ]
+    ]
+  },
+  "rules": {
+    "rotation": false,
+    "timer_seconds": null
+  },
+  "pieces": [
+    {
+      "id": "g1",
+      "pos": [
+        5,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g2",
+      "pos": [
+        6,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green",
+      "axis": "h"
+    },
+    {
+      "id": "g3",
+      "pos": [
+        7,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g4",
+      "pos": [
+        4,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g5",
+      "pos": [
+        6,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b1",
+      "pos": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue",
+      "axis": "v"
+    },
+    {
+      "id": "b2",
+      "pos": [
+        0,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b3",
+      "pos": [
+        1,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b4",
+      "pos": [
+        3,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "b5",
+      "pos": [
+        1,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "r1",
+      "pos": [
+        2,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red",
+      "axis": "h"
+    },
+    {
+      "id": "r2",
+      "pos": [
+        0,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red",
+      "axis": "h"
+    },
+    {
+      "id": "r3",
+      "pos": [
+        1,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r4",
+      "pos": [
+        2,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "r5",
+      "pos": [
+        1,
+        7
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "y1",
+      "pos": [
+        4,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow",
+      "axis": "v"
+    },
+    {
+      "id": "y2",
+      "pos": [
+        5,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y3",
+      "pos": [
+        4,
+        7
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "y4",
+      "pos": [
+        7,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "r6",
+      "pos": [
+        3,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red"
+    }
+  ],
+  "spawners": [
+    {
+      "id": "sp1",
+      "pos": [
+        5,
+        2
+      ],
+      "queue": [
+        {
+          "id": "sp1_1",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "color": "blue"
+        },
+        {
+          "id": "sp1_2",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "sp2",
+      "pos": [
+        2,
+        5
+      ],
+      "queue": [
+        {
+          "id": "sp2_1",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "red"
+        },
+        {
+          "id": "sp2_2",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "color": "yellow"
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "g_green",
+      "side": "right",
+      "lo": 1,
+      "hi": 3,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_blue",
+      "side": "top",
+      "lo": 1,
+      "hi": 3,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "green",
+        "count": 5
+      }
+    },
+    {
+      "id": "g_red",
+      "side": "left",
+      "lo": 4,
+      "hi": 6,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "blue",
+        "count": 6
+      }
+    },
+    {
+      "id": "g_yellow",
+      "side": "bottom",
+      "lo": 4,
+      "hi": 6,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "red",
+        "count": 7
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tr_b4",
+      "when": {
+        "event": "color_exits_at_least",
+        "color": "green",
+        "count": 5
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "b4"
+      }
+    },
+    {
+      "id": "tr_r4",
+      "when": {
+        "all": [
+          {
+            "event": "color_exits_at_least",
+            "color": "green",
+            "count": 5
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "blue",
+            "count": 6
+          }
+        ]
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "r4"
+      }
+    },
+    {
+      "id": "tr_y3",
+      "when": {
+        "all": [
+          {
+            "event": "color_exits_at_least",
+            "color": "green",
+            "count": 5
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "blue",
+            "count": 6
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "red",
+            "count": 7
+          }
+        ]
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "y3"
+      }
+    }
+  ],
+  "blockers": [],
+  "authored_metrics": {
+    "par": 48
+  }
+}
