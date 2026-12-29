@@ -1,0 +1,4408 @@
+﻿
+SUITE=res://test/test_pt15e_campaign.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  PASS  Blocked-spawn waiting + undo queue preservation OK
+  PASS  Axis-lock enforcement OK
+  PASS  a76: spawns=2 reveals=0 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a77: spawns=2 reveals=1 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a78: spawns=3 reveals=1 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a79: spawns=3 reveals=2 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a80: spawns=5 reveals=2 solver_400={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+SUITE=res://test/test_pt15d_campaign.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt15d_campaign ==
+  PASS  Default gameplay/pt15d_review_enabled is false
+  PASS  Production default chapters = 3 (got 3)
+  PASS  CampaignMap exposes 9 worlds (got 9)
+  PASS  CampaignMap exposes 75 levels total (got 75)
+  PASS  World 9 locked before completing a70
+  PASS  a71 locked before completing a70
+  PASS  a71 still locked after a69 (requires a70)
+  PASS  World 9 unlocks after completing a70
+  PASS  a71 unlocks after completing a70
+  PASS  a72 stays locked until a71 completed
+  PASS  CampaignMap _on_level_pressed(a71) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a72) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a73) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a74) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a75) routes to GameScreen
+  PASS  a71 opens cleanly
+  PASS  a71 starts with exactly 1 open gate (g_red)
+  PASS  a71 Hint READY at step 0
+  PASS  a71 step 0 legal
+  PASS  a71 Hint READY at step 1
+  PASS  a71 step 1 legal
+  PASS  a71 Hint READY at step 2
+  PASS  a71 step 2 legal
+  PASS  a71 Hint READY at step 3
+  PASS  a71 step 3 legal
+  PASS  a71 Hint READY at step 4
+  PASS  a71 step 4 legal
+  PASS  a71 Hint READY at step 5
+  PASS  a71 step 5 legal
+  PASS  a71 Hint READY at step 6
+  PASS  a71 Hint never suggests locked gate (g_red)
+  PASS  a71 step 6 legal
+  PASS  a71 partial red (1/4) keeps g_blue locked
+  PASS  a71 Hint READY at step 7
+  PASS  a71 step 7 legal
+  PASS  a71 Hint READY at step 8
+  PASS  a71 step 8 legal
+  PASS  a71 Hint READY at step 9
+  PASS  a71 Hint never suggests locked gate (g_red)
+  PASS  a71 step 9 legal
+  PASS  a71 partial red (2/4) keeps g_blue locked
+  PASS  a71 Hint READY at step 10
+  PASS  a71 step 10 legal
+  PASS  a71 Hint READY at step 11
+  PASS  a71 step 11 legal
+  PASS  a71 Hint READY at step 12
+  PASS  a71 step 12 legal
+  PASS  a71 Hint READY at step 13
+  PASS  a71 step 13 legal
+  PASS  a71 Hint READY at step 14
+  PASS  a71 step 14 legal
+  PASS  a71 Hint READY at step 15
+  PASS  a71 step 15 legal
+  PASS  a71 Hint READY at step 16
+  PASS  a71 step 16 legal
+  PASS  a71 Hint READY at step 17
+  PASS  a71 step 17 legal
+  PASS  a71 Hint READY at step 18
+  PASS  a71 step 18 legal
+  PASS  a71 Hint READY at step 19
+  PASS  a71 Hint never suggests locked gate (g_red)
+  PASS  a71 step 19 legal
+  PASS  a71 partial red (3/4) keeps g_blue locked
+  PASS  a71 Hint READY at step 20
+  PASS  a71 step 20 legal
+  PASS  a71 Hint READY at step 21
+  PASS  a71 step 21 legal
+  PASS  a71 Hint READY at step 22
+  PASS  a71 step 22 legal
+  PASS  a71 Hint READY at step 23
+  PASS  a71 step 23 legal
+  PASS  a71 Hint READY at step 24
+  PASS  a71 step 24 legal
+  PASS  a71 Hint READY at step 25
+  PASS  a71 step 25 legal
+  PASS  a71 Hint READY at step 26
+  PASS  a71 step 26 legal
+  PASS  a71 Hint READY at step 27
+  PASS  a71 Hint never suggests locked gate (g_red)
+  PASS  a71 step 27 legal
+  PASS  a71 full red (4/4) unlocks g_blue
+  PASS  a71 Undo re-locks g_blue
+  PASS  a71 re-apply unlocks g_blue
+  PASS  a71 Hint READY at step 28
+  PASS  a71 step 28 legal
+  PASS  a71 Hint READY at step 29
+  PASS  a71 step 29 legal
+  PASS  a71 Hint READY at step 30
+  PASS  a71 step 30 legal
+  PASS  a71 Hint READY at step 31
+  PASS  a71 step 31 legal
+  PASS  a71 Hint READY at step 32
+  PASS  a71 step 32 legal
+  PASS  a71 Hint READY at step 33
+  PASS  a71 step 33 legal
+  PASS  a71 Hint READY at step 34
+  PASS  a71 step 34 legal
+  PASS  a71 Hint READY at step 35
+  PASS  a71 step 35 legal
+  PASS  a71 Hint READY at step 36
+  PASS  a71 step 36 legal
+  PASS  a71 Hint READY at step 37
+  PASS  a71 step 37 legal
+  PASS  a71 Hint READY at step 38
+  PASS  a71 step 38 legal
+  PASS  a71 Hint READY at step 39
+  PASS  a71 step 39 legal
+  PASS  a71 Hint READY at step 40
+  PASS  a71 step 40 legal
+  PASS  a71 Hint READY at step 41
+  PASS  a71 step 41 legal
+  PASS  a71 Hint READY at step 42
+  PASS  a71 step 42 legal
+  PASS  a71 Hint READY at step 43
+  PASS  a71 step 43 legal
+  PASS  a71 Hint READY at step 44
+  PASS  a71 step 44 legal
+  PASS  a71 Hint READY at step 45
+  PASS  a71 step 45 legal
+  PASS  a71 Hint READY at step 46
+  PASS  a71 step 46 legal
+  PASS  a71 Hint READY at step 47
+  PASS  a71 step 47 legal
+  PASS  a71 Hint READY at step 48
+  PASS  a71 step 48 legal
+  PASS  a71 Hint READY at step 49
+  PASS  a71 step 49 legal
+  PASS  a71 Hint READY at step 50
+  PASS  a71 step 50 legal
+  PASS  a71 Hint READY at step 51
+  PASS  a71 step 51 legal
+  PASS  a71 Hint READY at step 52
+  PASS  a71 step 52 legal
+  PASS  a71 Hint READY at step 53
+  PASS  a71 step 53 legal
+  PASS  a71 Hint READY at step 54
+  PASS  a71 step 54 legal
+  PASS  a71 Hint READY at step 55
+  PASS  a71 step 55 legal
+  PASS  a71 Hint READY at step 56
+  PASS  a71 step 56 legal
+  PASS  a71 Hint READY at step 57
+  PASS  a71 step 57 legal
+  PASS  a71 Hint READY at step 58
+  PASS  a71 step 58 legal
+  PASS  a71 Hint READY at step 59
+  PASS  a71 step 59 legal
+  PASS  a71 Hint READY at step 60
+  PASS  a71 step 60 legal
+  PASS  a71 Hint READY at step 61
+  PASS  a71 step 61 legal
+  PASS  a71 Hint READY at step 62
+  PASS  a71 step 62 legal
+  PASS  a71 Hint READY at step 63
+  PASS  a71 Hint never suggests locked gate (g_blue)
+  PASS  a71 step 63 legal
+  PASS  a71 partial blue (1/4) keeps g_green locked
+  PASS  a71 Hint READY at step 64
+  PASS  a71 step 64 legal
+  PASS  a71 Hint READY at step 65
+  PASS  a71 step 65 legal
+  PASS  a71 Hint READY at step 66
+  PASS  a71 step 66 legal
+  PASS  a71 Hint READY at step 67
+  PASS  a71 step 67 legal
+  PASS  a71 Hint READY at step 68
+  PASS  a71 step 68 legal
+  PASS  a71 Hint READY at step 69
+  PASS  a71 step 69 legal
+  PASS  a71 Hint READY at step 70
+  PASS  a71 step 70 legal
+  PASS  a71 Hint READY at step 71
+  PASS  a71 step 71 legal
+  PASS  a71 Hint READY at step 72
+  PASS  a71 step 72 legal
+  PASS  a71 Hint READY at step 73
+  PASS  a71 step 73 legal
+  PASS  a71 Hint READY at step 74
+  PASS  a71 step 74 legal
+  PASS  a71 Hint READY at step 75
+  PASS  a71 step 75 legal
+  PASS  a71 Hint READY at step 76
+  PASS  a71 step 76 legal
+  PASS  a71 Hint READY at step 77
+  PASS  a71 step 77 legal
+  PASS  a71 Hint READY at step 78
+  PASS  a71 step 78 legal
+  PASS  a71 Hint READY at step 79
+  PASS  a71 step 79 legal
+  PASS  a71 Hint READY at step 80
+  PASS  a71 Hint never suggests locked gate (g_blue)
+  PASS  a71 step 80 legal
+  PASS  a71 partial blue (2/4) keeps g_green locked
+  PASS  a71 Hint READY at step 81
+  PASS  a71 step 81 legal
+  PASS  a71 Hint READY at step 82
+  PASS  a71 step 82 legal
+  PASS  a71 Hint READY at step 83
+  PASS  a71 step 83 legal
+  PASS  a71 Hint READY at step 84
+  PASS  a71 step 84 legal
+  PASS  a71 Hint READY at step 85
+  PASS  a71 step 85 legal
+  PASS  a71 Hint READY at step 86
+  PASS  a71 step 86 legal
+  PASS  a71 Hint READY at step 87
+  PASS  a71 step 87 legal
+  PASS  a71 Hint READY at step 88
+  PASS  a71 step 88 legal
+  PASS  a71 Hint READY at step 89
+  PASS  a71 Hint never suggests locked gate (g_blue)
+  PASS  a71 step 89 legal
+  PASS  a71 partial blue (3/4) keeps g_green locked
+  PASS  a71 Hint READY at step 90
+  PASS  a71 step 90 legal
+  PASS  a71 Hint READY at step 91
+  PASS  a71 step 91 legal
+  PASS  a71 Hint READY at step 92
+  PASS  a71 step 92 legal
+  PASS  a71 Hint READY at step 93
+  PASS  a71 step 93 legal
+  PASS  a71 Hint READY at step 94
+  PASS  a71 step 94 legal
+  PASS  a71 Hint READY at step 95
+  PASS  a71 step 95 legal
+  PASS  a71 Hint READY at step 96
+  PASS  a71 step 96 legal
+  PASS  a71 Hint READY at step 97
+  PASS  a71 step 97 legal
+  PASS  a71 Hint READY at step 98
+  PASS  a71 Hint never suggests locked gate (g_blue)
+  PASS  a71 step 98 legal
+  PASS  a71 full blue (4/4) unlocks g_green
+  PASS  a71 Hint READY at step 99
+  PASS  a71 step 99 legal
+  PASS  a71 Hint READY at step 100
+  PASS  a71 step 100 legal
+  PASS  a71 Hint READY at step 101
+  PASS  a71 step 101 legal
+  PASS  a71 Hint READY at step 102
+  PASS  a71 step 102 legal
+  PASS  a71 Hint READY at step 103
+  PASS  a71 step 103 legal
+  PASS  a71 Hint READY at step 104
+  PASS  a71 step 104 legal
+  PASS  a71 Hint READY at step 105
+  PASS  a71 step 105 legal
+  PASS  a71 Hint READY at step 106
+  PASS  a71 step 106 legal
+  PASS  a71 Hint READY at step 107
+  PASS  a71 step 107 legal
+  PASS  a71 Hint READY at step 108
+  PASS  a71 step 108 legal
+  PASS  a71 Hint READY at step 109
+  PASS  a71 step 109 legal
+  PASS  a71 Hint READY at step 110
+  PASS  a71 step 110 legal
+  PASS  a71 Hint READY at step 111
+  PASS  a71 step 111 legal
+  PASS  a71 Hint READY at step 112
+  PASS  a71 Hint never suggests locked gate (g_green)
+  PASS  a71 step 112 legal
+  PASS  a71 partial green (1/3) keeps g_yellow locked
+  PASS  a71 Hint READY at step 113
+  PASS  a71 step 113 legal
+  PASS  a71 Hint READY at step 114
+  PASS  a71 step 114 legal
+  PASS  a71 Hint READY at step 115
+  PASS  a71 step 115 legal
+  PASS  a71 Hint READY at step 116
+  PASS  a71 step 116 legal
+  PASS  a71 Hint READY at step 117
+  PASS  a71 step 117 legal
+  PASS  a71 Hint READY at step 118
+  PASS  a71 step 118 legal
+  PASS  a71 Hint READY at step 119
+  PASS  a71 step 119 legal
+  PASS  a71 Hint READY at step 120
+  PASS  a71 step 120 legal
+  PASS  a71 Hint READY at step 121
+  PASS  a71 Hint never suggests locked gate (g_green)
+  PASS  a71 step 121 legal
+  PASS  a71 partial green (2/3) keeps g_yellow locked
+  PASS  a71 Hint READY at step 122
+  PASS  a71 step 122 legal
+  PASS  a71 Hint READY at step 123
+  PASS  a71 step 123 legal
+  PASS  a71 Hint READY at step 124
+  PASS  a71 step 124 legal
+  PASS  a71 Hint READY at step 125
+  PASS  a71 step 125 legal
+  PASS  a71 Hint READY at step 126
+  PASS  a71 step 126 legal
+  PASS  a71 Hint READY at step 127
+  PASS  a71 step 127 legal
+  PASS  a71 Hint READY at step 128
+  PASS  a71 step 128 legal
+  PASS  a71 Hint READY at step 129
+  PASS  a71 step 129 legal
+  PASS  a71 Hint READY at step 130
+  PASS  a71 step 130 legal
+  PASS  a71 Hint READY at step 131
+  PASS  a71 step 131 legal
+  PASS  a71 Hint READY at step 132
+  PASS  a71 step 132 legal
+  PASS  a71 Hint READY at step 133
+  PASS  a71 Hint never suggests locked gate (g_green)
+  PASS  a71 step 133 legal
+  PASS  a71 full green (3/3) unlocks g_yellow
+  PASS  a71 Hint READY at step 134
+  PASS  a71 step 134 legal
+  PASS  a71 Hint READY at step 135
+  PASS  a71 step 135 legal
+  PASS  a71 Hint READY at step 136
+  PASS  a71 step 136 legal
+  PASS  a71 Hint READY at step 137
+  PASS  a71 step 137 legal
+  PASS  a71 Hint READY at step 138
+  PASS  a71 step 138 legal
+  PASS  a71 Hint READY at step 139
+  PASS  a71 step 139 legal
+  PASS  a71 Hint READY at step 140
+  PASS  a71 step 140 legal
+  PASS  a71 Hint READY at step 141
+  PASS  a71 step 141 legal
+  PASS  a71 Hint READY at step 142
+  PASS  a71 Hint never suggests locked gate (g_yellow)
+  PASS  a71 step 142 legal
+  PASS  a71 Hint READY at step 143
+  PASS  a71 step 143 legal
+  PASS  a71 Hint READY at step 144
+  PASS  a71 Hint never suggests locked gate (g_yellow)
+  PASS  a71 step 144 legal
+  PASS  a71 Hint READY at step 145
+  PASS  a71 step 145 legal
+  PASS  a71 Hint READY at step 146
+  PASS  a71 step 146 legal
+  PASS  a71 Hint READY at step 147
+  PASS  a71 step 147 legal
+  PASS  a71 Hint READY at step 148
+  PASS  a71 step 148 legal
+  PASS  a71 Hint READY at step 149
+  PASS  a71 step 149 legal
+  PASS  a71 Hint READY at step 150
+  PASS  a71 step 150 legal
+  PASS  a71 Hint READY at step 151
+  PASS  a71 step 151 legal
+  PASS  a71 Hint READY at step 152
+  PASS  a71 Hint never suggests locked gate (g_yellow)
+  PASS  a71 step 152 legal
+  PASS  a71 reaches won state
+  PASS  a71 Restart restores initial gates
+  PASS  a72 opens cleanly
+  PASS  a72 starts with exactly 1 open gate (g_blue)
+  PASS  a72 Hint READY at step 0
+  PASS  a72 step 0 legal
+  PASS  a72 Hint READY at step 1
+  PASS  a72 step 1 legal
+  PASS  a72 Hint READY at step 2
+  PASS  a72 step 2 legal
+  PASS  a72 Hint READY at step 3
+  PASS  a72 step 3 legal
+  PASS  a72 Hint READY at step 4
+  PASS  a72 step 4 legal
+  PASS  a72 Hint READY at step 5
+  PASS  a72 step 5 legal
+  PASS  a72 Hint READY at step 6
+  PASS  a72 step 6 legal
+  PASS  a72 Hint READY at step 7
+  PASS  a72 step 7 legal
+  PASS  a72 Hint READY at step 8
+  PASS  a72 step 8 legal
+  PASS  a72 Hint READY at step 9
+  PASS  a72 step 9 legal
+  PASS  a72 Hint READY at step 10
+  PASS  a72 step 10 legal
+  PASS  a72 Hint READY at step 11
+  PASS  a72 step 11 legal
+  PASS  a72 Hint READY at step 12
+  PASS  a72 step 12 legal
+  PASS  a72 Hint READY at step 13
+  PASS  a72 step 13 legal
+  PASS  a72 Hint READY at step 14
+  PASS  a72 step 14 legal
+  PASS  a72 Hint READY at step 15
+  PASS  a72 step 15 legal
+  PASS  a72 Hint READY at step 16
+  PASS  a72 step 16 legal
+  PASS  a72 Hint READY at step 17
+  PASS  a72 step 17 legal
+  PASS  a72 Hint READY at step 18
+  PASS  a72 step 18 legal
+  PASS  a72 Hint READY at step 19
+  PASS  a72 step 19 legal
+  PASS  a72 Hint READY at step 20
+  PASS  a72 step 20 legal
+  PASS  a72 Hint READY at step 21
+  PASS  a72 step 21 legal
+  PASS  a72 Hint READY at step 22
+  PASS  a72 step 22 legal
+  PASS  a72 Hint READY at step 23
+  PASS  a72 step 23 legal
+  PASS  a72 Hint READY at step 24
+  PASS  a72 step 24 legal
+  PASS  a72 Hint READY at step 25
+  PASS  a72 Hint never suggests locked gate (g_blue)
+  PASS  a72 step 25 legal
+  PASS  a72 partial blue (1/4) keeps g_green locked
+  PASS  a72 Hint READY at step 26
+  PASS  a72 step 26 legal
+  PASS  a72 Hint READY at step 27
+  PASS  a72 step 27 legal
+  PASS  a72 Hint READY at step 28
+  PASS  a72 step 28 legal
+  PASS  a72 Hint READY at step 29
+  PASS  a72 step 29 legal
+  PASS  a72 Hint READY at step 30
+  PASS  a72 step 30 legal
+  PASS  a72 Hint READY at step 31
+  PASS  a72 step 31 legal
+  PASS  a72 Hint READY at step 32
+  PASS  a72 step 32 legal
+  PASS  a72 Hint READY at step 33
+  PASS  a72 step 33 legal
+  PASS  a72 Hint READY at step 34
+  PASS  a72 step 34 legal
+  PASS  a72 Hint READY at step 35
+  PASS  a72 step 35 legal
+  PASS  a72 Hint READY at step 36
+  PASS  a72 step 36 legal
+  PASS  a72 Hint READY at step 37
+  PASS  a72 step 37 legal
+  PASS  a72 Hint READY at step 38
+  PASS  a72 Hint never suggests locked gate (g_blue)
+  PASS  a72 step 38 legal
+  PASS  a72 partial blue (2/4) keeps g_green locked
+  PASS  a72 Hint READY at step 39
+  PASS  a72 step 39 legal
+  PASS  a72 Hint READY at step 40
+  PASS  a72 step 40 legal
+  PASS  a72 Hint READY at step 41
+  PASS  a72 step 41 legal
+  PASS  a72 Hint READY at step 42
+  PASS  a72 step 42 legal
+  PASS  a72 Hint READY at step 43
+  PASS  a72 step 43 legal
+  PASS  a72 Hint READY at step 44
+  PASS  a72 step 44 legal
+  PASS  a72 Hint READY at step 45
+  PASS  a72 step 45 legal
+  PASS  a72 Hint READY at step 46
+  PASS  a72 step 46 legal
+  PASS  a72 Hint READY at step 47
+  PASS  a72 step 47 legal
+  PASS  a72 Hint READY at step 48
+  PASS  a72 step 48 legal
+  PASS  a72 Hint READY at step 49
+  PASS  a72 step 49 legal
+  PASS  a72 Hint READY at step 50
+  PASS  a72 step 50 legal
+  PASS  a72 Hint READY at step 51
+  PASS  a72 step 51 legal
+  PASS  a72 Hint READY at step 52
+  PASS  a72 step 52 legal
+  PASS  a72 Hint READY at step 53
+  PASS  a72 step 53 legal
+  PASS  a72 Hint READY at step 54
+  PASS  a72 step 54 legal
+  PASS  a72 Hint READY at step 55
+  PASS  a72 step 55 legal
+  PASS  a72 Hint READY at step 56
+  PASS  a72 step 56 legal
+  PASS  a72 Hint READY at step 57
+  PASS  a72 step 57 legal
+  PASS  a72 Hint READY at step 58
+  PASS  a72 step 58 legal
+  PASS  a72 Hint READY at step 59
+  PASS  a72 step 59 legal
+  PASS  a72 Hint READY at step 60
+  PASS  a72 step 60 legal
+  PASS  a72 Hint READY at step 61
+  PASS  a72 step 61 legal
+  PASS  a72 Hint READY at step 62
+  PASS  a72 step 62 legal
+  PASS  a72 Hint READY at step 63
+  PASS  a72 step 63 legal
+  PASS  a72 Hint READY at step 64
+  PASS  a72 step 64 legal
+  PASS  a72 Hint READY at step 65
+  PASS  a72 Hint never suggests locked gate (g_blue)
+  PASS  a72 step 65 legal
+  PASS  a72 partial blue (3/4) keeps g_green locked
+  PASS  a72 Hint READY at step 66
+  PASS  a72 step 66 legal
+  PASS  a72 Hint READY at step 67
+  PASS  a72 step 67 legal
+  PASS  a72 Hint READY at step 68
+  PASS  a72 step 68 legal
+  PASS  a72 Hint READY at step 69
+  PASS  a72 step 69 legal
+  PASS  a72 Hint READY at step 70
+  PASS  a72 step 70 legal
+  PASS  a72 Hint READY at step 71
+  PASS  a72 Hint never suggests locked gate (g_blue)
+  PASS  a72 step 71 legal
+  PASS  a72 full blue (4/4) unlocks g_green
+  PASS  a72 Undo re-locks g_green
+  PASS  a72 re-apply unlocks g_green
+  PASS  a72 Hint READY at step 72
+  PASS  a72 step 72 legal
+  PASS  a72 Hint READY at step 73
+  PASS  a72 step 73 legal
+  PASS  a72 Hint READY at step 74
+  PASS  a72 step 74 legal
+  PASS  a72 Hint READY at step 75
+  PASS  a72 step 75 legal
+  PASS  a72 Hint READY at step 76
+  PASS  a72 step 76 legal
+  PASS  a72 Hint READY at step 77
+  PASS  a72 step 77 legal
+  PASS  a72 Hint READY at step 78
+  PASS  a72 step 78 legal
+  PASS  a72 Hint READY at step 79
+  PASS  a72 step 79 legal
+  PASS  a72 Hint READY at step 80
+  PASS  a72 step 80 legal
+  PASS  a72 Hint READY at step 81
+  PASS  a72 step 81 legal
+  PASS  a72 Hint READY at step 82
+  PASS  a72 step 82 legal
+  PASS  a72 Hint READY at step 83
+  PASS  a72 step 83 legal
+  PASS  a72 Hint READY at step 84
+  PASS  a72 step 84 legal
+  PASS  a72 Hint READY at step 85
+  PASS  a72 step 85 legal
+  PASS  a72 Hint READY at step 86
+  PASS  a72 Hint never suggests locked gate (g_green)
+  PASS  a72 step 86 legal
+  PASS  a72 partial green (1/4) keeps g_yellow locked
+  PASS  a72 Hint READY at step 87
+  PASS  a72 step 87 legal
+  PASS  a72 Hint READY at step 88
+  PASS  a72 step 88 legal
+  PASS  a72 Hint READY at step 89
+  PASS  a72 step 89 legal
+  PASS  a72 Hint READY at step 90
+  PASS  a72 step 90 legal
+  PASS  a72 Hint READY at step 91
+  PASS  a72 step 91 legal
+  PASS  a72 Hint READY at step 92
+  PASS  a72 step 92 legal
+  PASS  a72 Hint READY at step 93
+  PASS  a72 step 93 legal
+  PASS  a72 Hint READY at step 94
+  PASS  a72 Hint never suggests locked gate (g_green)
+  PASS  a72 step 94 legal
+  PASS  a72 partial green (2/4) keeps g_yellow locked
+  PASS  a72 Hint READY at step 95
+  PASS  a72 step 95 legal
+  PASS  a72 Hint READY at step 96
+  PASS  a72 step 96 legal
+  PASS  a72 Hint READY at step 97
+  PASS  a72 step 97 legal
+  PASS  a72 Hint READY at step 98
+  PASS  a72 step 98 legal
+  PASS  a72 Hint READY at step 99
+  PASS  a72 step 99 legal
+  PASS  a72 Hint READY at step 100
+  PASS  a72 step 100 legal
+  PASS  a72 Hint READY at step 101
+  PASS  a72 step 101 legal
+  PASS  a72 Hint READY at step 102
+  PASS  a72 step 102 legal
+  PASS  a72 Hint READY at step 103
+  PASS  a72 step 103 legal
+  PASS  a72 Hint READY at step 104
+  PASS  a72 step 104 legal
+  PASS  a72 Hint READY at step 105
+  PASS  a72 step 105 legal
+  PASS  a72 Hint READY at step 106
+  PASS  a72 Hint never suggests locked gate (g_green)
+  PASS  a72 step 106 legal
+  PASS  a72 partial green (3/4) keeps g_yellow locked
+  PASS  a72 Hint READY at step 107
+  PASS  a72 step 107 legal
+  PASS  a72 Hint READY at step 108
+  PASS  a72 step 108 legal
+  PASS  a72 Hint READY at step 109
+  PASS  a72 step 109 legal
+  PASS  a72 Hint READY at step 110
+  PASS  a72 step 110 legal
+  PASS  a72 Hint READY at step 111
+  PASS  a72 step 111 legal
+  PASS  a72 Hint READY at step 112
+  PASS  a72 step 112 legal
+  PASS  a72 Hint READY at step 113
+  PASS  a72 step 113 legal
+  PASS  a72 Hint READY at step 114
+  PASS  a72 step 114 legal
+  PASS  a72 Hint READY at step 115
+  PASS  a72 step 115 legal
+  PASS  a72 Hint READY at step 116
+  PASS  a72 Hint never suggests locked gate (g_green)
+  PASS  a72 step 116 legal
+  PASS  a72 full green (4/4) unlocks g_yellow
+  PASS  a72 Hint READY at step 117
+  PASS  a72 step 117 legal
+  PASS  a72 Hint READY at step 118
+  PASS  a72 step 118 legal
+  PASS  a72 Hint READY at step 119
+  PASS  a72 step 119 legal
+  PASS  a72 Hint READY at step 120
+  PASS  a72 step 120 legal
+  PASS  a72 Hint READY at step 121
+  PASS  a72 step 121 legal
+  PASS  a72 Hint READY at step 122
+  PASS  a72 step 122 legal
+  PASS  a72 Hint READY at step 123
+  PASS  a72 step 123 legal
+  PASS  a72 Hint READY at step 124
+  PASS  a72 step 124 legal
+  PASS  a72 Hint READY at step 125
+  PASS  a72 step 125 legal
+  PASS  a72 Hint READY at step 126
+  PASS  a72 step 126 legal
+  PASS  a72 Hint READY at step 127
+  PASS  a72 step 127 legal
+  PASS  a72 Hint READY at step 128
+  PASS  a72 step 128 legal
+  PASS  a72 Hint READY at step 129
+  PASS  a72 step 129 legal
+  PASS  a72 Hint READY at step 130
+  PASS  a72 Hint never suggests locked gate (g_yellow)
+  PASS  a72 step 130 legal
+  PASS  a72 partial yellow (1/5) keeps g_red locked
+  PASS  a72 Hint READY at step 131
+  PASS  a72 step 131 legal
+  PASS  a72 Hint READY at step 132
+  PASS  a72 step 132 legal
+  PASS  a72 Hint READY at step 133
+  PASS  a72 step 133 legal
+  PASS  a72 Hint READY at step 134
+  PASS  a72 step 134 legal
+  PASS  a72 Hint READY at step 135
+  PASS  a72 step 135 legal
+  PASS  a72 Hint READY at step 136
+  PASS  a72 step 136 legal
+  PASS  a72 Hint READY at step 137
+  PASS  a72 step 137 legal
+  PASS  a72 Hint READY at step 138
+  PASS  a72 step 138 legal
+  PASS  a72 Hint READY at step 139
+  PASS  a72 Hint never suggests locked gate (g_yellow)
+  PASS  a72 step 139 legal
+  PASS  a72 partial yellow (2/5) keeps g_red locked
+  PASS  a72 Hint READY at step 140
+  PASS  a72 step 140 legal
+  PASS  a72 Hint READY at step 141
+  PASS  a72 step 141 legal
+  PASS  a72 Hint READY at step 142
+  PASS  a72 step 142 legal
+  PASS  a72 Hint READY at step 143
+  PASS  a72 step 143 legal
+  PASS  a72 Hint READY at step 144
+  PASS  a72 step 144 legal
+  PASS  a72 Hint READY at step 145
+  PASS  a72 step 145 legal
+  PASS  a72 Hint READY at step 146
+  PASS  a72 step 146 legal
+  PASS  a72 Hint READY at step 147
+  PASS  a72 step 147 legal
+  PASS  a72 Hint READY at step 148
+  PASS  a72 step 148 legal
+  PASS  a72 Hint READY at step 149
+  PASS  a72 step 149 legal
+  PASS  a72 Hint READY at step 150
+  PASS  a72 step 150 legal
+  PASS  a72 Hint READY at step 151
+  PASS  a72 step 151 legal
+  PASS  a72 Hint READY at step 152
+  PASS  a72 step 152 legal
+  PASS  a72 Hint READY at step 153
+  PASS  a72 step 153 legal
+  PASS  a72 Hint READY at step 154
+  PASS  a72 step 154 legal
+  PASS  a72 Hint READY at step 155
+  PASS  a72 step 155 legal
+  PASS  a72 Hint READY at step 156
+  PASS  a72 step 156 legal
+  PASS  a72 Hint READY at step 157
+  PASS  a72 step 157 legal
+  PASS  a72 Hint READY at step 158
+  PASS  a72 step 158 legal
+  PASS  a72 Hint READY at step 159
+  PASS  a72 step 159 legal
+  PASS  a72 Hint READY at step 160
+  PASS  a72 step 160 legal
+  PASS  a72 Hint READY at step 161
+  PASS  a72 step 161 legal
+  PASS  a72 Hint READY at step 162
+  PASS  a72 step 162 legal
+  PASS  a72 Hint READY at step 163
+  PASS  a72 Hint never suggests locked gate (g_yellow)
+  PASS  a72 step 163 legal
+  PASS  a72 partial yellow (3/5) keeps g_red locked
+  PASS  a72 Hint READY at step 164
+  PASS  a72 step 164 legal
+  PASS  a72 Hint READY at step 165
+  PASS  a72 step 165 legal
+  PASS  a72 Hint READY at step 166
+  PASS  a72 step 166 legal
+  PASS  a72 Hint READY at step 167
+  PASS  a72 Hint never suggests locked gate (g_yellow)
+  PASS  a72 step 167 legal
+  PASS  a72 partial yellow (4/5) keeps g_red locked
+  PASS  a72 Hint READY at step 168
+  PASS  a72 step 168 legal
+  PASS  a72 Hint READY at step 169
+  PASS  a72 step 169 legal
+  PASS  a72 Hint READY at step 170
+  PASS  a72 step 170 legal
+  PASS  a72 Hint READY at step 171
+  PASS  a72 step 171 legal
+  PASS  a72 Hint READY at step 172
+  PASS  a72 step 172 legal
+  PASS  a72 Hint READY at step 173
+  PASS  a72 step 173 legal
+  PASS  a72 Hint READY at step 174
+  PASS  a72 step 174 legal
+  PASS  a72 Hint READY at step 175
+  PASS  a72 Hint never suggests locked gate (g_yellow)
+  PASS  a72 step 175 legal
+  PASS  a72 full yellow (5/5) unlocks g_red
+  PASS  a72 Hint READY at step 176
+  PASS  a72 step 176 legal
+  PASS  a72 Hint READY at step 177
+  PASS  a72 step 177 legal
+  PASS  a72 Hint READY at step 178
+  PASS  a72 step 178 legal
+  PASS  a72 Hint READY at step 179
+  PASS  a72 step 179 legal
+  PASS  a72 Hint READY at step 180
+  PASS  a72 step 180 legal
+  PASS  a72 Hint READY at step 181
+  PASS  a72 Hint never suggests locked gate (g_red)
+  PASS  a72 step 181 legal
+  PASS  a72 Hint READY at step 182
+  PASS  a72 step 182 legal
+  PASS  a72 Hint READY at step 183
+  PASS  a72 step 183 legal
+  PASS  a72 Hint READY at step 184
+  PASS  a72 step 184 legal
+  PASS  a72 Hint READY at step 185
+  PASS  a72 step 185 legal
+  PASS  a72 Hint READY at step 186
+  PASS  a72 step 186 legal
+  PASS  a72 Hint READY at step 187
+  PASS  a72 step 187 legal
+  PASS  a72 Hint READY at step 188
+  PASS  a72 step 188 legal
+  PASS  a72 Hint READY at step 189
+  PASS  a72 step 189 legal
+  PASS  a72 Hint READY at step 190
+  PASS  a72 Hint never suggests locked gate (g_red)
+  PASS  a72 step 190 legal
+  PASS  a72 Hint READY at step 191
+  PASS  a72 step 191 legal
+  PASS  a72 Hint READY at step 192
+  PASS  a72 step 192 legal
+  PASS  a72 Hint READY at step 193
+  PASS  a72 step 193 legal
+  PASS  a72 Hint READY at step 194
+  PASS  a72 step 194 legal
+  PASS  a72 Hint READY at step 195
+  PASS  a72 step 195 legal
+  PASS  a72 Hint READY at step 196
+  PASS  a72 step 196 legal
+  PASS  a72 Hint READY at step 197
+  PASS  a72 step 197 legal
+  PASS  a72 Hint READY at step 198
+  PASS  a72 step 198 legal
+  PASS  a72 Hint READY at step 199
+  PASS  a72 step 199 legal
+  PASS  a72 Hint READY at step 200
+  PASS  a72 step 200 legal
+  PASS  a72 Hint READY at step 201
+  PASS  a72 Hint never suggests locked gate (g_red)
+  PASS  a72 step 201 legal
+  PASS  a72 Hint READY at step 202
+  PASS  a72 step 202 legal
+  PASS  a72 Hint READY at step 203
+  PASS  a72 step 203 legal
+  PASS  a72 Hint READY at step 204
+  PASS  a72 step 204 legal
+  PASS  a72 Hint READY at step 205
+  PASS  a72 step 205 legal
+  PASS  a72 Hint READY at step 206
+  PASS  a72 step 206 legal
+  PASS  a72 Hint READY at step 207
+  PASS  a72 step 207 legal
+  PASS  a72 Hint READY at step 208
+  PASS  a72 step 208 legal
+  PASS  a72 Hint READY at step 209
+  PASS  a72 step 209 legal
+  PASS  a72 Hint READY at step 210
+  PASS  a72 Hint never suggests locked gate (g_red)
+  PASS  a72 step 210 legal
+  PASS  a72 Hint READY at step 211
+  PASS  a72 step 211 legal
+  PASS  a72 Hint READY at step 212
+  PASS  a72 step 212 legal
+  PASS  a72 Hint READY at step 213
+  PASS  a72 step 213 legal
+  PASS  a72 Hint READY at step 214
+  PASS  a72 step 214 legal
+  PASS  a72 Hint READY at step 215
+  PASS  a72 step 215 legal
+  PASS  a72 Hint READY at step 216
+  PASS  a72 step 216 legal
+  PASS  a72 Hint READY at step 217
+  PASS  a72 Hint never suggests locked gate (g_red)
+  PASS  a72 step 217 legal
+  PASS  a72 reaches won state
+  PASS  a72 Restart restores initial gates
+  PASS  a73 opens cleanly
+  PASS  a73 starts with exactly 1 open gate (g_green)
+  PASS  a73 Hint READY at step 0
+  PASS  a73 step 0 legal
+  PASS  a73 Hint READY at step 1
+  PASS  a73 step 1 legal
+  PASS  a73 Hint READY at step 2
+  PASS  a73 step 2 legal
+  PASS  a73 Hint READY at step 3
+  PASS  a73 step 3 legal
+  PASS  a73 Hint READY at step 4
+  PASS  a73 step 4 legal
+  PASS  a73 Hint READY at step 5
+  PASS  a73 step 5 legal
+  PASS  a73 Hint READY at step 6
+  PASS  a73 step 6 legal
+  PASS  a73 Hint READY at step 7
+  PASS  a73 step 7 legal
+  PASS  a73 Hint READY at step 8
+  PASS  a73 step 8 legal
+  PASS  a73 Hint READY at step 9
+  PASS  a73 step 9 legal
+  PASS  a73 Hint READY at step 10
+  PASS  a73 step 10 legal
+  PASS  a73 Hint READY at step 11
+  PASS  a73 step 11 legal
+  PASS  a73 Hint READY at step 12
+  PASS  a73 step 12 legal
+  PASS  a73 Hint READY at step 13
+  PASS  a73 step 13 legal
+  PASS  a73 Hint READY at step 14
+  PASS  a73 step 14 legal
+  PASS  a73 Hint READY at step 15
+  PASS  a73 step 15 legal
+  PASS  a73 Hint READY at step 16
+  PASS  a73 step 16 legal
+  PASS  a73 Hint READY at step 17
+  PASS  a73 step 17 legal
+  PASS  a73 Hint READY at step 18
+  PASS  a73 step 18 legal
+  PASS  a73 Hint READY at step 19
+  PASS  a73 step 19 legal
+  PASS  a73 Hint READY at step 20
+  PASS  a73 step 20 legal
+  PASS  a73 Hint READY at step 21
+  PASS  a73 step 21 legal
+  PASS  a73 Hint READY at step 22
+  PASS  a73 step 22 legal
+  PASS  a73 Hint READY at step 23
+  PASS  a73 step 23 legal
+  PASS  a73 Hint READY at step 24
+  PASS  a73 step 24 legal
+  PASS  a73 Hint READY at step 25
+  PASS  a73 step 25 legal
+  PASS  a73 Hint READY at step 26
+  PASS  a73 step 26 legal
+  PASS  a73 Hint READY at step 27
+  PASS  a73 step 27 legal
+  PASS  a73 Hint READY at step 28
+  PASS  a73 step 28 legal
+  PASS  a73 Hint READY at step 29
+  PASS  a73 Hint never suggests locked gate (g_green)
+  PASS  a73 step 29 legal
+  PASS  a73 partial green (1/5) keeps g_red locked
+  PASS  a73 Hint READY at step 30
+  PASS  a73 step 30 legal
+  PASS  a73 Hint READY at step 31
+  PASS  a73 step 31 legal
+  PASS  a73 Hint READY at step 32
+  PASS  a73 step 32 legal
+  PASS  a73 Hint READY at step 33
+  PASS  a73 step 33 legal
+  PASS  a73 Hint READY at step 34
+  PASS  a73 step 34 legal
+  PASS  a73 Hint READY at step 35
+  PASS  a73 step 35 legal
+  PASS  a73 Hint READY at step 36
+  PASS  a73 step 36 legal
+  PASS  a73 Hint READY at step 37
+  PASS  a73 Hint never suggests locked gate (g_green)
+  PASS  a73 step 37 legal
+  PASS  a73 partial green (2/5) keeps g_red locked
+  PASS  a73 Hint READY at step 38
+  PASS  a73 step 38 legal
+  PASS  a73 Hint READY at step 39
+  PASS  a73 step 39 legal
+  PASS  a73 Hint READY at step 40
+  PASS  a73 step 40 legal
+  PASS  a73 Hint READY at step 41
+  PASS  a73 step 41 legal
+  PASS  a73 Hint READY at step 42
+  PASS  a73 step 42 legal
+  PASS  a73 Hint READY at step 43
+  PASS  a73 step 43 legal
+  PASS  a73 Hint READY at step 44
+  PASS  a73 Hint never suggests locked gate (g_green)
+  PASS  a73 step 44 legal
+  PASS  a73 partial green (3/5) keeps g_red locked
+  PASS  a73 Hint READY at step 45
+  PASS  a73 step 45 legal
+  PASS  a73 Hint READY at step 46
+  PASS  a73 step 46 legal
+  PASS  a73 Hint READY at step 47
+  PASS  a73 step 47 legal
+  PASS  a73 Hint READY at step 48
+  PASS  a73 step 48 legal
+  PASS  a73 Hint READY at step 49
+  PASS  a73 step 49 legal
+  PASS  a73 Hint READY at step 50
+  PASS  a73 step 50 legal
+  PASS  a73 Hint READY at step 51
+  PASS  a73 step 51 legal
+  PASS  a73 Hint READY at step 52
+  PASS  a73 step 52 legal
+  PASS  a73 Hint READY at step 53
+  PASS  a73 step 53 legal
+  PASS  a73 Hint READY at step 54
+  PASS  a73 step 54 legal
+  PASS  a73 Hint READY at step 55
+  PASS  a73 step 55 legal
+  PASS  a73 Hint READY at step 56
+  PASS  a73 Hint never suggests locked gate (g_green)
+  PASS  a73 step 56 legal
+  PASS  a73 partial green (4/5) keeps g_red locked
+  PASS  a73 Hint READY at step 57
+  PASS  a73 step 57 legal
+  PASS  a73 Hint READY at step 58
+  PASS  a73 step 58 legal
+  PASS  a73 Hint READY at step 59
+  PASS  a73 step 59 legal
+  PASS  a73 Hint READY at step 60
+  PASS  a73 step 60 legal
+  PASS  a73 Hint READY at step 61
+  PASS  a73 step 61 legal
+  PASS  a73 Hint READY at step 62
+  PASS  a73 step 62 legal
+  PASS  a73 Hint READY at step 63
+  PASS  a73 step 63 legal
+  PASS  a73 Hint READY at step 64
+  PASS  a73 step 64 legal
+  PASS  a73 Hint READY at step 65
+  PASS  a73 step 65 legal
+  PASS  a73 Hint READY at step 66
+  PASS  a73 step 66 legal
+  PASS  a73 Hint READY at step 67
+  PASS  a73 Hint never suggests locked gate (g_green)
+  PASS  a73 step 67 legal
+  PASS  a73 full green (5/5) unlocks g_red
+  PASS  a73 Undo re-locks g_red
+  PASS  a73 re-apply unlocks g_red
+  PASS  a73 Hint READY at step 68
+  PASS  a73 step 68 legal
+  PASS  a73 Hint READY at step 69
+  PASS  a73 step 69 legal
+  PASS  a73 Hint READY at step 70
+  PASS  a73 step 70 legal
+  PASS  a73 Hint READY at step 71
+  PASS  a73 step 71 legal
+  PASS  a73 Hint READY at step 72
+  PASS  a73 step 72 legal
+  PASS  a73 Hint READY at step 73
+  PASS  a73 step 73 legal
+  PASS  a73 Hint READY at step 74
+  PASS  a73 step 74 legal
+  PASS  a73 Hint READY at step 75
+  PASS  a73 step 75 legal
+  PASS  a73 Hint READY at step 76
+  PASS  a73 step 76 legal
+  PASS  a73 Hint READY at step 77
+  PASS  a73 step 77 legal
+  PASS  a73 Hint READY at step 78
+  PASS  a73 step 78 legal
+  PASS  a73 Hint READY at step 79
+  PASS  a73 step 79 legal
+  PASS  a73 Hint READY at step 80
+  PASS  a73 step 80 legal
+  PASS  a73 Hint READY at step 81
+  PASS  a73 Hint never suggests locked gate (g_red)
+  PASS  a73 step 81 legal
+  PASS  a73 partial red (1/4) keeps g_yellow locked
+  PASS  a73 Hint READY at step 82
+  PASS  a73 step 82 legal
+  PASS  a73 Hint READY at step 83
+  PASS  a73 step 83 legal
+  PASS  a73 Hint READY at step 84
+  PASS  a73 step 84 legal
+  PASS  a73 Hint READY at step 85
+  PASS  a73 step 85 legal
+  PASS  a73 Hint READY at step 86
+  PASS  a73 step 86 legal
+  PASS  a73 Hint READY at step 87
+  PASS  a73 step 87 legal
+  PASS  a73 Hint READY at step 88
+  PASS  a73 step 88 legal
+  PASS  a73 Hint READY at step 89
+  PASS  a73 step 89 legal
+  PASS  a73 Hint READY at step 90
+  PASS  a73 step 90 legal
+  PASS  a73 Hint READY at step 91
+  PASS  a73 step 91 legal
+  PASS  a73 Hint READY at step 92
+  PASS  a73 step 92 legal
+  PASS  a73 Hint READY at step 93
+  PASS  a73 Hint never suggests locked gate (g_red)
+  PASS  a73 step 93 legal
+  PASS  a73 partial red (2/4) keeps g_yellow locked
+  PASS  a73 Hint READY at step 94
+  PASS  a73 step 94 legal
+  PASS  a73 Hint READY at step 95
+  PASS  a73 step 95 legal
+  PASS  a73 Hint READY at step 96
+  PASS  a73 step 96 legal
+  PASS  a73 Hint READY at step 97
+  PASS  a73 step 97 legal
+  PASS  a73 Hint READY at step 98
+  PASS  a73 step 98 legal
+  PASS  a73 Hint READY at step 99
+  PASS  a73 Hint never suggests locked gate (g_red)
+  PASS  a73 step 99 legal
+  PASS  a73 partial red (3/4) keeps g_yellow locked
+  PASS  a73 Hint READY at step 100
+  PASS  a73 step 100 legal
+  PASS  a73 Hint READY at step 101
+  PASS  a73 step 101 legal
+  PASS  a73 Hint READY at step 102
+  PASS  a73 step 102 legal
+  PASS  a73 Hint READY at step 103
+  PASS  a73 Hint never suggests locked gate (g_red)
+  PASS  a73 step 103 legal
+  PASS  a73 full red (4/4) unlocks g_yellow
+  PASS  a73 Hint READY at step 104
+  PASS  a73 step 104 legal
+  PASS  a73 Hint READY at step 105
+  PASS  a73 step 105 legal
+  PASS  a73 Hint READY at step 106
+  PASS  a73 step 106 legal
+  PASS  a73 Hint READY at step 107
+  PASS  a73 step 107 legal
+  PASS  a73 Hint READY at step 108
+  PASS  a73 step 108 legal
+  PASS  a73 Hint READY at step 109
+  PASS  a73 step 109 legal
+  PASS  a73 Hint READY at step 110
+  PASS  a73 step 110 legal
+  PASS  a73 Hint READY at step 111
+  PASS  a73 step 111 legal
+  PASS  a73 Hint READY at step 112
+  PASS  a73 step 112 legal
+  PASS  a73 Hint READY at step 113
+  PASS  a73 step 113 legal
+  PASS  a73 Hint READY at step 114
+  PASS  a73 step 114 legal
+  PASS  a73 Hint READY at step 115
+  PASS  a73 step 115 legal
+  PASS  a73 Hint READY at step 116
+  PASS  a73 step 116 legal
+  PASS  a73 Hint READY at step 117
+  PASS  a73 step 117 legal
+  PASS  a73 Hint READY at step 118
+  PASS  a73 step 118 legal
+  PASS  a73 Hint READY at step 119
+  PASS  a73 step 119 legal
+  PASS  a73 Hint READY at step 120
+  PASS  a73 step 120 legal
+  PASS  a73 Hint READY at step 121
+  PASS  a73 step 121 legal
+  PASS  a73 Hint READY at step 122
+  PASS  a73 step 122 legal
+  PASS  a73 Hint READY at step 123
+  PASS  a73 step 123 legal
+  PASS  a73 Hint READY at step 124
+  PASS  a73 step 124 legal
+  PASS  a73 Hint READY at step 125
+  PASS  a73 step 125 legal
+  PASS  a73 Hint READY at step 126
+  PASS  a73 step 126 legal
+  PASS  a73 Hint READY at step 127
+  PASS  a73 step 127 legal
+  PASS  a73 Hint READY at step 128
+  PASS  a73 step 128 legal
+  PASS  a73 Hint READY at step 129
+  PASS  a73 step 129 legal
+  PASS  a73 Hint READY at step 130
+  PASS  a73 step 130 legal
+  PASS  a73 Hint READY at step 131
+  PASS  a73 Hint never suggests locked gate (g_yellow)
+  PASS  a73 step 131 legal
+  PASS  a73 partial yellow (1/4) keeps g_blue locked
+  PASS  a73 Hint READY at step 132
+  PASS  a73 step 132 legal
+  PASS  a73 Hint READY at step 133
+  PASS  a73 step 133 legal
+  PASS  a73 Hint READY at step 134
+  PASS  a73 step 134 legal
+  PASS  a73 Hint READY at step 135
+  PASS  a73 step 135 legal
+  PASS  a73 Hint READY at step 136
+  PASS  a73 step 136 legal
+  PASS  a73 Hint READY at step 137
+  PASS  a73 step 137 legal
+  PASS  a73 Hint READY at step 138
+  PASS  a73 step 138 legal
+  PASS  a73 Hint READY at step 139
+  PASS  a73 step 139 legal
+  PASS  a73 Hint READY at step 140
+  PASS  a73 Hint never suggests locked gate (g_yellow)
+  PASS  a73 step 140 legal
+  PASS  a73 partial yellow (2/4) keeps g_blue locked
+  PASS  a73 Hint READY at step 141
+  PASS  a73 step 141 legal
+  PASS  a73 Hint READY at step 142
+  PASS  a73 step 142 legal
+  PASS  a73 Hint READY at step 143
+  PASS  a73 step 143 legal
+  PASS  a73 Hint READY at step 144
+  PASS  a73 step 144 legal
+  PASS  a73 Hint READY at step 145
+  PASS  a73 step 145 legal
+  PASS  a73 Hint READY at step 146
+  PASS  a73 step 146 legal
+  PASS  a73 Hint READY at step 147
+  PASS  a73 step 147 legal
+  PASS  a73 Hint READY at step 148
+  PASS  a73 step 148 legal
+  PASS  a73 Hint READY at step 149
+  PASS  a73 step 149 legal
+  PASS  a73 Hint READY at step 150
+  PASS  a73 Hint never suggests locked gate (g_yellow)
+  PASS  a73 step 150 legal
+  PASS  a73 partial yellow (3/4) keeps g_blue locked
+  PASS  a73 Hint READY at step 151
+  PASS  a73 step 151 legal
+  PASS  a73 Hint READY at step 152
+  PASS  a73 step 152 legal
+  PASS  a73 Hint READY at step 153
+  PASS  a73 step 153 legal
+  PASS  a73 Hint READY at step 154
+  PASS  a73 step 154 legal
+  PASS  a73 Hint READY at step 155
+  PASS  a73 step 155 legal
+  PASS  a73 Hint READY at step 156
+  PASS  a73 step 156 legal
+  PASS  a73 Hint READY at step 157
+  PASS  a73 step 157 legal
+  PASS  a73 Hint READY at step 158
+  PASS  a73 step 158 legal
+  PASS  a73 Hint READY at step 159
+  PASS  a73 step 159 legal
+  PASS  a73 Hint READY at step 160
+  PASS  a73 Hint never suggests locked gate (g_yellow)
+  PASS  a73 step 160 legal
+  PASS  a73 full yellow (4/4) unlocks g_blue
+  PASS  a73 Hint READY at step 161
+  PASS  a73 step 161 legal
+  PASS  a73 Hint READY at step 162
+  PASS  a73 step 162 legal
+  PASS  a73 Hint READY at step 163
+  PASS  a73 step 163 legal
+  PASS  a73 Hint READY at step 164
+  PASS  a73 step 164 legal
+  PASS  a73 Hint READY at step 165
+  PASS  a73 step 165 legal
+  PASS  a73 Hint READY at step 166
+  PASS  a73 step 166 legal
+  PASS  a73 Hint READY at step 167
+  PASS  a73 Hint never suggests locked gate (g_blue)
+  PASS  a73 step 167 legal
+  PASS  a73 Hint READY at step 168
+  PASS  a73 step 168 legal
+  PASS  a73 Hint READY at step 169
+  PASS  a73 step 169 legal
+  PASS  a73 Hint READY at step 170
+  PASS  a73 step 170 legal
+  PASS  a73 Hint READY at step 171
+  PASS  a73 step 171 legal
+  PASS  a73 Hint READY at step 172
+  PASS  a73 step 172 legal
+  PASS  a73 Hint READY at step 173
+  PASS  a73 step 173 legal
+  PASS  a73 Hint READY at step 174
+  PASS  a73 step 174 legal
+  PASS  a73 Hint READY at step 175
+  PASS  a73 step 175 legal
+  PASS  a73 Hint READY at step 176
+  PASS  a73 step 176 legal
+  PASS  a73 Hint READY at step 177
+  PASS  a73 step 177 legal
+  PASS  a73 Hint READY at step 178
+  PASS  a73 Hint never suggests locked gate (g_blue)
+  PASS  a73 step 178 legal
+  PASS  a73 Hint READY at step 179
+  PASS  a73 step 179 legal
+  PASS  a73 Hint READY at step 180
+  PASS  a73 step 180 legal
+  PASS  a73 Hint READY at step 181
+  PASS  a73 step 181 legal
+  PASS  a73 Hint READY at step 182
+  PASS  a73 step 182 legal
+  PASS  a73 Hint READY at step 183
+  PASS  a73 step 183 legal
+  PASS  a73 Hint READY at step 184
+  PASS  a73 step 184 legal
+  PASS  a73 Hint READY at step 185
+  PASS  a73 Hint never suggests locked gate (g_blue)
+  PASS  a73 step 185 legal
+  PASS  a73 Hint READY at step 186
+  PASS  a73 step 186 legal
+  PASS  a73 Hint READY at step 187
+  PASS  a73 Hint never suggests locked gate (g_blue)
+  PASS  a73 step 187 legal
+  PASS  a73 reaches won state
+  PASS  a73 Restart restores initial gates
+  PASS  a74 opens cleanly
+  PASS  a74 starts with exactly 1 open gate (g_yellow)
+  PASS  a74 Hint READY at step 0
+  PASS  a74 step 0 legal
+  PASS  a74 Hint READY at step 1
+  PASS  a74 step 1 legal
+  PASS  a74 Hint READY at step 2
+  PASS  a74 step 2 legal
+  PASS  a74 Hint READY at step 3
+  PASS  a74 step 3 legal
+  PASS  a74 Hint READY at step 4
+  PASS  a74 step 4 legal
+  PASS  a74 Hint READY at step 5
+  PASS  a74 step 5 legal
+  PASS  a74 Hint READY at step 6
+  PASS  a74 step 6 legal
+  PASS  a74 Hint READY at step 7
+  PASS  a74 step 7 legal
+  PASS  a74 Hint READY at step 8
+  PASS  a74 step 8 legal
+  PASS  a74 Hint READY at step 9
+  PASS  a74 step 9 legal
+  PASS  a74 Hint READY at step 10
+  PASS  a74 step 10 legal
+  PASS  a74 Hint READY at step 11
+  PASS  a74 step 11 legal
+  PASS  a74 Hint READY at step 12
+  PASS  a74 step 12 legal
+  PASS  a74 Hint READY at step 13
+  PASS  a74 step 13 legal
+  PASS  a74 Hint READY at step 14
+  PASS  a74 step 14 legal
+  PASS  a74 Hint READY at step 15
+  PASS  a74 step 15 legal
+  PASS  a74 Hint READY at step 16
+  PASS  a74 step 16 legal
+  PASS  a74 Hint READY at step 17
+  PASS  a74 step 17 legal
+  PASS  a74 Hint READY at step 18
+  PASS  a74 step 18 legal
+  PASS  a74 Hint READY at step 19
+  PASS  a74 step 19 legal
+  PASS  a74 Hint READY at step 20
+  PASS  a74 step 20 legal
+  PASS  a74 Hint READY at step 21
+  PASS  a74 step 21 legal
+  PASS  a74 Hint READY at step 22
+  PASS  a74 step 22 legal
+  PASS  a74 Hint READY at step 23
+  PASS  a74 step 23 legal
+  PASS  a74 Hint READY at step 24
+  PASS  a74 step 24 legal
+  PASS  a74 Hint READY at step 25
+  PASS  a74 step 25 legal
+  PASS  a74 Hint READY at step 26
+  PASS  a74 step 26 legal
+  PASS  a74 Hint READY at step 27
+  PASS  a74 step 27 legal
+  PASS  a74 Hint READY at step 28
+  PASS  a74 step 28 legal
+  PASS  a74 Hint READY at step 29
+  PASS  a74 step 29 legal
+  PASS  a74 Hint READY at step 30
+  PASS  a74 Hint never suggests locked gate (g_yellow)
+  PASS  a74 step 30 legal
+  PASS  a74 partial yellow (1/4) keeps g_red locked
+  PASS  a74 Hint READY at step 31
+  PASS  a74 step 31 legal
+  PASS  a74 Hint READY at step 32
+  PASS  a74 step 32 legal
+  PASS  a74 Hint READY at step 33
+  PASS  a74 step 33 legal
+  PASS  a74 Hint READY at step 34
+  PASS  a74 step 34 legal
+  PASS  a74 Hint READY at step 35
+  PASS  a74 step 35 legal
+  PASS  a74 Hint READY at step 36
+  PASS  a74 step 36 legal
+  PASS  a74 Hint READY at step 37
+  PASS  a74 step 37 legal
+  PASS  a74 Hint READY at step 38
+  PASS  a74 step 38 legal
+  PASS  a74 Hint READY at step 39
+  PASS  a74 step 39 legal
+  PASS  a74 Hint READY at step 40
+  PASS  a74 step 40 legal
+  PASS  a74 Hint READY at step 41
+  PASS  a74 step 41 legal
+  PASS  a74 Hint READY at step 42
+  PASS  a74 Hint never suggests locked gate (g_yellow)
+  PASS  a74 step 42 legal
+  PASS  a74 partial yellow (2/4) keeps g_red locked
+  PASS  a74 Hint READY at step 43
+  PASS  a74 step 43 legal
+  PASS  a74 Hint READY at step 44
+  PASS  a74 step 44 legal
+  PASS  a74 Hint READY at step 45
+  PASS  a74 step 45 legal
+  PASS  a74 Hint READY at step 46
+  PASS  a74 step 46 legal
+  PASS  a74 Hint READY at step 47
+  PASS  a74 step 47 legal
+  PASS  a74 Hint READY at step 48
+  PASS  a74 step 48 legal
+  PASS  a74 Hint READY at step 49
+  PASS  a74 step 49 legal
+  PASS  a74 Hint READY at step 50
+  PASS  a74 step 50 legal
+  PASS  a74 Hint READY at step 51
+  PASS  a74 step 51 legal
+  PASS  a74 Hint READY at step 52
+  PASS  a74 step 52 legal
+  PASS  a74 Hint READY at step 53
+  PASS  a74 Hint never suggests locked gate (g_yellow)
+  PASS  a74 step 53 legal
+  PASS  a74 partial yellow (3/4) keeps g_red locked
+  PASS  a74 Hint READY at step 54
+  PASS  a74 step 54 legal
+  PASS  a74 Hint READY at step 55
+  PASS  a74 step 55 legal
+  PASS  a74 Hint READY at step 56
+  PASS  a74 step 56 legal
+  PASS  a74 Hint READY at step 57
+  PASS  a74 step 57 legal
+  PASS  a74 Hint READY at step 58
+  PASS  a74 step 58 legal
+  PASS  a74 Hint READY at step 59
+  PASS  a74 step 59 legal
+  PASS  a74 Hint READY at step 60
+  PASS  a74 step 60 legal
+  PASS  a74 Hint READY at step 61
+  PASS  a74 step 61 legal
+  PASS  a74 Hint READY at step 62
+  PASS  a74 Hint never suggests locked gate (g_yellow)
+  PASS  a74 step 62 legal
+  PASS  a74 full yellow (4/4) unlocks g_red
+  PASS  a74 Undo re-locks g_red
+  PASS  a74 re-apply unlocks g_red
+  PASS  a74 Hint READY at step 63
+  PASS  a74 step 63 legal
+  PASS  a74 Hint READY at step 64
+  PASS  a74 step 64 legal
+  PASS  a74 Hint READY at step 65
+  PASS  a74 step 65 legal
+  PASS  a74 Hint READY at step 66
+  PASS  a74 step 66 legal
+  PASS  a74 Hint READY at step 67
+  PASS  a74 step 67 legal
+  PASS  a74 Hint READY at step 68
+  PASS  a74 step 68 legal
+  PASS  a74 Hint READY at step 69
+  PASS  a74 step 69 legal
+  PASS  a74 Hint READY at step 70
+  PASS  a74 step 70 legal
+  PASS  a74 Hint READY at step 71
+  PASS  a74 step 71 legal
+  PASS  a74 Hint READY at step 72
+  PASS  a74 Hint never suggests locked gate (g_red)
+  PASS  a74 step 72 legal
+  PASS  a74 partial red (1/4) keeps g_blue locked
+  PASS  a74 Hint READY at step 73
+  PASS  a74 step 73 legal
+  PASS  a74 Hint READY at step 74
+  PASS  a74 step 74 legal
+  PASS  a74 Hint READY at step 75
+  PASS  a74 step 75 legal
+  PASS  a74 Hint READY at step 76
+  PASS  a74 step 76 legal
+  PASS  a74 Hint READY at step 77
+  PASS  a74 step 77 legal
+  PASS  a74 Hint READY at step 78
+  PASS  a74 step 78 legal
+  PASS  a74 Hint READY at step 79
+  PASS  a74 step 79 legal
+  PASS  a74 Hint READY at step 80
+  PASS  a74 step 80 legal
+  PASS  a74 Hint READY at step 81
+  PASS  a74 step 81 legal
+  PASS  a74 Hint READY at step 82
+  PASS  a74 Hint never suggests locked gate (g_red)
+  PASS  a74 step 82 legal
+  PASS  a74 partial red (2/4) keeps g_blue locked
+  PASS  a74 Hint READY at step 83
+  PASS  a74 step 83 legal
+  PASS  a74 Hint READY at step 84
+  PASS  a74 step 84 legal
+  PASS  a74 Hint READY at step 85
+  PASS  a74 step 85 legal
+  PASS  a74 Hint READY at step 86
+  PASS  a74 step 86 legal
+  PASS  a74 Hint READY at step 87
+  PASS  a74 step 87 legal
+  PASS  a74 Hint READY at step 88
+  PASS  a74 step 88 legal
+  PASS  a74 Hint READY at step 89
+  PASS  a74 step 89 legal
+  PASS  a74 Hint READY at step 90
+  PASS  a74 step 90 legal
+  PASS  a74 Hint READY at step 91
+  PASS  a74 step 91 legal
+  PASS  a74 Hint READY at step 92
+  PASS  a74 step 92 legal
+  PASS  a74 Hint READY at step 93
+  PASS  a74 step 93 legal
+  PASS  a74 Hint READY at step 94
+  PASS  a74 step 94 legal
+  PASS  a74 Hint READY at step 95
+  PASS  a74 step 95 legal
+  PASS  a74 Hint READY at step 96
+  PASS  a74 step 96 legal
+  PASS  a74 Hint READY at step 97
+  PASS  a74 step 97 legal
+  PASS  a74 Hint READY at step 98
+  PASS  a74 Hint never suggests locked gate (g_red)
+  PASS  a74 step 98 legal
+  PASS  a74 partial red (3/4) keeps g_blue locked
+  PASS  a74 Hint READY at step 99
+  PASS  a74 step 99 legal
+  PASS  a74 Hint READY at step 100
+  PASS  a74 step 100 legal
+  PASS  a74 Hint READY at step 101
+  PASS  a74 step 101 legal
+  PASS  a74 Hint READY at step 102
+  PASS  a74 step 102 legal
+  PASS  a74 Hint READY at step 103
+  PASS  a74 step 103 legal
+  PASS  a74 Hint READY at step 104
+  PASS  a74 step 104 legal
+  PASS  a74 Hint READY at step 105
+  PASS  a74 step 105 legal
+  PASS  a74 Hint READY at step 106
+  PASS  a74 step 106 legal
+  PASS  a74 Hint READY at step 107
+  PASS  a74 step 107 legal
+  PASS  a74 Hint READY at step 108
+  PASS  a74 step 108 legal
+  PASS  a74 Hint READY at step 109
+  PASS  a74 step 109 legal
+  PASS  a74 Hint READY at step 110
+  PASS  a74 step 110 legal
+  PASS  a74 Hint READY at step 111
+  PASS  a74 step 111 legal
+  PASS  a74 Hint READY at step 112
+  PASS  a74 step 112 legal
+  PASS  a74 Hint READY at step 113
+  PASS  a74 step 113 legal
+  PASS  a74 Hint READY at step 114
+  PASS  a74 step 114 legal
+  PASS  a74 Hint READY at step 115
+  PASS  a74 step 115 legal
+  PASS  a74 Hint READY at step 116
+  PASS  a74 step 116 legal
+  PASS  a74 Hint READY at step 117
+  PASS  a74 step 117 legal
+  PASS  a74 Hint READY at step 118
+  PASS  a74 Hint never suggests locked gate (g_red)
+  PASS  a74 step 118 legal
+  PASS  a74 full red (4/4) unlocks g_blue
+  PASS  a74 Hint READY at step 119
+  PASS  a74 step 119 legal
+  PASS  a74 Hint READY at step 120
+  PASS  a74 step 120 legal
+  PASS  a74 Hint READY at step 121
+  PASS  a74 step 121 legal
+  PASS  a74 Hint READY at step 122
+  PASS  a74 step 122 legal
+  PASS  a74 Hint READY at step 123
+  PASS  a74 step 123 legal
+  PASS  a74 Hint READY at step 124
+  PASS  a74 step 124 legal
+  PASS  a74 Hint READY at step 125
+  PASS  a74 step 125 legal
+  PASS  a74 Hint READY at step 126
+  PASS  a74 step 126 legal
+  PASS  a74 Hint READY at step 127
+  PASS  a74 step 127 legal
+  PASS  a74 Hint READY at step 128
+  PASS  a74 step 128 legal
+  PASS  a74 Hint READY at step 129
+  PASS  a74 step 129 legal
+  PASS  a74 Hint READY at step 130
+  PASS  a74 Hint never suggests locked gate (g_blue)
+  PASS  a74 step 130 legal
+  PASS  a74 partial blue (1/5) keeps g_green locked
+  PASS  a74 Hint READY at step 131
+  PASS  a74 step 131 legal
+  PASS  a74 Hint READY at step 132
+  PASS  a74 step 132 legal
+  PASS  a74 Hint READY at step 133
+  PASS  a74 step 133 legal
+  PASS  a74 Hint READY at step 134
+  PASS  a74 step 134 legal
+  PASS  a74 Hint READY at step 135
+  PASS  a74 step 135 legal
+  PASS  a74 Hint READY at step 136
+  PASS  a74 step 136 legal
+  PASS  a74 Hint READY at step 137
+  PASS  a74 Hint never suggests locked gate (g_blue)
+  PASS  a74 step 137 legal
+  PASS  a74 partial blue (2/5) keeps g_green locked
+  PASS  a74 Hint READY at step 138
+  PASS  a74 step 138 legal
+  PASS  a74 Hint READY at step 139
+  PASS  a74 step 139 legal
+  PASS  a74 Hint READY at step 140
+  PASS  a74 step 140 legal
+  PASS  a74 Hint READY at step 141
+  PASS  a74 step 141 legal
+  PASS  a74 Hint READY at step 142
+  PASS  a74 step 142 legal
+  PASS  a74 Hint READY at step 143
+  PASS  a74 step 143 legal
+  PASS  a74 Hint READY at step 144
+  PASS  a74 step 144 legal
+  PASS  a74 Hint READY at step 145
+  PASS  a74 step 145 legal
+  PASS  a74 Hint READY at step 146
+  PASS  a74 step 146 legal
+  PASS  a74 Hint READY at step 147
+  PASS  a74 step 147 legal
+  PASS  a74 Hint READY at step 148
+  PASS  a74 step 148 legal
+  PASS  a74 Hint READY at step 149
+  PASS  a74 step 149 legal
+  PASS  a74 Hint READY at step 150
+  PASS  a74 step 150 legal
+  PASS  a74 Hint READY at step 151
+  PASS  a74 Hint never suggests locked gate (g_blue)
+  PASS  a74 step 151 legal
+  PASS  a74 partial blue (3/5) keeps g_green locked
+  PASS  a74 Hint READY at step 152
+  PASS  a74 step 152 legal
+  PASS  a74 Hint READY at step 153
+  PASS  a74 step 153 legal
+  PASS  a74 Hint READY at step 154
+  PASS  a74 step 154 legal
+  PASS  a74 Hint READY at step 155
+  PASS  a74 step 155 legal
+  PASS  a74 Hint READY at step 156
+  PASS  a74 step 156 legal
+  PASS  a74 Hint READY at step 157
+  PASS  a74 step 157 legal
+  PASS  a74 Hint READY at step 158
+  PASS  a74 step 158 legal
+  PASS  a74 Hint READY at step 159
+  PASS  a74 step 159 legal
+  PASS  a74 Hint READY at step 160
+  PASS  a74 step 160 legal
+  PASS  a74 Hint READY at step 161
+  PASS  a74 Hint never suggests locked gate (g_blue)
+  PASS  a74 step 161 legal
+  PASS  a74 partial blue (4/5) keeps g_green locked
+  PASS  a74 Hint READY at step 162
+  PASS  a74 step 162 legal
+  PASS  a74 Hint READY at step 163
+  PASS  a74 step 163 legal
+  PASS  a74 Hint READY at step 164
+  PASS  a74 step 164 legal
+  PASS  a74 Hint READY at step 165
+  PASS  a74 step 165 legal
+  PASS  a74 Hint READY at step 166
+  PASS  a74 step 166 legal
+  PASS  a74 Hint READY at step 167
+  PASS  a74 step 167 legal
+  PASS  a74 Hint READY at step 168
+  PASS  a74 step 168 legal
+  PASS  a74 Hint READY at step 169
+  PASS  a74 step 169 legal
+  PASS  a74 Hint READY at step 170
+  PASS  a74 Hint never suggests locked gate (g_blue)
+  PASS  a74 step 170 legal
+  PASS  a74 full blue (5/5) unlocks g_green
+  PASS  a74 Hint READY at step 171
+  PASS  a74 step 171 legal
+  PASS  a74 Hint READY at step 172
+  PASS  a74 step 172 legal
+  PASS  a74 Hint READY at step 173
+  PASS  a74 step 173 legal
+  PASS  a74 Hint READY at step 174
+  PASS  a74 step 174 legal
+  PASS  a74 Hint READY at step 175
+  PASS  a74 step 175 legal
+  PASS  a74 Hint READY at step 176
+  PASS  a74 step 176 legal
+  PASS  a74 Hint READY at step 177
+  PASS  a74 step 177 legal
+  PASS  a74 Hint READY at step 178
+  PASS  a74 step 178 legal
+  PASS  a74 Hint READY at step 179
+  PASS  a74 Hint never suggests locked gate (g_green)
+  PASS  a74 step 179 legal
+  PASS  a74 Hint READY at step 180
+  PASS  a74 step 180 legal
+  PASS  a74 Hint READY at step 181
+  PASS  a74 step 181 legal
+  PASS  a74 Hint READY at step 182
+  PASS  a74 step 182 legal
+  PASS  a74 Hint READY at step 183
+  PASS  a74 step 183 legal
+  PASS  a74 Hint READY at step 184
+  PASS  a74 step 184 legal
+  PASS  a74 Hint READY at step 185
+  PASS  a74 step 185 legal
+  PASS  a74 Hint READY at step 186
+  PASS  a74 Hint never suggests locked gate (g_green)
+  PASS  a74 step 186 legal
+  PASS  a74 Hint READY at step 187
+  PASS  a74 step 187 legal
+  PASS  a74 Hint READY at step 188
+  PASS  a74 step 188 legal
+  PASS  a74 Hint READY at step 189
+  PASS  a74 step 189 legal
+  PASS  a74 Hint READY at step 190
+  PASS  a74 step 190 legal
+  PASS  a74 Hint READY at step 191
+  PASS  a74 step 191 legal
+  PASS  a74 Hint READY at step 192
+  PASS  a74 step 192 legal
+  PASS  a74 Hint READY at step 193
+  PASS  a74 Hint never suggests locked gate (g_green)
+  PASS  a74 step 193 legal
+  PASS  a74 Hint READY at step 194
+  PASS  a74 step 194 legal
+  PASS  a74 Hint READY at step 195
+  PASS  a74 step 195 legal
+  PASS  a74 Hint READY at step 196
+  PASS  a74 step 196 legal
+  PASS  a74 Hint READY at step 197
+  PASS  a74 step 197 legal
+  PASS  a74 Hint READY at step 198
+  PASS  a74 Hint never suggests locked gate (g_green)
+  PASS  a74 step 198 legal
+  PASS  a74 reaches won state
+  PASS  a74 Restart restores initial gates
+  PASS  a75 opens cleanly
+  PASS  a75 starts with exactly 1 open gate (g_red)
+  PASS  a75 Hint READY at step 0
+  PASS  a75 step 0 legal
+  PASS  a75 Hint READY at step 1
+  PASS  a75 step 1 legal
+  PASS  a75 Hint READY at step 2
+  PASS  a75 step 2 legal
+  PASS  a75 Hint READY at step 3
+  PASS  a75 step 3 legal
+  PASS  a75 Hint READY at step 4
+  PASS  a75 step 4 legal
+  PASS  a75 Hint READY at step 5
+  PASS  a75 step 5 legal
+  PASS  a75 Hint READY at step 6
+  PASS  a75 step 6 legal
+  PASS  a75 Hint READY at step 7
+  PASS  a75 step 7 legal
+  PASS  a75 Hint READY at step 8
+  PASS  a75 step 8 legal
+  PASS  a75 Hint READY at step 9
+  PASS  a75 step 9 legal
+  PASS  a75 Hint READY at step 10
+  PASS  a75 step 10 legal
+  PASS  a75 Hint READY at step 11
+  PASS  a75 step 11 legal
+  PASS  a75 Hint READY at step 12
+  PASS  a75 step 12 legal
+  PASS  a75 Hint READY at step 13
+  PASS  a75 step 13 legal
+  PASS  a75 Hint READY at step 14
+  PASS  a75 step 14 legal
+  PASS  a75 Hint READY at step 15
+  PASS  a75 step 15 legal
+  PASS  a75 Hint READY at step 16
+  PASS  a75 step 16 legal
+  PASS  a75 Hint READY at step 17
+  PASS  a75 step 17 legal
+  PASS  a75 Hint READY at step 18
+  PASS  a75 step 18 legal
+  PASS  a75 Hint READY at step 19
+  PASS  a75 step 19 legal
+  PASS  a75 Hint READY at step 20
+  PASS  a75 step 20 legal
+  PASS  a75 Hint READY at step 21
+  PASS  a75 step 21 legal
+  PASS  a75 Hint READY at step 22
+  PASS  a75 step 22 legal
+  PASS  a75 Hint READY at step 23
+  PASS  a75 step 23 legal
+  PASS  a75 Hint READY at step 24
+  PASS  a75 step 24 legal
+  PASS  a75 Hint READY at step 25
+  PASS  a75 step 25 legal
+  PASS  a75 Hint READY at step 26
+  PASS  a75 step 26 legal
+  PASS  a75 Hint READY at step 27
+  PASS  a75 step 27 legal
+  PASS  a75 Hint READY at step 28
+  PASS  a75 step 28 legal
+  PASS  a75 Hint READY at step 29
+  PASS  a75 step 29 legal
+  PASS  a75 Hint READY at step 30
+  PASS  a75 Hint never suggests locked gate (g_red)
+  PASS  a75 step 30 legal
+  PASS  a75 partial red (1/4) keeps g_yellow locked
+  PASS  a75 Hint READY at step 31
+  PASS  a75 step 31 legal
+  PASS  a75 Hint READY at step 32
+  PASS  a75 step 32 legal
+  PASS  a75 Hint READY at step 33
+  PASS  a75 step 33 legal
+  PASS  a75 Hint READY at step 34
+  PASS  a75 step 34 legal
+  PASS  a75 Hint READY at step 35
+  PASS  a75 step 35 legal
+  PASS  a75 Hint READY at step 36
+  PASS  a75 step 36 legal
+  PASS  a75 Hint READY at step 37
+  PASS  a75 step 37 legal
+  PASS  a75 Hint READY at step 38
+  PASS  a75 step 38 legal
+  PASS  a75 Hint READY at step 39
+  PASS  a75 step 39 legal
+  PASS  a75 Hint READY at step 40
+  PASS  a75 Hint never suggests locked gate (g_red)
+  PASS  a75 step 40 legal
+  PASS  a75 partial red (2/4) keeps g_yellow locked
+  PASS  a75 Hint READY at step 41
+  PASS  a75 step 41 legal
+  PASS  a75 Hint READY at step 42
+  PASS  a75 step 42 legal
+  PASS  a75 Hint READY at step 43
+  PASS  a75 step 43 legal
+  PASS  a75 Hint READY at step 44
+  PASS  a75 step 44 legal
+  PASS  a75 Hint READY at step 45
+  PASS  a75 step 45 legal
+  PASS  a75 Hint READY at step 46
+  PASS  a75 step 46 legal
+  PASS  a75 Hint READY at step 47
+  PASS  a75 step 47 legal
+  PASS  a75 Hint READY at step 48
+  PASS  a75 step 48 legal
+  PASS  a75 Hint READY at step 49
+  PASS  a75 step 49 legal
+  PASS  a75 Hint READY at step 50
+  PASS  a75 step 50 legal
+  PASS  a75 Hint READY at step 51
+  PASS  a75 step 51 legal
+  PASS  a75 Hint READY at step 52
+  PASS  a75 step 52 legal
+  PASS  a75 Hint READY at step 53
+  PASS  a75 step 53 legal
+  PASS  a75 Hint READY at step 54
+  PASS  a75 step 54 legal
+  PASS  a75 Hint READY at step 55
+  PASS  a75 step 55 legal
+  PASS  a75 Hint READY at step 56
+  PASS  a75 step 56 legal
+  PASS  a75 Hint READY at step 57
+  PASS  a75 step 57 legal
+  PASS  a75 Hint READY at step 58
+  PASS  a75 step 58 legal
+  PASS  a75 Hint READY at step 59
+  PASS  a75 Hint never suggests locked gate (g_red)
+  PASS  a75 step 59 legal
+  PASS  a75 partial red (3/4) keeps g_yellow locked
+  PASS  a75 Hint READY at step 60
+  PASS  a75 step 60 legal
+  PASS  a75 Hint READY at step 61
+  PASS  a75 step 61 legal
+  PASS  a75 Hint READY at step 62
+  PASS  a75 step 62 legal
+  PASS  a75 Hint READY at step 63
+  PASS  a75 step 63 legal
+  PASS  a75 Hint READY at step 64
+  PASS  a75 step 64 legal
+  PASS  a75 Hint READY at step 65
+  PASS  a75 step 65 legal
+  PASS  a75 Hint READY at step 66
+  PASS  a75 step 66 legal
+  PASS  a75 Hint READY at step 67
+  PASS  a75 step 67 legal
+  PASS  a75 Hint READY at step 68
+  PASS  a75 Hint never suggests locked gate (g_red)
+  PASS  a75 step 68 legal
+  PASS  a75 full red (4/4) unlocks g_yellow
+  PASS  a75 Undo re-locks g_yellow
+  PASS  a75 re-apply unlocks g_yellow
+  PASS  a75 Hint READY at step 69
+  PASS  a75 step 69 legal
+  PASS  a75 Hint READY at step 70
+  PASS  a75 step 70 legal
+  PASS  a75 Hint READY at step 71
+  PASS  a75 step 71 legal
+  PASS  a75 Hint READY at step 72
+  PASS  a75 step 72 legal
+  PASS  a75 Hint READY at step 73
+  PASS  a75 step 73 legal
+  PASS  a75 Hint READY at step 74
+  PASS  a75 step 74 legal
+  PASS  a75 Hint READY at step 75
+  PASS  a75 step 75 legal
+  PASS  a75 Hint READY at step 76
+  PASS  a75 step 76 legal
+  PASS  a75 Hint READY at step 77
+  PASS  a75 step 77 legal
+  PASS  a75 Hint READY at step 78
+  PASS  a75 step 78 legal
+  PASS  a75 Hint READY at step 79
+  PASS  a75 step 79 legal
+  PASS  a75 Hint READY at step 80
+  PASS  a75 step 80 legal
+  PASS  a75 Hint READY at step 81
+  PASS  a75 step 81 legal
+  PASS  a75 Hint READY at step 82
+  PASS  a75 Hint never suggests locked gate (g_yellow)
+  PASS  a75 step 82 legal
+  PASS  a75 partial yellow (1/4) keeps g_blue locked
+  PASS  a75 Hint READY at step 83
+  PASS  a75 step 83 legal
+  PASS  a75 Hint READY at step 84
+  PASS  a75 step 84 legal
+  PASS  a75 Hint READY at step 85
+  PASS  a75 step 85 legal
+  PASS  a75 Hint READY at step 86
+  PASS  a75 step 86 legal
+  PASS  a75 Hint READY at step 87
+  PASS  a75 step 87 legal
+  PASS  a75 Hint READY at step 88
+  PASS  a75 step 88 legal
+  PASS  a75 Hint READY at step 89
+  PASS  a75 step 89 legal
+  PASS  a75 Hint READY at step 90
+  PASS  a75 step 90 legal
+  PASS  a75 Hint READY at step 91
+  PASS  a75 step 91 legal
+  PASS  a75 Hint READY at step 92
+  PASS  a75 step 92 legal
+  PASS  a75 Hint READY at step 93
+  PASS  a75 step 93 legal
+  PASS  a75 Hint READY at step 94
+  PASS  a75 step 94 legal
+  PASS  a75 Hint READY at step 95
+  PASS  a75 step 95 legal
+  PASS  a75 Hint READY at step 96
+  PASS  a75 step 96 legal
+  PASS  a75 Hint READY at step 97
+  PASS  a75 step 97 legal
+  PASS  a75 Hint READY at step 98
+  PASS  a75 step 98 legal
+  PASS  a75 Hint READY at step 99
+  PASS  a75 step 99 legal
+  PASS  a75 Hint READY at step 100
+  PASS  a75 step 100 legal
+  PASS  a75 Hint READY at step 101
+  PASS  a75 step 101 legal
+  PASS  a75 Hint READY at step 102
+  PASS  a75 step 102 legal
+  PASS  a75 Hint READY at step 103
+  PASS  a75 step 103 legal
+  PASS  a75 Hint READY at step 104
+  PASS  a75 step 104 legal
+  PASS  a75 Hint READY at step 105
+  PASS  a75 step 105 legal
+  PASS  a75 Hint READY at step 106
+  PASS  a75 step 106 legal
+  PASS  a75 Hint READY at step 107
+  PASS  a75 step 107 legal
+  PASS  a75 Hint READY at step 108
+  PASS  a75 step 108 legal
+  PASS  a75 Hint READY at step 109
+  PASS  a75 step 109 legal
+  PASS  a75 Hint READY at step 110
+  PASS  a75 step 110 legal
+  PASS  a75 Hint READY at step 111
+  PASS  a75 step 111 legal
+  PASS  a75 Hint READY at step 112
+  PASS  a75 step 112 legal
+  PASS  a75 Hint READY at step 113
+  PASS  a75 step 113 legal
+  PASS  a75 Hint READY at step 114
+  PASS  a75 step 114 legal
+  PASS  a75 Hint READY at step 115
+  PASS  a75 step 115 legal
+  PASS  a75 Hint READY at step 116
+  PASS  a75 Hint never suggests locked gate (g_yellow)
+  PASS  a75 step 116 legal
+  PASS  a75 partial yellow (2/4) keeps g_blue locked
+  PASS  a75 Hint READY at step 117
+  PASS  a75 step 117 legal
+  PASS  a75 Hint READY at step 118
+  PASS  a75 step 118 legal
+  PASS  a75 Hint READY at step 119
+  PASS  a75 step 119 legal
+  PASS  a75 Hint READY at step 120
+  PASS  a75 step 120 legal
+  PASS  a75 Hint READY at step 121
+  PASS  a75 step 121 legal
+  PASS  a75 Hint READY at step 122
+  PASS  a75 step 122 legal
+  PASS  a75 Hint READY at step 123
+  PASS  a75 step 123 legal
+  PASS  a75 Hint READY at step 124
+  PASS  a75 step 124 legal
+  PASS  a75 Hint READY at step 125
+  PASS  a75 step 125 legal
+  PASS  a75 Hint READY at step 126
+  PASS  a75 step 126 legal
+  PASS  a75 Hint READY at step 127
+  PASS  a75 step 127 legal
+  PASS  a75 Hint READY at step 128
+  PASS  a75 step 128 legal
+  PASS  a75 Hint READY at step 129
+  PASS  a75 step 129 legal
+  PASS  a75 Hint READY at step 130
+  PASS  a75 step 130 legal
+  PASS  a75 Hint READY at step 131
+  PASS  a75 Hint never suggests locked gate (g_yellow)
+  PASS  a75 step 131 legal
+  PASS  a75 partial yellow (3/4) keeps g_blue locked
+  PASS  a75 Hint READY at step 132
+  PASS  a75 step 132 legal
+  PASS  a75 Hint READY at step 133
+  PASS  a75 step 133 legal
+  PASS  a75 Hint READY at step 134
+  PASS  a75 step 134 legal
+  PASS  a75 Hint READY at step 135
+  PASS  a75 step 135 legal
+  PASS  a75 Hint READY at step 136
+  PASS  a75 step 136 legal
+  PASS  a75 Hint READY at step 137
+  PASS  a75 step 137 legal
+  PASS  a75 Hint READY at step 138
+  PASS  a75 step 138 legal
+  PASS  a75 Hint READY at step 139
+  PASS  a75 step 139 legal
+  PASS  a75 Hint READY at step 140
+  PASS  a75 step 140 legal
+  PASS  a75 Hint READY at step 141
+  PASS  a75 step 141 legal
+  PASS  a75 Hint READY at step 142
+  PASS  a75 step 142 legal
+  PASS  a75 Hint READY at step 143
+  PASS  a75 step 143 legal
+  PASS  a75 Hint READY at step 144
+  PASS  a75 step 144 legal
+  PASS  a75 Hint READY at step 145
+  PASS  a75 step 145 legal
+  PASS  a75 Hint READY at step 146
+  PASS  a75 step 146 legal
+  PASS  a75 Hint READY at step 147
+  PASS  a75 step 147 legal
+  PASS  a75 Hint READY at step 148
+  PASS  a75 step 148 legal
+  PASS  a75 Hint READY at step 149
+  PASS  a75 Hint never suggests locked gate (g_yellow)
+  PASS  a75 step 149 legal
+  PASS  a75 full yellow (4/4) unlocks g_blue
+  PASS  a75 Hint READY at step 150
+  PASS  a75 step 150 legal
+  PASS  a75 Hint READY at step 151
+  PASS  a75 step 151 legal
+  PASS  a75 Hint READY at step 152
+  PASS  a75 step 152 legal
+  PASS  a75 Hint READY at step 153
+  PASS  a75 step 153 legal
+  PASS  a75 Hint READY at step 154
+  PASS  a75 step 154 legal
+  PASS  a75 Hint READY at step 155
+  PASS  a75 step 155 legal
+  PASS  a75 Hint READY at step 156
+  PASS  a75 step 156 legal
+  PASS  a75 Hint READY at step 157
+  PASS  a75 step 157 legal
+  PASS  a75 Hint READY at step 158
+  PASS  a75 step 158 legal
+  PASS  a75 Hint READY at step 159
+  PASS  a75 step 159 legal
+  PASS  a75 Hint READY at step 160
+  PASS  a75 Hint never suggests locked gate (g_blue)
+  PASS  a75 step 160 legal
+  PASS  a75 partial blue (1/5) keeps g_green locked
+  PASS  a75 Hint READY at step 161
+  PASS  a75 step 161 legal
+  PASS  a75 Hint READY at step 162
+  PASS  a75 step 162 legal
+  PASS  a75 Hint READY at step 163
+  PASS  a75 step 163 legal
+  PASS  a75 Hint READY at step 164
+  PASS  a75 step 164 legal
+  PASS  a75 Hint READY at step 165
+  PASS  a75 step 165 legal
+  PASS  a75 Hint READY at step 166
+  PASS  a75 step 166 legal
+  PASS  a75 Hint READY at step 167
+  PASS  a75 step 167 legal
+  PASS  a75 Hint READY at step 168
+  PASS  a75 step 168 legal
+  PASS  a75 Hint READY at step 169
+  PASS  a75 step 169 legal
+  PASS  a75 Hint READY at step 170
+  PASS  a75 Hint never suggests locked gate (g_blue)
+  PASS  a75 step 170 legal
+  PASS  a75 partial blue (2/5) keeps g_green locked
+  PASS  a75 Hint READY at step 171
+  PASS  a75 step 171 legal
+  PASS  a75 Hint READY at step 172
+  PASS  a75 step 172 legal
+  PASS  a75 Hint READY at step 173
+  PASS  a75 step 173 legal
+  PASS  a75 Hint READY at step 174
+  PASS  a75 step 174 legal
+  PASS  a75 Hint READY at step 175
+  PASS  a75 step 175 legal
+  PASS  a75 Hint READY at step 176
+  PASS  a75 step 176 legal
+  PASS  a75 Hint READY at step 177
+  PASS  a75 step 177 legal
+  PASS  a75 Hint READY at step 178
+  PASS  a75 step 178 legal
+  PASS  a75 Hint READY at step 179
+  PASS  a75 step 179 legal
+  PASS  a75 Hint READY at step 180
+  PASS  a75 step 180 legal
+  PASS  a75 Hint READY at step 181
+  PASS  a75 Hint never suggests locked gate (g_blue)
+  PASS  a75 step 181 legal
+  PASS  a75 partial blue (3/5) keeps g_green locked
+  PASS  a75 Hint READY at step 182
+  PASS  a75 step 182 legal
+  PASS  a75 Hint READY at step 183
+  PASS  a75 step 183 legal
+  PASS  a75 Hint READY at step 184
+  PASS  a75 step 184 legal
+  PASS  a75 Hint READY at step 185
+  PASS  a75 step 185 legal
+  PASS  a75 Hint READY at step 186
+  PASS  a75 step 186 legal
+  PASS  a75 Hint READY at step 187
+  PASS  a75 step 187 legal
+  PASS  a75 Hint READY at step 188
+  PASS  a75 step 188 legal
+  PASS  a75 Hint READY at step 189
+  PASS  a75 Hint never suggests locked gate (g_blue)
+  PASS  a75 step 189 legal
+  PASS  a75 partial blue (4/5) keeps g_green locked
+  PASS  a75 Hint READY at step 190
+  PASS  a75 step 190 legal
+  PASS  a75 Hint READY at step 191
+  PASS  a75 step 191 legal
+  PASS  a75 Hint READY at step 192
+  PASS  a75 step 192 legal
+  PASS  a75 Hint READY at step 193
+  PASS  a75 step 193 legal
+  PASS  a75 Hint READY at step 194
+  PASS  a75 step 194 legal
+  PASS  a75 Hint READY at step 195
+  PASS  a75 step 195 legal
+  PASS  a75 Hint READY at step 196
+  PASS  a75 step 196 legal
+  PASS  a75 Hint READY at step 197
+  PASS  a75 step 197 legal
+  PASS  a75 Hint READY at step 198
+  PASS  a75 step 198 legal
+  PASS  a75 Hint READY at step 199
+  PASS  a75 step 199 legal
+  PASS  a75 Hint READY at step 200
+  PASS  a75 step 200 legal
+  PASS  a75 Hint READY at step 201
+  PASS  a75 Hint never suggests locked gate (g_blue)
+  PASS  a75 step 201 legal
+  PASS  a75 full blue (5/5) unlocks g_green
+  PASS  a75 Hint READY at step 202
+  PASS  a75 step 202 legal
+  PASS  a75 Hint READY at step 203
+  PASS  a75 step 203 legal
+  PASS  a75 Hint READY at step 204
+  PASS  a75 step 204 legal
+  PASS  a75 Hint READY at step 205
+  PASS  a75 step 205 legal
+  PASS  a75 Hint READY at step 206
+  PASS  a75 step 206 legal
+  PASS  a75 Hint READY at step 207
+  PASS  a75 step 207 legal
+  PASS  a75 Hint READY at step 208
+  PASS  a75 step 208 legal
+  PASS  a75 Hint READY at step 209
+  PASS  a75 step 209 legal
+  PASS  a75 Hint READY at step 210
+  PASS  a75 Hint never suggests locked gate (g_green)
+  PASS  a75 step 210 legal
+  PASS  a75 Hint READY at step 211
+  PASS  a75 step 211 legal
+  PASS  a75 Hint READY at step 212
+  PASS  a75 step 212 legal
+  PASS  a75 Hint READY at step 213
+  PASS  a75 step 213 legal
+  PASS  a75 Hint READY at step 214
+  PASS  a75 step 214 legal
+  PASS  a75 Hint READY at step 215
+  PASS  a75 step 215 legal
+  PASS  a75 Hint READY at step 216
+  PASS  a75 step 216 legal
+  PASS  a75 Hint READY at step 217
+  PASS  a75 step 217 legal
+  PASS  a75 Hint READY at step 218
+  PASS  a75 step 218 legal
+  PASS  a75 Hint READY at step 219
+  PASS  a75 step 219 legal
+  PASS  a75 Hint READY at step 220
+  PASS  a75 step 220 legal
+  PASS  a75 Hint READY at step 221
+  PASS  a75 step 221 legal
+  PASS  a75 Hint READY at step 222
+  PASS  a75 step 222 legal
+  PASS  a75 Hint READY at step 223
+  PASS  a75 step 223 legal
+  PASS  a75 Hint READY at step 224
+  PASS  a75 step 224 legal
+  PASS  a75 Hint READY at step 225
+  PASS  a75 Hint never suggests locked gate (g_green)
+  PASS  a75 step 225 legal
+  PASS  a75 Hint READY at step 226
+  PASS  a75 step 226 legal
+  PASS  a75 Hint READY at step 227
+  PASS  a75 step 227 legal
+  PASS  a75 Hint READY at step 228
+  PASS  a75 step 228 legal
+  PASS  a75 Hint READY at step 229
+  PASS  a75 step 229 legal
+  PASS  a75 Hint READY at step 230
+  PASS  a75 step 230 legal
+  PASS  a75 Hint READY at step 231
+  PASS  a75 step 231 legal
+  PASS  a75 Hint READY at step 232
+  PASS  a75 Hint never suggests locked gate (g_green)
+  PASS  a75 step 232 legal
+  PASS  a75 Hint READY at step 233
+  PASS  a75 step 233 legal
+  PASS  a75 Hint READY at step 234
+  PASS  a75 step 234 legal
+  PASS  a75 Hint READY at step 235
+  PASS  a75 step 235 legal
+  PASS  a75 Hint READY at step 236
+  PASS  a75 step 236 legal
+  PASS  a75 Hint READY at step 237
+  PASS  a75 step 237 legal
+  PASS  a75 Hint READY at step 238
+  PASS  a75 step 238 legal
+  PASS  a75 Hint READY at step 239
+  PASS  a75 step 239 legal
+  PASS  a75 Hint READY at step 240
+  PASS  a75 step 240 legal
+  PASS  a75 Hint READY at step 241
+  PASS  a75 step 241 legal
+  PASS  a75 Hint READY at step 242
+  PASS  a75 step 242 legal
+  PASS  a75 Hint READY at step 243
+  PASS  a75 step 243 legal
+  PASS  a75 Hint READY at step 244
+  PASS  a75 Hint never suggests locked gate (g_green)
+  PASS  a75 step 244 legal
+  PASS  a75 reaches won state
+  PASS  a75 Restart restores initial gates
+test_pt15d_campaign failures=0
+
+SUITE=res://test/test_pt15d_r2_hidden_color.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+  PASS  a71: hidden=["b2"] reveals=1 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a72: hidden=["g2", "y3"] reveals=2 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a73: hidden=["r2", "y2"] reveals=2 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a74: hidden=["b3", "g2"] reveals=2 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+  PASS  a75: hidden=["y3", "b2", "g3"] reveals=3 start_solver={ "status": "UNKNOWN_CAP_REACHED", "explored": 0 }
+
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+SUITE=res://test/test_pt15c_campaign.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt15c_campaign ==
+  PASS  Default gameplay/pt15c_review_enabled is false
+  PASS  Production default chapters = 3 (got 3)
+  PASS  CampaignMap exposes 8 worlds (got 8)
+  PASS  CampaignMap exposes 70 levels total (got 70)
+  PASS  World 8 locked before completing a65
+  PASS  a66 locked before completing a65
+  PASS  a66 still locked after a64 (requires a65)
+  PASS  World 8 unlocks after completing a65
+  PASS  a66 unlocks after completing a65
+  PASS  a67 stays locked until a66 completed
+  PASS  CampaignMap _on_level_pressed(a66) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a67) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a68) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a69) routes to GameScreen
+  PASS  CampaignMap _on_level_pressed(a70) routes to GameScreen
+  PASS  a66 opens cleanly
+  PASS  a66 starts with exactly 1 open gate (g_red)
+  PASS  a66 Hint READY at step 0
+  PASS  a66 step 0 legal
+  PASS  a66 Hint READY at step 1
+  PASS  a66 step 1 legal
+  PASS  a66 Hint READY at step 2
+  PASS  a66 step 2 legal
+  PASS  a66 Hint READY at step 3
+  PASS  a66 step 3 legal
+  PASS  a66 Hint READY at step 4
+  PASS  a66 step 4 legal
+  PASS  a66 Hint READY at step 5
+  PASS  a66 Hint never suggests locked gate (g_red)
+  PASS  a66 step 5 legal
+  PASS  a66 partial red (1/4) keeps g_blue locked
+  PASS  a66 Hint READY at step 6
+  PASS  a66 step 6 legal
+  PASS  a66 Hint READY at step 7
+  PASS  a66 step 7 legal
+  PASS  a66 Hint READY at step 8
+  PASS  a66 Hint never suggests locked gate (g_red)
+  PASS  a66 step 8 legal
+  PASS  a66 partial red (2/4) keeps g_blue locked
+  PASS  a66 Hint READY at step 9
+  PASS  a66 step 9 legal
+  PASS  a66 Hint READY at step 10
+  PASS  a66 Hint never suggests locked gate (g_red)
+  PASS  a66 step 10 legal
+  PASS  a66 partial red (3/4) keeps g_blue locked
+  PASS  a66 Hint READY at step 11
+  PASS  a66 step 11 legal
+  PASS  a66 Hint READY at step 12
+  PASS  a66 step 12 legal
+  PASS  a66 Hint READY at step 13
+  PASS  a66 Hint never suggests locked gate (g_red)
+  PASS  a66 step 13 legal
+  PASS  a66 full red (4/4) unlocks g_blue
+  PASS  a66 Undo re-locks g_blue
+  PASS  a66 re-apply unlocks g_blue
+  PASS  a66 Hint READY at step 14
+  PASS  a66 Hint never suggests locked gate (g_blue)
+  PASS  a66 step 14 legal
+  PASS  a66 partial blue (1/4) keeps g_green locked
+  PASS  a66 Hint READY at step 15
+  PASS  a66 step 15 legal
+  PASS  a66 Hint READY at step 16
+  PASS  a66 step 16 legal
+  PASS  a66 Hint READY at step 17
+  PASS  a66 step 17 legal
+  PASS  a66 Hint READY at step 18
+  PASS  a66 step 18 legal
+  PASS  a66 Hint READY at step 19
+  PASS  a66 step 19 legal
+  PASS  a66 Hint READY at step 20
+  PASS  a66 step 20 legal
+  PASS  a66 Hint READY at step 21
+  PASS  a66 step 21 legal
+  PASS  a66 Hint READY at step 22
+  PASS  a66 step 22 legal
+  PASS  a66 Hint READY at step 23
+  PASS  a66 Hint never suggests locked gate (g_blue)
+  PASS  a66 step 23 legal
+  PASS  a66 partial blue (2/4) keeps g_green locked
+  PASS  a66 Hint READY at step 24
+  PASS  a66 step 24 legal
+  PASS  a66 Hint READY at step 25
+  PASS  a66 Hint never suggests locked gate (g_blue)
+  PASS  a66 step 25 legal
+  PASS  a66 partial blue (3/4) keeps g_green locked
+  PASS  a66 Hint READY at step 26
+  PASS  a66 step 26 legal
+  PASS  a66 Hint READY at step 27
+  PASS  a66 step 27 legal
+  PASS  a66 Hint READY at step 28
+  PASS  a66 Hint never suggests locked gate (g_blue)
+  PASS  a66 step 28 legal
+  PASS  a66 full blue (4/4) unlocks g_green
+  PASS  a66 Hint READY at step 29
+  PASS  a66 Hint never suggests locked gate (g_green)
+  PASS  a66 step 29 legal
+  PASS  a66 partial green (1/3) keeps g_yellow locked
+  PASS  a66 Hint READY at step 30
+  PASS  a66 step 30 legal
+  PASS  a66 Hint READY at step 31
+  PASS  a66 step 31 legal
+  PASS  a66 Hint READY at step 32
+  PASS  a66 Hint never suggests locked gate (g_green)
+  PASS  a66 step 32 legal
+  PASS  a66 partial green (2/3) keeps g_yellow locked
+  PASS  a66 Hint READY at step 33
+  PASS  a66 step 33 legal
+  PASS  a66 Hint READY at step 34
+  PASS  a66 step 34 legal
+  PASS  a66 Hint READY at step 35
+  PASS  a66 step 35 legal
+  PASS  a66 Hint READY at step 36
+  PASS  a66 step 36 legal
+  PASS  a66 Hint READY at step 37
+  PASS  a66 Hint never suggests locked gate (g_green)
+  PASS  a66 step 37 legal
+  PASS  a66 full green (3/3) unlocks g_yellow
+  PASS  a66 Hint READY at step 38
+  PASS  a66 Hint never suggests locked gate (g_yellow)
+  PASS  a66 step 38 legal
+  PASS  a66 Hint READY at step 39
+  PASS  a66 step 39 legal
+  PASS  a66 Hint READY at step 40
+  PASS  a66 step 40 legal
+  PASS  a66 Hint READY at step 41
+  PASS  a66 Hint never suggests locked gate (g_yellow)
+  PASS  a66 step 41 legal
+  PASS  a66 Hint READY at step 42
+  PASS  a66 step 42 legal
+  PASS  a66 Hint READY at step 43
+  PASS  a66 step 43 legal
+  PASS  a66 Hint READY at step 44
+  PASS  a66 Hint never suggests locked gate (g_yellow)
+  PASS  a66 step 44 legal
+  PASS  a66 reaches won state
+  PASS  a66 Restart restores initial gates
+  PASS  a67 opens cleanly
+  PASS  a67 starts with exactly 1 open gate (g_blue)
+  PASS  a67 Hint READY at step 0
+  PASS  a67 step 0 legal
+  PASS  a67 Hint READY at step 1
+  PASS  a67 step 1 legal
+  PASS  a67 Hint READY at step 2
+  PASS  a67 step 2 legal
+  PASS  a67 Hint READY at step 3
+  PASS  a67 step 3 legal
+  PASS  a67 Hint READY at step 4
+  PASS  a67 step 4 legal
+  PASS  a67 Hint READY at step 5
+  PASS  a67 Hint never suggests locked gate (g_blue)
+  PASS  a67 step 5 legal
+  PASS  a67 partial blue (1/4) keeps g_red locked
+  PASS  a67 Hint READY at step 6
+  PASS  a67 step 6 legal
+  PASS  a67 Hint READY at step 7
+  PASS  a67 Hint never suggests locked gate (g_blue)
+  PASS  a67 step 7 legal
+  PASS  a67 partial blue (2/4) keeps g_red locked
+  PASS  a67 Hint READY at step 8
+  PASS  a67 step 8 legal
+  PASS  a67 Hint READY at step 9
+  PASS  a67 step 9 legal
+  PASS  a67 Hint READY at step 10
+  PASS  a67 Hint never suggests locked gate (g_blue)
+  PASS  a67 step 10 legal
+  PASS  a67 partial blue (3/4) keeps g_red locked
+  PASS  a67 Hint READY at step 11
+  PASS  a67 step 11 legal
+  PASS  a67 Hint READY at step 12
+  PASS  a67 Hint never suggests locked gate (g_blue)
+  PASS  a67 step 12 legal
+  PASS  a67 full blue (4/4) unlocks g_red
+  PASS  a67 Undo re-locks g_red
+  PASS  a67 re-apply unlocks g_red
+  PASS  a67 Hint READY at step 13
+  PASS  a67 Hint never suggests locked gate (g_red)
+  PASS  a67 step 13 legal
+  PASS  a67 partial red (1/4) keeps g_green locked
+  PASS  a67 Hint READY at step 14
+  PASS  a67 step 14 legal
+  PASS  a67 Hint READY at step 15
+  PASS  a67 Hint never suggests locked gate (g_red)
+  PASS  a67 step 15 legal
+  PASS  a67 partial red (2/4) keeps g_green locked
+  PASS  a67 Hint READY at step 16
+  PASS  a67 step 16 legal
+  PASS  a67 Hint READY at step 17
+  PASS  a67 Hint never suggests locked gate (g_red)
+  PASS  a67 step 17 legal
+  PASS  a67 partial red (3/4) keeps g_green locked
+  PASS  a67 Hint READY at step 18
+  PASS  a67 step 18 legal
+  PASS  a67 Hint READY at step 19
+  PASS  a67 Hint never suggests locked gate (g_red)
+  PASS  a67 step 19 legal
+  PASS  a67 full red (4/4) unlocks g_green
+  PASS  a67 Hint READY at step 20
+  PASS  a67 Hint never suggests locked gate (g_green)
+  PASS  a67 step 20 legal
+  PASS  a67 partial green (1/4) keeps g_yellow locked
+  PASS  a67 Hint READY at step 21
+  PASS  a67 step 21 legal
+  PASS  a67 Hint READY at step 22
+  PASS  a67 step 22 legal
+  PASS  a67 Hint READY at step 23
+  PASS  a67 step 23 legal
+  PASS  a67 Hint READY at step 24
+  PASS  a67 step 24 legal
+  PASS  a67 Hint READY at step 25
+  PASS  a67 step 25 legal
+  PASS  a67 Hint READY at step 26
+  PASS  a67 step 26 legal
+  PASS  a67 Hint READY at step 27
+  PASS  a67 step 27 legal
+  PASS  a67 Hint READY at step 28
+  PASS  a67 step 28 legal
+  PASS  a67 Hint READY at step 29
+  PASS  a67 step 29 legal
+  PASS  a67 Hint READY at step 30
+  PASS  a67 step 30 legal
+  PASS  a67 Hint READY at step 31
+  PASS  a67 step 31 legal
+  PASS  a67 Hint READY at step 32
+  PASS  a67 Hint never suggests locked gate (g_green)
+  PASS  a67 step 32 legal
+  PASS  a67 partial green (2/4) keeps g_yellow locked
+  PASS  a67 Hint READY at step 33
+  PASS  a67 step 33 legal
+  PASS  a67 Hint READY at step 34
+  PASS  a67 step 34 legal
+  PASS  a67 Hint READY at step 35
+  PASS  a67 step 35 legal
+  PASS  a67 Hint READY at step 36
+  PASS  a67 step 36 legal
+  PASS  a67 Hint READY at step 37
+  PASS  a67 Hint never suggests locked gate (g_green)
+  PASS  a67 step 37 legal
+  PASS  a67 partial green (3/4) keeps g_yellow locked
+  PASS  a67 Hint READY at step 38
+  PASS  a67 step 38 legal
+  PASS  a67 Hint READY at step 39
+  PASS  a67 step 39 legal
+  PASS  a67 Hint READY at step 40
+  PASS  a67 Hint never suggests locked gate (g_green)
+  PASS  a67 step 40 legal
+  PASS  a67 full green (4/4) unlocks g_yellow
+  PASS  a67 Hint READY at step 41
+  PASS  a67 Hint never suggests locked gate (g_yellow)
+  PASS  a67 step 41 legal
+  PASS  a67 Hint READY at step 42
+  PASS  a67 step 42 legal
+  PASS  a67 Hint READY at step 43
+  PASS  a67 step 43 legal
+  PASS  a67 Hint READY at step 44
+  PASS  a67 step 44 legal
+  PASS  a67 Hint READY at step 45
+  PASS  a67 step 45 legal
+  PASS  a67 Hint READY at step 46
+  PASS  a67 step 46 legal
+  PASS  a67 Hint READY at step 47
+  PASS  a67 step 47 legal
+  PASS  a67 Hint READY at step 48
+  PASS  a67 step 48 legal
+  PASS  a67 Hint READY at step 49
+  PASS  a67 Hint never suggests locked gate (g_yellow)
+  PASS  a67 step 49 legal
+  PASS  a67 Hint READY at step 50
+  PASS  a67 step 50 legal
+  PASS  a67 Hint READY at step 51
+  PASS  a67 step 51 legal
+  PASS  a67 Hint READY at step 52
+  PASS  a67 step 52 legal
+  PASS  a67 Hint READY at step 53
+  PASS  a67 step 53 legal
+  PASS  a67 Hint READY at step 54
+  PASS  a67 Hint never suggests locked gate (g_yellow)
+  PASS  a67 step 54 legal
+  PASS  a67 reaches won state
+  PASS  a67 Restart restores initial gates
+  PASS  a68 opens cleanly
+  PASS  a68 starts with exactly 1 open gate (g_green)
+  PASS  a68 Hint READY at step 0
+  PASS  a68 step 0 legal
+  PASS  a68 Hint READY at step 1
+  PASS  a68 step 1 legal
+  PASS  a68 Hint READY at step 2
+  PASS  a68 step 2 legal
+  PASS  a68 Hint READY at step 3
+  PASS  a68 step 3 legal
+  PASS  a68 Hint READY at step 4
+  PASS  a68 step 4 legal
+  PASS  a68 Hint READY at step 5
+  PASS  a68 step 5 legal
+  PASS  a68 Hint READY at step 6
+  PASS  a68 step 6 legal
+  PASS  a68 Hint READY at step 7
+  PASS  a68 step 7 legal
+  PASS  a68 Hint READY at step 8
+  PASS  a68 step 8 legal
+  PASS  a68 Hint READY at step 9
+  PASS  a68 step 9 legal
+  PASS  a68 Hint READY at step 10
+  PASS  a68 step 10 legal
+  PASS  a68 Hint READY at step 11
+  PASS  a68 step 11 legal
+  PASS  a68 Hint READY at step 12
+  PASS  a68 step 12 legal
+  PASS  a68 Hint READY at step 13
+  PASS  a68 step 13 legal
+  PASS  a68 Hint READY at step 14
+  PASS  a68 step 14 legal
+  PASS  a68 Hint READY at step 15
+  PASS  a68 step 15 legal
+  PASS  a68 Hint READY at step 16
+  PASS  a68 step 16 legal
+  PASS  a68 Hint READY at step 17
+  PASS  a68 step 17 legal
+  PASS  a68 Hint READY at step 18
+  PASS  a68 step 18 legal
+  PASS  a68 Hint READY at step 19
+  PASS  a68 step 19 legal
+  PASS  a68 Hint READY at step 20
+  PASS  a68 Hint never suggests locked gate (g_green)
+  PASS  a68 step 20 legal
+  PASS  a68 partial green (1/5) keeps g_yellow locked
+  PASS  a68 Hint READY at step 21
+  PASS  a68 step 21 legal
+  PASS  a68 Hint READY at step 22
+  PASS  a68 step 22 legal
+  PASS  a68 Hint READY at step 23
+  PASS  a68 step 23 legal
+  PASS  a68 Hint READY at step 24
+  PASS  a68 step 24 legal
+  PASS  a68 Hint READY at step 25
+  PASS  a68 step 25 legal
+  PASS  a68 Hint READY at step 26
+  PASS  a68 step 26 legal
+  PASS  a68 Hint READY at step 27
+  PASS  a68 step 27 legal
+  PASS  a68 Hint READY at step 28
+  PASS  a68 step 28 legal
+  PASS  a68 Hint READY at step 29
+  PASS  a68 step 29 legal
+  PASS  a68 Hint READY at step 30
+  PASS  a68 step 30 legal
+  PASS  a68 Hint READY at step 31
+  PASS  a68 step 31 legal
+  PASS  a68 Hint READY at step 32
+  PASS  a68 step 32 legal
+  PASS  a68 Hint READY at step 33
+  PASS  a68 step 33 legal
+  PASS  a68 Hint READY at step 34
+  PASS  a68 step 34 legal
+  PASS  a68 Hint READY at step 35
+  PASS  a68 step 35 legal
+  PASS  a68 Hint READY at step 36
+  PASS  a68 step 36 legal
+  PASS  a68 Hint READY at step 37
+  PASS  a68 step 37 legal
+  PASS  a68 Hint READY at step 38
+  PASS  a68 step 38 legal
+  PASS  a68 Hint READY at step 39
+  PASS  a68 step 39 legal
+  PASS  a68 Hint READY at step 40
+  PASS  a68 step 40 legal
+  PASS  a68 Hint READY at step 41
+  PASS  a68 step 41 legal
+  PASS  a68 Hint READY at step 42
+  PASS  a68 step 42 legal
+  PASS  a68 Hint READY at step 43
+  PASS  a68 step 43 legal
+  PASS  a68 Hint READY at step 44
+  PASS  a68 step 44 legal
+  PASS  a68 Hint READY at step 45
+  PASS  a68 step 45 legal
+  PASS  a68 Hint READY at step 46
+  PASS  a68 Hint never suggests locked gate (g_green)
+  PASS  a68 step 46 legal
+  PASS  a68 partial green (2/5) keeps g_yellow locked
+  PASS  a68 Hint READY at step 47
+  PASS  a68 step 47 legal
+  PASS  a68 Hint READY at step 48
+  PASS  a68 step 48 legal
+  PASS  a68 Hint READY at step 49
+  PASS  a68 step 49 legal
+  PASS  a68 Hint READY at step 50
+  PASS  a68 step 50 legal
+  PASS  a68 Hint READY at step 51
+  PASS  a68 step 51 legal
+  PASS  a68 Hint READY at step 52
+  PASS  a68 step 52 legal
+  PASS  a68 Hint READY at step 53
+  PASS  a68 step 53 legal
+  PASS  a68 Hint READY at step 54
+  PASS  a68 step 54 legal
+  PASS  a68 Hint READY at step 55
+  PASS  a68 Hint never suggests locked gate (g_green)
+  PASS  a68 step 55 legal
+  PASS  a68 partial green (3/5) keeps g_yellow locked
+  PASS  a68 Hint READY at step 56
+  PASS  a68 step 56 legal
+  PASS  a68 Hint READY at step 57
+  PASS  a68 step 57 legal
+  PASS  a68 Hint READY at step 58
+  PASS  a68 step 58 legal
+  PASS  a68 Hint READY at step 59
+  PASS  a68 step 59 legal
+  PASS  a68 Hint READY at step 60
+  PASS  a68 step 60 legal
+  PASS  a68 Hint READY at step 61
+  PASS  a68 step 61 legal
+  PASS  a68 Hint READY at step 62
+  PASS  a68 step 62 legal
+  PASS  a68 Hint READY at step 63
+  PASS  a68 step 63 legal
+  PASS  a68 Hint READY at step 64
+  PASS  a68 step 64 legal
+  PASS  a68 Hint READY at step 65
+  PASS  a68 step 65 legal
+  PASS  a68 Hint READY at step 66
+  PASS  a68 step 66 legal
+  PASS  a68 Hint READY at step 67
+  PASS  a68 step 67 legal
+  PASS  a68 Hint READY at step 68
+  PASS  a68 step 68 legal
+  PASS  a68 Hint READY at step 69
+  PASS  a68 step 69 legal
+  PASS  a68 Hint READY at step 70
+  PASS  a68 step 70 legal
+  PASS  a68 Hint READY at step 71
+  PASS  a68 step 71 legal
+  PASS  a68 Hint READY at step 72
+  PASS  a68 step 72 legal
+  PASS  a68 Hint READY at step 73
+  PASS  a68 step 73 legal
+  PASS  a68 Hint READY at step 74
+  PASS  a68 step 74 legal
+  PASS  a68 Hint READY at step 75
+  PASS  a68 step 75 legal
+  PASS  a68 Hint READY at step 76
+  PASS  a68 step 76 legal
+  PASS  a68 Hint READY at step 77
+  PASS  a68 step 77 legal
+  PASS  a68 Hint READY at step 78
+  PASS  a68 step 78 legal
+  PASS  a68 Hint READY at step 79
+  PASS  a68 step 79 legal
+  PASS  a68 Hint READY at step 80
+  PASS  a68 step 80 legal
+  PASS  a68 Hint READY at step 81
+  PASS  a68 step 81 legal
+  PASS  a68 Hint READY at step 82
+  PASS  a68 step 82 legal
+  PASS  a68 Hint READY at step 83
+  PASS  a68 Hint never suggests locked gate (g_green)
+  PASS  a68 step 83 legal
+  PASS  a68 partial green (4/5) keeps g_yellow locked
+  PASS  a68 Hint READY at step 84
+  PASS  a68 step 84 legal
+  PASS  a68 Hint READY at step 85
+  PASS  a68 step 85 legal
+  PASS  a68 Hint READY at step 86
+  PASS  a68 step 86 legal
+  PASS  a68 Hint READY at step 87
+  PASS  a68 step 87 legal
+  PASS  a68 Hint READY at step 88
+  PASS  a68 step 88 legal
+  PASS  a68 Hint READY at step 89
+  PASS  a68 step 89 legal
+  PASS  a68 Hint READY at step 90
+  PASS  a68 step 90 legal
+  PASS  a68 Hint READY at step 91
+  PASS  a68 step 91 legal
+  PASS  a68 Hint READY at step 92
+  PASS  a68 step 92 legal
+  PASS  a68 Hint READY at step 93
+  PASS  a68 step 93 legal
+  PASS  a68 Hint READY at step 94
+  PASS  a68 step 94 legal
+  PASS  a68 Hint READY at step 95
+  PASS  a68 step 95 legal
+  PASS  a68 Hint READY at step 96
+  PASS  a68 step 96 legal
+  PASS  a68 Hint READY at step 97
+  PASS  a68 step 97 legal
+  PASS  a68 Hint READY at step 98
+  PASS  a68 step 98 legal
+  PASS  a68 Hint READY at step 99
+  PASS  a68 step 99 legal
+  PASS  a68 Hint READY at step 100
+  PASS  a68 step 100 legal
+  PASS  a68 Hint READY at step 101
+  PASS  a68 step 101 legal
+  PASS  a68 Hint READY at step 102
+  PASS  a68 step 102 legal
+  PASS  a68 Hint READY at step 103
+  PASS  a68 step 103 legal
+  PASS  a68 Hint READY at step 104
+  PASS  a68 step 104 legal
+  PASS  a68 Hint READY at step 105
+  PASS  a68 step 105 legal
+  PASS  a68 Hint READY at step 106
+  PASS  a68 step 106 legal
+  PASS  a68 Hint READY at step 107
+  PASS  a68 step 107 legal
+  PASS  a68 Hint READY at step 108
+  PASS  a68 step 108 legal
+  PASS  a68 Hint READY at step 109
+  PASS  a68 Hint never suggests locked gate (g_green)
+  PASS  a68 step 109 legal
+  PASS  a68 full green (5/5) unlocks g_yellow
+  PASS  a68 Undo re-locks g_yellow
+  PASS  a68 re-apply unlocks g_yellow
+  PASS  a68 Hint READY at step 110
+  PASS  a68 step 110 legal
+  PASS  a68 Hint READY at step 111
+  PASS  a68 step 111 legal
+  PASS  a68 Hint READY at step 112
+  PASS  a68 step 112 legal
+  PASS  a68 Hint READY at step 113
+  PASS  a68 step 113 legal
+  PASS  a68 Hint READY at step 114
+  PASS  a68 step 114 legal
+  PASS  a68 Hint READY at step 115
+  PASS  a68 step 115 legal
+  PASS  a68 Hint READY at step 116
+  PASS  a68 step 116 legal
+  PASS  a68 Hint READY at step 117
+  PASS  a68 step 117 legal
+  PASS  a68 Hint READY at step 118
+  PASS  a68 step 118 legal
+  PASS  a68 Hint READY at step 119
+  PASS  a68 step 119 legal
+  PASS  a68 Hint READY at step 120
+  PASS  a68 step 120 legal
+  PASS  a68 Hint READY at step 121
+  PASS  a68 step 121 legal
+  PASS  a68 Hint READY at step 122
+  PASS  a68 step 122 legal
+  PASS  a68 Hint READY at step 123
+  PASS  a68 step 123 legal
+  PASS  a68 Hint READY at step 124
+  PASS  a68 step 124 legal
+  PASS  a68 Hint READY at step 125
+  PASS  a68 step 125 legal
+  PASS  a68 Hint READY at step 126
+  PASS  a68 step 126 legal
+  PASS  a68 Hint READY at step 127
+  PASS  a68 step 127 legal
+  PASS  a68 Hint READY at step 128
+  PASS  a68 step 128 legal
+  PASS  a68 Hint READY at step 129
+  PASS  a68 step 129 legal
+  PASS  a68 Hint READY at step 130
+  PASS  a68 step 130 legal
+  PASS  a68 Hint READY at step 131
+  PASS  a68 step 131 legal
+  PASS  a68 Hint READY at step 132
+  PASS  a68 step 132 legal
+  PASS  a68 Hint READY at step 133
+  PASS  a68 step 133 legal
+  PASS  a68 Hint READY at step 134
+  PASS  a68 step 134 legal
+  PASS  a68 Hint READY at step 135
+  PASS  a68 step 135 legal
+  PASS  a68 Hint READY at step 136
+  PASS  a68 step 136 legal
+  PASS  a68 Hint READY at step 137
+  PASS  a68 step 137 legal
+  PASS  a68 Hint READY at step 138
+  PASS  a68 step 138 legal
+  PASS  a68 Hint READY at step 139
+  PASS  a68 step 139 legal
+  PASS  a68 Hint READY at step 140
+  PASS  a68 step 140 legal
+  PASS  a68 Hint READY at step 141
+  PASS  a68 step 141 legal
+  PASS  a68 Hint READY at step 142
+  PASS  a68 step 142 legal
+  PASS  a68 Hint READY at step 143
+  PASS  a68 step 143 legal
+  PASS  a68 Hint READY at step 144
+  PASS  a68 step 144 legal
+  PASS  a68 Hint READY at step 145
+  PASS  a68 step 145 legal
+  PASS  a68 Hint READY at step 146
+  PASS  a68 step 146 legal
+  PASS  a68 Hint READY at step 147
+  PASS  a68 Hint never suggests locked gate (g_yellow)
+  PASS  a68 step 147 legal
+  PASS  a68 partial yellow (1/5) keeps g_red locked
+  PASS  a68 Hint READY at step 148
+  PASS  a68 step 148 legal
+  PASS  a68 Hint READY at step 149
+  PASS  a68 step 149 legal
+  PASS  a68 Hint READY at step 150
+  PASS  a68 step 150 legal
+  PASS  a68 Hint READY at step 151
+  PASS  a68 step 151 legal
+  PASS  a68 Hint READY at step 152
+  PASS  a68 step 152 legal
+  PASS  a68 Hint READY at step 153
+  PASS  a68 step 153 legal
+  PASS  a68 Hint READY at step 154
+  PASS  a68 step 154 legal
+  PASS  a68 Hint READY at step 155
+  PASS  a68 step 155 legal
+  PASS  a68 Hint READY at step 156
+  PASS  a68 step 156 legal
+  PASS  a68 Hint READY at step 157
+  PASS  a68 step 157 legal
+  PASS  a68 Hint READY at step 158
+  PASS  a68 step 158 legal
+  PASS  a68 Hint READY at step 159
+  PASS  a68 step 159 legal
+  PASS  a68 Hint READY at step 160
+  PASS  a68 step 160 legal
+  PASS  a68 Hint READY at step 161
+  PASS  a68 step 161 legal
+  PASS  a68 Hint READY at step 162
+  PASS  a68 step 162 legal
+  PASS  a68 Hint READY at step 163
+  PASS  a68 step 163 legal
+  PASS  a68 Hint READY at step 164
+  PASS  a68 step 164 legal
+  PASS  a68 Hint READY at step 165
+  PASS  a68 step 165 legal
+  PASS  a68 Hint READY at step 166
+  PASS  a68 step 166 legal
+  PASS  a68 Hint READY at step 167
+  PASS  a68 step 167 legal
+  PASS  a68 Hint READY at step 168
+  PASS  a68 step 168 legal
+  PASS  a68 Hint READY at step 169
+  PASS  a68 step 169 legal
+  PASS  a68 Hint READY at step 170
+  PASS  a68 step 170 legal
+  PASS  a68 Hint READY at step 171
+  PASS  a68 Hint never suggests locked gate (g_yellow)
+  PASS  a68 step 171 legal
+  PASS  a68 partial yellow (2/5) keeps g_red locked
+  PASS  a68 Hint READY at step 172
+  PASS  a68 step 172 legal
+  PASS  a68 Hint READY at step 173
+  PASS  a68 step 173 legal
+  PASS  a68 Hint READY at step 174
+  PASS  a68 step 174 legal
+  PASS  a68 Hint READY at step 175
+  PASS  a68 step 175 legal
+  PASS  a68 Hint READY at step 176
+  PASS  a68 step 176 legal
+  PASS  a68 Hint READY at step 177
+  PASS  a68 step 177 legal
+  PASS  a68 Hint READY at step 178
+  PASS  a68 step 178 legal
+  PASS  a68 Hint READY at step 179
+  PASS  a68 step 179 legal
+  PASS  a68 Hint READY at step 180
+  PASS  a68 step 180 legal
+  PASS  a68 Hint READY at step 181
+  PASS  a68 step 181 legal
+  PASS  a68 Hint READY at step 182
+  PASS  a68 step 182 legal
+  PASS  a68 Hint READY at step 183
+  PASS  a68 step 183 legal
+  PASS  a68 Hint READY at step 184
+  PASS  a68 step 184 legal
+  PASS  a68 Hint READY at step 185
+  PASS  a68 step 185 legal
+  PASS  a68 Hint READY at step 186
+  PASS  a68 step 186 legal
+  PASS  a68 Hint READY at step 187
+  PASS  a68 step 187 legal
+  PASS  a68 Hint READY at step 188
+  PASS  a68 step 188 legal
+  PASS  a68 Hint READY at step 189
+  PASS  a68 step 189 legal
+  PASS  a68 Hint READY at step 190
+  PASS  a68 step 190 legal
+  PASS  a68 Hint READY at step 191
+  PASS  a68 step 191 legal
+  PASS  a68 Hint READY at step 192
+  PASS  a68 step 192 legal
+  PASS  a68 Hint READY at step 193
+  PASS  a68 step 193 legal
+  PASS  a68 Hint READY at step 194
+  PASS  a68 step 194 legal
+  PASS  a68 Hint READY at step 195
+  PASS  a68 step 195 legal
+  PASS  a68 Hint READY at step 196
+  PASS  a68 step 196 legal
+  PASS  a68 Hint READY at step 197
+  PASS  a68 step 197 legal
+  PASS  a68 Hint READY at step 198
+  PASS  a68 step 198 legal
+  PASS  a68 Hint READY at step 199
+  PASS  a68 step 199 legal
+  PASS  a68 Hint READY at step 200
+  PASS  a68 step 200 legal
+  PASS  a68 Hint READY at step 201
+  PASS  a68 Hint never suggests locked gate (g_yellow)
+  PASS  a68 step 201 legal
+  PASS  a68 partial yellow (3/5) keeps g_red locked
+  PASS  a68 Hint READY at step 202
+  PASS  a68 step 202 legal
+  PASS  a68 Hint READY at step 203
+  PASS  a68 step 203 legal
+  PASS  a68 Hint READY at step 204
+  PASS  a68 step 204 legal
+  PASS  a68 Hint READY at step 205
+  PASS  a68 step 205 legal
+  PASS  a68 Hint READY at step 206
+  PASS  a68 step 206 legal
+  PASS  a68 Hint READY at step 207
+  PASS  a68 step 207 legal
+  PASS  a68 Hint READY at step 208
+  PASS  a68 step 208 legal
+  PASS  a68 Hint READY at step 209
+  PASS  a68 step 209 legal
+  PASS  a68 Hint READY at step 210
+  PASS  a68 step 210 legal
+  PASS  a68 Hint READY at step 211
+  PASS  a68 Hint never suggests locked gate (g_yellow)
+  PASS  a68 step 211 legal
+  PASS  a68 partial yellow (4/5) keeps g_red locked
+  PASS  a68 Hint READY at step 212
+  PASS  a68 step 212 legal
+  PASS  a68 Hint READY at step 213
+  PASS  a68 step 213 legal
+  PASS  a68 Hint READY at step 214
+  PASS  a68 step 214 legal
+  PASS  a68 Hint READY at step 215
+  PASS  a68 step 215 legal
+  PASS  a68 Hint READY at step 216
+  PASS  a68 step 216 legal
+  PASS  a68 Hint READY at step 217
+  PASS  a68 step 217 legal
+  PASS  a68 Hint READY at step 218
+  PASS  a68 step 218 legal
+  PASS  a68 Hint READY at step 219
+  PASS  a68 step 219 legal
+  PASS  a68 Hint READY at step 220
+  PASS  a68 step 220 legal
+  PASS  a68 Hint READY at step 221
+  PASS  a68 step 221 legal
+  PASS  a68 Hint READY at step 222
+  PASS  a68 step 222 legal
+  PASS  a68 Hint READY at step 223
+  PASS  a68 Hint never suggests locked gate (g_yellow)
+  PASS  a68 step 223 legal
+  PASS  a68 full yellow (5/5) unlocks g_red
+  PASS  a68 Hint READY at step 224
+  PASS  a68 step 224 legal
+  PASS  a68 Hint READY at step 225
+  PASS  a68 step 225 legal
+  PASS  a68 Hint READY at step 226
+  PASS  a68 step 226 legal
+  PASS  a68 Hint READY at step 227
+  PASS  a68 step 227 legal
+  PASS  a68 Hint READY at step 228
+  PASS  a68 step 228 legal
+  PASS  a68 Hint READY at step 229
+  PASS  a68 step 229 legal
+  PASS  a68 Hint READY at step 230
+  PASS  a68 step 230 legal
+  PASS  a68 Hint READY at step 231
+  PASS  a68 step 231 legal
+  PASS  a68 Hint READY at step 232
+  PASS  a68 Hint never suggests locked gate (g_red)
+  PASS  a68 step 232 legal
+  PASS  a68 partial red (1/4) keeps g_blue locked
+  PASS  a68 Hint READY at step 233
+  PASS  a68 step 233 legal
+  PASS  a68 Hint READY at step 234
+  PASS  a68 step 234 legal
+  PASS  a68 Hint READY at step 235
+  PASS  a68 step 235 legal
+  PASS  a68 Hint READY at step 236
+  PASS  a68 step 236 legal
+  PASS  a68 Hint READY at step 237
+  PASS  a68 step 237 legal
+  PASS  a68 Hint READY at step 238
+  PASS  a68 step 238 legal
+  PASS  a68 Hint READY at step 239
+  PASS  a68 Hint never suggests locked gate (g_red)
+  PASS  a68 step 239 legal
+  PASS  a68 partial red (2/4) keeps g_blue locked
+  PASS  a68 Hint READY at step 240
+  PASS  a68 step 240 legal
+  PASS  a68 Hint READY at step 241
+  PASS  a68 step 241 legal
+  PASS  a68 Hint READY at step 242
+  PASS  a68 step 242 legal
+  PASS  a68 Hint READY at step 243
+  PASS  a68 step 243 legal
+  PASS  a68 Hint READY at step 244
+  PASS  a68 step 244 legal
+  PASS  a68 Hint READY at step 245
+  PASS  a68 step 245 legal
+  PASS  a68 Hint READY at step 246
+  PASS  a68 Hint never suggests locked gate (g_red)
+  PASS  a68 step 246 legal
+  PASS  a68 partial red (3/4) keeps g_blue locked
+  PASS  a68 Hint READY at step 247
+  PASS  a68 step 247 legal
+  PASS  a68 Hint READY at step 248
+  PASS  a68 step 248 legal
+  PASS  a68 Hint READY at step 249
+  PASS  a68 step 249 legal
+  PASS  a68 Hint READY at step 250
+  PASS  a68 step 250 legal
+  PASS  a68 Hint READY at step 251
+  PASS  a68 step 251 legal
+  PASS  a68 Hint READY at step 252
+  PASS  a68 step 252 legal
+  PASS  a68 Hint READY at step 253
+  PASS  a68 step 253 legal
+  PASS  a68 Hint READY at step 254
+  PASS  a68 step 254 legal
+  PASS  a68 Hint READY at step 255
+  PASS  a68 step 255 legal
+  PASS  a68 Hint READY at step 256
+  PASS  a68 Hint never suggests locked gate (g_red)
+  PASS  a68 step 256 legal
+  PASS  a68 full red (4/4) unlocks g_blue
+  PASS  a68 Hint READY at step 257
+  PASS  a68 step 257 legal
+  PASS  a68 Hint READY at step 258
+  PASS  a68 step 258 legal
+  PASS  a68 Hint READY at step 259
+  PASS  a68 step 259 legal
+  PASS  a68 Hint READY at step 260
+  PASS  a68 step 260 legal
+  PASS  a68 Hint READY at step 261
+  PASS  a68 step 261 legal
+  PASS  a68 Hint READY at step 262
+  PASS  a68 Hint never suggests locked gate (g_blue)
+  PASS  a68 step 262 legal
+  PASS  a68 Hint READY at step 263
+  PASS  a68 step 263 legal
+  PASS  a68 Hint READY at step 264
+  PASS  a68 step 264 legal
+  PASS  a68 Hint READY at step 265
+  PASS  a68 step 265 legal
+  PASS  a68 Hint READY at step 266
+  PASS  a68 step 266 legal
+  PASS  a68 Hint READY at step 267
+  PASS  a68 step 267 legal
+  PASS  a68 Hint READY at step 268
+  PASS  a68 step 268 legal
+  PASS  a68 Hint READY at step 269
+  PASS  a68 step 269 legal
+  PASS  a68 Hint READY at step 270
+  PASS  a68 step 270 legal
+  PASS  a68 Hint READY at step 271
+  PASS  a68 step 271 legal
+  PASS  a68 Hint READY at step 272
+  PASS  a68 step 272 legal
+  PASS  a68 Hint READY at step 273
+  PASS  a68 step 273 legal
+  PASS  a68 Hint READY at step 274
+  PASS  a68 Hint never suggests locked gate (g_blue)
+  PASS  a68 step 274 legal
+  PASS  a68 Hint READY at step 275
+  PASS  a68 step 275 legal
+  PASS  a68 Hint READY at step 276
+  PASS  a68 step 276 legal
+  PASS  a68 Hint READY at step 277
+  PASS  a68 step 277 legal
+  PASS  a68 Hint READY at step 278
+  PASS  a68 step 278 legal
+  PASS  a68 Hint READY at step 279
+  PASS  a68 step 279 legal
+  PASS  a68 Hint READY at step 280
+  PASS  a68 step 280 legal
+  PASS  a68 Hint READY at step 281
+  PASS  a68 Hint never suggests locked gate (g_blue)
+  PASS  a68 step 281 legal
+  PASS  a68 Hint READY at step 282
+  PASS  a68 step 282 legal
+  PASS  a68 Hint READY at step 283
+  PASS  a68 step 283 legal
+  PASS  a68 Hint READY at step 284
+  PASS  a68 step 284 legal
+  PASS  a68 Hint READY at step 285
+  PASS  a68 step 285 legal
+  PASS  a68 Hint READY at step 286
+  PASS  a68 Hint never suggests locked gate (g_blue)
+  PASS  a68 step 286 legal
+  PASS  a68 reaches won state
+  PASS  a68 Restart restores initial gates
+  PASS  a69 opens cleanly
+  PASS  a69 starts with exactly 1 open gate (g_yellow)
+  PASS  a69 Hint READY at step 0
+  PASS  a69 step 0 legal
+  PASS  a69 Hint READY at step 1
+  PASS  a69 step 1 legal
+  PASS  a69 Hint READY at step 2
+  PASS  a69 step 2 legal
+  PASS  a69 Hint READY at step 3
+  PASS  a69 step 3 legal
+  PASS  a69 Hint READY at step 4
+  PASS  a69 step 4 legal
+  PASS  a69 Hint READY at step 5
+  PASS  a69 step 5 legal
+  PASS  a69 Hint READY at step 6
+  PASS  a69 step 6 legal
+  PASS  a69 Hint READY at step 7
+  PASS  a69 step 7 legal
+  PASS  a69 Hint READY at step 8
+  PASS  a69 step 8 legal
+  PASS  a69 Hint READY at step 9
+  PASS  a69 step 9 legal
+  PASS  a69 Hint READY at step 10
+  PASS  a69 step 10 legal
+  PASS  a69 Hint READY at step 11
+  PASS  a69 step 11 legal
+  PASS  a69 Hint READY at step 12
+  PASS  a69 step 12 legal
+  PASS  a69 Hint READY at step 13
+  PASS  a69 step 13 legal
+  PASS  a69 Hint READY at step 14
+  PASS  a69 step 14 legal
+  PASS  a69 Hint READY at step 15
+  PASS  a69 step 15 legal
+  PASS  a69 Hint READY at step 16
+  PASS  a69 step 16 legal
+  PASS  a69 Hint READY at step 17
+  PASS  a69 Hint never suggests locked gate (g_yellow)
+  PASS  a69 step 17 legal
+  PASS  a69 partial yellow (1/5) keeps g_blue locked
+  PASS  a69 Hint READY at step 18
+  PASS  a69 step 18 legal
+  PASS  a69 Hint READY at step 19
+  PASS  a69 step 19 legal
+  PASS  a69 Hint READY at step 20
+  PASS  a69 step 20 legal
+  PASS  a69 Hint READY at step 21
+  PASS  a69 step 21 legal
+  PASS  a69 Hint READY at step 22
+  PASS  a69 step 22 legal
+  PASS  a69 Hint READY at step 23
+  PASS  a69 step 23 legal
+  PASS  a69 Hint READY at step 24
+  PASS  a69 step 24 legal
+  PASS  a69 Hint READY at step 25
+  PASS  a69 step 25 legal
+  PASS  a69 Hint READY at step 26
+  PASS  a69 step 26 legal
+  PASS  a69 Hint READY at step 27
+  PASS  a69 step 27 legal
+  PASS  a69 Hint READY at step 28
+  PASS  a69 step 28 legal
+  PASS  a69 Hint READY at step 29
+  PASS  a69 Hint never suggests locked gate (g_yellow)
+  PASS  a69 step 29 legal
+  PASS  a69 partial yellow (2/5) keeps g_blue locked
+  PASS  a69 Hint READY at step 30
+  PASS  a69 step 30 legal
+  PASS  a69 Hint READY at step 31
+  PASS  a69 step 31 legal
+  PASS  a69 Hint READY at step 32
+  PASS  a69 step 32 legal
+  PASS  a69 Hint READY at step 33
+  PASS  a69 step 33 legal
+  PASS  a69 Hint READY at step 34
+  PASS  a69 step 34 legal
+  PASS  a69 Hint READY at step 35
+  PASS  a69 step 35 legal
+  PASS  a69 Hint READY at step 36
+  PASS  a69 step 36 legal
+  PASS  a69 Hint READY at step 37
+  PASS  a69 step 37 legal
+  PASS  a69 Hint READY at step 38
+  PASS  a69 step 38 legal
+  PASS  a69 Hint READY at step 39
+  PASS  a69 Hint never suggests locked gate (g_yellow)
+  PASS  a69 step 39 legal
+  PASS  a69 partial yellow (3/5) keeps g_blue locked
+  PASS  a69 Hint READY at step 40
+  PASS  a69 step 40 legal
+  PASS  a69 Hint READY at step 41
+  PASS  a69 step 41 legal
+  PASS  a69 Hint READY at step 42
+  PASS  a69 step 42 legal
+  PASS  a69 Hint READY at step 43
+  PASS  a69 step 43 legal
+  PASS  a69 Hint READY at step 44
+  PASS  a69 step 44 legal
+  PASS  a69 Hint READY at step 45
+  PASS  a69 step 45 legal
+  PASS  a69 Hint READY at step 46
+  PASS  a69 step 46 legal
+  PASS  a69 Hint READY at step 47
+  PASS  a69 step 47 legal
+  PASS  a69 Hint READY at step 48
+  PASS  a69 step 48 legal
+  PASS  a69 Hint READY at step 49
+  PASS  a69 step 49 legal
+  PASS  a69 Hint READY at step 50
+  PASS  a69 step 50 legal
+  PASS  a69 Hint READY at step 51
+  PASS  a69 Hint never suggests locked gate (g_yellow)
+  PASS  a69 step 51 legal
+  PASS  a69 partial yellow (4/5) keeps g_blue locked
+  PASS  a69 Hint READY at step 52
+  PASS  a69 step 52 legal
+  PASS  a69 Hint READY at step 53
+  PASS  a69 step 53 legal
+  PASS  a69 Hint READY at step 54
+  PASS  a69 step 54 legal
+  PASS  a69 Hint READY at step 55
+  PASS  a69 step 55 legal
+  PASS  a69 Hint READY at step 56
+  PASS  a69 step 56 legal
+  PASS  a69 Hint READY at step 57
+  PASS  a69 Hint never suggests locked gate (g_yellow)
+  PASS  a69 step 57 legal
+  PASS  a69 full yellow (5/5) unlocks g_blue
+  PASS  a69 Undo re-locks g_blue
+  PASS  a69 re-apply unlocks g_blue
+  PASS  a69 Hint READY at step 58
+  PASS  a69 step 58 legal
+  PASS  a69 Hint READY at step 59
+  PASS  a69 step 59 legal
+  PASS  a69 Hint READY at step 60
+  PASS  a69 step 60 legal
+  PASS  a69 Hint READY at step 61
+  PASS  a69 step 61 legal
+  PASS  a69 Hint READY at step 62
+  PASS  a69 step 62 legal
+  PASS  a69 Hint READY at step 63
+  PASS  a69 step 63 legal
+  PASS  a69 Hint READY at step 64
+  PASS  a69 step 64 legal
+  PASS  a69 Hint READY at step 65
+  PASS  a69 step 65 legal
+  PASS  a69 Hint READY at step 66
+  PASS  a69 step 66 legal
+  PASS  a69 Hint READY at step 67
+  PASS  a69 step 67 legal
+  PASS  a69 Hint READY at step 68
+  PASS  a69 Hint never suggests locked gate (g_blue)
+  PASS  a69 step 68 legal
+  PASS  a69 partial blue (1/5) keeps g_red locked
+  PASS  a69 Hint READY at step 69
+  PASS  a69 step 69 legal
+  PASS  a69 Hint READY at step 70
+  PASS  a69 step 70 legal
+  PASS  a69 Hint READY at step 71
+  PASS  a69 step 71 legal
+  PASS  a69 Hint READY at step 72
+  PASS  a69 step 72 legal
+  PASS  a69 Hint READY at step 73
+  PASS  a69 step 73 legal
+  PASS  a69 Hint READY at step 74
+  PASS  a69 step 74 legal
+  PASS  a69 Hint READY at step 75
+  PASS  a69 step 75 legal
+  PASS  a69 Hint READY at step 76
+  PASS  a69 step 76 legal
+  PASS  a69 Hint READY at step 77
+  PASS  a69 step 77 legal
+  PASS  a69 Hint READY at step 78
+  PASS  a69 step 78 legal
+  PASS  a69 Hint READY at step 79
+  PASS  a69 step 79 legal
+  PASS  a69 Hint READY at step 80
+  PASS  a69 step 80 legal
+  PASS  a69 Hint READY at step 81
+  PASS  a69 step 81 legal
+  PASS  a69 Hint READY at step 82
+  PASS  a69 step 82 legal
+  PASS  a69 Hint READY at step 83
+  PASS  a69 Hint never suggests locked gate (g_blue)
+  PASS  a69 step 83 legal
+  PASS  a69 partial blue (2/5) keeps g_red locked
+  PASS  a69 Hint READY at step 84
+  PASS  a69 step 84 legal
+  PASS  a69 Hint READY at step 85
+  PASS  a69 step 85 legal
+  PASS  a69 Hint READY at step 86
+  PASS  a69 step 86 legal
+  PASS  a69 Hint READY at step 87
+  PASS  a69 step 87 legal
+  PASS  a69 Hint READY at step 88
+  PASS  a69 step 88 legal
+  PASS  a69 Hint READY at step 89
+  PASS  a69 step 89 legal
+  PASS  a69 Hint READY at step 90
+  PASS  a69 step 90 legal
+  PASS  a69 Hint READY at step 91
+  PASS  a69 step 91 legal
+  PASS  a69 Hint READY at step 92
+  PASS  a69 Hint never suggests locked gate (g_blue)
+  PASS  a69 step 92 legal
+  PASS  a69 partial blue (3/5) keeps g_red locked
+  PASS  a69 Hint READY at step 93
+  PASS  a69 step 93 legal
+  PASS  a69 Hint READY at step 94
+  PASS  a69 step 94 legal
+  PASS  a69 Hint READY at step 95
+  PASS  a69 step 95 legal
+  PASS  a69 Hint READY at step 96
+  PASS  a69 step 96 legal
+  PASS  a69 Hint READY at step 97
+  PASS  a69 step 97 legal
+  PASS  a69 Hint READY at step 98
+  PASS  a69 step 98 legal
+  PASS  a69 Hint READY at step 99
+  PASS  a69 step 99 legal
+  PASS  a69 Hint READY at step 100
+  PASS  a69 step 100 legal
+  PASS  a69 Hint READY at step 101
+  PASS  a69 step 101 legal
+  PASS  a69 Hint READY at step 102
+  PASS  a69 step 102 legal
+  PASS  a69 Hint READY at step 103
+  PASS  a69 step 103 legal
+  PASS  a69 Hint READY at step 104
+  PASS  a69 step 104 legal
+  PASS  a69 Hint READY at step 105
+  PASS  a69 step 105 legal
+  PASS  a69 Hint READY at step 106
+  PASS  a69 step 106 legal
+  PASS  a69 Hint READY at step 107
+  PASS  a69 Hint never suggests locked gate (g_blue)
+  PASS  a69 step 107 legal
+  PASS  a69 partial blue (4/5) keeps g_red locked
+  PASS  a69 Hint READY at step 108
+  PASS  a69 step 108 legal
+  PASS  a69 Hint READY at step 109
+  PASS  a69 step 109 legal
+  PASS  a69 Hint READY at step 110
+  PASS  a69 step 110 legal
+  PASS  a69 Hint READY at step 111
+  PASS  a69 step 111 legal
+  PASS  a69 Hint READY at step 112
+  PASS  a69 step 112 legal
+  PASS  a69 Hint READY at step 113
+  PASS  a69 step 113 legal
+  PASS  a69 Hint READY at step 114
+  PASS  a69 step 114 legal
+  PASS  a69 Hint READY at step 115
+  PASS  a69 step 115 legal
+  PASS  a69 Hint READY at step 116
+  PASS  a69 step 116 legal
+  PASS  a69 Hint READY at step 117
+  PASS  a69 step 117 legal
+  PASS  a69 Hint READY at step 118
+  PASS  a69 step 118 legal
+  PASS  a69 Hint READY at step 119
+  PASS  a69 step 119 legal
+  PASS  a69 Hint READY at step 120
+  PASS  a69 step 120 legal
+  PASS  a69 Hint READY at step 121
+  PASS  a69 step 121 legal
+  PASS  a69 Hint READY at step 122
+  PASS  a69 step 122 legal
+  PASS  a69 Hint READY at step 123
+  PASS  a69 step 123 legal
+  PASS  a69 Hint READY at step 124
+  PASS  a69 step 124 legal
+  PASS  a69 Hint READY at step 125
+  PASS  a69 step 125 legal
+  PASS  a69 Hint READY at step 126
+  PASS  a69 step 126 legal
+  PASS  a69 Hint READY at step 127
+  PASS  a69 step 127 legal
+  PASS  a69 Hint READY at step 128
+  PASS  a69 step 128 legal
+  PASS  a69 Hint READY at step 129
+  PASS  a69 step 129 legal
+  PASS  a69 Hint READY at step 130
+  PASS  a69 step 130 legal
+  PASS  a69 Hint READY at step 131
+  PASS  a69 step 131 legal
+  PASS  a69 Hint READY at step 132
+  PASS  a69 step 132 legal
+  PASS  a69 Hint READY at step 133
+  PASS  a69 step 133 legal
+  PASS  a69 Hint READY at step 134
+  PASS  a69 step 134 legal
+  PASS  a69 Hint READY at step 135
+  PASS  a69 step 135 legal
+  PASS  a69 Hint READY at step 136
+  PASS  a69 Hint never suggests locked gate (g_blue)
+  PASS  a69 step 136 legal
+  PASS  a69 full blue (5/5) unlocks g_red
+  PASS  a69 Hint READY at step 137
+  PASS  a69 step 137 legal
+  PASS  a69 Hint READY at step 138
+  PASS  a69 step 138 legal
+  PASS  a69 Hint READY at step 139
+  PASS  a69 step 139 legal
+  PASS  a69 Hint READY at step 140
+  PASS  a69 step 140 legal
+  PASS  a69 Hint READY at step 141
+  PASS  a69 step 141 legal
+  PASS  a69 Hint READY at step 142
+  PASS  a69 step 142 legal
+  PASS  a69 Hint READY at step 143
+  PASS  a69 step 143 legal
+  PASS  a69 Hint READY at step 144
+  PASS  a69 step 144 legal
+  PASS  a69 Hint READY at step 145
+  PASS  a69 step 145 legal
+  PASS  a69 Hint READY at step 146
+  PASS  a69 step 146 legal
+  PASS  a69 Hint READY at step 147
+  PASS  a69 Hint never suggests locked gate (g_red)
+  PASS  a69 step 147 legal
+  PASS  a69 partial red (1/4) keeps g_green locked
+  PASS  a69 Hint READY at step 148
+  PASS  a69 step 148 legal
+  PASS  a69 Hint READY at step 149
+  PASS  a69 step 149 legal
+  PASS  a69 Hint READY at step 150
+  PASS  a69 step 150 legal
+  PASS  a69 Hint READY at step 151
+  PASS  a69 step 151 legal
+  PASS  a69 Hint READY at step 152
+  PASS  a69 step 152 legal
+  PASS  a69 Hint READY at step 153
+  PASS  a69 step 153 legal
+  PASS  a69 Hint READY at step 154
+  PASS  a69 step 154 legal
+  PASS  a69 Hint READY at step 155
+  PASS  a69 step 155 legal
+  PASS  a69 Hint READY at step 156
+  PASS  a69 Hint never suggests locked gate (g_red)
+  PASS  a69 step 156 legal
+  PASS  a69 partial red (2/4) keeps g_green locked
+  PASS  a69 Hint READY at step 157
+  PASS  a69 step 157 legal
+  PASS  a69 Hint READY at step 158
+  PASS  a69 step 158 legal
+  PASS  a69 Hint READY at step 159
+  PASS  a69 step 159 legal
+  PASS  a69 Hint READY at step 160
+  PASS  a69 step 160 legal
+  PASS  a69 Hint READY at step 161
+  PASS  a69 step 161 legal
+  PASS  a69 Hint READY at step 162
+  PASS  a69 step 162 legal
+  PASS  a69 Hint READY at step 163
+  PASS  a69 Hint never suggests locked gate (g_red)
+  PASS  a69 step 163 legal
+  PASS  a69 partial red (3/4) keeps g_green locked
+  PASS  a69 Hint READY at step 164
+  PASS  a69 step 164 legal
+  PASS  a69 Hint READY at step 165
+  PASS  a69 step 165 legal
+  PASS  a69 Hint READY at step 166
+  PASS  a69 step 166 legal
+  PASS  a69 Hint READY at step 167
+  PASS  a69 step 167 legal
+  PASS  a69 Hint READY at step 168
+  PASS  a69 step 168 legal
+  PASS  a69 Hint READY at step 169
+  PASS  a69 step 169 legal
+  PASS  a69 Hint READY at step 170
+  PASS  a69 step 170 legal
+  PASS  a69 Hint READY at step 171
+  PASS  a69 Hint never suggests locked gate (g_red)
+  PASS  a69 step 171 legal
+  PASS  a69 full red (4/4) unlocks g_green
+  PASS  a69 Hint READY at step 172
+  PASS  a69 step 172 legal
+  PASS  a69 Hint READY at step 173
+  PASS  a69 step 173 legal
+  PASS  a69 Hint READY at step 174
+  PASS  a69 step 174 legal
+  PASS  a69 Hint READY at step 175
+  PASS  a69 step 175 legal
+  PASS  a69 Hint READY at step 176
+  PASS  a69 step 176 legal
+  PASS  a69 Hint READY at step 177
+  PASS  a69 step 177 legal
+  PASS  a69 Hint READY at step 178
+  PASS  a69 Hint never suggests locked gate (g_green)
+  PASS  a69 step 178 legal
+  PASS  a69 Hint READY at step 179
+  PASS  a69 step 179 legal
+  PASS  a69 Hint READY at step 180
+  PASS  a69 step 180 legal
+  PASS  a69 Hint READY at step 181
+  PASS  a69 step 181 legal
+  PASS  a69 Hint READY at step 182
+  PASS  a69 Hint never suggests locked gate (g_green)
+  PASS  a69 step 182 legal
+  PASS  a69 Hint READY at step 183
+  PASS  a69 step 183 legal
+  PASS  a69 Hint READY at step 184
+  PASS  a69 step 184 legal
+  PASS  a69 Hint READY at step 185
+  PASS  a69 Hint never suggests locked gate (g_green)
+  PASS  a69 step 185 legal
+  PASS  a69 Hint READY at step 186
+  PASS  a69 step 186 legal
+  PASS  a69 Hint READY at step 187
+  PASS  a69 step 187 legal
+  PASS  a69 Hint READY at step 188
+  PASS  a69 step 188 legal
+  PASS  a69 Hint READY at step 189
+  PASS  a69 step 189 legal
+  PASS  a69 Hint READY at step 190
+  PASS  a69 step 190 legal
+  PASS  a69 Hint READY at step 191
+  PASS  a69 step 191 legal
+  PASS  a69 Hint READY at step 192
+  PASS  a69 Hint never suggests locked gate (g_green)
+  PASS  a69 step 192 legal
+  PASS  a69 reaches won state
+  PASS  a69 Restart restores initial gates
+  PASS  a70 opens cleanly
+  PASS  a70 starts with exactly 1 open gate (g_red)
+  PASS  a70 Hint READY at step 0
+  PASS  a70 step 0 legal
+  PASS  a70 Hint READY at step 1
+  PASS  a70 step 1 legal
+  PASS  a70 Hint READY at step 2
+  PASS  a70 step 2 legal
+  PASS  a70 Hint READY at step 3
+  PASS  a70 step 3 legal
+  PASS  a70 Hint READY at step 4
+  PASS  a70 step 4 legal
+  PASS  a70 Hint READY at step 5
+  PASS  a70 step 5 legal
+  PASS  a70 Hint READY at step 6
+  PASS  a70 Hint never suggests locked gate (g_red)
+  PASS  a70 step 6 legal
+  PASS  a70 partial red (1/4) keeps g_green locked
+  PASS  a70 Hint READY at step 7
+  PASS  a70 step 7 legal
+  PASS  a70 Hint READY at step 8
+  PASS  a70 step 8 legal
+  PASS  a70 Hint READY at step 9
+  PASS  a70 Hint never suggests locked gate (g_red)
+  PASS  a70 step 9 legal
+  PASS  a70 partial red (2/4) keeps g_green locked
+  PASS  a70 Hint READY at step 10
+  PASS  a70 step 10 legal
+  PASS  a70 Hint READY at step 11
+  PASS  a70 Hint never suggests locked gate (g_red)
+  PASS  a70 step 11 legal
+  PASS  a70 partial red (3/4) keeps g_green locked
+  PASS  a70 Hint READY at step 12
+  PASS  a70 step 12 legal
+  PASS  a70 Hint READY at step 13
+  PASS  a70 Hint never suggests locked gate (g_red)
+  PASS  a70 step 13 legal
+  PASS  a70 full red (4/4) unlocks g_green
+  PASS  a70 Undo re-locks g_green
+  PASS  a70 re-apply unlocks g_green
+  PASS  a70 Hint READY at step 14
+  PASS  a70 Hint never suggests locked gate (g_green)
+  PASS  a70 step 14 legal
+  PASS  a70 partial green (1/4) keeps g_yellow locked
+  PASS  a70 Hint READY at step 15
+  PASS  a70 step 15 legal
+  PASS  a70 Hint READY at step 16
+  PASS  a70 Hint never suggests locked gate (g_green)
+  PASS  a70 step 16 legal
+  PASS  a70 partial green (2/4) keeps g_yellow locked
+  PASS  a70 Hint READY at step 17
+  PASS  a70 step 17 legal
+  PASS  a70 Hint READY at step 18
+  PASS  a70 Hint never suggests locked gate (g_green)
+  PASS  a70 step 18 legal
+  PASS  a70 partial green (3/4) keeps g_yellow locked
+  PASS  a70 Hint READY at step 19
+  PASS  a70 step 19 legal
+  PASS  a70 Hint READY at step 20
+  PASS  a70 step 20 legal
+  PASS  a70 Hint READY at step 21
+  PASS  a70 step 21 legal
+  PASS  a70 Hint READY at step 22
+  PASS  a70 Hint never suggests locked gate (g_green)
+  PASS  a70 step 22 legal
+  PASS  a70 full green (4/4) unlocks g_yellow
+  PASS  a70 Hint READY at step 23
+  PASS  a70 Hint never suggests locked gate (g_yellow)
+  PASS  a70 step 23 legal
+  PASS  a70 partial yellow (1/5) keeps g_blue locked
+  PASS  a70 Hint READY at step 24
+  PASS  a70 step 24 legal
+  PASS  a70 Hint READY at step 25
+  PASS  a70 step 25 legal
+  PASS  a70 Hint READY at step 26
+  PASS  a70 step 26 legal
+  PASS  a70 Hint READY at step 27
+  PASS  a70 Hint never suggests locked gate (g_yellow)
+  PASS  a70 step 27 legal
+  PASS  a70 partial yellow (2/5) keeps g_blue locked
+  PASS  a70 Hint READY at step 28
+  PASS  a70 step 28 legal
+  PASS  a70 Hint READY at step 29
+  PASS  a70 step 29 legal
+  PASS  a70 Hint READY at step 30
+  PASS  a70 Hint never suggests locked gate (g_yellow)
+  PASS  a70 step 30 legal
+  PASS  a70 partial yellow (3/5) keeps g_blue locked
+  PASS  a70 Hint READY at step 31
+  PASS  a70 step 31 legal
+  PASS  a70 Hint READY at step 32
+  PASS  a70 Hint never suggests locked gate (g_yellow)
+  PASS  a70 step 32 legal
+  PASS  a70 partial yellow (4/5) keeps g_blue locked
+  PASS  a70 Hint READY at step 33
+  PASS  a70 step 33 legal
+  PASS  a70 Hint READY at step 34
+  PASS  a70 Hint never suggests locked gate (g_yellow)
+  PASS  a70 step 34 legal
+  PASS  a70 full yellow (5/5) unlocks g_blue
+  PASS  a70 Hint READY at step 35
+  PASS  a70 Hint never suggests locked gate (g_blue)
+  PASS  a70 step 35 legal
+  PASS  a70 Hint READY at step 36
+  PASS  a70 step 36 legal
+  PASS  a70 Hint READY at step 37
+  PASS  a70 step 37 legal
+  PASS  a70 Hint READY at step 38
+  PASS  a70 Hint never suggests locked gate (g_blue)
+  PASS  a70 step 38 legal
+  PASS  a70 Hint READY at step 39
+  PASS  a70 step 39 legal
+  PASS  a70 Hint READY at step 40
+  PASS  a70 Hint never suggests locked gate (g_blue)
+  PASS  a70 step 40 legal
+  PASS  a70 Hint READY at step 41
+  PASS  a70 step 41 legal
+  PASS  a70 Hint READY at step 42
+  PASS  a70 step 42 legal
+  PASS  a70 Hint READY at step 43
+  PASS  a70 Hint never suggests locked gate (g_blue)
+  PASS  a70 step 43 legal
+  PASS  a70 Hint READY at step 44
+  PASS  a70 step 44 legal
+  PASS  a70 Hint READY at step 45
+  PASS  a70 step 45 legal
+  PASS  a70 Hint READY at step 46
+  PASS  a70 step 46 legal
+  PASS  a70 Hint READY at step 47
+  PASS  a70 Hint never suggests locked gate (g_blue)
+  PASS  a70 step 47 legal
+  PASS  a70 reaches won state
+  PASS  a70 Restart restores initial gates
+test_pt15c_campaign failures=0
+
+SUITE=res://test/test_pt15b_sequential_gates.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt15b_sequential_gates ==
+  PASS  Session opens p15b_01
+  PASS  Start: g_red open
+  PASS  Start: g_blue locked
+  PASS  Start: g_green locked
+  PASS  Start: g_yellow locked
+  PASS  HintService READY at step 0
+  PASS  Step 0 applied: move r4 down 3,3
+  PASS  HintService READY at step 1
+  PASS  Step 1 applied: move r2 down 3,1
+  PASS  HintService READY at step 2
+  PASS  Step 2 applied: move b1 right 3,0
+  PASS  HintService READY at step 3
+  PASS  Step 3 applied: move r1 right 2,0
+  PASS  HintService READY at step 4
+  PASS  Hint never suggests locked gate (g_red)
+  PASS  Step 4 applied: exit r1 g_red
+  PASS  Partial red exit (1/4) keeps g_blue locked
+  PASS  HintService READY at step 5
+  PASS  Step 5 applied: move b1 left 1,0
+  PASS  HintService READY at step 6
+  PASS  Step 6 applied: move r2 up 3,0
+  PASS  HintService READY at step 7
+  PASS  Step 7 applied: move r2 left 2,0
+  PASS  HintService READY at step 8
+  PASS  Hint never suggests locked gate (g_red)
+  PASS  Step 8 applied: exit r2 g_red
+  PASS  Partial red exit (2/4) keeps g_blue locked
+  PASS  HintService READY at step 9
+  PASS  Step 9 applied: move r4 up 3,0
+  PASS  HintService READY at step 10
+  PASS  Step 10 applied: move r4 left 2,0
+  PASS  HintService READY at step 11
+  PASS  Hint never suggests locked gate (g_red)
+  PASS  Step 11 applied: exit r4 g_red
+  PASS  Partial red exit (3/4) keeps g_blue locked
+  PASS  HintService READY at step 12
+  PASS  Step 12 applied: move r3 right 3,3
+  PASS  HintService READY at step 13
+  PASS  Step 13 applied: move r3 up 3,0
+  PASS  HintService READY at step 14
+  PASS  Step 14 applied: move r3 left 2,0
+  PASS  HintService READY at step 15
+  PASS  Hint never suggests locked gate (g_red)
+  PASS  Step 15 applied: exit r3 g_red
+  PASS  Full red completion (4/4) unlocks g_blue
+  PASS  Only 1 gate (g_blue) unlocked on red completion
+  PASS  Undo after red completion succeeds
+  PASS  Undo re-locks g_blue and restores red=3
+  PASS  Re-applying final red exit re-unlocks g_blue
+  PASS  HintService READY at step 16
+  PASS  Step 16 applied: move b1 right 4,0
+  PASS  HintService READY at step 17
+  PASS  Step 17 applied: move b1 down 4,2
+  PASS  HintService READY at step 18
+  PASS  Step 18 applied: move b3 up 1,3
+  PASS  HintService READY at step 19
+  PASS  Step 19 applied: move b3 right 2,3
+  PASS  HintService READY at step 20
+  PASS  Step 20 applied: move b3 up 2,2
+  PASS  HintService READY at step 21
+  PASS  Step 21 applied: move b2 down 6,2
+  PASS  HintService READY at step 22
+  PASS  Hint never suggests locked gate (g_blue)
+  PASS  Step 22 applied: exit b2 g_blue
+  PASS  Partial blue exit (1/4) keeps g_green locked
+  PASS  HintService READY at step 23
+  PASS  Step 23 applied: move b4 right 6,2
+  PASS  HintService READY at step 24
+  PASS  Hint never suggests locked gate (g_blue)
+  PASS  Step 24 applied: exit b4 g_blue
+  PASS  Partial blue exit (2/4) keeps g_green locked
+  PASS  HintService READY at step 25
+  PASS  Step 25 applied: move b1 right 6,2
+  PASS  HintService READY at step 26
+  PASS  Hint never suggests locked gate (g_blue)
+  PASS  Step 26 applied: exit b1 g_blue
+  PASS  Partial blue exit (3/4) keeps g_green locked
+  PASS  HintService READY at step 27
+  PASS  Step 27 applied: move b3 right 5,2
+  PASS  HintService READY at step 28
+  PASS  Hint never suggests locked gate (g_blue)
+  PASS  Step 28 applied: exit b3 g_blue
+  PASS  Full blue completion (4/4) unlocks only g_green
+  PASS  HintService READY at step 29
+  PASS  Hint never suggests locked gate (g_green)
+  PASS  Step 29 applied: exit g3 g_green
+  PASS  Partial green exit (1/3) keeps g_yellow locked
+  PASS  HintService READY at step 30
+  PASS  Step 30 applied: move g1 left 2,0
+  PASS  HintService READY at step 31
+  PASS  Step 31 applied: move g2 right 2,3
+  PASS  HintService READY at step 32
+  PASS  Step 32 applied: move g2 down 2,4
+  PASS  HintService READY at step 33
+  PASS  Hint never suggests locked gate (g_green)
+  PASS  Step 33 applied: exit g2 g_green
+  PASS  Partial green exit (2/3) keeps g_yellow locked
+  PASS  HintService READY at step 34
+  PASS  Step 34 applied: move g1 right 3,0
+  PASS  HintService READY at step 35
+  PASS  Step 35 applied: move g1 down 3,5
+  PASS  HintService READY at step 36
+  PASS  Hint never suggests locked gate (g_green)
+  PASS  Step 36 applied: exit g1 g_green
+  PASS  Full green completion (3/3) unlocks g_yellow
+  PASS  HintService READY at step 37
+  PASS  Step 37 applied: move y3 left 1,5
+  PASS  HintService READY at step 38
+  PASS  Step 38 applied: move y2 up 6,2
+  PASS  HintService READY at step 39
+  PASS  Step 39 applied: move y2 left 3,2
+  PASS  HintService READY at step 40
+  PASS  Step 40 applied: move y3 up 1,3
+  PASS  HintService READY at step 41
+  PASS  Step 41 applied: move y3 left 0,3
+  PASS  HintService READY at step 42
+  PASS  Step 42 applied: move y3 down 0,4
+  PASS  HintService READY at step 43
+  PASS  Step 43 applied: move y1 down 0,2
+  PASS  HintService READY at step 44
+  PASS  Hint never suggests locked gate (g_yellow)
+  PASS  Step 44 applied: exit y1 g_yellow
+  PASS  HintService READY at step 45
+  PASS  Step 45 applied: move y3 up 0,2
+  PASS  HintService READY at step 46
+  PASS  Hint never suggests locked gate (g_yellow)
+  PASS  Step 46 applied: exit y3 g_yellow
+  PASS  HintService READY at step 47
+  PASS  Step 47 applied: move y2 down 3,3
+  PASS  HintService READY at step 48
+  PASS  Step 48 applied: move y2 left 0,3
+  PASS  HintService READY at step 49
+  PASS  Step 49 applied: move y2 up 0,2
+  PASS  HintService READY at step 50
+  PASS  Hint never suggests locked gate (g_yellow)
+  PASS  Step 50 applied: exit y2 g_yellow
+  PASS  p15b_01 reaches won state
+  PASS  Restart restores 1 open gate, 3 locked gates, and 0 color counters
+test_pt15b_sequential_gates failures=0
+
+SUITE=res://test/test_pt15a_pilot.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt15a_pilot ==
+  PASS  Default gameplay/pt15a_pilot_enabled is false
+  PASS  Without pt15a_pilot_enabled, commercial catalog remains 6 worlds / 60 levels
+  PASS  CampaignMap exposes 7 worlds (got 7)
+  PASS  CampaignMap exposes 65 levels total (got 65)
+  PASS  World 7 locked before completing a60
+  PASS  a61 locked before completing a60
+  PASS  a61 still locked after a59 (requires a60)
+  PASS  World 7 unlocks after completing a60
+  PASS  a61 unlocks after completing a60
+  PASS  a62 stays locked until a61 completed
+  PASS  CampaignMap _on_level_pressed(a61) routes to GameScreen
+  PASS  GameScreen loaded a61 cleanly
+  PASS  CampaignMap _on_level_pressed(a62) routes to GameScreen
+  PASS  GameScreen loaded a62 cleanly
+  PASS  CampaignMap _on_level_pressed(a63) routes to GameScreen
+  PASS  GameScreen loaded a63 cleanly
+  PASS  CampaignMap _on_level_pressed(a64) routes to GameScreen
+  PASS  GameScreen loaded a64 cleanly
+  PASS  CampaignMap _on_level_pressed(a65) routes to GameScreen
+  PASS  GameScreen loaded a65 cleanly
+  PASS  a65 preserves move_budget=76
+test_pt15a_pilot failures=0
+
+SUITE=res://test/test_pt14a_r1_review_build.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt14a_r1_review_build ==
+  PASS  Default gameplay/engine remains legacy
+  PASS  Default gameplay/commercial_campaign remains false
+  PASS  Default gameplay/pt08_campaign_enabled remains false
+  PASS  MainMenu Campaign button routes to CampaignMap
+  PASS  CampaignMap exposes 6 worlds (got 6)
+  PASS  CampaignMap exposes 60 levels total (got 60)
+  PASS  Fresh store: a01 unlocked
+  PASS  Fresh store: a02 locked (normal unlock rules preserved)
+  PASS  Fresh store: a31 locked (normal unlock rules preserved)
+  PASS  CampaignMap _on_level_pressed(a31) routes to GameScreen
+  PASS  GameScreen loaded a31 cleanly
+  PASS  CampaignMap _on_level_pressed(a37) routes to GameScreen
+  PASS  GameScreen loaded a37 cleanly
+  PASS  CampaignMap _on_level_pressed(a39) routes to GameScreen
+  PASS  GameScreen loaded a39 cleanly
+  PASS  CampaignMap _on_level_pressed(a40) routes to GameScreen
+  PASS  GameScreen loaded a40 cleanly
+  PASS  CampaignMap _on_level_pressed(a45) routes to GameScreen
+  PASS  GameScreen loaded a45 cleanly
+  PASS  CampaignMap _on_level_pressed(a48) routes to GameScreen
+  PASS  GameScreen loaded a48 cleanly
+  PASS  CampaignMap _on_level_pressed(a50) routes to GameScreen
+  PASS  GameScreen loaded a50 cleanly
+  PASS  CampaignMap _on_level_pressed(a60) routes to GameScreen
+  PASS  GameScreen loaded a60 cleanly
+test_pt14a_r1_review_build failures=0
+
+SUITE=res://test/test_rules.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_rules ==
+  PASS  L1 valid
+  PASS  L1 red exits right
+  PASS  L1 red slides 3 then exits (got 3)
+  PASS  L1 solvable
+  PASS  L2 red cannot exit while blue blocks
+  PASS  L2 red slides only 1 (got 1)
+  PASS  L2 solvable
+  PASS  L1 min-moves is 1
+  PASS  L2 min-moves is 2
+  PASS  mismatched-color level is unsolvable
+  PASS  empty board is won
+== done: 0 failure(s) ==
+
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+SUITE=res://test/test_drag.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_drag ==
+  PASS  grab selects the block
+  PASS  drag slides block to the gate edge
+  PASS  pushing past edge flags exit
+  PASS  block exits gate and level is won
+  PASS  drag moves block right by 2
+  PASS  undo restores original position
+== done: 0 failure(s) ==
+
+SUITE=res://test/test_services.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_services ==
+  PASS  autoloads present
+  PASS  analytics records when opted in
+  PASS  analytics ignores events when opted out
+  PASS  ads disabled by default (provider none)
+  PASS  debug simulation grants remove_ads
+  PASS  simulated grant is TEST_ONLY
+  PASS  remove_ads keeps ads disabled
+  PASS  coin pack adds coins
+== done: 0 failure(s) ==
+
+SUITE=res://test/test_pt06b_progression_economy.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt06b_progression_economy ==
+  PASS  Commercial catalog has 30 levels and 3 chapters
+  PASS  a01 playable initially
+  PASS  a02 locked initially
+  PASS  a01 level file exists at res://levels_v2/alpha30/a01.json
+  PASS  a01 unlocked in sequence
+  PASS  a01 completion saved (3 stars)
+  PASS  a01 first clear credits coins (+25)
+  PASS  a01 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a01 unlocks a02 (even after optional challenge miss)
+  PASS  a02 level file exists at res://levels_v2/alpha30/a02.json
+  PASS  a02 unlocked in sequence
+  PASS  a02 completion saved (3 stars)
+  PASS  a02 first clear credits coins (+25)
+  PASS  a02 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a02 unlocks a03 (even after optional challenge miss)
+  PASS  a03 level file exists at res://levels_v2/alpha30/a03.json
+  PASS  a03 unlocked in sequence
+  PASS  a03 completion saved (3 stars)
+  PASS  a03 first clear credits coins (+25)
+  PASS  a03 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a03 unlocks a04 (even after optional challenge miss)
+  PASS  a04 level file exists at res://levels_v2/alpha30/a04.json
+  PASS  a04 unlocked in sequence
+  PASS  a04 completion saved (3 stars)
+  PASS  a04 first clear credits coins (+25)
+  PASS  a04 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a04 unlocks a05 (even after optional challenge miss)
+  PASS  a05 level file exists at res://levels_v2/alpha30/a05.json
+  PASS  a05 unlocked in sequence
+  PASS  a05 completion saved (3 stars)
+  PASS  a05 first clear credits coins (+25)
+  PASS  a05 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a05 unlocks a06 (even after optional challenge miss)
+  PASS  a06 level file exists at res://levels_v2/alpha30/a06.json
+  PASS  a06 unlocked in sequence
+  PASS  a06 completion saved (3 stars)
+  PASS  a06 first clear credits coins (+25)
+  PASS  a06 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a06 unlocks a07 (even after optional challenge miss)
+  PASS  a07 level file exists at res://levels_v2/alpha30/a07.json
+  PASS  a07 unlocked in sequence
+  PASS  a07 completion saved (3 stars)
+  PASS  a07 first clear credits coins (+25)
+  PASS  a07 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a07 unlocks a08 (even after optional challenge miss)
+  PASS  a08 level file exists at res://levels_v2/alpha30/a08.json
+  PASS  a08 unlocked in sequence
+  PASS  a08 completion saved (3 stars)
+  PASS  a08 first clear credits coins (+25)
+  PASS  a08 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a08 unlocks a09 (even after optional challenge miss)
+  PASS  a09 level file exists at res://levels_v2/alpha30/a09.json
+  PASS  a09 unlocked in sequence
+  PASS  a09 completion saved (3 stars)
+  PASS  a09 first clear credits coins (+25)
+  PASS  a09 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a09 unlocks a10 (even after optional challenge miss)
+  PASS  a10 level file exists at res://levels_v2/alpha30/a10.json
+  PASS  a10 unlocked in sequence
+  PASS  a10 completion saved (2 stars)
+  PASS  a10 first clear credits coins (+15)
+  PASS  a10 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a10 unlocks a11 (even after optional challenge miss)
+  PASS  a11 level file exists at res://levels_v2/alpha30/a11.json
+  PASS  a11 unlocked in sequence
+  PASS  a11 completion saved (3 stars)
+  PASS  a11 first clear credits coins (+25)
+  PASS  a11 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a11 unlocks a12 (even after optional challenge miss)
+  PASS  a12 level file exists at res://levels_v2/alpha30/a12.json
+  PASS  a12 unlocked in sequence
+  PASS  a12 completion saved (3 stars)
+  PASS  a12 first clear credits coins (+25)
+  PASS  a12 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a12 unlocks a13 (even after optional challenge miss)
+  PASS  a13 level file exists at res://levels_v2/alpha30/a13.json
+  PASS  a13 unlocked in sequence
+  PASS  a13 completion saved (3 stars)
+  PASS  a13 first clear credits coins (+25)
+  PASS  a13 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a13 unlocks a14 (even after optional challenge miss)
+  PASS  a14 level file exists at res://levels_v2/alpha30/a14.json
+  PASS  a14 unlocked in sequence
+  PASS  a14 completion saved (3 stars)
+  PASS  a14 first clear credits coins (+25)
+  PASS  a14 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a14 unlocks a15 (even after optional challenge miss)
+  PASS  a15 level file exists at res://levels_v2/alpha30/a15.json
+  PASS  a15 unlocked in sequence
+  PASS  a15 completion saved (3 stars)
+  PASS  a15 first clear credits coins (+25)
+  PASS  a15 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a15 unlocks a16 (even after optional challenge miss)
+  PASS  a16 level file exists at res://levels_v2/alpha30/a16.json
+  PASS  a16 unlocked in sequence
+  PASS  a16 completion saved (3 stars)
+  PASS  a16 first clear credits coins (+25)
+  PASS  a16 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a16 unlocks a17 (even after optional challenge miss)
+  PASS  a17 level file exists at res://levels_v2/alpha30/a17.json
+  PASS  a17 unlocked in sequence
+  PASS  a17 completion saved (3 stars)
+  PASS  a17 first clear credits coins (+25)
+  PASS  a17 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a17 unlocks a18 (even after optional challenge miss)
+  PASS  a18 level file exists at res://levels_v2/alpha30/a18.json
+  PASS  a18 unlocked in sequence
+  PASS  a18 completion saved (3 stars)
+  PASS  a18 first clear credits coins (+25)
+  PASS  a18 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a18 unlocks a19 (even after optional challenge miss)
+  PASS  a19 level file exists at res://levels_v2/alpha30/a19.json
+  PASS  a19 unlocked in sequence
+  PASS  a19 completion saved (2 stars)
+  PASS  a19 first clear credits coins (+15)
+  PASS  a19 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a19 unlocks a20 (even after optional challenge miss)
+  PASS  a20 level file exists at res://levels_v2/alpha30/a20.json
+  PASS  a20 unlocked in sequence
+  PASS  a20 completion saved (2 stars)
+  PASS  a20 first clear credits coins (+15)
+  PASS  a20 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a20 unlocks a21 (even after optional challenge miss)
+  PASS  a21 level file exists at res://levels_v2/alpha30/a21.json
+  PASS  a21 unlocked in sequence
+  PASS  a21 completion saved (3 stars)
+  PASS  a21 first clear credits coins (+25)
+  PASS  a21 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a21 unlocks a22 (even after optional challenge miss)
+  PASS  a22 level file exists at res://levels_v2/alpha30/a22.json
+  PASS  a22 unlocked in sequence
+  PASS  a22 completion saved (3 stars)
+  PASS  a22 first clear credits coins (+25)
+  PASS  a22 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a22 unlocks a23 (even after optional challenge miss)
+  PASS  a23 level file exists at res://levels_v2/alpha30/a23.json
+  PASS  a23 unlocked in sequence
+  PASS  a23 completion saved (3 stars)
+  PASS  a23 first clear credits coins (+25)
+  PASS  a23 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a23 unlocks a24 (even after optional challenge miss)
+  PASS  a24 level file exists at res://levels_v2/alpha30/a24.json
+  PASS  a24 unlocked in sequence
+  PASS  a24 completion saved (3 stars)
+  PASS  a24 first clear credits coins (+25)
+  PASS  a24 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a24 unlocks a25 (even after optional challenge miss)
+  PASS  a25 level file exists at res://levels_v2/alpha30/a25.json
+  PASS  a25 unlocked in sequence
+  PASS  a25 completion saved (3 stars)
+  PASS  a25 first clear credits coins (+25)
+  PASS  a25 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a25 unlocks a26 (even after optional challenge miss)
+  PASS  a26 level file exists at res://levels_v2/alpha30/a26.json
+  PASS  a26 unlocked in sequence
+  PASS  a26 completion saved (3 stars)
+  PASS  a26 first clear credits coins (+25)
+  PASS  a26 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a26 unlocks a27 (even after optional challenge miss)
+  PASS  a27 level file exists at res://levels_v2/alpha30/a27.json
+  PASS  a27 unlocked in sequence
+  PASS  a27 completion saved (3 stars)
+  PASS  a27 first clear credits coins (+25)
+  PASS  a27 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a27 unlocks a28 (even after optional challenge miss)
+  PASS  a28 level file exists at res://levels_v2/alpha30/a28.json
+  PASS  a28 unlocked in sequence
+  PASS  a28 completion saved (3 stars)
+  PASS  a28 first clear credits coins (+25)
+  PASS  a28 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a28 unlocks a29 (even after optional challenge miss)
+  PASS  a29 level file exists at res://levels_v2/alpha30/a29.json
+  PASS  a29 unlocked in sequence
+  PASS  a29 completion saved (3 stars)
+  PASS  a29 first clear credits coins (+25)
+  PASS  a29 replay at 3 stars pays 0 delta (no duplication)
+  PASS  a29 unlocks a30 (even after optional challenge miss)
+  PASS  a30 level file exists at res://levels_v2/alpha30/a30.json
+  PASS  a30 unlocked in sequence
+  PASS  a30 completion saved (2 stars)
+  PASS  a30 first clear credits coins (+15)
+  PASS  a30 replay at 2 stars pays 0 delta (no duplication)
+  PASS  a19 upgrade 2->3 stars credits 3rd-star delta
+  PASS  a19 replay at 3 stars pays 0 delta
+  PASS  Hint debits exactly 30 coins (new balance=790)
+  PASS  Reloaded EconomyStore preserves balance (790 == 790)
+  PASS  Reloaded ProgressStore preserves stars
+  PASS  Reloaded ProgressStore preserves unlocked count (30 >= 30)
+  PASS  DevAccess.enabled() is false when hide_dev_routes=true
+  PASS  GameRoute.is_commercial_enabled() is true
+  PASS  alpha30_preview blocked when DevAccess off
+  PASS  depth_pilot blocked when DevAccess off
+  PASS  gate_proto blocked when DevAccess off
+  PASS  chapter1 blocked when DevAccess off
+  PASS  advanced_qa blocked when DevAccess off
+  PASS  challenge_qa blocked when DevAccess off
+== done: 0 failure(s) ==
+
+ERROR: GameLaunch: alpha30_preview requires DevAccess or alpha30_preview_enabled
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] alpha30_preview (res://scripts/game/game_launch.gd:69)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:94)
+ERROR: GameLaunch: depth_pilot requires DevAccess or depth_pilot_enabled
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] depth_pilot (res://scripts/game/game_launch.gd:80)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:95)
+ERROR: GameLaunch: gate_proto requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] gate_proto (res://scripts/game/game_launch.gd:32)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:96)
+ERROR: GameLaunch: chapter1 requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] chapter1 (res://scripts/game/game_launch.gd:42)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:97)
+ERROR: GameLaunch: advanced_qa requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] advanced_qa (res://scripts/game/game_launch.gd:52)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:98)
+ERROR: GameLaunch: challenge_qa requires DevAccess
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] challenge_qa (res://scripts/game/game_launch.gd:90)
+       [1] _initialize (res://test/test_pt06b_progression_economy.gd:99)
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+SUITE=res://test/test_pt08_campaign.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt08_campaign ==
+  PASS  witnesses_pt08.json has 27 entries (a34-a60)
+  PASS  hints_pt08.json rules_version matches
+  PASS  a34 schema valid
+  PASS  a34 BoardSkin clean (bad=0 fallback=0)
+  PASS  a34 has 0 immediate start exits
+  PASS  a34 initial HintService READY
+  PASS  a34 replays all 49 moves + hints to win
+  PASS  a35 schema valid
+  PASS  a35 BoardSkin clean (bad=0 fallback=0)
+  PASS  a35 has 0 immediate start exits
+  PASS  a35 initial HintService READY
+  PASS  a35 replays all 63 moves + hints to win
+  PASS  a36 schema valid
+  PASS  a36 BoardSkin clean (bad=0 fallback=0)
+  PASS  a36 has 0 immediate start exits
+  PASS  a36 initial HintService READY
+  PASS  a36 replays all 56 moves + hints to win
+  PASS  a37 schema valid
+  PASS  a37 BoardSkin clean (bad=0 fallback=0)
+  PASS  a37 has 0 immediate start exits
+  PASS  a37 initial HintService READY
+  PASS  a37 replays all 37 moves + hints to win
+  PASS  a38 schema valid
+  PASS  a38 BoardSkin clean (bad=0 fallback=0)
+  PASS  a38 has 0 immediate start exits
+  PASS  a38 initial HintService READY
+  PASS  a38 replays all 35 moves + hints to win
+  PASS  a39 schema valid
+  PASS  a39 BoardSkin clean (bad=0 fallback=0)
+  PASS  a39 has 0 immediate start exits
+  PASS  a39 initial HintService READY
+  PASS  a39 replays all 39 moves + hints to win
+  PASS  a40 schema valid
+  PASS  a40 BoardSkin clean (bad=0 fallback=0)
+  PASS  a40 has 0 immediate start exits
+  PASS  a40 initial HintService READY
+  PASS  a40 replays all 38 moves + hints to win
+  PASS  a41 schema valid
+  PASS  a41 BoardSkin clean (bad=0 fallback=0)
+  PASS  a41 has 0 immediate start exits
+  PASS  a41 initial HintService READY
+  PASS  a41 replays all 51 moves + hints to win
+  PASS  a42 schema valid
+  PASS  a42 BoardSkin clean (bad=0 fallback=0)
+  PASS  a42 has 0 immediate start exits
+  PASS  a42 initial HintService READY
+  PASS  a42 replays all 53 moves + hints to win
+  PASS  a43 schema valid
+  PASS  a43 BoardSkin clean (bad=0 fallback=0)
+  PASS  a43 has 0 immediate start exits
+  PASS  a43 initial HintService READY
+  PASS  a43 replays all 57 moves + hints to win
+  PASS  a44 schema valid
+  PASS  a44 BoardSkin clean (bad=0 fallback=0)
+  PASS  a44 has 0 immediate start exits
+  PASS  a44 initial HintService READY
+  PASS  a44 replays all 39 moves + hints to win
+  PASS  a45 schema valid
+  PASS  a45 BoardSkin clean (bad=0 fallback=0)
+  PASS  a45 has 0 immediate start exits
+  PASS  a45 initial HintService READY
+  PASS  a45 replays all 37 moves + hints to win
+  PASS  a46 schema valid
+  PASS  a46 BoardSkin clean (bad=0 fallback=0)
+  PASS  a46 has 0 immediate start exits
+  PASS  a46 initial HintService READY
+  PASS  a46 replays all 45 moves + hints to win
+  PASS  a47 schema valid
+  PASS  a47 BoardSkin clean (bad=0 fallback=0)
+  PASS  a47 has 0 immediate start exits
+  PASS  a47 initial HintService READY
+  PASS  a47 replays all 55 moves + hints to win
+  PASS  a48 schema valid
+  PASS  a48 BoardSkin clean (bad=0 fallback=0)
+  PASS  a48 has 0 immediate start exits
+  PASS  a48 initial HintService READY
+  PASS  a48 replays all 38 moves + hints to win
+  PASS  a49 schema valid
+  PASS  a49 BoardSkin clean (bad=0 fallback=0)
+  PASS  a49 has 0 immediate start exits
+  PASS  a49 initial HintService READY
+  PASS  a49 replays all 43 moves + hints to win
+  PASS  a50 schema valid
+  PASS  a50 BoardSkin clean (bad=0 fallback=0)
+  PASS  a50 has 0 immediate start exits
+  PASS  a50 initial HintService READY
+  PASS  a50 replays all 36 moves + hints to win
+  PASS  a51 schema valid
+  PASS  a51 BoardSkin clean (bad=0 fallback=0)
+  PASS  a51 has 0 immediate start exits
+  PASS  a51 initial HintService READY
+  PASS  a51 replays all 38 moves + hints to win
+  PASS  a52 schema valid
+  PASS  a52 BoardSkin clean (bad=0 fallback=0)
+  PASS  a52 has 0 immediate start exits
+  PASS  a52 initial HintService READY
+  PASS  a52 replays all 38 moves + hints to win
+  PASS  a53 schema valid
+  PASS  a53 BoardSkin clean (bad=0 fallback=0)
+  PASS  a53 has 0 immediate start exits
+  PASS  a53 initial HintService READY
+  PASS  a53 replays all 60 moves + hints to win
+  PASS  a54 schema valid
+  PASS  a54 BoardSkin clean (bad=0 fallback=0)
+  PASS  a54 has 0 immediate start exits
+  PASS  a54 initial HintService READY
+  PASS  a54 replays all 37 moves + hints to win
+  PASS  a55 schema valid
+  PASS  a55 BoardSkin clean (bad=0 fallback=0)
+  PASS  a55 has 0 immediate start exits
+  PASS  a55 initial HintService READY
+  PASS  a55 replays all 68 moves + hints to win
+  PASS  a56 schema valid
+  PASS  a56 BoardSkin clean (bad=0 fallback=0)
+  PASS  a56 has 0 immediate start exits
+  PASS  a56 initial HintService READY
+  PASS  a56 replays all 46 moves + hints to win
+  PASS  a57 schema valid
+  PASS  a57 BoardSkin clean (bad=0 fallback=0)
+  PASS  a57 has 0 immediate start exits
+  PASS  a57 initial HintService READY
+  PASS  a57 replays all 37 moves + hints to win
+  PASS  a58 schema valid
+  PASS  a58 BoardSkin clean (bad=0 fallback=0)
+  PASS  a58 has 0 immediate start exits
+  PASS  a58 initial HintService READY
+  PASS  a58 replays all 62 moves + hints to win
+  PASS  a59 schema valid
+  PASS  a59 BoardSkin clean (bad=0 fallback=0)
+  PASS  a59 has 0 immediate start exits
+  PASS  a59 initial HintService READY
+  PASS  a59 replays all 40 moves + hints to win
+  PASS  a60 schema valid
+  PASS  a60 BoardSkin clean (bad=0 fallback=0)
+  PASS  a60 has 0 immediate start exits
+  PASS  a60 initial HintService READY
+  PASS  a60 replays all 49 moves + hints to win
+  PASS  pt08_campaign_enabled=false preserves 30 Alpha-30 levels
+  PASS  pt08_campaign_enabled=true has 0 catalog diagnostics (got [])
+  PASS  pt08_campaign_enabled=true builds 6 worlds, 60 levels
+  PASS  a34 locked initially
+  PASS  a01 unlocked sequentially
+  PASS  a30 unlocked sequentially
+  PASS  a31 unlocked sequentially
+  PASS  a33 unlocked sequentially
+  PASS  a34 unlocked sequentially
+  PASS  a34 first completion awards coins (25)
+  PASS  a34 replay does not duplicate coins
+  PASS  a40 unlocked sequentially
+  PASS  a41 unlocked sequentially
+  PASS  a50 unlocked sequentially
+  PASS  a51 unlocked sequentially
+  PASS  a60 unlocked after a59 completion
+  PASS  PT-08 progress saves cleanly
+  PASS  a60 completion and stars persist across reload
+ALL test_pt08_campaign PASSED
+
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+
+SUITE=res://test/test_pt12b1_campaign_map.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt12b1_campaign_map ==
+  PASS  Switched to World 4 (idx 3)
+  PASS  World 4 concise title fits pill (Bottleneck Mastery)
+  PASS  World title label has autowrap enabled
+  PASS  Fresh CampaignMap restores World 4 (idx 3) after level return
+== done: 0 failure(s) ==
+
+SUITE=res://test/test_pt05db_responsive.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== test_pt05db_responsive ==
+  PASS  320x690 MainMenu matches viewport
+  PASS  320x690 CampaignMap World 1 visible
+  PASS  320x690 Standard a01 board=(243.2x243.2) cell=48.6px
+  MEASURED 320x690 | board=243.2x243.2 | frame=288.0x288.0 | cell=48.6px
+  PASS  320x690 Cue max radius >= 24.0 for mobile readability
+  PASS  320x690 Concise counter formatting
+  PASS  360x800 MainMenu matches viewport
+  PASS  360x800 CampaignMap World 1 visible
+  PASS  360x800 Standard a01 board=(277.0x277.0) cell=55.4px
+  MEASURED 360x800 | board=277.0x277.0 | frame=328.0x328.0 | cell=55.4px
+  PASS  360x800 Cue max radius >= 24.0 for mobile readability
+  PASS  360x800 Concise counter formatting
+  PASS  393x873 MainMenu matches viewport
+  PASS  393x873 CampaignMap World 1 visible
+  PASS  393x873 Standard a01 board=(304.9x304.9) cell=61.0px
+  MEASURED 393x873 | board=304.9x304.9 | frame=361.0x361.0 | cell=61.0px
+  PASS  393x873 Cue max radius >= 24.0 for mobile readability
+  PASS  393x873 Concise counter formatting
+  PASS  412x915 MainMenu matches viewport
+  PASS  412x915 CampaignMap World 1 visible
+  PASS  412x915 Standard a01 board=(320.9x320.9) cell=64.2px
+  MEASURED 412x915 | board=320.9x320.9 | frame=380.0x380.0 | cell=64.2px
+  PASS  412x915 Cue max radius >= 24.0 for mobile readability
+  PASS  412x915 Concise counter formatting
+  PASS  320x690 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=114.0 cap=151.8)
+  PASS  360x800 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=130.0 cap=176.0)
+  PASS  393x873 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=136.0 cap=192.1)
+  PASS  412x915 Level 27 multi-condition instruction card fits within NOTE_MAX_SHARE (rows=2 box_y=146.0 cap=201.3)
+== done: 0 failure(s) ==
+
+WARNING: BoardSkin: outline of piece b2 failed at cell 41.41 px; drawn cell by cell
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _add_piece (res://scripts/presentation/board_skin.gd:568)
+       [1] _build_pieces (res://scripts/presentation/board_skin.gd:549)
+       [2] rebuild (res://scripts/presentation/board_skin.gd:244)
+       [3] _layout (res://scripts/game/board_view_v2.gd:657)
+       [4] _draw (res://scripts/game/board_view_v2.gd:845)
+
+SUITE=res://test/validate_all.gd STATUS=EXIT_
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+== validated 100 levels, 0 failure(s) ==
+
+SUITE=res://test/test_classic_equivalence.gd STATUS=INCOMPLETE_TIMEOUT_25S
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ROW legacy-1 compared=87 bfs=20 path=1 walk_steps=66 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-2 compared=574 bfs=370 path=2 walk_steps=202 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-3 compared=473 bfs=288 path=2 walk_steps=183 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-4 compared=591 bfs=370 path=2 walk_steps=219 pass_through=0 par_path_needs_pass_through=false
+ROW legacy-5 compared=572 bfs=376 path=2 walk_steps=194 pass_through=0 par_path_needs_pass_through=false
+

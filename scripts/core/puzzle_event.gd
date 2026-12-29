@@ -8,6 +8,7 @@ const PIECE_EXITED := "PieceExited"
 const GATE_COUNTER_CHANGED := "GateCounterChanged"
 const GATE_UNLOCKED := "GateUnlocked"
 const PIECE_REVEALED := "PieceRevealed"
+const PIECE_SPAWNED := "PieceSpawned"
 const BLOCKER_REMOVED := "BlockerRemoved"
 
 var type := ""

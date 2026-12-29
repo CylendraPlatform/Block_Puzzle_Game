@@ -8,12 +8,15 @@ const COLORS := ["red", "blue", "green", "yellow", "orange", "purple"]
 const SIDES := ["left", "right", "top", "bottom"]
 const GATE_STATES := ["open", "locked"]
 const REVEALS := ["visible", "hidden", "hidden_color"]
+const AXES := ["both", "h", "v"]
 const CONDITION_EVENTS := ["piece_exited", "color_exits_at_least"]
 const EFFECT_TYPES := ["reveal_piece", "unlock_gate", "decrement_counter", "remove_blocker"]
-const TOP_LEVEL := ["schema_version", "id", "name", "chapter", "board", "rules", "pieces", "gates", "triggers", "blockers", "goals", "authored_metrics", "legacy_index"]
+const TOP_LEVEL := ["schema_version", "id", "name", "chapter", "board", "rules", "pieces", "gates", "triggers", "blockers", "spawners", "goals", "authored_metrics", "legacy_index"]
 const BOARD_FIELDS := ["cols", "rows", "walls", "voids"]
 const RULE_FIELDS := ["rotation", "timer_seconds"]
-const PIECE_FIELDS := ["id", "cells", "pos", "color", "required", "reveal"]
+const PIECE_FIELDS := ["id", "cells", "pos", "color", "required", "reveal", "axis"]
+const SPAWNER_FIELDS := ["id", "pos", "queue"]
+const SPAWNER_PIECE_FIELDS := ["id", "cells", "color", "required", "reveal", "axis"]
 const GATE_FIELDS := ["id", "side", "lo", "hi", "accept", "initial_state", "unlock_when", "counter", "color_schedule"]
 const TRIGGER_FIELDS := ["id", "when", "effect"]
 ## counter_remaining is DEPRECATED (OI-5, R2 M-06): still accepted here so existing files parse
@@ -82,6 +85,7 @@ static func validate_v2(data: Dictionary) -> Array:
 		_check_gate(gates[i], i, cols_i, rows_i, ids, spans, counters, diags)
 	_check_trigger_list(data, ids, diags)
 	_check_blockers(data, cols_i, rows_i, ids, occupied, diags)
+	_check_spawners(data, cols_i, rows_i, ids, occupied, diags)
 	_check_goals(data, diags)
 	_check_metrics(data, diags)
 	_check_references(data, ids, counters, diags)
@@ -198,6 +202,9 @@ static func _check_piece(piece, index: int, cols: int, rows: int, ids: Dictionar
 	if piece.has("reveal"):
 		if typeof(piece["reveal"]) != TYPE_STRING or not REVEALS.has(piece["reveal"]):
 			diags.append(_diag("INVALID_TYPE", path + ".reveal", "reveal must be visible, hidden, or hidden_color."))
+	if piece.has("axis"):
+		if typeof(piece["axis"]) != TYPE_STRING or not AXES.has(piece["axis"]):
+			diags.append(_diag("INVALID_TYPE", path + ".axis", "axis must be both, h, or v."))
 	if piece.has("required") and typeof(piece["required"]) != TYPE_BOOL:
 		diags.append(_diag("INVALID_TYPE", path + ".required", "required must be a boolean."))
 	var origin_ok := false
@@ -465,6 +472,81 @@ static func _check_blockers(data: Dictionary, cols: int, rows: int, ids: Diction
 			var remaining: Variant = as_whole_int(blocker["counter_remaining"])
 			if remaining == null or int(remaining) < 0:
 				diags.append(_diag("MALFORMED_TRIGGER", path + ".counter_remaining", "Blocker counter_remaining must be a non-negative integer."))
+
+static func _check_spawners(data: Dictionary, cols: int, rows: int, ids: Dictionary, occupied: Dictionary, diags: Array) -> void:
+	if not data.has("spawners"):
+		return
+	var spawners = data.get("spawners", null)
+	if typeof(spawners) != TYPE_ARRAY:
+		diags.append(_diag("INVALID_TYPE", "spawners", "spawners must be an array."))
+		return
+	for i in spawners.size():
+		var path := "spawners[%d]" % i
+		var sp = spawners[i]
+		if typeof(sp) != TYPE_DICTIONARY:
+			diags.append(_diag("INVALID_TYPE", path, "Spawner must be an object."))
+			continue
+		_reject_unknown(sp, SPAWNER_FIELDS, path, diags)
+		var sp_id := _require_id(sp, "id", path + ".id", diags)
+		if not sp_id.is_empty():
+			if ids.has(sp_id):
+				diags.append(_diag("DUPLICATE_ID", path + ".id", "Duplicate id '%s'." % sp_id))
+			else:
+				ids[sp_id] = "spawner"
+		var sp_pos := Vector2i.ZERO
+		var pos_ok := false
+		if not sp.has("pos") or typeof(sp["pos"]) != TYPE_ARRAY or (sp["pos"] as Array).size() != 2:
+			diags.append(_diag("MISSING_FIELD", path + ".pos", "Spawner pos must be [x, y]."))
+		else:
+			var px: Variant = as_whole_int(sp["pos"][0])
+			var py: Variant = as_whole_int(sp["pos"][1])
+			if px == null or py == null:
+				diags.append(_diag("INVALID_COORDINATE", path + ".pos", "Spawner pos must be integers."))
+			else:
+				sp_pos = Vector2i(int(px), int(py))
+				pos_ok = true
+				if sp_pos.x < 0 or sp_pos.y < 0 or sp_pos.x >= cols or sp_pos.y >= rows:
+					diags.append(_diag("OUT_OF_BOUNDS", path + ".pos", "Spawner pos out of bounds."))
+				elif str(occupied.get(sp_pos, "")) == "wall":
+					diags.append(_diag("WALL_COLLISION", path + ".pos", "Spawner pos cannot be on a wall or void."))
+		var q = sp.get("queue", null)
+		if typeof(q) != TYPE_ARRAY or (q as Array).is_empty():
+			diags.append(_diag("MISSING_FIELD", path + ".queue", "Spawner queue must be a non-empty array."))
+			continue
+		for qi in q.size():
+			var qp = q[qi]
+			var qpath := "%s.queue[%d]" % [path, qi]
+			if typeof(qp) != TYPE_DICTIONARY:
+				diags.append(_diag("INVALID_TYPE", qpath, "Queued piece must be an object."))
+				continue
+			_reject_unknown(qp, SPAWNER_PIECE_FIELDS, qpath, diags)
+			var qid := _require_id(qp, "id", qpath + ".id", diags)
+			if not qid.is_empty():
+				if ids.has(qid):
+					diags.append(_diag("DUPLICATE_ID", qpath + ".id", "Duplicate id '%s'." % qid))
+				else:
+					ids[qid] = "piece"
+			if not qp.has("color") or typeof(qp["color"]) != TYPE_STRING or not COLORS.has(qp["color"]):
+				diags.append(_diag("INVALID_COLOR", qpath + ".color", "Queued piece needs a valid color."))
+			if qp.has("reveal") and (typeof(qp["reveal"]) != TYPE_STRING or not REVEALS.has(qp["reveal"])):
+				diags.append(_diag("INVALID_TYPE", qpath + ".reveal", "reveal must be visible, hidden, or hidden_color."))
+			if qp.has("axis") and (typeof(qp["axis"]) != TYPE_STRING or not AXES.has(qp["axis"])):
+				diags.append(_diag("INVALID_TYPE", qpath + ".axis", "axis must be both, h, or v."))
+			var qcells = qp.get("cells", null)
+			if typeof(qcells) != TYPE_ARRAY or (qcells as Array).is_empty():
+				diags.append(_diag("MISSING_FIELD", qpath + ".cells", "Queued piece cells are required."))
+				continue
+			if pos_ok:
+				for ci in qcells.size():
+					var off: Variant = _cell(qcells[ci])
+					if off == null:
+						diags.append(_diag("INVALID_COORDINATE", "%s.cells[%d]" % [qpath, ci], "Invalid cell."))
+					else:
+						var wc: Vector2i = sp_pos + off
+						if wc.x < 0 or wc.y < 0 or wc.x >= cols or wc.y >= rows:
+							diags.append(_diag("OUT_OF_BOUNDS", "%s.cells[%d]" % [qpath, ci], "Spawned cell out of bounds."))
+						elif str(occupied.get(wc, "")) == "wall":
+							diags.append(_diag("WALL_COLLISION", "%s.cells[%d]" % [qpath, ci], "Spawned cell hits a wall or void."))
 
 static func _check_goals(data: Dictionary, diags: Array) -> void:
 	if not data.has("goals"):

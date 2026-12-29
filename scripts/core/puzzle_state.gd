@@ -10,6 +10,7 @@ var gates := {}
 var blockers := {}
 var event_counters := {}
 var trigger_fired := {}
+var spawners := {}
 var move_number := 0
 
 static func from_definition(definition: Dictionary) -> PuzzleState:
@@ -68,7 +69,59 @@ static func from_definition(definition: Dictionary) -> PuzzleState:
 	for trigger in definition.get("triggers", []):
 		if typeof(trigger) == TYPE_DICTIONARY:
 			state.trigger_fired[str(trigger.get("id", ""))] = false
+	var occupied := {}
+	var board: Dictionary = definition.get("board", {})
+	for w in board.get("walls", []) + board.get("voids", []):
+		if typeof(w) == TYPE_ARRAY and (w as Array).size() == 2:
+			occupied[Vector2i(int(w[0]), int(w[1]))] = true
+	for pid in state.pieces.keys():
+		if bool(state.pieces[pid]["active"]):
+			var pdef := _find_piece(definition, pid)
+			var porig: Vector2i = state.pieces[pid]["pos"]
+			for c in pdef.get("cells", []):
+				occupied[porig + Vector2i(int(c[0]), int(c[1]))] = true
+	for blocker in definition.get("blockers", []):
+		if typeof(blocker) == TYPE_DICTIONARY:
+			var bc = blocker.get("cell", null)
+			if typeof(bc) == TYPE_ARRAY and (bc as Array).size() == 2:
+				occupied[Vector2i(int(bc[0]), int(bc[1]))] = true
+	for sp in definition.get("spawners", []):
+		if typeof(sp) != TYPE_DICTIONARY:
+			continue
+		var sp_id := str(sp.get("id", ""))
+		var sp_pos_arr = sp.get("pos", [0, 0])
+		var sp_pos := Vector2i(int(sp_pos_arr[0]), int(sp_pos_arr[1]))
+		var q: Array = sp.get("queue", [])
+		for qp in q:
+			if typeof(qp) != TYPE_DICTIONARY:
+				continue
+			state.pieces[str(qp.get("id", ""))] = {
+				"pos": sp_pos,
+				"active": false,
+				"revealed": str(qp.get("reveal", "visible")) == "visible",
+			}
+		var next_idx := 0
+		if not q.is_empty():
+			var first_q: Dictionary = q[0]
+			var clear := true
+			for c in first_q.get("cells", []):
+				if occupied.has(sp_pos + Vector2i(int(c[0]), int(c[1]))):
+					clear = false
+					break
+			if clear:
+				var fid := str(first_q.get("id", ""))
+				state.pieces[fid]["active"] = true
+				for c in first_q.get("cells", []):
+					occupied[sp_pos + Vector2i(int(c[0]), int(c[1]))] = true
+				next_idx = 1
+		state.spawners[sp_id] = next_idx
 	return state
+
+static func _find_piece(definition: Dictionary, pid: String) -> Dictionary:
+	for p in definition.get("pieces", []):
+		if typeof(p) == TYPE_DICTIONARY and str(p.get("id", "")) == pid:
+			return p
+	return {}
 
 func duplicate() -> PuzzleState:
 	var copy := PuzzleState.new()
@@ -100,6 +153,8 @@ func duplicate() -> PuzzleState:
 		copy.event_counters[id] = int(event_counters[id])
 	for id in trigger_fired.keys():
 		copy.trigger_fired[id] = bool(trigger_fired[id])
+	for id in spawners.keys():
+		copy.spawners[id] = int(spawners[id])
 	return copy
 
 func canonical_text() -> String:
@@ -133,6 +188,8 @@ func _lines(include_move: bool) -> PackedStringArray:
 		lines.append("counter %s %d" % [id, int(event_counters[id])])
 	for id in _sorted(trigger_fired):
 		lines.append("trigger %s %d" % [id, int(bool(trigger_fired[id]))])
+	for id in _sorted(spawners):
+		lines.append("spawner %s next=%d" % [id, int(spawners[id])])
 	return lines
 
 func canonical_hash() -> String:

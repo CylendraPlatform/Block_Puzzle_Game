@@ -1,0 +1,371 @@
+{
+  "schema_version": 2,
+  "id": "a78",
+  "name": "Twin Portals",
+  "chapter": 10,
+  "board": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  "rules": {
+    "rotation": false,
+    "timer_seconds": null
+  },
+  "pieces": [
+    {
+      "id": "g1",
+      "pos": [
+        1,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g2",
+      "pos": [
+        2,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g3",
+      "pos": [
+        0,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r1",
+      "pos": [
+        3,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red",
+      "axis": "h"
+    },
+    {
+      "id": "r2",
+      "pos": [
+        6,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r3",
+      "pos": [
+        5,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "b1",
+      "pos": [
+        1,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue",
+      "axis": "h"
+    },
+    {
+      "id": "b2",
+      "pos": [
+        6,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue",
+      "axis": "h",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "y1",
+      "pos": [
+        4,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y2",
+      "pos": [
+        3,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow",
+      "axis": "v"
+    }
+  ],
+  "spawners": [
+    {
+      "id": "sp1",
+      "pos": [
+        1,
+        5
+      ],
+      "queue": [
+        {
+          "id": "sp1_1",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "green"
+        },
+        {
+          "id": "sp1_2",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "blue",
+          "axis": "h"
+        }
+      ]
+    },
+    {
+      "id": "sp2",
+      "pos": [
+        4,
+        2
+      ],
+      "queue": [
+        {
+          "id": "sp2_1",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "color": "yellow",
+          "axis": "v"
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "g_green",
+      "side": "bottom",
+      "lo": 1,
+      "hi": 4,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_red",
+      "side": "right",
+      "lo": 1,
+      "hi": 2,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "green",
+        "count": 4
+      }
+    },
+    {
+      "id": "g_blue",
+      "side": "right",
+      "lo": 4,
+      "hi": 7,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "red",
+        "count": 3
+      }
+    },
+    {
+      "id": "g_yellow",
+      "side": "top",
+      "lo": 2,
+      "hi": 4,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "blue",
+        "count": 3
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tr_b2",
+      "when": {
+        "event": "color_exits_at_least",
+        "color": "green",
+        "count": 4
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "b2"
+      }
+    }
+  ],
+  "blockers": [],
+  "authored_metrics": {
+    "par": 25
+  }
+}

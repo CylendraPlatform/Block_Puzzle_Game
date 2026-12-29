@@ -59,8 +59,14 @@ static func solver_reveals(definition: Dictionary, max_states: int = 500000) -> 
 	return out
 
 static func _hidden_pieces(definition: Dictionary, diags: Array) -> void:
-	var pieces = definition.get("pieces", [])
-	if typeof(pieces) != TYPE_ARRAY:
+	var pieces: Array = []
+	for p in definition.get("pieces", []):
+		pieces.append(p)
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				pieces.append(qp)
+	if pieces.is_empty():
 		return
 	for i in pieces.size():
 		var piece = pieces[i]
@@ -105,6 +111,11 @@ static func _possible(definition: Dictionary, node: Variant, waiting: Array) -> 
 		for piece in definition.get("pieces", []):
 			if typeof(piece) == TYPE_DICTIONARY and str(piece.get("color", "")) == colour and _can_exit(definition, piece, waiting):
 				others += 1
+		for sp in definition.get("spawners", []):
+			if typeof(sp) == TYPE_DICTIONARY:
+				for qp in sp.get("queue", []):
+					if typeof(qp) == TYPE_DICTIONARY and str(qp.get("color", "")) == colour and _can_exit(definition, qp, waiting):
+						others += 1
 		return others >= int(node.get("count", 1))
 	return false
 
@@ -117,4 +128,9 @@ static func _piece(definition: Dictionary, pid: String) -> Dictionary:
 	for piece in definition.get("pieces", []):
 		if typeof(piece) == TYPE_DICTIONARY and str(piece.get("id", "")) == pid:
 			return piece
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				if typeof(qp) == TYPE_DICTIONARY and str(qp.get("id", "")) == pid:
+					return qp
 	return {}

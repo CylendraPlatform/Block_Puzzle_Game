@@ -36,6 +36,11 @@ static func transition(state: PuzzleState, action: PuzzleAction, definition: Dic
 		var reveal_kind := _piece_reveal(definition, action.piece_id)
 		if reveal_kind != "hidden_color" or action.kind == PuzzleAction.EXIT:
 			return _reject("ILLEGAL_ACTION", "Piece '%s' is hidden and cannot %s." % [action.piece_id, "exit" if reveal_kind == "hidden_color" else "move"])
+	var axis := _piece_axis(definition, action.piece_id)
+	if axis == "h" and action.direction in ["up", "down"]:
+		return _reject("ILLEGAL_ACTION", "Piece '%s' is horizontal-only." % action.piece_id)
+	if axis == "v" and action.direction in ["left", "right"]:
+		return _reject("ILLEGAL_ACTION", "Piece '%s' is vertical-only." % action.piece_id)
 	var matched: PuzzleAction = action if context != null and context.owns(action, state_key) else null
 	if matched == null:
 		var legal := legal_actions(definition, state, action.piece_id, context)
@@ -92,6 +97,23 @@ static func is_won(definition: Dictionary, state: PuzzleState, context: PuzzleSe
 		var id := str(piece.get("id", ""))
 		if not state.pieces.has(id) or bool(state.pieces[id]["active"]):
 			return false
+	for sp in definition.get("spawners", []):
+		if typeof(sp) != TYPE_DICTIONARY:
+			continue
+		var sp_id := str(sp.get("id", ""))
+		var q: Array = sp.get("queue", [])
+		var next_idx := int(state.spawners.get(sp_id, 0))
+		for qi in q.size():
+			var qp = q[qi]
+			if typeof(qp) != TYPE_DICTIONARY:
+				continue
+			var qneeded := bool(qp.get("required", true))
+			if qneeded:
+				if qi >= next_idx:
+					return false
+				var qid := str(qp.get("id", ""))
+				if not state.pieces.has(qid) or bool(state.pieces[qid]["active"]):
+					return false
 	return true
 
 static func search_status(solved: bool, search_complete: bool, cap_hit: bool) -> String:
@@ -155,7 +177,7 @@ static func _resolve(next: PuzzleState, definition: Dictionary, events: Array) -
 	# makes at most (triggers + gates) units of progress; the +1 is the final no-change
 	# settling pass. Scaling the bound to the level means a long-but-finite chain is never
 	# falsely rejected, while a non-monotonic (buggy) cascade still terminates and reports.
-	var max_passes := triggers.size() + gate_ids.size() + 1
+	var max_passes := triggers.size() + gate_ids.size() + (definition.get("spawners", []) as Array).size() + 1
 	for _pass in max_passes:
 		var changed := false
 		for gid in gate_ids:
@@ -181,6 +203,8 @@ static func _resolve(next: PuzzleState, definition: Dictionary, events: Array) -
 					return {"ok": false, "message": "Effect of trigger '%s' failed." % tid}
 				next.trigger_fired[tid] = true
 				changed = true
+		if _spawn_ready(next, definition, events):
+			changed = true
 		if not changed:
 			return {"ok": true, "message": ""}
 	return {"ok": false, "message": "Cascade exceeded %d steps." % max_passes}
@@ -190,6 +214,8 @@ static func _resolve(next: PuzzleState, definition: Dictionary, events: Array) -
 ## update are then no-ops. Used only to let the solver skip that work safely.
 static func is_simple(definition: Dictionary) -> bool:
 	if not (definition.get("triggers", []) as Array).is_empty():
+		return false
+	if not (definition.get("spawners", []) as Array).is_empty():
 		return false
 	if not (definition.get("blockers", []) as Array).is_empty():
 		return false
@@ -201,16 +227,80 @@ static func is_simple(definition: Dictionary) -> bool:
 			return false
 	return true
 
+static func _spawn_ready(next: PuzzleState, definition: Dictionary, events: Array) -> bool:
+	var spawners: Array = definition.get("spawners", [])
+	if spawners.is_empty():
+		return false
+	var by_id := {}
+	var sp_ids: Array = []
+	for sp in spawners:
+		if typeof(sp) == TYPE_DICTIONARY:
+			var sid := str(sp.get("id", ""))
+			by_id[sid] = sp
+			sp_ids.append(sid)
+	sp_ids.sort()
+	var geometry := _geometry(definition)
+	var bounds := _bounds(definition)
+	var occupied := _occupied(definition, next, "", geometry, null)
+	var any_spawned := false
+	for sid in sp_ids:
+		var sp: Dictionary = by_id[sid]
+		var q: Array = sp.get("queue", [])
+		var idx := int(next.spawners.get(sid, 0))
+		if idx < 0 or idx >= q.size():
+			continue
+		var qp: Dictionary = q[idx]
+		var qid := str(qp.get("id", ""))
+		var sp_pos: Variant = _pair(sp.get("pos", null))
+		if sp_pos == null or not geometry.has(qid) or not next.pieces.has(qid):
+			continue
+		var clear := true
+		for offset in geometry[qid]["offsets"]:
+			var cell: Vector2i = sp_pos + offset
+			if cell.x < 0 or cell.y < 0 or cell.x >= bounds.x or cell.y >= bounds.y or occupied.has(cell):
+				clear = false
+				break
+		if clear:
+			next.pieces[qid]["pos"] = sp_pos
+			next.pieces[qid]["active"] = true
+			next.spawners[sid] = idx + 1
+			for offset in geometry[qid]["offsets"]:
+				occupied[sp_pos + offset] = true
+			events.append(PuzzleEvent.make(PuzzleEvent.PIECE_SPAWNED, qid, 2))
+			any_spawned = true
+	return any_spawned
+
 static func _piece_reveal(definition: Dictionary, piece_id: String) -> String:
 	for piece in definition.get("pieces", []):
 		if typeof(piece) == TYPE_DICTIONARY and str(piece.get("id", "")) == piece_id:
 			return str(piece.get("reveal", "visible"))
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				if typeof(qp) == TYPE_DICTIONARY and str(qp.get("id", "")) == piece_id:
+					return str(qp.get("reveal", "visible"))
 	return "visible"
+
+static func _piece_axis(definition: Dictionary, piece_id: String) -> String:
+	for piece in definition.get("pieces", []):
+		if typeof(piece) == TYPE_DICTIONARY and str(piece.get("id", "")) == piece_id:
+			return str(piece.get("axis", "both"))
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				if typeof(qp) == TYPE_DICTIONARY and str(qp.get("id", "")) == piece_id:
+					return str(qp.get("axis", "both"))
+	return "both"
 
 static func _piece_color(definition: Dictionary, piece_id: String) -> String:
 	for piece in definition.get("pieces", []):
 		if typeof(piece) == TYPE_DICTIONARY and str(piece.get("id", "")) == piece_id:
 			return str(piece.get("color", ""))
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				if typeof(qp) == TYPE_DICTIONARY and str(qp.get("id", "")) == piece_id:
+					return str(qp.get("color", ""))
 	return ""
 
 static func _actions_for_piece(definition: Dictionary, state: PuzzleState, geometry: Dictionary, id: String, actions: Array, context: PuzzleSearchContext) -> void:
@@ -218,7 +308,9 @@ static func _actions_for_piece(definition: Dictionary, state: PuzzleState, geome
 	var offsets: Array = geometry[id]["offsets"]
 	var occupied := _occupied(definition, state, id, geometry, context)
 	var bounds: Vector2i = context.bounds if context != null and context.bounds != Vector2i.ZERO else _bounds(definition)
-	for dir in DIRECTIONS:
+	var axis := str(geometry[id].get("axis", "both"))
+	var allowed_dirs: Array = ["left", "right"] if axis == "h" else (["up", "down"] if axis == "v" else DIRECTIONS)
+	for dir in allowed_dirs:
 		var slide := _walk(origin, offsets, dir, occupied, bounds)
 		for landing in slide["landings"]:
 			actions.append(PuzzleAction.move(id, dir, landing))
@@ -342,7 +434,14 @@ static func _occupied(definition: Dictionary, state: PuzzleState, exclude_id: St
 
 static func _geometry(definition: Dictionary) -> Dictionary:
 	var geometry := {}
+	var all_pieces: Array = []
 	for piece in definition.get("pieces", []):
+		all_pieces.append(piece)
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				all_pieces.append(qp)
+	for piece in all_pieces:
 		if typeof(piece) != TYPE_DICTIONARY:
 			continue
 		var offsets: Array = []
@@ -358,6 +457,7 @@ static func _geometry(definition: Dictionary) -> Dictionary:
 			"color": str(piece.get("color", "")),
 			"required": needed,
 			"reveal": str(piece.get("reveal", "visible")),
+			"axis": str(piece.get("axis", "both")),
 		}
 	return geometry
 
@@ -538,6 +638,12 @@ static func _color_exit_caps(definition: Dictionary) -> Dictionary:
 			continue
 		var color := str(piece.get("color", ""))
 		caps[color] = int(caps.get(color, 0)) + 1
+	for sp in definition.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				if typeof(qp) == TYPE_DICTIONARY:
+					var color := str(qp.get("color", ""))
+					caps[color] = int(caps.get(color, 0)) + 1
 	return caps
 
 static func _unsupported_reason(definition: Dictionary) -> String:

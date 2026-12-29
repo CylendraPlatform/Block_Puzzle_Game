@@ -125,6 +125,17 @@ static func notes(definition: Dictionary, state: PuzzleState) -> PackedStringArr
 			out.append("%s: nothing in this level reveals it." % subj)
 		else:
 			out.append("%s when %s." % [subj, cond_key])
+	for sp in definition.get("spawners", []):
+		if typeof(sp) != TYPE_DICTIONARY:
+			continue
+		var sid := str(sp.get("id", ""))
+		var pos_arr = sp.get("pos", [0, 0])
+		var q: Array = sp.get("queue", [])
+		var idx := int(state.spawners.get(sid, 0))
+		if idx < q.size():
+			var nxt: Dictionary = q[idx]
+			var rem := q.size() - idx
+			out.append("Portal (%d,%d): %s block waiting (%d in queue)." % [int(pos_arr[0]) + 1, int(pos_arr[1]) + 1, str(nxt.get("color", "")), rem])
 	return out
 
 ## Number shown on each piece a condition names (piece_exited), 1..n in sorted id order, so the

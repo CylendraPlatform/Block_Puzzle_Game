@@ -366,6 +366,11 @@ func _apply_step(step: Dictionary) -> void:
 		PuzzleEvent.PIECE_REVEALED:
 			if state.pieces.has(subject) and _shown.pieces.has(subject):
 				_shown.pieces[subject]["revealed"] = bool(state.pieces[subject]["revealed"])
+		PuzzleEvent.PIECE_SPAWNED:
+			if state.pieces.has(subject) and _shown.pieces.has(subject):
+				_shown.pieces[subject] = state.pieces[subject].duplicate()
+				_shown.spawners = state.spawners.duplicate()
+				_visual[subject] = _px(state.pieces[subject]["pos"])
 
 func _event_center(kind: String, subject: String):
 	var board: Dictionary = definition.get("board", {})
@@ -888,6 +893,7 @@ func _draw_board(board: Dictionary, cols: int, rows: int) -> void:
 func _draw_dynamic() -> void:
 	# Mechanic flags come from what the player has seen so far; geometry stays authoritative.
 	var flags := shown_state()
+	_draw_spawners(flags)
 	for blocker in definition.get("blockers", []):
 		if typeof(blocker) != TYPE_DICTIONARY:
 			continue
@@ -1616,7 +1622,16 @@ func _move(px: Vector2) -> void:
 	if _axis == "" and delta.length() < _cell * 0.18:
 		return
 	if _axis == "":
-		if absf(delta.x) >= absf(delta.y):
+		var piece_axis := str(_cached_geo.get(_drag_id, {}).get("axis", "both"))
+		if piece_axis == "h":
+			if absf(delta.x) < _cell * 0.12:
+				return
+			_axis = "right" if delta.x > 0.0 else "left"
+		elif piece_axis == "v":
+			if absf(delta.y) < _cell * 0.12:
+				return
+			_axis = "down" if delta.y > 0.0 else "up"
+		elif absf(delta.x) >= absf(delta.y):
 			_axis = "right" if delta.x > 0.0 else "left"
 		else:
 			_axis = "down" if delta.y > 0.0 else "up"
@@ -1703,6 +1718,32 @@ func _dir(direction: String) -> Vector2i:
 		"down":
 			return Vector2i(0, 1)
 	return Vector2i.ZERO
+
+func _draw_spawners(flags: PuzzleState) -> void:
+	for sp in definition.get("spawners", []):
+		if typeof(sp) != TYPE_DICTIONARY:
+			continue
+		var sid := str(sp.get("id", ""))
+		var pos_arr = sp.get("pos", null)
+		if typeof(pos_arr) != TYPE_ARRAY or (pos_arr as Array).size() != 2:
+			continue
+		var cell := Vector2i(int(pos_arr[0]), int(pos_arr[1]))
+		var q: Array = sp.get("queue", [])
+		var idx := int(flags.spawners.get(sid, 0))
+		var remaining := maxi(0, q.size() - idx)
+		var rect := Rect2(_px(cell) + Vector2(_cell * 0.08, _cell * 0.08), Vector2(_cell * 0.84, _cell * 0.84))
+		var bg := Color(0.11, 0.34, 0.44, 0.92) if remaining > 0 else Color(0.18, 0.22, 0.30, 0.65)
+		var rim := Color(0.28, 0.86, 0.96, 0.95) if remaining > 0 else Color(0.42, 0.48, 0.58, 0.65)
+		_round(rect, rim, int(clampf(_cell * 0.18, 6.0, 14.0)))
+		_round(rect.grow(-maxf(2.0, _cell * 0.06)), bg, int(clampf(_cell * 0.14, 4.0, 10.0)))
+		if remaining > 0:
+			var font := ThemeDB.fallback_font
+			var fs := maxi(10, int(_cell * 0.34))
+			var txt := "+%d" % remaining
+			var sz := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+			var asc := font.get_ascent(fs)
+			var tpos := rect.get_center() + Vector2(-sz.x * 0.5, asc * 0.36)
+			draw_string(font, tpos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.90, 0.98, 1.0, 0.95))
 
 func _round(rect: Rect2, color: Color, radius: float) -> void:
 	draw_style_box(TD35Theme.round_box(color, int(radius)), rect)
