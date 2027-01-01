@@ -1,0 +1,489 @@
+{
+  "schema_version": 2,
+  "id": "a93",
+  "name": "Crossbar Vault",
+  "chapter": 13,
+  "board": {
+    "cols": 8,
+    "rows": 8,
+    "walls": [],
+    "voids": [
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        5,
+        5
+      ]
+    ]
+  },
+  "rules": {
+    "rotation": false,
+    "timer_seconds": null
+  },
+  "pieces": [
+    {
+      "id": "b1",
+      "pos": [
+        4,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b2",
+      "pos": [
+        0,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "y1",
+      "pos": [
+        5,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "g1",
+      "pos": [
+        3,
+        4
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "green",
+      "axis": "h",
+      "reveal": "hidden_color"
+    },
+    {
+      "id": "r1",
+      "pos": [
+        7,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "y2",
+      "pos": [
+        6,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "b3",
+      "pos": [
+        1,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "y3",
+      "pos": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "r2",
+      "pos": [
+        4,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red",
+      "axis": "v"
+    },
+    {
+      "id": "r3",
+      "pos": [
+        7,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red"
+    },
+    {
+      "id": "g2",
+      "pos": [
+        0,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g3",
+      "pos": [
+        3,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r4",
+      "pos": [
+        2,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "red",
+      "axis": "v"
+    },
+    {
+      "id": "b4",
+      "pos": [
+        6,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b5",
+      "pos": [
+        2,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    }
+  ],
+  "spawners": [
+    {
+      "id": "sp1",
+      "pos": [
+        4,
+        3
+      ],
+      "queue": [
+        {
+          "id": "sp1_1",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "red"
+        },
+        {
+          "id": "sp1_2",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "color": "yellow"
+        },
+        {
+          "id": "sp1_3",
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "color": "green"
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "g_blue",
+      "side": "top",
+      "lo": 3,
+      "hi": 5,
+      "accept": [
+        "blue"
+      ],
+      "initial_state": "open"
+    },
+    {
+      "id": "g_red",
+      "side": "bottom",
+      "lo": 2,
+      "hi": 4,
+      "accept": [
+        "red"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "blue",
+        "count": 5
+      }
+    },
+    {
+      "id": "g_yellow",
+      "side": "left",
+      "lo": 2,
+      "hi": 4,
+      "accept": [
+        "yellow"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "red",
+        "count": 5
+      }
+    },
+    {
+      "id": "g_green",
+      "side": "right",
+      "lo": 3,
+      "hi": 5,
+      "accept": [
+        "green"
+      ],
+      "initial_state": "locked",
+      "unlock_when": {
+        "event": "color_exits_at_least",
+        "color": "yellow",
+        "count": 4
+      }
+    }
+  ],
+  "triggers": [
+    {
+      "id": "tr_y1",
+      "when": {
+        "all": [
+          {
+            "event": "color_exits_at_least",
+            "color": "blue",
+            "count": 5
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "red",
+            "count": 5
+          }
+        ]
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "y1"
+      }
+    },
+    {
+      "id": "tr_g1",
+      "when": {
+        "all": [
+          {
+            "event": "color_exits_at_least",
+            "color": "blue",
+            "count": 5
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "red",
+            "count": 5
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "yellow",
+            "count": 4
+          }
+        ]
+      },
+      "effect": {
+        "type": "reveal_piece",
+        "piece_id": "g1"
+      }
+    }
+  ],
+  "blockers": [],
+  "authored_metrics": {
+    "par": 59
+  }
+}
