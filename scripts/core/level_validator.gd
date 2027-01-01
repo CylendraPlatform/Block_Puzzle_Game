@@ -11,12 +11,13 @@ const REVEALS := ["visible", "hidden", "hidden_color"]
 const AXES := ["both", "h", "v"]
 const CONDITION_EVENTS := ["piece_exited", "color_exits_at_least"]
 const EFFECT_TYPES := ["reveal_piece", "unlock_gate", "decrement_counter", "remove_blocker"]
-const TOP_LEVEL := ["schema_version", "id", "name", "chapter", "board", "rules", "pieces", "gates", "triggers", "blockers", "spawners", "goals", "authored_metrics", "legacy_index"]
+const TOP_LEVEL := ["schema_version", "id", "name", "chapter", "board", "rules", "pieces", "gates", "triggers", "blockers", "spawners", "chambers", "goals", "authored_metrics", "legacy_index"]
 const BOARD_FIELDS := ["cols", "rows", "walls", "voids"]
 const RULE_FIELDS := ["rotation", "timer_seconds"]
-const PIECE_FIELDS := ["id", "cells", "pos", "color", "required", "reveal", "axis"]
+const PIECE_FIELDS := ["id", "cells", "pos", "color", "counter_color", "required", "reveal", "axis"]
 const SPAWNER_FIELDS := ["id", "pos", "queue"]
-const SPAWNER_PIECE_FIELDS := ["id", "cells", "color", "required", "reveal", "axis"]
+const SPAWNER_PIECE_FIELDS := ["id", "cells", "color", "counter_color", "required", "reveal", "axis"]
+const CHAMBER_FIELDS := ["id", "cells", "when", "pieces"]
 const GATE_FIELDS := ["id", "side", "lo", "hi", "accept", "initial_state", "unlock_when", "counter", "color_schedule"]
 const TRIGGER_FIELDS := ["id", "when", "effect"]
 ## counter_remaining is DEPRECATED (OI-5, R2 M-06): still accepted here so existing files parse
@@ -86,10 +87,12 @@ static func validate_v2(data: Dictionary) -> Array:
 	_check_trigger_list(data, ids, diags)
 	_check_blockers(data, cols_i, rows_i, ids, occupied, diags)
 	_check_spawners(data, cols_i, rows_i, ids, occupied, diags)
+	_check_chambers(data, cols_i, rows_i, ids, occupied, diags)
 	_check_goals(data, diags)
 	_check_metrics(data, diags)
 	_check_references(data, ids, counters, diags)
 	_check_gate_unlock_sources(data, diags)
+	_check_circular_reveals(data, diags)
 	return diags
 
 ## A locked gate opens via exactly one source: its own unlock_when, its own counter,
@@ -199,6 +202,9 @@ static func _check_piece(piece, index: int, cols: int, rows: int, ids: Dictionar
 		diags.append(_diag("INVALID_TYPE", path + ".color", "Piece color must be a string."))
 	elif not COLORS.has(piece["color"]):
 		diags.append(_diag("INVALID_COLOR", path + ".color", "Color '%s' is not a logical color." % piece["color"]))
+	if piece.has("counter_color"):
+		if typeof(piece["counter_color"]) != TYPE_STRING or not COLORS.has(piece["counter_color"]):
+			diags.append(_diag("INVALID_COLOR", path + ".counter_color", "counter_color must be a logical color."))
 	if piece.has("reveal"):
 		if typeof(piece["reveal"]) != TYPE_STRING or not REVEALS.has(piece["reveal"]):
 			diags.append(_diag("INVALID_TYPE", path + ".reveal", "reveal must be visible, hidden, or hidden_color."))
@@ -528,6 +534,8 @@ static func _check_spawners(data: Dictionary, cols: int, rows: int, ids: Diction
 					ids[qid] = "piece"
 			if not qp.has("color") or typeof(qp["color"]) != TYPE_STRING or not COLORS.has(qp["color"]):
 				diags.append(_diag("INVALID_COLOR", qpath + ".color", "Queued piece needs a valid color."))
+			if qp.has("counter_color") and (typeof(qp["counter_color"]) != TYPE_STRING or not COLORS.has(qp["counter_color"])):
+				diags.append(_diag("INVALID_COLOR", qpath + ".counter_color", "Queued piece counter_color must be a valid color."))
 			if qp.has("reveal") and (typeof(qp["reveal"]) != TYPE_STRING or not REVEALS.has(qp["reveal"])):
 				diags.append(_diag("INVALID_TYPE", qpath + ".reveal", "reveal must be visible, hidden, or hidden_color."))
 			if qp.has("axis") and (typeof(qp["axis"]) != TYPE_STRING or not AXES.has(qp["axis"])):
@@ -547,6 +555,176 @@ static func _check_spawners(data: Dictionary, cols: int, rows: int, ids: Diction
 							diags.append(_diag("OUT_OF_BOUNDS", "%s.cells[%d]" % [qpath, ci], "Spawned cell out of bounds."))
 						elif str(occupied.get(wc, "")) == "wall":
 							diags.append(_diag("WALL_COLLISION", "%s.cells[%d]" % [qpath, ci], "Spawned cell hits a wall or void."))
+
+static func _check_chambers(data: Dictionary, cols: int, rows: int, ids: Dictionary, occupied: Dictionary, diags: Array) -> void:
+	var chambers = data.get("chambers", [])
+	if not data.has("chambers"):
+		return
+	if typeof(chambers) != TYPE_ARRAY:
+		diags.append(_diag("INVALID_TYPE", "chambers", "chambers must be an array."))
+		return
+	for ci in chambers.size():
+		var ch = chambers[ci]
+		var path := "chambers[%d]" % ci
+		if typeof(ch) != TYPE_DICTIONARY:
+			diags.append(_diag("INVALID_TYPE", path, "Chamber must be an object."))
+			continue
+		_reject_unknown(ch, CHAMBER_FIELDS, path, diags)
+		var cid := _require_id(ch, "id", path + ".id", diags)
+		if not cid.is_empty():
+			if ids.has(cid):
+				diags.append(_diag("DUPLICATE_ID", path + ".id", "Duplicate id '%s'." % cid))
+			else:
+				ids[cid] = "chamber"
+		var ch_cells_map := {}
+		var ccells = ch.get("cells", null)
+		if typeof(ccells) != TYPE_ARRAY or (ccells as Array).is_empty():
+			diags.append(_diag("MISSING_FIELD", path + ".cells", "Chamber cells are required."))
+		else:
+			for k in (ccells as Array).size():
+				var cell: Variant = _cell(ccells[k])
+				if cell == null:
+					diags.append(_diag("INVALID_COORDINATE", "%s.cells[%d]" % [path, k], "Invalid chamber cell."))
+				elif not _inside(cell, cols, rows):
+					diags.append(_diag("OUT_OF_BOUNDS", "%s.cells[%d]" % [path, k], "Chamber cell out of bounds."))
+				elif occupied.has(cell):
+					diags.append(_diag("OVERLAP", "%s.cells[%d]" % [path, k], "Chamber cell overlaps existing board element."))
+				else:
+					occupied[cell] = "chamber"
+					ch_cells_map[cell] = true
+		if not ch.has("when"):
+			diags.append(_diag("MISSING_FIELD", path + ".when", "Chamber reveal condition is required."))
+		else:
+			_check_condition(ch["when"], path + ".when", diags)
+		var cpieces = ch.get("pieces", null)
+		if typeof(cpieces) != TYPE_ARRAY or (cpieces as Array).is_empty():
+			diags.append(_diag("MISSING_FIELD", path + ".pieces", "Chamber must contain at least one piece."))
+			continue
+		var inner_occ := {}
+		for pi in (cpieces as Array).size():
+			var cp = cpieces[pi]
+			var ppath := "%s.pieces[%d]" % [path, pi]
+			if typeof(cp) != TYPE_DICTIONARY:
+				diags.append(_diag("INVALID_TYPE", ppath, "Chamber piece must be an object."))
+				continue
+			_reject_unknown(cp, PIECE_FIELDS, ppath, diags)
+			var pid := _require_id(cp, "id", ppath + ".id", diags)
+			if not pid.is_empty():
+				if ids.has(pid):
+					diags.append(_diag("DUPLICATE_ID", ppath + ".id", "Duplicate id '%s'." % pid))
+				else:
+					ids[pid] = "piece"
+			if not cp.has("color") or typeof(cp["color"]) != TYPE_STRING or not COLORS.has(cp["color"]):
+				diags.append(_diag("INVALID_COLOR", ppath + ".color", "Chamber piece needs a valid color."))
+			if cp.has("counter_color") and (typeof(cp["counter_color"]) != TYPE_STRING or not COLORS.has(cp["counter_color"])):
+				diags.append(_diag("INVALID_COLOR", ppath + ".counter_color", "Chamber piece counter_color must be a valid color."))
+			var pos_v = cp.get("pos", null)
+			if typeof(pos_v) != TYPE_ARRAY or (pos_v as Array).size() != 2:
+				diags.append(_diag("MISSING_FIELD", ppath + ".pos", "Chamber piece pos is required."))
+				continue
+			var px: Variant = as_whole_int(pos_v[0])
+			var py: Variant = as_whole_int(pos_v[1])
+			if px == null or py == null:
+				diags.append(_diag("INVALID_COORDINATE", ppath + ".pos", "Invalid chamber piece pos."))
+				continue
+			var orig := Vector2i(int(px), int(py))
+			var pcells = cp.get("cells", null)
+			if typeof(pcells) != TYPE_ARRAY or (pcells as Array).is_empty():
+				diags.append(_diag("MISSING_FIELD", ppath + ".cells", "Chamber piece cells are required."))
+				continue
+			for k in (pcells as Array).size():
+				var off: Variant = _cell(pcells[k])
+				if off == null:
+					diags.append(_diag("INVALID_COORDINATE", "%s.cells[%d]" % [ppath, k], "Invalid cell."))
+					continue
+				var ac: Vector2i = orig + off
+				if not ch_cells_map.has(ac):
+					diags.append(_diag("OUT_OF_BOUNDS", ppath, "Chamber piece '%s' cell %s lies outside chamber '%s'." % [pid, str(ac), cid]))
+				elif inner_occ.has(ac):
+					diags.append(_diag("OVERLAP", ppath, "Chamber piece '%s' overlaps %s inside chamber '%s'." % [pid, str(ac), cid]))
+				else:
+					inner_occ[ac] = true
+
+static func _check_circular_reveals(data: Dictionary, diags: Array) -> void:
+	var piece_cc := {}
+	var total_cc := {}
+	var hidden_cc := {}
+	var all_p: Array = []
+	for p in data.get("pieces", []):
+		if typeof(p) == TYPE_DICTIONARY:
+			all_p.append(p)
+	for sp in data.get("spawners", []):
+		if typeof(sp) == TYPE_DICTIONARY:
+			for qp in sp.get("queue", []):
+				if typeof(qp) == TYPE_DICTIONARY:
+					all_p.append(qp)
+	for ch in data.get("chambers", []):
+		if typeof(ch) == TYPE_DICTIONARY:
+			for cp in ch.get("pieces", []):
+				if typeof(cp) == TYPE_DICTIONARY:
+					var cpc: Dictionary = (cp as Dictionary).duplicate()
+					cpc["reveal"] = "hidden"
+					all_p.append(cpc)
+	for p in all_p:
+		var pid := str(p.get("id", ""))
+		var cc := str(p.get("counter_color", p.get("color", "")))
+		if pid != "" and cc != "":
+			piece_cc[pid] = cc
+			total_cc[cc] = int(total_cc.get(cc, 0)) + 1
+			if str(p.get("reveal", "visible")) in ["hidden", "hidden_color"]:
+				hidden_cc[cc] = int(hidden_cc.get(cc, 0)) + 1
+
+	var triggers = data.get("triggers", [])
+	if typeof(triggers) == TYPE_ARRAY:
+		for ti in triggers.size():
+			var tr = triggers[ti]
+			if typeof(tr) != TYPE_DICTIONARY:
+				continue
+			var eff = tr.get("effect", null)
+			if typeof(eff) != TYPE_DICTIONARY or str(eff.get("type", "")) != "reveal_piece":
+				continue
+			var target_id := str(eff.get("piece_id", ""))
+			var tcc := str(piece_cc.get(target_id, ""))
+			if tcc == "":
+				continue
+			var max_non_hidden := int(total_cc.get(tcc, 0)) - int(hidden_cc.get(tcc, 0))
+			if _cond_exceeds_color(tr.get("when", {}), tcc, max_non_hidden):
+				diags.append(_diag("CIRCULAR_REVEAL", "triggers[%d].when" % ti, "Reveal of '%s' (%s) depends on >=%d '%s' exits, which cannot be reached while concealed '%s' pieces remain." % [target_id, tcc, max_non_hidden + 1, tcc, tcc]))
+
+	var chambers = data.get("chambers", [])
+	if typeof(chambers) == TYPE_ARRAY:
+		for ci in chambers.size():
+			var ch = chambers[ci]
+			if typeof(ch) != TYPE_DICTIONARY:
+				continue
+			for cp in ch.get("pieces", []):
+				if typeof(cp) != TYPE_DICTIONARY:
+					continue
+				var tcc := str(cp.get("counter_color", cp.get("color", "")))
+				var max_non_hidden := int(total_cc.get(tcc, 0)) - int(hidden_cc.get(tcc, 0))
+				if _cond_exceeds_color(ch.get("when", {}), tcc, max_non_hidden):
+					diags.append(_diag("CIRCULAR_REVEAL", "chambers[%d].when" % ci, "Chamber '%s' contains '%s' (%s) but requires >%d '%s' exits." % [str(ch.get("id", "")), str(cp.get("id", "")), tcc, max_non_hidden, tcc]))
+					break
+
+static func _cond_exceeds_color(cond, color_name: String, max_avail: int) -> bool:
+	if typeof(cond) != TYPE_DICTIONARY:
+		return false
+	if cond.has("all") and typeof(cond["all"]) == TYPE_ARRAY:
+		for sub in cond["all"]:
+			if _cond_exceeds_color(sub, color_name, max_avail):
+				return true
+		return false
+	if cond.has("any") and typeof(cond["any"]) == TYPE_ARRAY:
+		var subs: Array = cond["any"]
+		if subs.is_empty():
+			return false
+		for sub in subs:
+			if not _cond_exceeds_color(sub, color_name, max_avail):
+				return false
+		return true
+	if str(cond.get("event", "")) == "color_exits_at_least" and str(cond.get("color", "")) == color_name:
+		return int(cond.get("count", 0)) > max_avail
+	return false
 
 static func _check_goals(data: Dictionary, diags: Array) -> void:
 	if not data.has("goals"):

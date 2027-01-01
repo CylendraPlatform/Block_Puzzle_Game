@@ -534,6 +534,10 @@ func _build_pieces(definition: Dictionary, c: float) -> void:
 		if typeof(sp) == TYPE_DICTIONARY:
 			for qp in sp.get("queue", []):
 				all_pieces.append(qp)
+	for ch in definition.get("chambers", []):
+		if typeof(ch) == TYPE_DICTIONARY:
+			for cp in ch.get("pieces", []):
+				all_pieces.append(cp)
 	for piece in all_pieces:
 		if typeof(piece) != TYPE_DICTIONARY:
 			continue
@@ -546,23 +550,26 @@ func _build_pieces(definition: Dictionary, c: float) -> void:
 			continue
 		var body := piece_outline(cells, c, c * tokens.piece_inset, c * tokens.piece_radius)
 		var ax := str(piece.get("axis", "both"))
-		_add_piece(id, cells, str(piece.get("color", "")), c, body, str(piece.get("reveal", "visible")) == "hidden_color", ax)
+		var pcol := str(piece.get("color", ""))
+		var ccol := str(piece.get("counter_color", pcol))
+		_add_piece(id, cells, pcol, c, body, str(piece.get("reveal", "visible")) == "hidden_color", ax, ccol)
 
 ## Records one piece's rest and lifted drawing. If its outline is unusable (empty, degenerate or
 ## not triangulable) the piece is still drawn, cell by cell, so it can never disappear.
-func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float, body: PackedVector2Array, with_hidden_color: bool = false, axis: String = "both") -> void:
+func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float, body: PackedVector2Array, with_hidden_color: bool = false, axis: String = "both", counter_color_name: String = "") -> void:
 	var rest: Array[Dictionary] = []
 	var lifted: Array[Dictionary] = []
 	var hrest: Array[Dictionary] = []
 	var hlifted: Array[Dictionary] = []
 	var hide_glyph := (axis == "h" or axis == "v")
+	var cc := counter_color_name if counter_color_name != "" else color_name
 	if is_drawable(body) and covers_cells(body, cells, c):
 		_piece_bodies[id] = body
-		_build_piece(rest, body, cells, color_name, c, 1.0, false, hide_glyph)
-		_build_piece(lifted, body, cells, color_name, c, tokens.lift_shadow, false, hide_glyph)
+		_build_piece(rest, body, cells, color_name, c, 1.0, false, hide_glyph, cc)
+		_build_piece(lifted, body, cells, color_name, c, tokens.lift_shadow, false, hide_glyph, cc)
 		if with_hidden_color:
-			_build_piece(hrest, body, cells, color_name, c, 1.0, true, true)
-			_build_piece(hlifted, body, cells, color_name, c, tokens.lift_shadow, true, true)
+			_build_piece(hrest, body, cells, color_name, c, 1.0, true, true, cc)
+			_build_piece(hlifted, body, cells, color_name, c, tokens.lift_shadow, true, true, cc)
 	else:
 		fallback_shapes += 1
 		push_warning("BoardSkin: outline of piece %s failed at cell %.2f px; drawn cell by cell" % [id, c])
@@ -570,8 +577,8 @@ func _add_piece(id: String, cells: Array[Vector2i], color_name: String, c: float
 		for cell in cells:
 			box = box.merge(Rect2(Vector2(cell) * c, Vector2(c, c)))
 		_piece_bodies[id] = rect_poly(box)
-		_build_cell_piece(rest, cells, color_name, c, 1.0)
-		_build_cell_piece(lifted, cells, color_name, c, tokens.lift_shadow)
+		_build_cell_piece(rest, cells, color_name, c, 1.0, false, cc)
+		_build_cell_piece(lifted, cells, color_name, c, tokens.lift_shadow, false, cc)
 		if with_hidden_color:
 			_build_cell_piece(hrest, cells, color_name, c, 1.0, true)
 			_build_cell_piece(hlifted, cells, color_name, c, tokens.lift_shadow, true)
@@ -615,7 +622,7 @@ static func _anchor_cell(cells: Array[Vector2i]) -> Vector2i:
 			anchor = cell
 	return anchor
 
-func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float, hidden_mode: bool = false) -> void:
+func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float, hidden_mode: bool = false, counter_color_name: String = "") -> void:
 	var t := tokens
 	var col := Color(0.34, 0.38, 0.46) if hidden_mode else t.piece_color(color_name)
 	var h := c * t.piece_thickness
@@ -637,11 +644,17 @@ func _build_cell_piece(ops: Array[Dictionary], cells: Array[Vector2i], color_nam
 		_poly(ops, shifted(top, Vector2(0, h)), [col.lerp(Color.BLACK, 0.36)])
 	for top in tops:
 		_poly(ops, top, [col.lerp(Color.WHITE, 0.10)])
+	if not hidden_mode and counter_color_name != "" and counter_color_name != color_name:
+		var inner_col := t.piece_color(counter_color_name)
+		for cell in cells:
+			var ir := Rect2(Vector2(cell) * c, Vector2(c, c)).grow(-c * 0.28)
+			_poly(ops, rect_poly(ir.grow(c * 0.03)), [Color(0.12, 0.14, 0.20, 0.90)])
+			_poly(ops, rect_poly(ir), [inner_col])
 
 ## One extruded enamel piece: ambient and contact shadow, side face, top face with a vertical
 ## gradient, a soft sheen, a bevel, a specular lip on its upward edges and an embossed glyph.
 ## `shadow_scale` grows the shadow offset and blur (1.5 while the piece is dragged).
-func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float, hidden_mode: bool = false, skip_glyph: bool = false) -> void:
+func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array[Vector2i], color_name: String, c: float, shadow_scale: float, hidden_mode: bool = false, skip_glyph: bool = false, counter_color_name: String = "") -> void:
 	var t := tokens
 	var col := Color(0.34, 0.38, 0.46) if hidden_mode else t.piece_color(color_name)
 	var h := c * t.piece_thickness
@@ -685,6 +698,13 @@ func _build_piece(ops: Array[Dictionary], body: PackedVector2Array, cells: Array
 	_bevel_into(ops, body, c * 0.05, Color(1, 1, 1, 0.60), Color(col.lerp(Color.BLACK, 0.45), 0.45))
 	for inset in Geometry2D.offset_polygon(body, -c * 0.035, Geometry2D.JOIN_ROUND):
 		_edges_facing(ops, inset, Vector2.UP, c * 0.035, Color(1, 1, 1, 0.55))
+	# Dual-color interior core when counter_color differs from frame color.
+	if not hidden_mode and counter_color_name != "" and counter_color_name != color_name:
+		var inner_col := t.piece_color(counter_color_name)
+		for cell in cells:
+			var ir := Rect2(Vector2(cell) * c, Vector2(c, c)).grow(-c * 0.27)
+			_poly(ops, rect_poly(ir.grow(c * 0.035)), [Color(0.10, 0.12, 0.18, 0.92)])
+			_poly(ops, rect_poly(ir), [inner_col.lerp(Color.WHITE, 0.12)])
 	# Embossed glyph on the cell with the most neighbours (skipped when color is hidden or axis-locked).
 	if not hidden_mode and not skip_glyph:
 		var anchor := _anchor_cell(cells)

@@ -11,6 +11,7 @@ var blockers := {}
 var event_counters := {}
 var trigger_fired := {}
 var spawners := {}
+var chambers := {}
 var move_number := 0
 
 static func from_definition(definition: Dictionary) -> PuzzleState:
@@ -28,10 +29,13 @@ static func from_definition(definition: Dictionary) -> PuzzleState:
 		var py: Variant = LevelValidator.as_whole_int(pos[1])
 		if px == null or py == null:
 			continue
+		var col := str(piece.get("color", ""))
 		state.pieces[id] = {
 			"pos": Vector2i(int(px), int(py)),
 			"active": true,
 			"revealed": str(piece.get("reveal", "visible")) == "visible",
+			"color": col,
+			"counter_color": str(piece.get("counter_color", col)),
 		}
 	for gate in definition.get("gates", []):
 		if typeof(gate) != TYPE_DICTIONARY:
@@ -85,6 +89,28 @@ static func from_definition(definition: Dictionary) -> PuzzleState:
 			var bc = blocker.get("cell", null)
 			if typeof(bc) == TYPE_ARRAY and (bc as Array).size() == 2:
 				occupied[Vector2i(int(bc[0]), int(bc[1]))] = true
+	for ch in definition.get("chambers", []):
+		if typeof(ch) != TYPE_DICTIONARY:
+			continue
+		var ch_id := str(ch.get("id", ""))
+		state.chambers[ch_id] = false
+		for cc in ch.get("cells", []):
+			if typeof(cc) == TYPE_ARRAY and (cc as Array).size() == 2:
+				occupied[Vector2i(int(cc[0]), int(cc[1]))] = true
+		for cp in ch.get("pieces", []):
+			if typeof(cp) != TYPE_DICTIONARY:
+				continue
+			var cpos = cp.get("pos", null)
+			if typeof(cpos) != TYPE_ARRAY or (cpos as Array).size() != 2:
+				continue
+			var ccol := str(cp.get("color", ""))
+			state.pieces[str(cp.get("id", ""))] = {
+				"pos": Vector2i(int(cpos[0]), int(cpos[1])),
+				"active": false,
+				"revealed": false,
+				"color": ccol,
+				"counter_color": str(cp.get("counter_color", ccol)),
+			}
 	for sp in definition.get("spawners", []):
 		if typeof(sp) != TYPE_DICTIONARY:
 			continue
@@ -95,10 +121,13 @@ static func from_definition(definition: Dictionary) -> PuzzleState:
 		for qp in q:
 			if typeof(qp) != TYPE_DICTIONARY:
 				continue
+			var qcol := str(qp.get("color", ""))
 			state.pieces[str(qp.get("id", ""))] = {
 				"pos": sp_pos,
 				"active": false,
 				"revealed": str(qp.get("reveal", "visible")) == "visible",
+				"color": qcol,
+				"counter_color": str(qp.get("counter_color", qcol)),
 			}
 		var next_idx := 0
 		if not q.is_empty():
@@ -130,11 +159,16 @@ func duplicate() -> PuzzleState:
 	copy.move_number = move_number
 	for id in pieces.keys():
 		var piece: Dictionary = pieces[id]
-		copy.pieces[id] = {
+		var copy_piece := {
 			"pos": piece["pos"],
 			"active": bool(piece["active"]),
 			"revealed": bool(piece["revealed"]),
 		}
+		if piece.has("color"):
+			copy_piece["color"] = str(piece["color"])
+		if piece.has("counter_color"):
+			copy_piece["counter_color"] = str(piece["counter_color"])
+		copy.pieces[id] = copy_piece
 	for id in gates.keys():
 		var gate: Dictionary = gates[id]
 		copy.gates[id] = {
@@ -155,6 +189,8 @@ func duplicate() -> PuzzleState:
 		copy.trigger_fired[id] = bool(trigger_fired[id])
 	for id in spawners.keys():
 		copy.spawners[id] = int(spawners[id])
+	for id in chambers.keys():
+		copy.chambers[id] = bool(chambers[id])
 	return copy
 
 func canonical_text() -> String:
@@ -190,6 +226,8 @@ func _lines(include_move: bool) -> PackedStringArray:
 		lines.append("trigger %s %d" % [id, int(bool(trigger_fired[id]))])
 	for id in _sorted(spawners):
 		lines.append("spawner %s next=%d" % [id, int(spawners[id])])
+	for id in _sorted(chambers):
+		lines.append("chamber %s open=%d" % [id, int(bool(chambers[id]))])
 	return lines
 
 func canonical_hash() -> String:

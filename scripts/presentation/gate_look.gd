@@ -125,6 +125,14 @@ static func notes(definition: Dictionary, state: PuzzleState) -> PackedStringArr
 			out.append("%s: nothing in this level reveals it." % subj)
 		else:
 			out.append("%s when %s." % [subj, cond_key])
+	for ch in definition.get("chambers", []):
+		if typeof(ch) != TYPE_DICTIONARY:
+			continue
+		var cid := str(ch.get("id", ""))
+		if not bool(state.chambers.get(cid, false)):
+			var ctext := _cond_text(definition, ch.get("when", {}), state, markers)
+			if ctext != "":
+				out.append("Sealed chamber opens when %s." % ctext)
 	for sp in definition.get("spawners", []):
 		if typeof(sp) != TYPE_DICTIONARY:
 			continue

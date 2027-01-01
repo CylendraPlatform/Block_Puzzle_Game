@@ -38,6 +38,7 @@ const PT15G_DIR := "res://levels_v2/pt15g/"
 const PT15H_DIR := "res://levels_v2/pt15h/"
 const PT15I_DIR := "res://levels_v2/pt15i/"
 const PT15J_DIR := "res://levels_v2/pt15j/"
+const PT15K_DIR := "res://levels_v2/pt15k/"
 
 ## {"levels": [{id, campaign, order, path, par, legacy_id}], "diagnostics": PackedStringArray}.
 ## Any diagnostic means the stable-id mapping cannot be trusted (unreadable file, duplicate id,
@@ -285,7 +286,7 @@ static func _default_commercial_chapters() -> Array:
 			"title": str(w["title"]),
 			"levels": lvls,
 		})
-	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+	if bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 		var pt08_worlds := [
 			{"id": "ch-04-bottlenecks", "order": out.size(), "title": "World 4 — Bottleneck Mastery (31–40)", "nums": range(31, 41)},
 			{"id": "ch-05-interdependent", "order": out.size() + 1, "title": "World 5 — Interdependent Reasoning (41–50)", "nums": range(41, 51)},
@@ -315,7 +316,7 @@ static func _default_commercial_chapters() -> Array:
 				"title": str(pw["title"]),
 				"levels": w_lvls,
 			})
-		if bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+		if bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 			var pt15a_lvls: Array = []
 			for n in range(61, 66):
 				var lv := {
@@ -332,7 +333,7 @@ static func _default_commercial_chapters() -> Array:
 				"title": "World 7 — Advanced Pilot (61–65)",
 				"levels": pt15a_lvls,
 			})
-			if bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+			if bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 				var pt15c_lvls: Array = []
 				for n in range(66, 71):
 					var lv := {
@@ -347,7 +348,7 @@ static func _default_commercial_chapters() -> Array:
 					"title": "World 8 — Sequential Gates (66–70)",
 					"levels": pt15c_lvls,
 				})
-				if bool(ProjectSettings.get_setting("gameplay/pt15d_review_enabled", false)) or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+				if bool(ProjectSettings.get_setting("gameplay/pt15d_review_enabled", false)) or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 					var pt15d_lvls: Array = []
 					for n in range(71, 76):
 						pt15d_lvls.append({
@@ -361,7 +362,7 @@ static func _default_commercial_chapters() -> Array:
 						"title": "World 9 — Complexity Pilot (71–75)",
 						"levels": pt15d_lvls,
 					})
-					if bool(ProjectSettings.get_setting("gameplay/pt15e_review_enabled", false)) or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+					if bool(ProjectSettings.get_setting("gameplay/pt15e_review_enabled", false)) or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 						var pt15e_lvls: Array = []
 						for n in range(76, 81):
 							pt15e_lvls.append({
@@ -375,7 +376,7 @@ static func _default_commercial_chapters() -> Array:
 							"title": "World 10 — Spawners & Axis Lock (76–80)",
 							"levels": pt15e_lvls,
 						})
-						if bool(ProjectSettings.get_setting("gameplay/pt15f_review_enabled", false)) or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+						if bool(ProjectSettings.get_setting("gameplay/pt15f_review_enabled", false)) or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 							var pt15f_lvls: Array = []
 							for n in range(81, 86):
 								pt15f_lvls.append({
@@ -389,7 +390,7 @@ static func _default_commercial_chapters() -> Array:
 								"title": "World 11 — Advanced Mechanics (81–85)",
 								"levels": pt15f_lvls,
 							})
-							if bool(ProjectSettings.get_setting("gameplay/pt15g_review_enabled", false)) or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+							if bool(ProjectSettings.get_setting("gameplay/pt15g_review_enabled", false)) or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 								var pt15g_lvls: Array = []
 								for n in range(86, 91):
 									pt15g_lvls.append({
@@ -403,7 +404,7 @@ static func _default_commercial_chapters() -> Array:
 									"title": "World 12 — Mastery Gauntlet (86–90)",
 									"levels": pt15g_lvls,
 								})
-								if bool(ProjectSettings.get_setting("gameplay/pt15h_review_enabled", false)) or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+								if bool(ProjectSettings.get_setting("gameplay/pt15h_review_enabled", false)) or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 									var pt15h_lvls: Array = []
 									for n in range(91, 96):
 										pt15h_lvls.append({
@@ -417,7 +418,7 @@ static func _default_commercial_chapters() -> Array:
 										"title": "World 13 — Apex Gauntlet (91–95)",
 										"levels": pt15h_lvls,
 									})
-									if bool(ProjectSettings.get_setting("gameplay/pt15i_review_enabled", false)) or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+									if bool(ProjectSettings.get_setting("gameplay/pt15i_review_enabled", false)) or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 										var pt15i_lvls: Array = []
 										for n in range(96, 101):
 											pt15i_lvls.append({
@@ -431,7 +432,7 @@ static func _default_commercial_chapters() -> Array:
 											"title": "World 14 — Grand Apex (96–100)",
 											"levels": pt15i_lvls,
 										})
-										if bool(ProjectSettings.get_setting("gameplay/pt15j_review_enabled", false)) or OS.has_feature("pt15j_review"):
+										if bool(ProjectSettings.get_setting("gameplay/pt15j_review_enabled", false)) or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 											var pt15j_lvls: Array = []
 											for n in range(101, 106):
 												pt15j_lvls.append({
@@ -445,6 +446,20 @@ static func _default_commercial_chapters() -> Array:
 												"title": "World 15 — Obsidian Vault (101–105)",
 												"levels": pt15j_lvls,
 											})
+											if bool(ProjectSettings.get_setting("gameplay/pt15k_review_enabled", false)) or OS.has_feature("pt15k_review"):
+												var pt15k_lvls: Array = []
+												for n in range(106, 111):
+													pt15k_lvls.append({
+														"id": "a%02d" % n,
+														"path": PT15K_DIR + ("a%02d.json" % n),
+														"mandatory": true,
+													})
+												out.append({
+													"id": "ch-16-prism-sanctum",
+													"order": out.size(),
+													"title": "World 16 — Prism Sanctum (106–110)",
+													"levels": pt15k_lvls,
+												})
 	elif bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)):
 		var pt07_lvls: Array = []
 		for n in [31, 32, 33]:

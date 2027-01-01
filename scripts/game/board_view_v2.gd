@@ -894,6 +894,19 @@ func _draw_dynamic() -> void:
 	# Mechanic flags come from what the player has seen so far; geometry stays authoritative.
 	var flags := shown_state()
 	_draw_spawners(flags)
+	for ch in definition.get("chambers", []):
+		if typeof(ch) != TYPE_DICTIONARY:
+			continue
+		var ch_id := str(ch.get("id", ""))
+		if bool(flags.chambers.get(ch_id, false)):
+			continue
+		for cc in ch.get("cells", []):
+			if typeof(cc) == TYPE_ARRAY and (cc as Array).size() == 2:
+				var cpos := _px(Vector2i(int(cc[0]), int(cc[1])))
+				var crect := Rect2(cpos + Vector2(_cell * 0.05, _cell * 0.05), Vector2(_cell * 0.90, _cell * 0.90))
+				_round(crect, Color(0.18, 0.22, 0.30, 0.96), int(clampf(_cell * 0.14, 4.0, 10.0)))
+				var inner := crect.grow(-_cell * 0.14)
+				_round(inner, Color(0.28, 0.33, 0.44, 0.95), int(clampf(_cell * 0.08, 3.0, 8.0)))
 	for blocker in definition.get("blockers", []):
 		if typeof(blocker) != TYPE_DICTIONARY:
 			continue

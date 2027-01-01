@@ -25,14 +25,14 @@ const PT10_LAB_SCENE := "res://scenes/PT10Lab.tscn"
 const PT11_LAB_SCENE := "res://scenes/PT11Lab.tscn"
 
 static func is_commercial_enabled() -> bool:
-	return bool(ProjectSettings.get_setting(COMMERCIAL_SETTING, false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15b_lab") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+	return bool(ProjectSettings.get_setting(COMMERCIAL_SETTING, false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15b_lab") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review")
 
 ## Test seam, never set in production: when valid, go() calls it with the scene path
 ## instead of changing scene.
 static var navigate_hook := Callable()
 
 static func engine() -> String:
-	if OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15b_lab") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review"):
+	if OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15b_lab") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review") or OS.has_feature("pt15k_review"):
 		return V2
 	var value := str(ProjectSettings.get_setting(ENGINE_SETTING, LEGACY))
 	return V2 if value == V2 else LEGACY
