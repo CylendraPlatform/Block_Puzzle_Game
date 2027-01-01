@@ -1,0 +1,22 @@
+{
+  "a101": {
+    "explored": 0,
+    "status": "UNKNOWN_CAP_REACHED"
+  },
+  "a102": {
+    "explored": 0,
+    "status": "UNKNOWN_CAP_REACHED"
+  },
+  "a103": {
+    "explored": 0,
+    "status": "UNKNOWN_CAP_REACHED"
+  },
+  "a104": {
+    "explored": 0,
+    "status": "UNKNOWN_CAP_REACHED"
+  },
+  "a105": {
+    "explored": 0,
+    "status": "UNKNOWN_CAP_REACHED"
+  }
+}

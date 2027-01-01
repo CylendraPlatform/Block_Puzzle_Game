@@ -183,7 +183,7 @@ func _open_commercial(req_id: String) -> void:
 		_title.text = "Level unavailable"
 		return
 	var store := _store()
-	var pt07_open := (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and req_id in ["a31", "a32", "a33"]) or (bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))) and req_id.begins_with("a") and req_id.substr(1).to_int() >= 31 and req_id.substr(1).to_int() <= 60) or (OS.has_feature("pt15d_review") and req_id in ["a71", "a72", "a73", "a74", "a75"]) or (OS.has_feature("pt15e_review") and req_id in ["a76", "a77", "a78", "a79", "a80"]) or (OS.has_feature("pt15f_review") and req_id in ["a81", "a82", "a83", "a84", "a85"]) or (OS.has_feature("pt15g_review") and req_id in ["a86", "a87", "a88", "a89", "a90"]) or (OS.has_feature("pt15h_review") and req_id in ["a91", "a92", "a93", "a94", "a95"]) or (OS.has_feature("pt15i_review") and req_id in ["a96", "a97", "a98", "a99", "a100"])
+	var pt07_open := (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) and req_id in ["a31", "a32", "a33"]) or (bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) and (OS.has_feature("player_diag") or bool(ProjectSettings.get_setting("gameplay/pt08_diag_open", false))) and req_id.begins_with("a") and req_id.substr(1).to_int() >= 31 and req_id.substr(1).to_int() <= 60) or (OS.has_feature("pt15d_review") and req_id in ["a71", "a72", "a73", "a74", "a75"]) or (OS.has_feature("pt15e_review") and req_id in ["a76", "a77", "a78", "a79", "a80"]) or (OS.has_feature("pt15f_review") and req_id in ["a81", "a82", "a83", "a84", "a85"]) or (OS.has_feature("pt15g_review") and req_id in ["a86", "a87", "a88", "a89", "a90"]) or (OS.has_feature("pt15h_review") and req_id in ["a91", "a92", "a93", "a94", "a95"]) or (OS.has_feature("pt15i_review") and req_id in ["a96", "a97", "a98", "a99", "a100"]) or (OS.has_feature("pt15j_review") and req_id in ["a101", "a102", "a103", "a104", "a105"])
 	if store == null or (not pt07_open and not CampaignProgress.is_level_playable(store, _campaign, _chapters, req_id)):
 		_session = null
 		_title.text = "Level is locked"
@@ -572,15 +572,16 @@ func _on_hint() -> void:
 		return
 	if _hint_table.is_empty():
 		_hint_table = HintService.load_table()
-		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15a_on := bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15c_on := bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15d_on := bool(ProjectSettings.get_setting("gameplay/pt15d_review_enabled", false)) or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15e_on := bool(ProjectSettings.get_setting("gameplay/pt15e_review_enabled", false)) or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15f_on := bool(ProjectSettings.get_setting("gameplay/pt15f_review_enabled", false)) or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15g_on := bool(ProjectSettings.get_setting("gameplay/pt15g_review_enabled", false)) or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15h_on := bool(ProjectSettings.get_setting("gameplay/pt15h_review_enabled", false)) or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review")
-		var pt15i_on := bool(ProjectSettings.get_setting("gameplay/pt15i_review_enabled", false)) or OS.has_feature("pt15i_review")
+		var pt08_on := bool(ProjectSettings.get_setting("gameplay/pt08_campaign_enabled", false)) or OS.has_feature("pt14a_review") or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15a_on := bool(ProjectSettings.get_setting("gameplay/pt15a_pilot_enabled", false)) or OS.has_feature("pt15a_pilot") or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15c_on := bool(ProjectSettings.get_setting("gameplay/pt15c_review_enabled", false)) or OS.has_feature("pt15c_review") or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15d_on := bool(ProjectSettings.get_setting("gameplay/pt15d_review_enabled", false)) or OS.has_feature("pt15d_review") or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15e_on := bool(ProjectSettings.get_setting("gameplay/pt15e_review_enabled", false)) or OS.has_feature("pt15e_review") or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15f_on := bool(ProjectSettings.get_setting("gameplay/pt15f_review_enabled", false)) or OS.has_feature("pt15f_review") or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15g_on := bool(ProjectSettings.get_setting("gameplay/pt15g_review_enabled", false)) or OS.has_feature("pt15g_review") or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15h_on := bool(ProjectSettings.get_setting("gameplay/pt15h_review_enabled", false)) or OS.has_feature("pt15h_review") or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15i_on := bool(ProjectSettings.get_setting("gameplay/pt15i_review_enabled", false)) or OS.has_feature("pt15i_review") or OS.has_feature("pt15j_review")
+		var pt15j_on := bool(ProjectSettings.get_setting("gameplay/pt15j_review_enabled", false)) or OS.has_feature("pt15j_review")
 		if (bool(ProjectSettings.get_setting("gameplay/pt07_proto_enabled", false)) or pt08_on) and FileAccess.file_exists("res://data/hints_pt07.json"):
 			var pt07_tbl := HintService.load_table("res://data/hints_pt07.json")
 			var lv_map: Dictionary = _hint_table.get("levels", {})
@@ -641,6 +642,12 @@ func _on_hint() -> void:
 			for k in (pt15i_tbl.get("levels", {}) as Dictionary).keys():
 				lv_map3i[k] = pt15i_tbl["levels"][k]
 			_hint_table["levels"] = lv_map3i
+		if pt15j_on and FileAccess.file_exists("res://data/hints_pt15j.json"):
+			var pt15j_tbl := HintService.load_table("res://data/hints_pt15j.json")
+			var lv_map3j: Dictionary = _hint_table.get("levels", {})
+			for k in (pt15j_tbl.get("levels", {}) as Dictionary).keys():
+				lv_map3j[k] = pt15j_tbl["levels"][k]
+			_hint_table["levels"] = lv_map3j
 		if (bool(ProjectSettings.get_setting("gameplay/pt15b_lab_enabled", false)) or OS.has_feature("pt15b_lab")) and FileAccess.file_exists("res://data/hints_pt15b.json"):
 			var pt15b_tbl := HintService.load_table("res://data/hints_pt15b.json")
 			var lv_map4: Dictionary = _hint_table.get("levels", {})
