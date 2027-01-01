@@ -55,7 +55,7 @@ func _run() -> void:
 		if root.get_visible_rect().size == Vector2(sz):
 			break
 
-	var out := ProjectSettings.globalize_path("res://docs/pt15h/screenshots")
+	var out := ProjectSettings.globalize_path("res://docs/pt15h_r1/screenshots")
 	DirAccess.make_dir_recursive_absolute(out)
 
 	var w_arr: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/witnesses_pt15h.json"))

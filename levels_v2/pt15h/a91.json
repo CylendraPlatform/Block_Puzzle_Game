@@ -42,99 +42,6 @@
     {
       "id": "r1",
       "pos": [
-        2,
-        4
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "color": "red"
-    },
-    {
-      "id": "g1",
-      "pos": [
-        1,
-        6
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "color": "green",
-      "axis": "h",
-      "reveal": "hidden_color"
-    },
-    {
-      "id": "g2",
-      "pos": [
-        6,
-        5
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "color": "green",
-      "axis": "h"
-    },
-    {
-      "id": "b1",
-      "pos": [
-        1,
-        4
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "color": "blue"
-    },
-    {
-      "id": "r2",
-      "pos": [
-        5,
-        4
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ],
-      "color": "red"
-    },
-    {
-      "id": "b2",
-      "pos": [
         0,
         1
       ],
@@ -148,12 +55,32 @@
           1
         ]
       ],
-      "color": "blue"
+      "color": "red",
+      "axis": "h"
+    },
+    {
+      "id": "r2",
+      "pos": [
+        1,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "red",
+      "axis": "h"
     },
     {
       "id": "r3",
       "pos": [
-        7,
+        0,
         3
       ],
       "cells": [
@@ -169,28 +96,10 @@
       "color": "red"
     },
     {
-      "id": "y1",
-      "pos": [
-        5,
-        1
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
-      "color": "yellow"
-    },
-    {
       "id": "r4",
       "pos": [
-        2,
-        1
+        1,
+        3
       ],
       "cells": [
         [
@@ -198,17 +107,17 @@
           0
         ],
         [
-          1,
-          0
+          0,
+          1
         ]
       ],
       "color": "red"
     },
     {
-      "id": "y2",
+      "id": "b1",
       "pos": [
-        6,
-        6
+        3,
+        7
       ],
       "cells": [
         [
@@ -220,12 +129,66 @@
           0
         ]
       ],
-      "color": "yellow"
+      "color": "blue"
+    },
+    {
+      "id": "b2",
+      "pos": [
+        3,
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "blue"
     },
     {
       "id": "b3",
       "pos": [
-        3,
+        5,
+        7
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b4",
+      "pos": [
+        1,
+        7
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b5",
+      "pos": [
+        4,
         6
       ],
       "cells": [
@@ -241,10 +204,32 @@
       "color": "blue"
     },
     {
-      "id": "r5",
+      "id": "b6",
       "pos": [
-        4,
-        1
+        0,
+        6
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b7",
+      "pos": [
+        2,
+        4
       ],
       "cells": [
         [
@@ -256,13 +241,57 @@
           1
         ]
       ],
-      "color": "red"
+      "color": "blue"
     },
     {
-      "id": "y3",
+      "id": "g1",
       "pos": [
         6,
-        2
+        5
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g2",
+      "pos": [
+        7,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g3",
+      "pos": [
+        3,
+        4
       ],
       "cells": [
         [
@@ -274,12 +303,12 @@
           0
         ]
       ],
-      "color": "yellow"
+      "color": "green"
     },
     {
-      "id": "b4",
+      "id": "g6",
       "pos": [
-        2,
+        0,
         5
       ],
       "cells": [
@@ -292,31 +321,13 @@
           0
         ]
       ],
-      "color": "blue"
-    },
-    {
-      "id": "g3",
-      "pos": [
-        3,
-        0
-      ],
-      "cells": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ]
-      ],
       "color": "green"
     },
     {
-      "id": "g4",
+      "id": "g7",
       "pos": [
-        5,
-        6
+        7,
+        1
       ],
       "cells": [
         [
@@ -329,6 +340,189 @@
         ]
       ],
       "color": "green"
+    },
+    {
+      "id": "y1",
+      "pos": [
+        4,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y2",
+      "pos": [
+        4,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y3",
+      "pos": [
+        6,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y4",
+      "pos": [
+        5,
+        1
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y5",
+      "pos": [
+        5,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y6",
+      "pos": [
+        6,
+        2
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y7",
+      "pos": [
+        3,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y8",
+      "pos": [
+        1,
+        0
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "color": "yellow"
+    },
+    {
+      "id": "y9",
+      "pos": [
+        2,
+        3
+      ],
+      "cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "color": "yellow",
+      "reveal": "hidden_color"
     }
   ],
   "spawners": [
@@ -351,7 +545,7 @@
               0
             ]
           ],
-          "color": "blue"
+          "color": "green"
         },
         {
           "id": "sp1_2",
@@ -361,11 +555,11 @@
               0
             ],
             [
-              0,
-              1
+              1,
+              0
             ]
           ],
-          "color": "yellow"
+          "color": "green"
         }
       ]
     }
@@ -393,7 +587,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "red",
-        "count": 5
+        "count": 4
       }
     },
     {
@@ -408,7 +602,7 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "blue",
-        "count": 5
+        "count": 7
       }
     },
     {
@@ -423,35 +617,40 @@
       "unlock_when": {
         "event": "color_exits_at_least",
         "color": "green",
-        "count": 4
+        "count": 7
       }
     }
   ],
   "triggers": [
     {
-      "id": "tr_g1",
+      "id": "tr_y9",
       "when": {
         "all": [
           {
             "event": "color_exits_at_least",
             "color": "red",
-            "count": 5
+            "count": 4
           },
           {
             "event": "color_exits_at_least",
             "color": "blue",
-            "count": 5
+            "count": 7
+          },
+          {
+            "event": "color_exits_at_least",
+            "color": "green",
+            "count": 7
           }
         ]
       },
       "effect": {
         "type": "reveal_piece",
-        "piece_id": "g1"
+        "piece_id": "y9"
       }
     }
   ],
   "blockers": [],
   "authored_metrics": {
-    "par": 60
+    "par": 43
   }
 }

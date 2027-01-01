@@ -103,6 +103,14 @@ func _init() -> void:
 		if not cr.is_empty():
 			printerr("FAIL %s CampaignRules: %s" % [lid, str(cr)])
 			ok = false
+		var b: Dictionary = def["board"]
+		var playable := int(b["cols"]) * int(b["rows"]) - (b.get("voids", []) as Array).size() - (b.get("walls", []) as Array).size()
+		var occ_cells := 0
+		for p in (def.get("pieces", []) as Array):
+			occ_cells += (p["cells"] as Array).size()
+		if occ_cells != playable:
+			printerr("FAIL %s: expected 100%% occupancy (%d), got %d" % [lid, playable, occ_cells])
+			ok = false
 		var start := PuzzleState.from_definition(def)
 		var start_solve := SolverV2.solve(def, start, 400)
 		solver_report[lid] = {"status": str(start_solve["status"]), "explored": int(start_solve.get("explored", 0))}
@@ -134,8 +142,8 @@ func _init() -> void:
 			ok = false
 		print("  PASS  %s: spawns=%d reveals=%d solver_400=%s" % [lid, spawns, reveals, JSON.stringify(solver_report[lid])])
 
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://docs/pt15h"))
-	var rf := FileAccess.open("res://docs/pt15h/PT15H_SOLVER_STATES.json", FileAccess.WRITE)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://docs/pt15h_r1"))
+	var rf := FileAccess.open("res://docs/pt15h_r1/PT15H_R1_SOLVER_STATES.json", FileAccess.WRITE)
 	rf.store_string(JSON.stringify(solver_report, "  ") + "\n")
 	rf.close()
 
