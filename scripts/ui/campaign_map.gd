@@ -406,6 +406,8 @@ func _on_reload_storage() -> void:
 	refresh()
 
 func _is_diag_level_open(lid: String) -> bool:
+	if OS.has_feature("pt15i_review") and lid in ["a96", "a97", "a98", "a99", "a100"]:
+		return true
 	if OS.has_feature("pt15h_review") and lid in ["a91", "a92", "a93", "a94", "a95"]:
 		return true
 	if OS.has_feature("pt15g_review") and lid in ["a86", "a87", "a88", "a89", "a90"]:
